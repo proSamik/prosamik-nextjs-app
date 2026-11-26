@@ -34,6 +34,9 @@ export const PROVIDERS: Provider[] = [
     { name: 'Umami', url: 'https://umami.is' },
     { name: 'Dualmark', url: 'https://github.com/dodopayments/dualmark' },
     { name: 'Codex', url: 'https://openai.com/codex/' },
+    { name: 'figma-linux', url: 'https://github.com/Figma-Linux/figma-linux' },
+    { name: 'Figma', url: 'https://www.figma.com' },
+    { name: 'Bun', url: 'https://bun.sh' },
 ];
 
 const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
