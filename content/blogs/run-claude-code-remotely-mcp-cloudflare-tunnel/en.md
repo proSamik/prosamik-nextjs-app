@@ -6,9 +6,9 @@ category: Remote access
 publishedAt: 2026-11-26
 updatedAt: 2026-11-26
 order: 84
-readTime: 16 min
+readTime: 21 min
 primaryKeyword: run claude code remotely
-keywords: [claude code remote, remote mcp server, claude custom connector, cloudflare tunnel mcp server, codex exec remote, ai agent remote control, run claude code from phone, desktop-bridge]
+keywords: [claude code remote, ai agent orchestration mcp, run claude code on vps, cheap alternative to ai agent platforms, claude remote control vs codex, claude computer use vs codex computer use, codex remote connections, remote mcp server, claude custom connector, cloudflare tunnel mcp server, codex exec remote, ai agent remote control, run claude code from phone, desktop-bridge]
 related: [cloudflare-tunnel-guide, macos-mcp-server-computer-use, ai-agent-control-cloudflare-wrangler, ai-agent-control-coolify-server]
 subclipBlurb: Subclip records and edits screen demos, so you can capture a remote Claude Code run on your Mac for a tutorial or changelog.
 rankizzBlurb: Rankizz tracks how your published guides rank and get cited by AI search, which helps when you maintain self-hosting guides like this one.
@@ -19,6 +19,18 @@ rankizzBlurb: Rankizz tracks how your published guides rank and get cited by AI 
 You can let Claude (claude.ai, the Claude app on your phone, or Claude Desktop) start real Claude Code and Codex jobs on your own computer, from anywhere. A small self-hosted MCP server runs `claude -p` and `codex exec` for you, Cloudflare Tunnel makes it reachable without opening a port, and OAuth plus your approval decides who may use it. This guide sets that up with [desktop-bridge](https://github.com/proSamik/desktop-bridge), the open-source server I built for my own Mac and Linux box.
 
 It is for developers who already use Claude Code or Codex locally and want to hand their assistant a task while away from the desk: "run the tests in my-app and tell me what failed", "resize these screenshots", "export last night's data". You need a computer that stays on (macOS, Linux or Windows), Node 20.6 or newer, Claude Code and/or Codex logged in, and a domain on Cloudflare.
+
+## Why I built it
+
+Hosted agent platforms and "AI employee" bots that run work on a server usually mean another big subscription, per-seat pricing or pay-as-you-go API bills. I already pay for Claude and Codex plans, and I already have a Mac and a VPS that sit idle most of the day. desktop-bridge connects the two: the chatbot I already talk to becomes the orchestrator, and my own machines do the work with the plans I already have.
+
+- **One chat, many machines.** From the main chatbot (Claude on the web, the phone app or Claude Desktop) I hand out jobs over MCP to my Mac and my VPS, and read the results back in the same conversation.
+- **Async by design.** `run_claude` returns a `run_id` at once, the job keeps running on the machine, and the assistant checks `get_run` later. Up to six jobs run in parallel per machine, and restarts don't lose them.
+- **Routines.** desktop-bridge has no scheduler of its own; any scheduler that can call an MCP tool can start a job: a scheduled task in your AI tool, a cron job, or a bot that calls the endpoint every night. The job then runs on your hardware.
+- **Works with the tools you already use.** It is a standard remote MCP server with OAuth, so any MCP client that supports remote servers can connect, including your own bots.
+- **Spread usage limits.** Each job can use Claude Code or Codex, and each machine runs under its own login. When one plan's limit is close, send the next jobs to the other engine or another machine instead of waiting.
+
+The trade-off: you run and secure the server yourself, and jobs still count against your plans' usage limits. The rest of this guide is about doing that safely.
 
 ## Why you need this
 
@@ -52,6 +64,59 @@ Clone desktop-bridge, build it, set an admin password and authenticator code wit
 Claude talks to `https://<your-host>/mcp`. Cloudflare Tunnel forwards only that hostname to port 8787 on your machine. The admin panel lives on port 8788, is bound to localhost and is never routed. When a tool such as `run_claude` is called, desktop-bridge starts `claude -p` (or `codex exec`) as your user, streams its output to a log, and saves the final text, cost and session id. Your assistant polls `get_run` until the job finishes.
 
 Each machine gets its own URL, its own clients and tokens, and its own queue, so a Linux box keeps working when your laptop is closed. One machine hosts the admin panel for all of them.
+
+## Claude Remote Control vs Codex remote control vs desktop-bridge
+
+All three let you work with a coding agent on your own machine from somewhere else, and in all three the code runs on that machine. They solve different problems: the first two put **you** on your phone in front of a session; desktop-bridge puts **your AI assistant** in front of a job queue. This reflects the vendors' docs as of November 2026; both products change often.
+
+**Claude Code Remote Control** connects claude.ai/code or the Claude mobile app to a Claude Code session running on your computer. You start it with `claude remote-control` (alias `claude rc`), with `claude --remote-control`, or with `/remote-control` inside a session. Anthropic's docs say the local session makes outbound HTTPS requests only and never opens inbound ports, that your computer has to stay on and the `claude` process has to keep running, and that it is available on Pro, Max, Ultra, Team and Enterprise plans but not with API keys. Your local permission mode still applies. It is a remote screen for a live, interactive session: you read along, answer prompts and steer.
+
+**Codex remote connections** let you control a host from ChatGPT on iOS or Android, or from another desktop. According to OpenAI's docs, you set it up in the ChatGPT desktop app under Settings, Connections (not from the Codex CLI or IDE extension), the host runs the desktop app on macOS or Windows and must stay awake, online and signed in to the same account, and the machine is not exposed directly to the public internet. Sandbox settings and action approvals from the host still apply.
+
+**desktop-bridge** is not a remote screen. It is an MCP server: Claude (or any MCP client) calls `run_claude` or `run_codex`, the job runs headless with `claude -p` or `codex exec`, and the result comes back as a tool result. Nobody has to watch the session.
+
+| | Claude Remote Control | Codex remote connections | desktop-bridge |
+| --- | --- | --- | --- |
+| Who drives it | You, from claude.ai/code or the Claude app | You, from the ChatGPT mobile or desktop app | Your AI assistant through an MCP connector |
+| What runs | An interactive Claude Code session | Codex in the ChatGPT desktop app | Headless `claude -p` and `codex exec` jobs |
+| Engines | Claude Code | Codex | Both, per job |
+| Host OS | Wherever Claude Code runs | macOS and Windows (desktop app) | macOS, Linux, Windows, including headless servers |
+| Network path | Outbound HTTPS to Anthropic, no inbound ports | Vendor relay, machine not exposed directly | Your own Cloudflare Tunnel, no inbound ports |
+| Access control | Your Claude account and plan | Your ChatGPT account and workspace | OAuth clients you approve, IP allowlist, kill switch |
+| Parallel work | One remote session per interactive process; server mode allows several | Per host and paired device | Up to 6 jobs per machine by default, queue beyond that |
+| Best for | Continuing your own session from the couch | Steering Codex from your phone | Letting an assistant start and check jobs on several machines |
+
+My experience: they combine well. I use Remote Control when I want to watch and steer a session myself, and desktop-bridge when I want Claude on my phone to hand off a task ("run the tests on the build box and tell me what failed") and report back without me staring at a terminal.
+
+## Claude computer use vs Codex computer use
+
+Computer use is a different thing from remote control. Remote control and desktop-bridge run a coding agent in a terminal; computer use lets a model **see the screen and click, type and scroll in graphical apps**. It is what you need when there is no CLI or API for the job.
+
+**Claude computer use** comes in three forms:
+
+- In **Claude Code (CLI)** it is a research preview on macOS for Pro, Max and Ultra plans, not Team or Enterprise. It runs on your actual desktop, only controls apps you approve in the current session, and only one session at a time can use your computer. It needs an interactive session, so it is not available with `claude -p`, which means desktop-bridge jobs cannot use it.
+- The **Claude Desktop app** has it on macOS and Windows.
+- On the **API**, the computer use tool is client-executed: your code runs every action in an environment you control, ideally a dedicated VM or container, and Claude works from screenshots.
+
+**Codex computer use**, according to OpenAI's docs, is part of the ChatGPT desktop app on macOS and Windows. ChatGPT asks for permission before it uses an app, it can run a scoped task in the background on macOS, it cannot work in the background of the same Windows session, and it cannot automate terminal apps or ChatGPT itself. OpenAI's API also has a client-executed computer tool that works from screenshots, with the same advice to use an isolated browser or VM.
+
+| | Claude computer use | Codex computer use |
+| --- | --- | --- |
+| Where | Claude Code CLI (macOS), Claude Desktop (macOS, Windows), API | ChatGPT desktop app (macOS, Windows), API |
+| How it sees | Screenshots of your real desktop or a VM | Screenshots of your real desktop or a VM |
+| Approval | Per app, per session | Per app, with an option to always allow |
+| Background use | One session controls the screen at a time | Background on macOS; foreground on Windows |
+| Notable limits | Not with `claude -p`; CLI version not on Team or Enterprise | Cannot automate terminal apps or ChatGPT itself |
+
+If you want an agent to drive GUI apps on a Mac from the outside, an MCP server that exposes accessibility and screenshot tools is the portable route: see [how to set up a macOS MCP server for computer use](/blogs/macos-mcp-server-computer-use). desktop-bridge can then run a Claude Code job that uses such a server, as long as it is listed in `allowed-mcp.json`.
+
+## How they differ overall
+
+- **Remote control** (Claude Remote Control, Codex remote connections): a human continues or steers a session from another device.
+- **Computer use** (Claude, Codex): a model operates graphical apps by looking at the screen.
+- **desktop-bridge**: an AI assistant starts headless coding-agent jobs on your machines through MCP and gets the results back, with your approval, an allowlist and an audit log around it.
+
+Pick remote control when you want to be in the loop live, computer use when the task lives in a GUI, and desktop-bridge when you want your assistant to delegate real work to your own hardware, on one machine or several.
 
 ## Step 1: install desktop-bridge
 
@@ -257,6 +322,15 @@ Do not start any other runs.
 
 ## FAQ
 
+### What is the difference between Claude Remote Control and Codex remote control?
+Claude Remote Control connects claude.ai/code or the Claude app to a Claude Code session running on your computer. Codex remote connections let the ChatGPT mobile or desktop app control Codex on a Mac or Windows host. Both keep the code on your machine and are made for a person steering a session.
+
+### Is computer use the same as remote control?
+No. Remote control lets you drive a coding session from another device. Computer use lets a model see the screen and operate graphical apps. Claude Code's computer use also requires an interactive session, so it does not run inside `claude -p` jobs.
+
+### How is desktop-bridge different from Claude Remote Control?
+Remote Control is for you to continue a live session. desktop-bridge is an MCP server your assistant calls to start headless Claude Code or Codex jobs, on several machines, with approvals and a job queue.
+
 ### Can Claude on my phone run Claude Code on my Mac?
 Yes. Add the connector URL in the Claude app, approve it once in the admin panel, and the app can start `run_claude` jobs on your Mac while you are away. The Mac must be on and online.
 
@@ -271,6 +345,12 @@ They need an approved OAuth client, and only you can approve one. API calls are 
 
 ### Can several jobs run at the same time?
 Yes, up to six by default, configurable from 1 to 10 per machine. Extra jobs queue.
+
+### Does this cost extra on top of my Claude or Codex plan?
+desktop-bridge is open source and Cloudflare Tunnel has a free tier, so the only cost is the machine you run it on. Jobs use the Claude Code or Codex login on that machine, so they count against that plan's usage limits like any other session.
+
+### Can a cron job or bot start runs on its own?
+Yes, if it can call an MCP tool. desktop-bridge has no scheduler; a scheduled task in your AI tool, a cron job or a bot calls `run_claude` or `run_codex`, and the job runs asynchronously on your machine.
 
 ### What happens to a running job when I update or restart the server?
 It continues automatically under the same run id by resuming its Claude Code session or Codex thread.
