@@ -9,6 +9,8 @@ import { X } from 'lucide-react';
 export default function ImageLightbox({ containerId }: { containerId: string }) {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const [image, setImage] = useState<{ src: string; alt: string } | null>(null);
+    // The alt text is shown only as a fallback when the large image fails to load.
+    const [failed, setFailed] = useState(false);
 
     useEffect(() => {
         const container = document.getElementById(containerId);
@@ -23,7 +25,7 @@ export default function ImageLightbox({ containerId }: { containerId: string }) 
             img.setAttribute('role', 'button');
             img.setAttribute('aria-label', `View larger: ${img.alt || 'image'}`);
         });
-        const open = (img: HTMLImageElement) => setImage({ src: img.currentSrc || img.src, alt: img.alt });
+        const open = (img: HTMLImageElement) => { setFailed(false); setImage({ src: img.currentSrc || img.src, alt: img.alt }); };
         const onClick = (event: MouseEvent) => { const img = zoomable(event.target); if (img) open(img); };
         const onKey = (event: KeyboardEvent) => {
             const img = zoomable(event.target);
@@ -50,9 +52,12 @@ export default function ImageLightbox({ containerId }: { containerId: string }) 
         >
             {image && (
                 <>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- same source as the inline article image */}
-                    <img src={image.src} alt={image.alt} onClick={close} />
-                    {image.alt && <p>{image.alt}</p>}
+                    {failed ? (
+                        <p className="blog-lightbox-fallback">{image.alt || 'This image could not be loaded.'}</p>
+                    ) : (
+                        // eslint-disable-next-line @next/next/no-img-element -- same source as the inline article image
+                        <img src={image.src} alt={image.alt} onClick={close} onError={() => setFailed(true)} />
+                    )}
                     <button type="button" className="blog-lightbox-close" onClick={close} aria-label="Close image"><X size={20} aria-hidden="true" /></button>
                 </>
             )}
