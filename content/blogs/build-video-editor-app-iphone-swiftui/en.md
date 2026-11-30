@@ -263,14 +263,16 @@ Purchases.configure(withAPIKey: Self.publicSDKKey, appUserID: authUserId) // pub
 // after a purchase, the webhook lands a moment later: re-check the balance a few times
 ```
 
-The pricing rule I use: one credit costs about $0.025 in AI spend, and I assume I keep about 60% of the App Store price after Apple's cut and other fees. Price every pass so it still makes money if every credit is used. My first numbers failed that test: a 7-day pass with 300 credits for $9 would have lost about $2 at full use. So I repriced at about 12 credits per dollar, which keeps roughly 30% profit even if every credit is used:
+The pricing rule: price every pass so it still makes money if the buyer uses every credit. Here's how that works with example numbers (not my real prices). Say one credit costs you $0.02 in AI spend, and you keep about 60% of the App Store price after Apple's cut and other fees. A 7-day pass with 200 credits for $4.99 fails the test: you keep about $2.99 but spend $4.00 on AI at full use, so you lose about $1 on every heavy user. Giving 15 credits per dollar instead keeps roughly 30% profit even at full use:
 
-| Pass | Price | Credits |
-|---|---|---|
-| 7-Day | $9.99 | 120 |
-| 15-Day | $19.99 | 240 |
-| 30-Day | $29.99 | 360 |
-| Lifetime | $99.99 | 1,000 |
+| Pass (example) | Price | Credits | You keep (60%) | AI cost at full use | Profit |
+|---|---|---|---|---|---|
+| 7-Day | $4.99 | 75 | $2.99 | $1.50 | $1.49 |
+| 15-Day | $9.99 | 150 | $5.99 | $3.00 | $2.99 |
+| 30-Day | $19.99 | 300 | $11.99 | $6.00 | $5.99 |
+| Lifetime | $59.99 | 900 | $35.99 | $18.00 | $17.99 |
+
+Plug in your own cost per credit and margin: profit = 0.6 × price − cost per credit × credits.
 
 That's what the math is for. The [RevenueCat and Swift guide](/blogs/revenuecat-swift-in-app-subscriptions) covers the SDK side.
 
