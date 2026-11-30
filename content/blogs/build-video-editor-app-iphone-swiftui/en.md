@@ -263,14 +263,14 @@ Purchases.configure(withAPIKey: Self.publicSDKKey, appUserID: authUserId) // pub
 // after a purchase, the webhook lands a moment later: re-check the balance a few times
 ```
 
-The pricing rule: price every pass so it still makes money if the buyer uses every credit. Here's how that works with example numbers (not my real prices). Say one credit costs you $0.02 in AI spend, and you keep about 60% of the App Store price after Apple's cut and other fees. A 7-day pass with 200 credits for $4.99 fails the test: you keep about $2.99 but spend $4.00 on AI at full use, so you lose about $1 on every heavy user. Giving 15 credits per dollar instead keeps roughly 30% profit even at full use:
+The pricing rule: price every pass so it still makes money if the buyer uses every credit. Here's how that works with example numbers (not my real prices). Say one credit costs you $0.02 in AI spend, and you keep about 60% of the App Store price after Apple's cut and other fees. A $6 pass with 250 credits fails the test: you keep $3.60 but spend $5.00 on AI at full use, so you lose $1.40 on every heavy user. Giving 15 credits per dollar instead keeps roughly 30% profit even at full use:
 
 | Pass (example) | Price | Credits | You keep (60%) | AI cost at full use | Profit |
 |---|---|---|---|---|---|
-| 7-Day | $4.99 | 75 | $2.99 | $1.50 | $1.49 |
-| 15-Day | $9.99 | 150 | $5.99 | $3.00 | $2.99 |
-| 30-Day | $19.99 | 300 | $11.99 | $6.00 | $5.99 |
-| Lifetime | $59.99 | 900 | $35.99 | $18.00 | $17.99 |
+| 7-Day | $5.99 | 90 | $3.59 | $1.80 | $1.79 |
+| 15-Day | $11.99 | 180 | $7.19 | $3.60 | $3.59 |
+| 30-Day | $17.99 | 270 | $10.79 | $5.40 | $5.39 |
+| Lifetime | $84.99 | 1,200 | $50.99 | $24.00 | $26.99 |
 
 Plug in your own cost per credit and margin: profit = 0.6 × price − cost per credit × credits.
 
