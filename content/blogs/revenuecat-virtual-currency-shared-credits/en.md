@@ -18,7 +18,7 @@ After this guide, two iPhone apps and a website sell credits into one account ba
 
 It's for developers with more than one app on one account system who sell consumable passes or credit packs through RevenueCat. You need a RevenueCat project, products in App Store Connect, a server with user accounts and a webhook endpoint, and ideally the `rc` CLI. This is the setup behind AI Video Editor by Subclip and Viral Captions.
 
-![Diagram: iPhone app A and iPhone app B both send purchases to one RevenueCat project that holds both App Store apps plus a Test Store, the products, packages, offering, a premium entitlement and the virtual currencies WEEKCRED, HALFCRED, MONTHCRED and LIFECRED with product grants (100 units = 1 credit). RevenueCat calls the server's webhook, which checks the Authorization header, handles VIRTUAL_CURRENCY_TRANSACTION events from in-app purchases, requires the product-to-currency mapping to match, records the pass window and grants credits once per event ID into one account balance. The website's own checkout writes the same account, and the apps read the balance from GET /billing/access.](https://cdn.prosamik.com/blogs/revenuecat-virtual-currency-shared-credits/shared-credits-architecture-20261201.webp)
+![Diagram: iPhone app A and iPhone app B both send purchases to one RevenueCat project that holds both App Store apps plus a Test Store, the products, packages, offering, a premium entitlement and the virtual currencies WEEK_CREDITS, HALF_CREDITS, MONTH_CREDITS and LIFE_CREDITS with product grants (100 units = 1 credit). RevenueCat calls the server's webhook, which checks the Authorization header, handles VIRTUAL_CURRENCY_TRANSACTION events from in-app purchases, requires the product-to-currency mapping to match, records the pass window and grants credits once per event ID into one account balance. The website's own checkout writes the same account, and the apps read the balance from GET /billing/access.](https://cdn.prosamik.com/blogs/revenuecat-virtual-currency-shared-credits/shared-credits-architecture-20261201b.webp)
 
 ## Why one project for both apps
 
@@ -48,7 +48,7 @@ The only thing I'd change is the name: the project was still called after the fi
 |---|---|
 | Apps | Two iPhone apps (SwiftUI) plus a Test Store app, in one RevenueCat project |
 | Pass types | Consumable 7-Day, 15-Day, 30-Day; non-consumable Lifetime |
-| Credits | Virtual currencies `WEEKCRED`, `HALFCRED`, `MONTHCRED`, `LIFECRED` (plus a retired day pass currency) |
+| Credits | Virtual currencies `WEEK_CREDITS`, `HALF_CREDITS`, `MONTH_CREDITS`, `LIFE_CREDITS` (plus a retired day pass currency) |
 | Server | Next.js with Better Auth, Postgres, a RevenueCat webhook route |
 | Tooling | `rc` CLI (RevenueCat's command line) driven by Claude Code |
 | Placeholders | `<project-id>`, `prod_<id>`, `pkg_<id>`, `app.example.editor` |
@@ -71,38 +71,38 @@ A virtual currency is a balance RevenueCat keeps per customer, filled by **produ
 
 ```ts
 const PASS_DURATION_MS = {
-  WEEKCRED: 7 * DAY,
-  HALFCRED: 15 * DAY,
-  MONTHCRED: 30 * DAY,
-}; // LIFECRED never expires
+  WEEK_CREDITS: 7 * DAY,
+  HALF_CREDITS: 15 * DAY,
+  MONTH_CREDITS: 30 * DAY,
+}; // LIFE_CREDITS never expires
 ```
 
 When I added a 15-Day pass, that meant a new currency, created with the CLI's raw API command:
 
 ```bash
 rc api POST /projects/<project-id>/virtual_currencies --body '{
-  "code": "HALFCRED",
+  "code": "HALF_CREDITS",
   "name": "15-Day Pass Credits",
   "description": "15-Day Pass credits in hundredths; 100 units equals one displayed credit.",
   "product_grants": [
-    { "product_ids": ["prod_<editor-15day>", "prod_<test-15day>"], "amount": 24000, "expire_at_cycle_end": false }
+    { "product_ids": ["prod_<editor-15day>", "prod_<test-15day>"], "amount": 18000, "expire_at_cycle_end": false }
   ]
 }'
 ```
 
-You should get the currency back as JSON with `"state":"active"`. `24000` units is 240 credits.
+You should get the currency back as JSON with `"state":"active"`. `18000` units is 180 credits.
 
 ## Step 3: Give each app its own amount with separate grants
 
-After [repricing the passes](/blogs/price-in-app-credit-passes-apple-cut), the new app's 7-Day pass gives 120 credits while the older app's still gives 300. Both are "7-day pass credits", so both stay in `WEEKCRED`, as two grants:
+After [repricing the passes](/blogs/price-in-app-credit-passes-apple-cut), the new app's 7-Day pass gives 90 credits while the older app's still gives 250 (example amounts, not my real ones). Both are "7-day pass credits", so both stay in `WEEK_CREDITS`, as two grants:
 
-![Diagram: four currencies with their product grants. WEEKCRED has app A's 7-Day and test product at 30000 units (300 credits) and app B's 7-Day at 12000 (120 credits). HALFCRED, new for the 15-Day pass, has app B's 15-Day and test product at 24000 (240 credits). MONTHCRED has app A's 30-Day and test product at 30000 (300 credits) and app B's 30-Day at 36000 (360 credits). LIFECRED has both apps' Lifetime and the test product at 100000 (1,000 credits). The currency code tells the server how long the pass lasts; the grant tells RevenueCat how many credits. A new pass length gets a new currency; a different amount for one app gets a new grant in the same currency.](https://cdn.prosamik.com/blogs/revenuecat-virtual-currency-shared-credits/product-grants-per-app-20261201.webp)
+![Diagram with example amounts: four currencies with their product grants. WEEK_CREDITS has app A's 7-Day and test product at 25000 units (250 credits) and app B's 7-Day at 9000 (90 credits). HALF_CREDITS, new for the 15-Day pass, has app B's 15-Day and test product at 18000 (180 credits). MONTH_CREDITS has app A's 30-Day and test product at 25000 (250 credits) and app B's 30-Day at 27000 (270 credits). LIFE_CREDITS has both apps' Lifetime and the test product at 120000 (1,200 credits). The currency code tells the server how long the pass lasts; the grant tells RevenueCat how many credits. A new pass length gets a new currency; a different amount for one app gets a new grant in the same currency.](https://cdn.prosamik.com/blogs/revenuecat-virtual-currency-shared-credits/product-grants-per-app-20261201b.webp)
 
 ```bash
-rc api POST /projects/<project-id>/virtual_currencies/WEEKCRED --body '{
+rc api POST /projects/<project-id>/virtual_currencies/WEEK_CREDITS --body '{
   "product_grants": [
-    { "product_ids": ["prod_<appA-7day>", "prod_<test-7day>"], "amount": 30000, "expire_at_cycle_end": false },
-    { "product_ids": ["prod_<appB-7day>"], "amount": 12000, "expire_at_cycle_end": false }
+    { "product_ids": ["prod_<appA-7day>", "prod_<test-7day>"], "amount": 25000, "expire_at_cycle_end": false },
+    { "product_ids": ["prod_<appB-7day>"], "amount": 9000, "expire_at_cycle_end": false }
   ]
 }'
 ```
@@ -157,10 +157,10 @@ The mapping is a plain list of product IDs (both RevenueCat's `prod_` IDs and st
 
 ```ts
 const PASS_PRODUCTS: ReadonlyArray<readonly [string, PassCurrency]> = [
-  ["prod_<appB-7day>", "WEEKCRED"],
-  ["app.example.editor.7daypass", "WEEKCRED"],
-  ["prod_<appB-15day>", "HALFCRED"],
-  ["app.example.editor.15daypass", "HALFCRED"],
+  ["prod_<appB-7day>", "WEEK_CREDITS"],
+  ["app.example.editor.7daypass", "WEEK_CREDITS"],
+  ["prod_<appB-15day>", "HALF_CREDITS"],
+  ["app.example.editor.15daypass", "HALF_CREDITS"],
   // ... every product in every app, plus Test Store products
 ];
 ```
