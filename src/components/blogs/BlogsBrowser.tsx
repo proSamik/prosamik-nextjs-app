@@ -3,15 +3,11 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, ChevronDown, Search, X } from 'lucide-react';
+import BlogRowMeta from '@/components/blogs/BlogRowMeta';
 import {
     SORT_OPTIONS, buildFilterSearch, filterPosts, parseFilterParams, sortPosts, tagSlug,
     type BlogListItem, type SortOption, type TagOption,
 } from '@/lib/blogs/filter';
-
-const formatDate = (iso: string) => {
-    const date = new Date(`${iso}T00:00:00Z`);
-    return Number.isNaN(date.getTime()) ? iso : date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
-};
 
 // Search box, category badges and sort for /blogs. With no filter and the default sort, the server-rendered
 // list (children, with its pagination) is shown, so crawlers and no-JS visitors get the full, paginated list.
@@ -72,7 +68,6 @@ export default function BlogsBrowser({ items, tags, children }: { items: BlogLis
                         {query && <button type="button" className="blog-search-clear" onClick={() => setQuery('')} aria-label="Clear search"><X size={16} aria-hidden="true" /></button>}
                     </label>
                     <label className="blog-sort">
-                        <span className="blog-sort-label">Sort</span>
                         <select value={sort} onChange={(event) => setSort(event.target.value as SortOption)} aria-label="Sort guides">
                             {SORT_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
                         </select>
@@ -111,12 +106,7 @@ export default function BlogsBrowser({ items, tags, children }: { items: BlogLis
                                         <Link href={post.href}>
                                             <span className="blog-row-title">{post.title}<ArrowUpRight size={20} /></span>
                                             <span className="blog-row-desc">{post.description}</span>
-                                            <span className="blog-row-meta">
-                                                {sort === 'published' && `Published ${formatDate(post.publishedAt)} · `}
-                                                {sort === 'modified' && `Updated ${formatDate(post.updatedAt)} · `}
-                                                {sorted && `${post.category} · `}
-                                                {post.readTime} read
-                                            </span>
+                                            <BlogRowMeta category={post.category} date={sort === 'modified' ? post.updatedAt : post.publishedAt} readTime={post.readTime} />
                                         </Link>
                                     </li>
                                 ))}
