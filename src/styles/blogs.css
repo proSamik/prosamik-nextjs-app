@@ -45,7 +45,8 @@
 .blog-body blockquote{margin:1.6em 0;padding:4px 0 4px 20px;border-left:3px solid #111;color:#444}
 .blog-body blockquote p:last-child{margin:0}
 .blog-body hr{border:0;border-top:1px solid var(--line);margin:2.4em 0}
-.blog-body img{max-width:100%;height:auto;border-radius:8px}
+/* Images: capped height so tall phone screenshots stay readable, aspect ratio kept, centred. Click opens the lightbox. */
+.blog-body img{display:block;margin:28px auto;max-width:100%;max-height:min(640px,80vh);width:auto;height:auto;object-fit:contain;border-radius:8px}
 .blog-body img.blog-zoomable{cursor:zoom-in}
 .blog-body img.blog-zoomable:focus-visible{outline:2px solid #111;outline-offset:4px}
 /* Image lightbox: native <dialog>, image fills up to 92% of the viewport. */
