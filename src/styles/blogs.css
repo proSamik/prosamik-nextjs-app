@@ -11,10 +11,10 @@
 .blog-row-badge{display:inline-flex;align-items:center;height:24px;padding:0 10px;border:1px solid #e2e2e2;border-radius:999px;background:#f6f6f6;color:#333;font:600 12px Arial,Helvetica,sans-serif;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:800px){.blog-index .blog-group a{grid-template-columns:1fr;gap:6px}.blog-row-title{font-size:20px}.blog-row-meta{flex-direction:row;flex-wrap:wrap;align-items:center;text-align:left;gap:6px 12px;margin-top:4px}}
 
-.blog-hero{max-width:900px;margin:28px auto 8px;text-align:center}
+.blog-hero{max-width:1200px;margin:28px auto 8px;text-align:center}
 .blog-kicker{margin:0 0 14px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.blog-hero h1{margin:0;font-size:clamp(34px,5vw,60px);line-height:1.04;letter-spacing:-.03em;font-weight:700}
-.blog-lede{margin:18px auto 0;font-size:clamp(18px,2vw,22px);line-height:1.5;color:#444;max-width:760px}
+.blog-hero h1{margin:0;font-size:clamp(34px,5vw,60px);line-height:1.04;letter-spacing:-.03em;font-weight:700;text-wrap:pretty}
+.blog-lede{margin:18px auto 0;font-size:clamp(18px,2vw,22px);line-height:1.5;color:#444;max-width:1000px;text-wrap:pretty}
 .blog-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin:22px 0 0;font-size:14px;color:var(--muted)}
 .blog-meta a{color:inherit;text-decoration:underline;text-underline-offset:4px}
 .blog-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px;margin-top:40px;align-items:start}
