@@ -71,7 +71,8 @@
 .blog-table{margin:1.5em 0;overflow-x:auto;border:1px solid var(--line);border-radius:8px}
 .blog-table table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5;min-width:520px}
 .blog-table th{background:#fafafa;text-align:left;font-weight:600}
-.blog-table :is(th,td){padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+/* break-word, not the body's "anywhere": "anywhere" lets columns shrink until words split mid-word (Cos|t). */
+.blog-table :is(th,td){padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}
 .blog-table tr:last-child td{border-bottom:0}
 
 .blog-promos{margin:56px 0 0;padding-top:28px;border-top:1px solid var(--line)}
