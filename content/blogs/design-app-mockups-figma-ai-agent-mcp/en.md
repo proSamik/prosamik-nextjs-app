@@ -18,7 +18,7 @@ An AI agent can design real app screens in Figma: frames, text, images and flows
 
 I'm writing from two design jobs on the Figma file for my iPhone apps. Claude Code built the onboarding flow for AI Video Editor by Subclip, and later a sub-agent designed 16 screens for Viral Captions v2. Both went through several rounds of my corrections, and those corrections turned out to be the most useful part, so they're all below.
 
-![The Viral Captions v2 section in Figma, built by an AI agent: eight onboarding screens on the top row (welcome, where you post, caption style, spoken language, your look, sign in, paywall, Photos primer) and the core app on the bottom row (home, import, captions editor, export on iPhone, cloud render and done), each with a one-line caption above it.](https://cdn.prosamik.com/blogs/design-app-mockups-figma-ai-agent-mcp/viral-captions-v2-figma-section-20261201.webp)
+![The Viral Captions v2 section in Figma, built by an AI agent: eight onboarding screens on the top row (welcome, where you post, caption style, spoken language, your look, sign in, paywall, Photos primer) and the core app on the bottom row (home, import, captions editor, export on iPhone, cloud render and done), each with a one-line caption above it.](https://cdn.prosamik.com/blogs/design-app-mockups-figma-ai-agent-mcp/viral-captions-v2-figma-section-20261201b.webp)
 
 ## Why design with an agent at all
 
@@ -127,7 +127,7 @@ One Figma quirk is worth knowing. After a new `set_image_fill` on the same node,
 
 For onboarding, a row of screens isn't enough. I wanted to see what happens after each choice. Real connectors only exist in FigJam, so `set_default_connector` failed with "No connector found in the current page". The agent drew arrows as thin 4 px frames with text labels for each choice ("Subclip AI", "Claude / ChatGPT", "Own API key", "Not now").
 
-![Diagram in Figma of the AI Video Editor onboarding as a branching flow: welcome, what will you make, permissions and "How should AI edit for you?" in a row, then three labelled branches. Subclip AI goes straight to the home screen; Claude or ChatGPT goes to a connect screen, the pass screen, sign-in and an email code; own API key goes to a key screen and then home. The email field is blurred.](https://cdn.prosamik.com/blogs/design-app-mockups-figma-ai-agent-mcp/onboarding-branching-flow-20261201.webp)
+![Diagram in Figma of the AI Video Editor onboarding as a branching flow: welcome, what will you make, permissions and "How should AI edit for you?" in a row, then three labelled branches. Subclip AI goes straight to the home screen; Claude or ChatGPT goes to a connect screen, the pass screen, sign-in and an email code; own API key goes to a key screen and then home. The email field is blurred.](https://cdn.prosamik.com/blogs/design-app-mockups-figma-ai-agent-mcp/onboarding-branching-flow-20261201b.webp)
 
 The first version had the word "arrow" floating above every line. Figma shows a frame's name on the canvas, and every arrow frame was named "arrow". Blanking those names cleaned up the board.
 
