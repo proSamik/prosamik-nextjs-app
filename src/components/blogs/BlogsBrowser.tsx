@@ -75,9 +75,9 @@ export default function BlogsBrowser({ items, tags, children }: { items: BlogLis
                     </label>
                 </div>
                 <div className="blog-tags" role="group" aria-label="Filter by topic">
-                    <button type="button" className="blog-tag" aria-pressed={tag === null} onClick={() => setTag(null)}>All</button>
+                    <button type="button" className="blog-tag" aria-pressed={tag === null} onClick={() => setTag(null)}>All ({items.length})</button>
                     {tags.map((option) => (
-                        <button key={option.slug} type="button" className="blog-tag" aria-pressed={tag === option.slug} onClick={() => setTag(tag === option.slug ? null : option.slug)}>{option.name}</button>
+                        <button key={option.slug} type="button" className="blog-tag" aria-pressed={tag === option.slug} onClick={() => setTag(tag === option.slug ? null : option.slug)}>{option.name} ({option.count})</button>
                     ))}
                 </div>
                 <p className="blog-results-note" role="status" aria-live="polite">
