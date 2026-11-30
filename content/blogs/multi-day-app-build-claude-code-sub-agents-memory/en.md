@@ -113,7 +113,7 @@ The six files from this session, and what kind of memory each is:
 | `iphone-mirroring-webkit-black` | project | Mirroring makes WebKit exports black |
 | `aieditor-mobile-editor-ux` | project | The editor UX rules I gave (select, tools, sheet; fixed playhead; 9:16 default) |
 | `aieditor-store-setup` | project | Store setup state and pending server deploys (IDs kept out of this post) |
-| `pricing-assumptions` | feedback | Apple takes 30% plus 10% for fees, a credit costs $0.025, price for full use |
+| `pricing-assumptions` | feedback | Apple takes 30% plus 10% for fees, my measured cost per credit, price for full use |
 
 A one-line index (`MEMORY.md`) lists them, so the agent sees all rules at a glance and opens the file it needs. Good candidates are corrections you never want to give twice, facts that cost time to learn, and state that spans days. Bad candidates are anything secret (keys, tokens) and anything the code already says.
 
