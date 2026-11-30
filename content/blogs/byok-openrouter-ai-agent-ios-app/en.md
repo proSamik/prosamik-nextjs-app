@@ -281,7 +281,7 @@ The three routes cost different people different things:
 | Own OpenRouter key | The user, directly to OpenRouter | A key, no pass | Nothing per run |
 | MCP Server | The user's Claude or ChatGPT plan | The app open on the same Wi-Fi | Nothing per run |
 
-The pricing rule: every pass has to stay profitable if the buyer uses every credit. With example numbers (not my real prices): say one credit costs $0.02 of AI spend and you keep about 60% of an App Store price after Apple's cut and other fees. A 7-day pass with 200 credits for $4.99 fails that test: $4.00 of AI against $2.99 kept. At 75 credits for the same $4.99, AI costs $1.50 and you keep about $1.49 profit even at full use. The fix is fewer credits per dollar, not hoping people under-use them.
+The pricing rule: every pass has to stay profitable if the buyer uses every credit. With example numbers (not my real prices): say one credit costs $0.02 of AI spend and you keep about 60% of an App Store price after Apple's cut and other fees. A $6 pass with 250 credits fails that test: $5.00 of AI against $3.60 kept. A 7-day pass at $5.99 with 90 credits costs $1.80 of AI and still makes about $1.79 profit (30%) at full use. The fix is fewer credits per dollar, not hoping people under-use them.
 
 BYOK isn't lost revenue in this model. People who'd never buy credits still use the app, and the editing tools, templates and exports keep them there.
 
