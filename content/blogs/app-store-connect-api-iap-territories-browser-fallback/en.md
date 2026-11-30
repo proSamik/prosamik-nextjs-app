@@ -159,7 +159,7 @@ You don't send a price; you pick a price point. Page through the product's USA p
 let point = null, url = `/v2/inAppPurchases/${iap.id}/pricePoints?filter[territory]=USA&limit=200`;
 while (url && !point) {
   const page = api('GET', url);
-  point = page.data.find((p) => +p.attributes.customerPrice === 9.99);
+  point = page.data.find((p) => +p.attributes.customerPrice === 5.99);
   url = page.links?.next?.replace('https://api.appstoreconnect.apple.com', '');
 }
 
@@ -224,7 +224,7 @@ The In-App Purchase key that RevenueCat uses to validate purchases is different:
 
 ## Step 8: Reprice, add a product and delete one the next day
 
-A day later I changed the pricing (the reasoning is about Apple's 30% cut and AI cost per credit): drop the Day pass, add a 15-Day pass, and move the others to $9.99, $29.99 and $99.99 with fewer credits. The same script, with a new list, handled it:
+A day later I changed the pricing (the reasoning is about Apple's 30% cut and AI cost per credit): drop the Day pass, add a 15-Day pass, and move the others to new prices with fewer credits (the method is in [the credit pass pricing guide](/blogs/price-in-app-credit-passes-apple-cut); the prices below are example values). The same script, with a new list, handled it:
 
 - **Existing products:** patch the review note and the localization description, then post a new price schedule with the new price point. Posting a schedule replaces the manual prices.
 - **New product:** created, priced and made available like the others.
@@ -239,10 +239,10 @@ if (day) api('DELETE', `/v2/inAppPurchases/${day.id}`);   // works because it wa
 exists app.example.editor.7daypass <iap-id>
  note
  desc
- price 9.99
+ price 5.99
  availability 174
 created app.example.editor.15daypass <iap-id>
- price 19.99
+ price 11.99
  availability 174
 ...
 deleted day pass <iap-id>
