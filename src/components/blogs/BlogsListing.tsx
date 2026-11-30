@@ -22,6 +22,7 @@ export default function BlogsListing({ page }: { page: number }) {
     const items: BlogListItem[] = all.map((post) => ({
         slug: post.slug, href: localizePath(`/blogs/${post.slug}`, post.locale), title: post.title, description: post.description,
         category: post.category, readTime: post.readTime, keywords: [post.primaryKeyword, ...post.keywords],
+        publishedAt: post.publishedAt, updatedAt: post.updatedAt,
     }));
     const tags = buildTags(items);
     const newestUpdate = all.map((post) => post.updatedAt).sort().at(-1);
