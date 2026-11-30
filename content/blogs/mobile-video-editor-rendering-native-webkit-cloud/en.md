@@ -98,7 +98,7 @@ The costs are real but bounded. Exports run at about 10 fps, the renderer bundle
 
 The cloud renderer already existed for the desktop app: Remotion in headless Chrome on Cloudflare Containers, with the video split into chunks and stitched back together. It's the reference renderer, so its output is the desktop's output.
 
-The surprise was where the cost sits. Rendering is cheap; my notes from the cloud renderer put it at roughly $0.01 to $0.04 per output minute. Getting the footage there is the expensive part for a phone user:
+The surprise was where the cost sits. Rendering is cheap; my notes from the cloud renderer put it at a few cents per output minute or less. Getting the footage there is the expensive part for a phone user:
 
 | 1 minute of 1080p iPhone footage with captions | Cloud export | Phone export |
 | --- | --- | --- |
