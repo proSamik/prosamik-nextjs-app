@@ -9,7 +9,19 @@ export interface BlogListItem {
     category: string;
     readTime: string;
     keywords: string[];
+    /** ISO dates (YYYY-MM-DD) from the post's frontmatter. */
+    publishedAt: string;
+    updatedAt: string;
 }
+
+/** List order: 'default' is the curated order from content.ts; the others are newest first. */
+export type SortOption = 'default' | 'published' | 'modified';
+export const SORT_OPTIONS: readonly { value: SortOption; label: string }[] = [
+    { value: 'default', label: 'Default' },
+    { value: 'published', label: 'Published' },
+    { value: 'modified', label: 'Modified' },
+];
+const isSortOption = (value: string | null): value is SortOption => SORT_OPTIONS.some((option) => option.value === value);
 
 export interface TagOption {
     name: string;
@@ -45,18 +57,31 @@ export function filterPosts(items: readonly BlogListItem[], query: string, tag: 
     });
 }
 
-/** Reads ?q= and ?tag= from a query string; an unknown tag is ignored. */
-export function parseFilterParams(search: string, tags: readonly TagOption[]): { query: string; tag: string | null } {
-    const params = new URLSearchParams(search);
-    const tag = params.get('tag');
-    return { query: (params.get('q') ?? '').slice(0, 120), tag: tag && tags.some((t) => t.slug === tag) ? tag : null };
+/** Sorts a copy of the list. 'default' keeps the given order; the date sorts put the newest first (ties keep the given order). */
+export function sortPosts(items: readonly BlogListItem[], sort: SortOption): BlogListItem[] {
+    if (sort === 'default') return [...items];
+    const key = sort === 'published' ? 'publishedAt' : 'updatedAt';
+    return [...items].sort((a, b) => b[key].localeCompare(a[key]));
 }
 
-/** Builds the query string for the URL bar ('' when no filter is active). */
-export function buildFilterSearch(query: string, tag: string | null): string {
+/** Reads ?q=, ?tag= and ?sort= from a query string; an unknown tag or sort is ignored. */
+export function parseFilterParams(search: string, tags: readonly TagOption[]): { query: string; tag: string | null; sort: SortOption } {
+    const params = new URLSearchParams(search);
+    const tag = params.get('tag');
+    const sort = params.get('sort');
+    return {
+        query: (params.get('q') ?? '').slice(0, 120),
+        tag: tag && tags.some((t) => t.slug === tag) ? tag : null,
+        sort: isSortOption(sort) ? sort : 'default',
+    };
+}
+
+/** Builds the query string for the URL bar ('' when no filter is active and the sort is the default). */
+export function buildFilterSearch(query: string, tag: string | null, sort: SortOption = 'default'): string {
     const params = new URLSearchParams();
     if (query.trim()) params.set('q', query.trim());
     if (tag) params.set('tag', tag);
+    if (sort !== 'default') params.set('sort', sort);
     const text = params.toString();
     return text ? `?${text}` : '';
 }
