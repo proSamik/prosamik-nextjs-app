@@ -5,6 +5,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import AgentInstructionsButton from '@/components/blogs/AgentInstructionsButton';
 import BlogPostMotion from '@/components/blogs/BlogPostMotion';
 import CopyCodeButtons from '@/components/blogs/CopyCodeButtons';
+import ImageLightbox from '@/components/blogs/ImageLightbox';
 import PromoCards from '@/components/blogs/PromoCards';
 import { getBlogLocales, getBlogPost, getBlogSlugs } from '@/lib/blogs/content';
 import NewsletterSignup from '@/components/NewsletterSignup';
@@ -98,6 +99,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                         {secondHalf && <div dangerouslySetInnerHTML={{ __html: secondHalf }} />}
                     </div>
                     <CopyCodeButtons containerId={bodyId} />
+                    <ImageLightbox containerId={bodyId} />
                     <AgentInstructionsButton slug={post.slug} placement="bottom" />
                     <PromoCards post={post} />
                     {related.length > 0 && (
