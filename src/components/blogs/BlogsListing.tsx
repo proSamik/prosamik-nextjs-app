@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import BlogRowMeta from '@/components/blogs/BlogRowMeta';
 import BlogsBrowser from '@/components/blogs/BlogsBrowser';
 import BlogsIndexMotion from '@/components/blogs/BlogsIndexMotion';
 import Pagination from '@/components/blogs/Pagination';
@@ -61,7 +62,7 @@ export default function BlogsListing({ page }: { page: number }) {
                                         <Link href={localizePath(`/blogs/${post.slug}`, post.locale)}>
                                             <span className="blog-row-title">{post.title}<ArrowUpRight size={20} /></span>
                                             <span className="blog-row-desc">{post.description}</span>
-                                            <span className="blog-row-meta">{post.readTime} read</span>
+                                            <BlogRowMeta category={post.category} date={post.publishedAt} readTime={post.readTime} />
                                         </Link>
                                     </li>
                                 ))}
