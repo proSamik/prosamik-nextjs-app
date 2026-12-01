@@ -4,6 +4,7 @@ import path from 'node:path';
 import { DEFAULT_LOCALE, ENABLED_LOCALES, isLocale, type Locale } from '@/lib/i18n/config';
 import { extractFaqs, type BlogFaq } from './faq';
 import { RESERVED_SLUGS } from './pagination';
+import { blogTime } from './dates';
 
 export type { BlogFaq };
 
@@ -109,5 +110,5 @@ export function getAllBlogPosts(locale: Locale = DEFAULT_LOCALE): BlogPost[] {
     return getBlogSlugs()
         .map((slug) => getBlogPost(slug, locale))
         .filter((post): post is BlogPost => post !== null)
-        .sort((a, b) => (a.order ?? 1000) - (b.order ?? 1000) || a.publishedAt.localeCompare(b.publishedAt) || a.title.localeCompare(b.title));
+        .sort((a, b) => (a.order ?? 1000) - (b.order ?? 1000) || blogTime(a.publishedAt) - blogTime(b.publishedAt) || a.title.localeCompare(b.title));
 }
