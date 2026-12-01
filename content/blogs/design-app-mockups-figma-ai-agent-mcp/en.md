@@ -31,7 +31,7 @@ The trade-off: the agent's taste is generic until you correct it, and the plugin
 
 ## Quick answer
 
-1. Install the Talk to Figma MCP server and its Figma plugin, add the server to Claude Code with `claude mcp add -s user`, and run the plugin in a light design file.
+1. Install the Talk to Figma MCP server and its Figma plugin ([my free fork](https://github.com/proSamik/claude-code-figma-free-mcp-server-plugin)), add the server to Claude Code with `claude mcp add -s user`, and run the plugin in a light design file.
 2. Give the agent the plugin's channel name and tell it to `join_channel` first.
 3. Tell it exactly where to work: one new section at a fixed position, and which existing sections it must never move.
 4. Let it build frames with `create_frame`, `create_text` and `set_image_fill` (which takes a local file path), using real assets you point it to.
@@ -43,7 +43,7 @@ The trade-off: the agent's taste is generic until you correct it, and the plugin
 | Item | Value |
 |---|---|
 | Agent | Claude Code on macOS, plus sub-agents for long design jobs |
-| MCP server | Talk to Figma (my free fork, run with Bun), stdio, user scope |
+| MCP server | Talk to Figma ([my free fork](https://github.com/proSamik/claude-code-figma-free-mcp-server-plugin) of [cursor-talk-to-figma-mcp](https://github.com/grab/cursor-talk-to-figma-mcp), run with Bun), stdio, user scope |
 | Figma | Figma desktop app with the plugin running in the file |
 | File | One design file with sections for each project, about 20,000 px tall by the end |
 | Frames | iPhone 393 x 852 |
