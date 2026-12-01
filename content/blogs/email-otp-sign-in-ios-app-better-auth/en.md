@@ -16,8 +16,6 @@ rankizzBlurb: Rankizz tracks whether your auth and App Store guides rank on Goog
 
 After this guide, an iPhone app signs people in with a 6-digit code sent by email, with no password and no web redirect, against the same Better Auth server your website already uses. The website keeps its magic link. Both land in the same account, so purchases and credits follow the person.
 
-I built this on 29 and 30 November 2026 for my app AI Video Editor and the subclip.app server (Next.js, Better Auth 1.6.23). Email-code sign-in was tested against production through the same API calls the app makes: the code email arrived about two seconds after the request and signed in an existing account. The App Review code at the end is built and type-checks, but it hadn't been deployed when I wrote this, so treat that part as tested in code only.
-
 ## Quick answer
 
 1. Enable Better Auth's `emailOTP` plugin and make `sendVerificationOTP` actually send an email when `type === "sign-in"`. Out of the box my server only emailed codes for `email-verification`, so sign-in requests returned `{"success":true}` and nothing arrived.
