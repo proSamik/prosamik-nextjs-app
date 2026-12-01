@@ -3,7 +3,7 @@
 
 import { formatBlogDate } from '@/lib/blogs/dates';
 
-const formatDate = (iso: string) => formatBlogDate(iso, 'short', true);
+const formatDate = (iso: string) => formatBlogDate(iso, 'short');
 
 export default function BlogRowMeta({ category, date, readTime }: { category: string; date: string; readTime: string }) {
     return (
