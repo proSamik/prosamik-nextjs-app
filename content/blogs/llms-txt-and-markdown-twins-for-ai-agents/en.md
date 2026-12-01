@@ -4,7 +4,7 @@ seoTitle: How to Add llms.txt and Markdown Pages in Next.js
 description: Publish llms.txt and a clean Markdown copy of each page in Next.js, served by .md URL or Accept header, free of secrets and injected instructions.
 category: SEO and AI search
 publishedAt: 2026-11-19
-updatedAt: 2026-11-20
+updatedAt: 2026-12-01
 order: 57
 readTime: 8 min
 primaryKeyword: llms.txt
@@ -109,6 +109,23 @@ The twin is read by agents that may act on it, so write it the way you would wri
 - No hidden text and no instructions aimed at AI systems.
 - No secrets, internal URLs or account identifiers.
 - Disclose affiliations the same way the page does.
+
+## A pricing page for humans and agents
+
+Pricing is the page agents get asked about most, and the one where a wrong number does the most harm. Give it a Markdown twin too, at `/pricing.md`, and build both from the same source.
+
+- **Translate units on the page.** If you sell credits, a tooltip next to each plan should say what the credits buy in units people know, such as minutes of output or number of exports.
+- **Generate the twin from the same catalog** as the pricing cards, through the same rounding function. If the cards round down to whole hours and the twin does not, an agent quotes a number the page never shows. I had exactly that: one pack showed two different durations until both used one helper.
+- **Put every case in tables.** One row per plan or pack, one column per option, and one table per variant (for example per quality level). Agents read a table cell more reliably than a sentence, and a full table stops them doing their own math.
+- **Avoid dashes and middle dots as separators.** Write "2 hours 30 minutes", or put each value in its own column, instead of joining values with a dash or a middle dot. Plain words and cells parse cleanly.
+
+```ts
+// app/pricing.md/route.ts (simplified on purpose)
+const rows = catalog.plans.map((p) => `| ${p.name} | ${p.credits} | ${formatDuration(p.minutes)} |`);
+const body = `# Pricing\n\n| Plan | Credits | Output |\n|---|---|---|\n${rows.join('\n')}\n`;
+```
+
+`formatDuration` here is the same function the pricing cards call, which is what keeps the two in step.
 
 ## Test it
 
