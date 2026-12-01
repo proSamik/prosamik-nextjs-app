@@ -16,8 +16,6 @@ rankizzBlurb: Rankizz tracks whether your App Store and API guides rank on Googl
 
 This is a follow-up to [How to Automate App Store Connect with the REST API](/blogs/launch-ios-app-app-store-connect-api-agent), which covers the JWT, the key and a read-only script. Here I use the same kind of script to set up a whole new app for release: register the bundle ID, create four in-app purchases with prices in 174 territories, set the listing fields, reprice the passes a day later, and delete one that was never submitted. And I show the parts the API refuses, starting with creating the app itself.
 
-All of this ran on 29 and 30 November 2026 for my iPhone app AI Video Editor, driven by Claude Code with a small Node client. The app hasn't been submitted for review yet, so this covers setup, not what review thinks of it.
-
 ## Quick answer
 
 1. Register the bundle ID with `POST /v1/bundleIds`. It comes back with the In-App Purchase capability.
