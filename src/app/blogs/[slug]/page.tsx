@@ -13,6 +13,7 @@ import { getToc, postUrl, renderPostHtml, splitHtmlAtMiddle } from '@/lib/blogs/
 import { buildBlogJsonLd } from '@/lib/blogs/schema';
 import { DEFAULT_LOCALE, OPEN_GRAPH_LOCALE, languageAlternates, localizePath } from '@/lib/i18n/config';
 import { siteMetadata } from '@/utils/siteMetadata';
+import { formatBlogDate } from '@/lib/blogs/dates';
 
 interface BlogPostPageProps {
     params: Promise<{ slug: string }>;
@@ -24,8 +25,7 @@ export function generateStaticParams() {
     return getBlogSlugs().map((slug) => ({ slug }));
 }
 
-const formatDate = (iso: string) =>
-    new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const formatDate = (iso: string) => formatBlogDate(iso, 'long', true);
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
     const { slug } = await params;
