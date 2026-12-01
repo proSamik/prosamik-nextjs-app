@@ -3,8 +3,8 @@ title: How to Let an AI Agent Control Your Coolify Server Safely
 seoTitle: How to Let an AI Agent Control a Coolify Server Safely
 description: Give an AI agent scoped access to Coolify through its API: least-privilege tokens, read-only first, a three-tier permission model and a copy-paste prompt.
 category: AI agents
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T23:26:33+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 52
 readTime: 10 min
 primaryKeyword: ai agent coolify api

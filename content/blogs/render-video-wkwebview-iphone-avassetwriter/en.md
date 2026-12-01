@@ -3,8 +3,8 @@ title: How to Render Video from a WKWebView on iPhone (and Why It Needs a Real D
 seoTitle: How to Render Video from WKWebView on iPhone
 description: Export an HTML or Remotion composition to MP4 on iPhone with WKWebView snapshots, AVAssetWriter segments and a local server, and skip the Simulator traps.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:12:39+05:30
+updatedAt: 2026-12-01T02:12:39+05:30
 order: 85
 readTime: 17 min
 primaryKeyword: render video from wkwebview

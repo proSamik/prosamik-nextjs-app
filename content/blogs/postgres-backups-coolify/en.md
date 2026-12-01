@@ -3,8 +3,8 @@ title: How to Back Up Postgres in Coolify and Test the Restore
 seoTitle: How to Back Up Postgres in Coolify and Test a Restore
 description: Set up scheduled Postgres backups in Coolify, set retention, then restore a dump into a disposable database with pg_restore to prove it works.
 category: Databases
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T21:52:05+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 38
 readTime: 10 min
 primaryKeyword: postgres backups coolify

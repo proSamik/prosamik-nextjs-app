@@ -3,8 +3,8 @@ title: "How to Use TestFlight for iOS App Testing (Complete Guide)"
 seoTitle: "How to Use TestFlight for iOS App Testing"
 description: Upload a build, add internal and external testers, share a public link, collect feedback and fix TestFlight-only crashes before you submit to the App Store.
 category: Apple App Store
-publishedAt: 2026-11-21
-updatedAt: 2026-11-21
+publishedAt: 2026-11-21T03:11:15+05:30
+updatedAt: 2026-11-21T03:11:15+05:30
 order: 78
 readTime: 9 min
 primaryKeyword: testflight ios app testing

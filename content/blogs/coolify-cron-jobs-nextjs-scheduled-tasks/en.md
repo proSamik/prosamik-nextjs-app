@@ -3,8 +3,8 @@ title: How to Run Cron Jobs for a Next.js App in Coolify (Scheduled Tasks)
 seoTitle: How to Run Next.js Cron Jobs in Coolify (Scheduled Tasks)
 description: Replace Vercel crons with Coolify Scheduled Tasks for Next.js: the 255-character command, a bearer-token route, testing, logs and a local cron.
 category: Deployment
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T04:17:35+05:30
+updatedAt: 2026-11-18T05:24:35+05:30
 order: 21
 readTime: 10 min
 primaryKeyword: coolify cron job

@@ -3,8 +3,8 @@ title: How to Choose Between Native, WebKit and Cloud Rendering for a Mobile Vid
 seoTitle: How to Choose Native, WebKit or Cloud Video Rendering
 description: Pick a renderer for an iPhone video editor: native AVFoundation, WebKit snapshots or a cloud render, compared on SSIM, speed, app size, offline use and cost.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:12:02+05:30
+updatedAt: 2026-12-01T03:30:17+05:30
 order: 117
 readTime: 11 min
 primaryKeyword: mobile video editor rendering

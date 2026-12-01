@@ -3,8 +3,8 @@ title: How to Use PgBouncer with Self-Hosted Postgres and Next.js
 seoTitle: How to Use PgBouncer with Self-Hosted Postgres and Next.js
 description: Put PgBouncer in front of self-hosted Postgres for a Next.js app: transaction pooling, a minimal config, migrations on a direct URL, and the limits.
 category: Databases
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T21:53:42+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 37
 readTime: 10 min
 primaryKeyword: pgbouncer nextjs

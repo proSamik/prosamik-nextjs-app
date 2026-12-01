@@ -3,8 +3,8 @@ title: "How to Test iOS Apps on Real iPhone (Complete Setup for Beginners)"
 seoTitle: "How to Test iOS Apps on a Real iPhone (Beginner Setup)"
 description: Run your Xcode app on a real iPhone: sign in with an Apple ID, turn on Developer Mode, trust the Mac, pick your device and fix common signing errors.
 category: Apple App Store
-publishedAt: 2026-11-21
-updatedAt: 2026-11-21
+publishedAt: 2026-11-21T03:11:24+05:30
+updatedAt: 2026-11-21T03:11:24+05:30
 order: 77
 readTime: 8 min
 primaryKeyword: test ios app on real iphone

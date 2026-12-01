@@ -3,8 +3,8 @@ title: How to Self-Host OpenSEO with Docker (Open-Source Semrush Alternative)
 seoTitle: How to Self-Host OpenSEO with Docker and DataForSEO
 description: Self-host OpenSEO with Docker Compose: what it is, the DataForSEO key, required env vars, first-admin signup, reverse proxy, backups and upgrades.
 category: Self-hosting
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T21:41:03+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 41
 readTime: 9 min
 primaryKeyword: self host openseo

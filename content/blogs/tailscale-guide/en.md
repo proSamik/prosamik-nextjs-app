@@ -3,8 +3,8 @@ title: How to Use Tailscale: Link VPS Servers, Phones and Laptops Privately
 seoTitle: How to Use Tailscale to Link VPS Servers and Devices
 description: A complete Tailscale guide: install on servers, Mac, Windows and phones, link several VPS servers, use exit nodes as a VPN, explain ping, and avoid blocked IPs.
 category: Deployment
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T23:40:39+05:30
+updatedAt: 2026-11-18T23:40:39+05:30
 order: 55
 readTime: 14 min
 primaryKeyword: tailscale

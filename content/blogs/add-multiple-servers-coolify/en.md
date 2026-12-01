@@ -3,8 +3,8 @@ title: How to Add Multiple Servers to Coolify (Remote and Build Servers)
 seoTitle: How to Add Multiple Servers to Coolify for Next.js
 description: Connect a second VPS to Coolify over SSH, validate it, deploy a Next.js app to it, and optionally add a build server so builds stop slowing production.
 category: Deployment
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T20:44:13+05:30
+updatedAt: 2026-11-18T23:39:49+05:30
 order: 26
 readTime: 10 min
 primaryKeyword: add server to coolify

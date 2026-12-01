@@ -3,8 +3,8 @@ title: How to Transfer a Domain from Namecheap to Another Registrar
 seoTitle: How to Transfer a Domain from Namecheap Safely
 description: Step-by-step transfer of a domain out of Namecheap: eligibility, unlock, Auth Code, DNS and DNSSEC prep, the 5-day release window, and what to check after.
 category: Deployment
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T21:36:40+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 31
 readTime: 9 min
 primaryKeyword: transfer domain from namecheap

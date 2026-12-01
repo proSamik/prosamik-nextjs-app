@@ -3,8 +3,8 @@ title: How to Add an MCP Server to Codex CLI (config.toml and codex mcp add)
 seoTitle: How to Add an MCP Server to Codex CLI (config.toml)
 description: Add stdio and remote MCP servers to OpenAI Codex with codex mcp add or config.toml, use bearer tokens and OAuth login, set timeouts and limit tools.
 category: AI agents
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T21:31:45+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 45
 readTime: 8 min
 primaryKeyword: codex mcp server

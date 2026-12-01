@@ -3,8 +3,8 @@ title: How to Use PostHog for Error Tracking in Next.js on Coolify or Vercel
 seoTitle: How to Use PostHog Error Tracking in Next.js on Coolify
 description: Use PostHog as a Sentry alternative for Next.js errors on Coolify or Vercel: capture client and server exceptions, proxy through your domain, and control cost.
 category: Observability
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T23:31:00+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 51
 readTime: 11 min
 primaryKeyword: posthog error tracking nextjs

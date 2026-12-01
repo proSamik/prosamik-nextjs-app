@@ -3,8 +3,8 @@ title: How to Set Up Google Search Console and a Sitemap for Next.js
 seoTitle: How to Set Up Search Console and Sitemap in Next.js
 description: Verify your domain in Google Search Console, generate a sitemap in Next.js, submit it, inspect URLs and fix common indexing statuses without paying for tools.
 category: SEO and AI search
-publishedAt: 2026-11-19
-updatedAt: 2026-11-20
+publishedAt: 2026-11-20T22:54:35+05:30
+updatedAt: 2026-11-20T23:41:31+05:30
 order: 61
 readTime: 10 min
 primaryKeyword: google search console sitemap

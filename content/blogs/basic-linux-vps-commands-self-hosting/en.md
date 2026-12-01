@@ -3,8 +3,8 @@ title: How to Use a Linux VPS for Self-Hosting: Commands, htop and Docker Cleanu
 seoTitle: How to Use a Linux VPS: Commands, htop, Docker Cleanup
 description: Linux VPS commands for Coolify or Docker: SSH, updates, htop, disk checks, logs, a ufw firewall, and a cron job that prunes Docker images and build cache.
 category: Deployment
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T20:45:43+05:30
+updatedAt: 2026-11-18T23:40:12+05:30
 order: 28
 readTime: 13 min
 primaryKeyword: basic linux vps commands

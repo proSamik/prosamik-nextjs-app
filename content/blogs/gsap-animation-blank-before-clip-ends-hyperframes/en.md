@@ -3,8 +3,8 @@ title: How to Debug a GSAP Animation That Goes Blank Before the Clip Ends (Hyper
 seoTitle: How to Fix a GSAP Animation That Goes Blank Too Early
 description: Fix a HyperFrames or GSAP layer that goes blank before its clip ends: match data-duration to the slot, hold the last frame, stop auto-play, skip stale loads.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:11:24+05:30
+updatedAt: 2026-12-01T02:11:24+05:30
 order: 116
 readTime: 13 min
 primaryKeyword: gsap animation blank

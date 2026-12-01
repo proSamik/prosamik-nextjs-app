@@ -3,8 +3,8 @@ title: How to Use RDP from a Mac to Control Linux
 seoTitle: How to Use RDP from a Mac to Control a Linux Desktop
 description: Set up xrdp with XFCE on Ubuntu, connect from macOS with Windows App, fix the black screen, and know when GNOME Remote Desktop or VNC fits better.
 category: Remote access
-publishedAt: 2026-11-17
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T01:33:26+05:30
+updatedAt: 2026-11-18T05:24:35+05:30
 order: 12
 readTime: 10 min
 primaryKeyword: remote desktop mac to linux

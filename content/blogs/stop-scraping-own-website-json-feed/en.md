@@ -3,8 +3,8 @@ title: How to Stop Scraping Your Own Website from Your App (Move the Data to a J
 seoTitle: How to Stop Scraping Your Own Website from Your iOS App
 description: Replace HTML scraping in your iOS app with a JSON feed from your Next.js API, ship the app first with a fallback, and cache the list so it works offline.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:13:14+05:30
+updatedAt: 2026-12-01T02:13:14+05:30
 order: 112
 readTime: 12 min
 primaryKeyword: api vs web scraping mobile app

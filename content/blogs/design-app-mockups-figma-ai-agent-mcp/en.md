@@ -3,8 +3,8 @@ title: How to Design App Mockups in Figma with an AI Agent (Talk to Figma MCP)
 seoTitle: How to Design App Mockups in Figma with an AI Agent (MCP)
 description: Let Claude Code design iPhone mockups in Figma with the Talk to Figma MCP: channels, sections, image fills, self-check exports, sub-agents and plugin limits.
 category: MCP servers
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:10:46+05:30
+updatedAt: 2026-12-01T06:18:44+05:30
 order: 110
 readTime: 17 min
 primaryKeyword: figma mcp claude code

@@ -3,8 +3,8 @@ title: How to Send Coolify Backups to S3 or Cloudflare R2
 seoTitle: How to Send Coolify Backups to S3 or Cloudflare R2
 description: Add Cloudflare R2 or S3 storage to Coolify backups, attach it to schedules, verify uploads, then automate it with the Coolify API, Wrangler and an AI prompt.
 category: Databases
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T21:35:04+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 39
 readTime: 13 min
 primaryKeyword: coolify backups s3

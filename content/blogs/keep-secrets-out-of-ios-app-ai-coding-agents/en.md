@@ -3,8 +3,8 @@ title: How to Keep Secrets Out of an iOS App and Out of AI Coding Sessions
 seoTitle: How to Keep Secrets Out of iOS Apps and AI Agent Sessions
 description: A checklist for iOS apps built with AI agents: which keys can ship, where .p8 and secret keys live, App Review codes, local tokens and safe screenshots.
 category: AI agents
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:11:48+05:30
+updatedAt: 2026-12-01T02:11:48+05:30
 order: 86
 readTime: 16 min
 primaryKeyword: keep secrets out of ios app

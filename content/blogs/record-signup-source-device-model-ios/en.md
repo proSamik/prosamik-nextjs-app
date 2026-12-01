@@ -3,8 +3,8 @@ title: How to Record Signup Source and Device Model in Your Database and Email T
 seoTitle: How to Record Signup Source and iPhone Device Model
 description: Record how each user signed up: read the iPhone model with utsname, send app and sign-in method, save it once in your database and sync it to your email tool.
 category: Analytics
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:12:29+05:30
+updatedAt: 2026-12-01T02:12:29+05:30
 order: 96
 readTime: 12 min
 primaryKeyword: track signup source

@@ -3,8 +3,8 @@ title: How to Allow AI Crawlers in robots.txt: GPTBot, ClaudeBot and PerplexityB
 seoTitle: How to Allow AI Crawlers in robots.txt (Next.js)
 description: Decide which AI crawlers to allow, write the robots.txt in Next.js, avoid accidental CDN blocks and verify that bots receive real HTML.
 category: SEO and AI search
-publishedAt: 2026-11-19
-updatedAt: 2026-11-20
+publishedAt: 2026-11-20T22:48:41+05:30
+updatedAt: 2026-11-20T23:41:47+05:30
 order: 58
 readTime: 8 min
 primaryKeyword: robots.txt ai crawlers

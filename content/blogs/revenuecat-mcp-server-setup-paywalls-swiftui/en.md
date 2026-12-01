@@ -3,8 +3,8 @@ title: "How to Set Up the RevenueCat MCP Server and Build Paywalls in SwiftUI wi
 seoTitle: "How to Set Up the RevenueCat MCP Server"
 description: Install the RevenueCat MCP server or AI Toolkit, create products, entitlements, offerings and packages with an agent, then wire a paywall into SwiftUI safely.
 category: Apple App Store
-publishedAt: 2026-11-21
-updatedAt: 2026-11-21
+publishedAt: 2026-11-21T03:11:08+05:30
+updatedAt: 2026-11-21T03:11:08+05:30
 order: 82
 readTime: 13 min
 primaryKeyword: revenuecat mcp server

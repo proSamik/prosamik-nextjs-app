@@ -3,8 +3,8 @@ title: How to Use PowerShell on Windows: Essential Commands for Developers
 seoTitle: How to Use PowerShell Commands as a Windows Developer
 description: PowerShell commands developers need on Windows: Get-ChildItem, Get-Process, Test-NetConnection, ssh, winget, scheduled tasks, disk usage, and a WSL tip.
 category: Deployment
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T23:30:46+05:30
+updatedAt: 2026-11-18T23:39:07+05:30
 order: 48
 readTime: 11 min
 primaryKeyword: powershell commands for developers

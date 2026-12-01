@@ -3,8 +3,8 @@ title: How to Add llms.txt and Markdown Twins in Next.js for AI Agents
 seoTitle: How to Add llms.txt and Markdown Pages in Next.js
 description: Publish llms.txt and a clean Markdown copy of each page in Next.js, served by .md URL or Accept header, free of secrets and injected instructions.
 category: SEO and AI search
-publishedAt: 2026-11-19
-updatedAt: 2026-12-01
+publishedAt: 2026-11-20T22:51:36+05:30
+updatedAt: 2026-12-01T20:23:07+05:30
 order: 57
 readTime: 8 min
 primaryKeyword: llms.txt

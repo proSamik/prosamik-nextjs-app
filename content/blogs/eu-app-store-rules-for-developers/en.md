@@ -3,8 +3,8 @@ title: EU App Store Rules Changed: What Developers Need to Know
 seoTitle: EU App Store Rules Changed: What Developers Must Know
 description: A careful summary of Apple's reported 2026 EU App Store changes, the Core Technology Commission and what to verify in Apple's terms before deciding.
 category: Apple App Store
-publishedAt: 2026-11-19
-updatedAt: 2026-11-19
+publishedAt: 2026-11-20T22:55:10+05:30
+updatedAt: 2026-11-20T22:55:10+05:30
 order: 72
 readTime: 7 min
 primaryKeyword: eu app store rules developers

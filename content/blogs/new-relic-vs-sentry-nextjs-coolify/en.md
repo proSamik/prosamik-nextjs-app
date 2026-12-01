@@ -3,8 +3,8 @@ title: New Relic vs Sentry for Next.js on Coolify: How to Choose
 seoTitle: New Relic vs Sentry: How to Choose for Next.js on Coolify
 description: Compare New Relic and Sentry for a self-hosted Next.js app on Coolify: log drain support, UI, error tracking, pricing model and when to pick each.
 category: Observability
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T23:32:37+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 50
 readTime: 9 min
 primaryKeyword: new relic vs sentry

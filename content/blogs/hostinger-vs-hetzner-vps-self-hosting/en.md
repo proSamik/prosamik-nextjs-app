@@ -3,8 +3,8 @@ title: Hostinger vs Hetzner VPS for Self-Hosting Next.js with Coolify
 seoTitle: Hostinger vs Hetzner VPS: How to Choose for Coolify
 description: Hostinger vs Hetzner VPS for Coolify and Next.js: pricing structure, locations, backups, firewalls, and why a first VPS should start on Hetzner.
 category: Deployment
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T21:48:02+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 29
 readTime: 11 min
 primaryKeyword: hostinger vs hetzner vps

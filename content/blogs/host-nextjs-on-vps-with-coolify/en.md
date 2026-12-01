@@ -3,8 +3,8 @@ title: How to Host a Next.js App on Your Own VPS with Coolify
 seoTitle: How to Host a Next.js App on a VPS with Coolify
 description: Install Coolify on a Linux VPS, deploy a Next.js app from Git with Railpack or a Dockerfile, add a domain with HTTPS, and lock down the server.
 category: Deployment
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T21:35:55+05:30
+updatedAt: 2026-11-18T23:41:38+05:30
 order: 25
 readTime: 11 min
 primaryKeyword: host nextjs on vps

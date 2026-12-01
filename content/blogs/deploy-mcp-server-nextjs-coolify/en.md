@@ -3,8 +3,8 @@ title: How to Deploy Your Own MCP Server in a Next.js App on Coolify
 seoTitle: How to Deploy an MCP Server in Next.js on Coolify
 description: Add a stateless, OAuth-protected MCP endpoint to a Next.js route handler, deploy it on Coolify, test it with curl, and connect Claude Code or Codex.
 category: Deployment
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T04:17:22+05:30
+updatedAt: 2026-11-18T05:24:35+05:30
 order: 24
 readTime: 13 min
 primaryKeyword: deploy mcp server

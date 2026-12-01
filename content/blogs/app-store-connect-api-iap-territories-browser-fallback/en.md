@@ -3,8 +3,8 @@ title: How to Set Up an App in App Store Connect When the API Won't Let You (IAP
 seoTitle: How to Set Up App Store Connect IAPs and Territories via API
 description: Create in-app purchases, prices and territories with the App Store Connect API, reprice and delete IAPs, and make the app record the API refuses in the browser.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:10:08+05:30
+updatedAt: 2026-12-01T06:10:45+05:30
 order: 104
 readTime: 15 min
 primaryKeyword: app store connect in-app purchase api

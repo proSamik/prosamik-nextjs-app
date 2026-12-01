@@ -3,8 +3,8 @@ title: How to Run a Figma MCP Server 24/7 on a Headless Linux VPS
 seoTitle: How to Run a Figma MCP Server on a Headless Linux VPS
 description: Run Figma desktop, a free Figma MCP server and its plugin on a headless Linux VPS with Xvfb and systemd, so Claude Code, Codex and bots edit Figma 24/7.
 category: MCP servers
-publishedAt: 2026-11-26
-updatedAt: 2026-11-26
+publishedAt: 2026-11-26T14:48:07+05:30
+updatedAt: 2026-11-26T14:48:07+05:30
 readTime: 13 min
 primaryKeyword: figma mcp server linux
 keywords: [figma mcp server, headless figma, figma linux server, figma mcp claude code, figma bulk export, xvfb figma, figma automation vps, talk to figma mcp]

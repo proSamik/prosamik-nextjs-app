@@ -3,8 +3,8 @@ title: How to Get an AI App Through App Store Review (Consent, Account Deletion,
 seoTitle: How to Get an AI App Through App Store Review
 description: A pre-submission checklist for iOS AI apps: AI data consent (5.1.2(i)), account deletion with Apple revoke, 4.8 login rules, China ICP and review notes.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:10:14+05:30
+updatedAt: 2026-12-01T05:50:55+05:30
 order: 102
 readTime: 15 min
 primaryKeyword: app store review guidelines ai app

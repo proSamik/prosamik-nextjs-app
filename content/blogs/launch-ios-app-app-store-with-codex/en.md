@@ -3,8 +3,8 @@ title: How to Launch an iOS App on the App Store with Codex (Archive to Review)
 seoTitle: How to Launch an iOS App on the App Store with Codex
 description: A safe workflow for shipping an iOS app with Codex CLI: app record, archive, upload to TestFlight, submit for review, and what to keep from the agent.
 category: AI agents
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T22:04:28+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 44
 readTime: 10 min
 primaryKeyword: launch ios app with codex

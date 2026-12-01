@@ -3,8 +3,8 @@ title: How to Send Next.js Server Logs to PostHog (posthog-node and OpenTelemetr
 seoTitle: How to Send Next.js Server Logs to PostHog
 description: Send Next.js server logs to PostHog with the native posthog-node logger or OpenTelemetry, start them from instrumentation.ts, and keep secrets out of logs.
 category: Observability
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T21:51:53+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 36
 readTime: 9 min
 primaryKeyword: posthog logs nextjs

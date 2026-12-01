@@ -3,8 +3,8 @@ title: How to Use IndexNow in Next.js to Index New Pages Fast
 seoTitle: How to Use IndexNow in Next.js for Fast Indexing
 description: Set up the IndexNow protocol in Next.js with a key file and a small script that pings participating search engines when you publish or update a page.
 category: SEO and AI search
-publishedAt: 2026-11-19
-updatedAt: 2026-11-20
+publishedAt: 2026-11-20T22:54:28+05:30
+updatedAt: 2026-11-20T23:41:24+05:30
 order: 62
 readTime: 7 min
 primaryKeyword: indexnow nextjs

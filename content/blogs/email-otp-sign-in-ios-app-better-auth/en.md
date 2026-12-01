@@ -3,8 +3,8 @@ title: How to Add Email Code (OTP) Sign-In to an iOS App with Better Auth (and W
 seoTitle: How to Add Email OTP Sign-In to an iOS App with Better Auth
 description: Passwordless email code sign-in for a SwiftUI app on Better Auth: the sign-in OTP type, one account for web and app, Keychain sessions and an App Review code.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:10:51+05:30
+updatedAt: 2026-12-01T05:49:32+05:30
 order: 101
 readTime: 16 min
 primaryKeyword: better auth email otp

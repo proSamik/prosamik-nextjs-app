@@ -3,8 +3,8 @@ title: How to Serve Next.js Images and Assets from Cloudflare R2 on Your Own Dom
 seoTitle: How to Serve Next.js Images from Cloudflare R2 (Wrangler)
 description: Put a Cloudflare R2 bucket on a custom domain, upload versioned files with wrangler, load them with next/image, and optionally serve _next/static from the CDN.
 category: Deployment
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T04:16:55+05:30
+updatedAt: 2026-11-18T05:24:35+05:30
 order: 23
 readTime: 12 min
 primaryKeyword: cloudflare r2 custom domain nextjs

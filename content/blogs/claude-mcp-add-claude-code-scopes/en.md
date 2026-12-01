@@ -3,8 +3,8 @@ title: How to Add an MCP Server to Claude Code with claude mcp add (Scopes, Env 
 seoTitle: How to Add an MCP Server to Claude Code (claude mcp add)
 description: Add stdio and HTTP MCP servers to Claude Code with claude mcp add: local, project and user scopes, -e env vars, --header tokens, /mcp and the <token> trap.
 category: MCP servers
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:10:33+05:30
+updatedAt: 2026-12-01T02:10:33+05:30
 order: 109
 readTime: 14 min
 primaryKeyword: claude mcp add

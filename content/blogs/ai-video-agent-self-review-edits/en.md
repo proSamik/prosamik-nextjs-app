@@ -3,8 +3,8 @@ title: How to Make an AI Video Agent Review Its Own Edits (Layout, Timing, Text 
 seoTitle: How to Make an AI Video Agent Review Its Own Edits
 description: Give a video-editing agent hard checks for faces, overlaps, reading time and AI-styled text, a contact sheet, a capped self-score and pinned user notes.
 category: AI agents
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:09:49+05:30
+updatedAt: 2026-12-01T02:09:49+05:30
 order: 97
 readTime: 16 min
 primaryKeyword: ai agent self review

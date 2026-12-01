@@ -3,8 +3,8 @@ title: "How to Create App Store Screenshots - Fast & Easy using Figma"
 seoTitle: "How to Create App Store Screenshots with Figma"
 description: Design App Store screenshots in Figma with the right sizes, a reusable template, short captions and export settings, then upload them to App Store Connect.
 category: Apple App Store
-publishedAt: 2026-11-21
-updatedAt: 2026-11-21
+publishedAt: 2026-11-21T03:11:31+05:30
+updatedAt: 2026-11-21T03:11:31+05:30
 order: 79
 readTime: 8 min
 primaryKeyword: app store screenshots figma

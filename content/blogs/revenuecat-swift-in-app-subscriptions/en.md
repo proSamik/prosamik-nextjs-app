@@ -3,8 +3,8 @@ title: How to Add In-App Subscriptions with RevenueCat and Swift
 seoTitle: How to Add In-App Subscriptions with RevenueCat
 description: Add the RevenueCat SDK to a SwiftUI app, configure it, fetch offerings, make a purchase, check entitlements, restore purchases and test with a sandbox account.
 category: Apple App Store
-publishedAt: 2026-11-19
-updatedAt: 2026-11-19
+publishedAt: 2026-11-20T22:50:38+05:30
+updatedAt: 2026-11-21T03:11:02+05:30
 order: 69
 readTime: 10 min
 primaryKeyword: revenuecat swift subscriptions

@@ -3,8 +3,8 @@ title: How to Test an iPhone App from Your Mac with a Debug HTTP API and devicec
 seoTitle: How to Test an iPhone App from Your Mac with devicectl
 description: Install, launch and inspect a real iPhone app from the Mac with xcrun devicectl, add a DEBUG-only HTTP API for screenshots, and let an AI agent run QA.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:13:48+05:30
+updatedAt: 2026-12-01T02:13:48+05:30
 order: 98
 readTime: 15 min
 primaryKeyword: xcrun devicectl

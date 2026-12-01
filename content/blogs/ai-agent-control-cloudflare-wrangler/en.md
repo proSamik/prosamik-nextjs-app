@@ -3,8 +3,8 @@ title: How to Let an AI Agent Manage Cloudflare DNS, R2 and Workers with Wrangle
 seoTitle: How to Let an AI Agent Use Wrangler on Cloudflare Safely
 description: Let an AI agent manage Cloudflare R2, Workers and DNS with Wrangler and scoped API tokens: read-only first, tiered permissions and a copy-paste prompt.
 category: AI agents
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T23:22:34+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 53
 readTime: 10 min
 primaryKeyword: ai agent cloudflare wrangler

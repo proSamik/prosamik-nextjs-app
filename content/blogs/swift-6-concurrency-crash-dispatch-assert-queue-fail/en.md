@@ -3,8 +3,8 @@ title: How to Fix Swift 6 Concurrency Crashes (dispatch_assert_queue_fail) in Sp
 seoTitle: How to Fix Swift 6 dispatch_assert_queue_fail Crashes
 description: Fix Swift 6 EXC_BREAKPOINT crashes in SFSpeechRecognizer, PHPhotoLibrary, AVCapture and audio tap callbacks: read the log, mark closures @Sendable, hop back.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:13:21+05:30
+updatedAt: 2026-12-01T02:13:21+05:30
 order: 105
 readTime: 16 min
 primaryKeyword: dispatch_assert_queue_fail swift 6

@@ -3,8 +3,8 @@ title: How to SSH into a Windows VM from a Mac (OpenSSH Server on Windows 11)
 seoTitle: How to SSH into a Windows VM from a Mac (OpenSSH Server)
 description: Install OpenSSH Server on a Windows 11 VM, fix the stuck install and admin key gotchas, then SSH from your Mac to restart your MCP server and read logs.
 category: Remote access
-publishedAt: 2026-11-17
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T01:32:53+05:30
+updatedAt: 2026-11-18T05:24:35+05:30
 order: 10
 readTime: 9 min
 primaryKeyword: ssh into windows from mac

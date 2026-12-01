@@ -3,8 +3,8 @@ title: How to Generate App Icon Options with Codex CLI and Review Them in Figma
 seoTitle: How to Generate App Icons with Codex CLI and Review in Figma
 description: Generate iOS app icon options with codex exec and its built-in image tool, edit them in rounds, review them in Figma, then install the winner in Xcode.
 category: AI agents
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:11:06+05:30
+updatedAt: 2026-12-01T02:11:06+05:30
 order: 111
 readTime: 14 min
 primaryKeyword: generate app icon with ai

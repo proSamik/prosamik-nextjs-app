@@ -3,8 +3,8 @@ title: How to Publish an iOS App on the App Store: Xcode and App Store Connect, 
 seoTitle: How to Publish an iOS App on the App Store (Step by Step)
 description: A beginner path to publish an iOS app: developer account, bundle ID, App Store Connect record, Xcode archive, TestFlight, listing, review and release.
 category: Apple App Store
-publishedAt: 2026-11-19
-updatedAt: 2026-11-21
+publishedAt: 2026-11-20T22:50:45+05:30
+updatedAt: 2026-11-21T03:12:15+05:30
 order: 66
 readTime: 12 min
 primaryKeyword: publish ios app app store

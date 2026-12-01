@@ -3,8 +3,8 @@ title: How to Use XcodeGen with an AI Coding Agent (project.yml, DEBUG Flags, La
 seoTitle: How to Use XcodeGen with an AI Coding Agent
 description: Let Claude Code or Codex edit an iOS app with XcodeGen: project.yml, the missing DEBUG flag, entitlements, launch arguments and signing with an API key.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:13:54+05:30
+updatedAt: 2026-12-01T02:13:54+05:30
 order: 100
 readTime: 13 min
 primaryKeyword: xcodegen tutorial

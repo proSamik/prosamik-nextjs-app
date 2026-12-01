@@ -3,8 +3,8 @@ title: How to Plan "Sign in with ChatGPT" and ChatGPT Plan Usage for Your App
 seoTitle: How to Plan Sign in with ChatGPT and ChatGPT Plan Usage
 description: What Sign in with ChatGPT and ChatGPT plan usage need: partner access, OIDC endpoints, plan scopes, Responses API limits, iOS gaps and a Better Auth plan.
 category: AI agents
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:12:59+05:30
+updatedAt: 2026-12-01T02:12:59+05:30
 order: 103
 readTime: 13 min
 primaryKeyword: sign in with chatgpt

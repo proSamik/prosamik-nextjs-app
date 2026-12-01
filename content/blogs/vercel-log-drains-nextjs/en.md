@@ -3,8 +3,8 @@ title: How to Set Up Vercel Log Drains for a Next.js App (With a Signed Receiver
 seoTitle: How to Set Up Vercel Log Drains for a Next.js App
 description: Configure a Vercel Log Drain, build a Next.js route handler that verifies x-vercel-signature, parse the NDJSON payload, and control cost with sampling.
 category: Observability
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T21:36:07+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 33
 readTime: 10 min
 primaryKeyword: vercel log drains

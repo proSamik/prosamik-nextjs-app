@@ -3,8 +3,8 @@ title: How to Share One Credit Balance Across Two iOS Apps and the Web with Reve
 seoTitle: How to Share Credits Across iOS Apps with RevenueCat
 description: Share one credit balance across two iOS apps and a website with RevenueCat virtual currency: one project, per-app grants, a webhook mapping, rc CLI fixes.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:12:45+05:30
+updatedAt: 2026-12-01T03:20:33+05:30
 order: 94
 readTime: 15 min
 primaryKeyword: revenuecat virtual currency

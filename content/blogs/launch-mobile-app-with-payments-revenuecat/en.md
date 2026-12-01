@@ -3,8 +3,8 @@ title: How to Launch a Mobile App with Payments Using RevenueCat and App Store C
 seoTitle: How to Launch a Mobile App with Payments (RevenueCat)
 description: Set up iOS in-app subscriptions: agreements, App Store Connect products, the RevenueCat project and key, entitlements, offerings and a sandbox test.
 category: Apple App Store
-publishedAt: 2026-11-19
-updatedAt: 2026-11-19
+publishedAt: 2026-11-20T22:51:52+05:30
+updatedAt: 2026-11-21T03:12:23+05:30
 order: 68
 readTime: 12 min
 primaryKeyword: revenuecat app store connect setup

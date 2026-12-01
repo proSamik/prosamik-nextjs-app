@@ -3,8 +3,8 @@ title: Free Event Observability for Next.js: Track Key Events Without Paying for
 seoTitle: Free Event Observability for Next.js Apps
 description: Track the few events that matter in a Next.js app with free tiers or self-hosting: an event helper, naming rules, privacy limits and failure alerts.
 category: Analytics
-publishedAt: 2026-11-19
-updatedAt: 2026-11-19
+publishedAt: 2026-11-20T22:54:49+05:30
+updatedAt: 2026-11-20T22:54:49+05:30
 order: 74
 readTime: 8 min
 primaryKeyword: free event observability

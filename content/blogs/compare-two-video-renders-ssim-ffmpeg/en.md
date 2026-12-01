@@ -3,8 +3,8 @@ title: How to Compare Two Video Renders with SSIM in ffmpeg
 seoTitle: How to Compare Two Video Renders with SSIM (ffmpeg)
 description: Compare two video renders with ffmpeg SSIM: probe both files, get one score, find bad frames, regions and seconds, and catch offset and color-range traps.
 category: Developer tools
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:10:40+05:30
+updatedAt: 2026-12-01T02:10:40+05:30
 order: 118
 readTime: 12 min
 primaryKeyword: ffmpeg ssim compare videos

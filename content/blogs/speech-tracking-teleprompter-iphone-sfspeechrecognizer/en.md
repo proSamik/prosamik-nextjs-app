@@ -3,8 +3,8 @@ title: How to Build a Speech-Tracking Teleprompter on iPhone with SFSpeechRecogn
 seoTitle: How to Build a Voice-Tracking Teleprompter on iPhone (Swift)
 description: Build an iPhone teleprompter that follows your voice word by word with SFSpeechRecognizer: line splitting, transcript resets, skipped lines and testing.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:13:05+05:30
+updatedAt: 2026-12-01T02:13:05+05:30
 order: 107
 readTime: 19 min
 primaryKeyword: ios teleprompter speech recognition

@@ -3,8 +3,8 @@ title: How to Get Cited by ChatGPT, Perplexity and AI Overviews: AEO Guide
 seoTitle: How to Get Cited by AI Search: AEO Guide
 description: Answer engine optimization checklist for developers: answer-first writing, FAQ structure, crawler access, llms.txt and how to check if AI cites you.
 category: SEO and AI search
-publishedAt: 2026-11-19
-updatedAt: 2026-11-20
+publishedAt: 2026-11-20T22:48:24+05:30
+updatedAt: 2026-11-20T23:41:54+05:30
 order: 56
 readTime: 10 min
 primaryKeyword: answer engine optimization

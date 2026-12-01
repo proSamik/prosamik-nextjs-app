@@ -3,8 +3,8 @@ title: How to Self-Host Plunk with Amazon SES
 seoTitle: How to Self-Host Plunk with Amazon SES (Docker Setup)
 description: Self-host the Plunk email platform with Docker Compose and Amazon SES: domains, environment variables, IAM, SNS webhooks, sandbox exit and DNS checks.
 category: Self-hosting
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T21:37:02+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 40
 readTime: 11 min
 primaryKeyword: self host plunk

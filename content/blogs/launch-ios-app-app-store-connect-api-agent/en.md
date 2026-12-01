@@ -3,8 +3,8 @@ title: How to Automate App Store Connect with the REST API and an AI Agent Scrip
 seoTitle: How to Automate App Store Connect with the API
 description: Use the App Store Connect API with a short Node script and a docs file so an AI agent can check builds and TestFlight status without an MCP server.
 category: Apple App Store
-publishedAt: 2026-11-19
-updatedAt: 2026-11-20
+publishedAt: 2026-11-20T22:54:16+05:30
+updatedAt: 2026-11-20T23:48:41+05:30
 order: 67
 readTime: 10 min
 primaryKeyword: app store connect api

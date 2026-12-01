@@ -3,8 +3,8 @@ title: How to Build an AI Chat Input in SwiftUI: Return for a New Line, Inline F
 seoTitle: How to Build an AI Chat Input in SwiftUI
 description: Build a SwiftUI AI prompt bar where Return adds a new line, files sit in the text as chips, it grows to 4 lines then scrolls, and the keyboard never covers it.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:13:36+05:30
+updatedAt: 2026-12-01T02:13:36+05:30
 order: 114
 readTime: 15 min
 primaryKeyword: swiftui chat input

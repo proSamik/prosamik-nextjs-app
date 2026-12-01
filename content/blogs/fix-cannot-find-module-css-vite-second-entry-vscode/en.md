@@ -3,8 +3,8 @@ title: How to Fix "Cannot Find Module '@/styles.css'" for a Second Vite Entry in
 seoTitle: How to Fix "Cannot Find Module '@/styles.css'" in Vite
 description: Fix TS2882 and TS2307 in VS Code for a second Vite entry that builds fine: a tsconfig whose paths mirror your Vite aliases, plus an env.d.ts for Vite types.
 category: Developer tools
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:10:58+05:30
+updatedAt: 2026-12-01T02:10:58+05:30
 order: 119
 readTime: 8 min
 primaryKeyword: cannot find module or type declarations for side-effect import

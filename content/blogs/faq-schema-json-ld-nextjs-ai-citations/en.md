@@ -3,8 +3,8 @@ title: How to Add FAQ Schema and JSON-LD in Next.js for Search and AI Answers
 seoTitle: How to Add FAQ Schema and JSON-LD in Next.js
 description: Add Article, FAQPage and BreadcrumbList JSON-LD to a Next.js blog, keep it matching the page, validate it and learn what Google does and does not show.
 category: SEO and AI search
-publishedAt: 2026-11-19
-updatedAt: 2026-11-20
+publishedAt: 2026-11-20T22:54:59+05:30
+updatedAt: 2026-11-20T23:41:39+05:30
 order: 59
 readTime: 9 min
 primaryKeyword: faq schema json-ld

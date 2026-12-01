@@ -3,8 +3,8 @@ title: How to Set Up a Virtual Machine MCP Server for Linux Test Automation
 seoTitle: How to Run Linux Tests with a Virtual Machine MCP Server
 description: Pick a hypervisor or a dedicated Ubuntu box, give it a desktop, and design agent-driven Linux GUI tests with evidence, golden images and flake control.
 category: VM test automation
-publishedAt: 2026-11-17
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T01:32:22+05:30
+updatedAt: 2026-11-18T05:24:35+05:30
 order: 9
 readTime: 12 min
 primaryKeyword: virtual machine mcp server

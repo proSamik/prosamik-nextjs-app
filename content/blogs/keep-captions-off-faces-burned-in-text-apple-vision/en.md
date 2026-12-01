@@ -3,8 +3,8 @@ title: How to Keep Captions Off Faces and Burned-In Text with Apple Vision (and 
 seoTitle: How to Keep Captions Off Faces and Burned-In Text (Vision)
 description: Place auto captions clear of faces and text already in the video with Apple Vision, check the layout, and fix misheard speech by aligning to the script.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:11:40+05:30
+updatedAt: 2026-12-01T02:11:40+05:30
 order: 106
 readTime: 17 min
 primaryKeyword: auto captions avoid face

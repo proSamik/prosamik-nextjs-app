@@ -3,8 +3,8 @@ title: How to Set Up a Daily Email Automation with Codex (Scheduled Tasks)
 seoTitle: How to Set Up a Daily Email Automation with Codex
 description: Schedule a daily Codex task that writes a digest, choose sandbox and approval settings, and deliver it by email safely, with a codex exec and cron fallback.
 category: AI agents
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T21:05:24+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 46
 readTime: 9 min
 primaryKeyword: codex daily email automation

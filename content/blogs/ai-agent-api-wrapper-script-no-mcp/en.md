@@ -3,8 +3,8 @@ title: How to Automate Any REST API with an AI Agent When There Is No MCP Server
 seoTitle: How to Automate a REST API Without an MCP Server
 description: No official MCP server? Have your agent write a short Node .mjs wrapper for the REST API, or vet a community MCP server first. Keep tokens safe.
 category: AI agents
-publishedAt: 2026-11-19
-updatedAt: 2026-11-20
+publishedAt: 2026-11-20T22:48:34+05:30
+updatedAt: 2026-11-20T23:50:03+05:30
 order: 63
 readTime: 9 min
 primaryKeyword: ai agent api wrapper script

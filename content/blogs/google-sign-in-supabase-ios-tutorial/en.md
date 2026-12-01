@@ -3,8 +3,8 @@ title: "Google Sign-in with Supabase: iOS Tutorial"
 seoTitle: "Google Sign-In with Supabase in SwiftUI: iOS Tutorial"
 description: Add Google sign-in to a SwiftUI app with the GoogleSignIn SDK and Supabase signInWithIdToken, including the Google Cloud client IDs and URL scheme.
 category: Apple App Store
-publishedAt: 2026-11-21
-updatedAt: 2026-11-21
+publishedAt: 2026-11-21T03:11:49+05:30
+updatedAt: 2026-11-21T03:11:49+05:30
 order: 76
 readTime: 10 min
 primaryKeyword: google sign in supabase ios

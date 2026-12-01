@@ -3,8 +3,8 @@ title: How to Organize Coolify Projects and Environments for Next.js
 seoTitle: How to Organize Coolify Projects and Environments
 description: Learn what Coolify projects, environments and resources are, how to lay them out for a Next.js app with a database, and how shared variables fit in.
 category: Deployment
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T21:35:15+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 27
 readTime: 8 min
 primaryKeyword: coolify projects environments

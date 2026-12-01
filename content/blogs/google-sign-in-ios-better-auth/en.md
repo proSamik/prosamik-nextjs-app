@@ -3,8 +3,8 @@ title: How to Add Google Sign-In to an iOS App with Better Auth (Native ID Token
 seoTitle: How to Add Google Sign-In to iOS with Better Auth (No SDK)
 description: Add Google sign-in to a SwiftUI app with Better Auth: iOS OAuth clients, PKCE in ASWebAuthenticationSession, ID token sign-in, several apps on one server.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:11:12+05:30
+updatedAt: 2026-12-01T02:11:12+05:30
 order: 87
 readTime: 15 min
 primaryKeyword: google sign in ios better auth

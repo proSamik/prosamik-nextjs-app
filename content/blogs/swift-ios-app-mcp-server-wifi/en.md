@@ -3,8 +3,8 @@ title: How to Turn a Swift iOS App into an MCP Server That AI Agents on Your Wi-
 seoTitle: How to Build an MCP Server Inside a Swift iOS App
 description: Serve MCP over Streamable HTTP from a Swift iPhone app with Network.framework and a bearer token, then connect Claude Code, Codex, Cursor and Grok on Wi-Fi.
 category: MCP servers
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:13:27+05:30
+updatedAt: 2026-12-01T02:13:27+05:30
 order: 89
 readTime: 17 min
 primaryKeyword: ios app mcp server

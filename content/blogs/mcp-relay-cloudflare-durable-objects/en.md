@@ -3,8 +3,8 @@ title: How to Design a Cloud Relay for a Device-Hosted MCP Server with Cloudflar
 seoTitle: How to Design an MCP Relay with Cloudflare Durable Objects
 description: A plan to reach an MCP server inside a phone app from anywhere: one Durable Object per device, an outbound WebSocket and OAuth 2.1 for Claude and ChatGPT.
 category: MCP servers
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:11:55+05:30
+updatedAt: 2026-12-01T02:11:55+05:30
 order: 90
 readTime: 15 min
 primaryKeyword: mcp relay durable objects

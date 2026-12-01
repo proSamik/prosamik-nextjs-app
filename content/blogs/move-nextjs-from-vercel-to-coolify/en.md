@@ -3,8 +3,8 @@ title: How to Move a Next.js App from Vercel to Coolify (Railpack and Dockerfile
 seoTitle: How to Move a Next.js App from Vercel to Coolify
 description: Move a Next.js app from Vercel to Coolify with Railpack or a Dockerfile. Covers env var scope, crons, migrations, healthchecks, standalone output and rollback.
 category: Deployment
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T04:17:03+05:30
+updatedAt: 2026-11-18T05:24:35+05:30
 order: 20
 readTime: 13 min
 primaryKeyword: vercel to coolify

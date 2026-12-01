@@ -3,8 +3,8 @@ title: "RevenueCat Tutorial for iOS: Complete Dashboard Setup (2026)"
 seoTitle: "RevenueCat Tutorial for iOS: Dashboard Setup"
 description: Set up RevenueCat for an iOS app: project, products, entitlements, offerings, packages, public SDK key and a sandbox test, in the right order.
 category: Apple App Store
-publishedAt: 2026-11-21
-updatedAt: 2026-11-21
+publishedAt: 2026-11-21T03:09:30+05:30
+updatedAt: 2026-11-21T03:09:30+05:30
 order: 81
 readTime: 10 min
 primaryKeyword: revenuecat tutorial ios

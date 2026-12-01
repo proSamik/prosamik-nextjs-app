@@ -3,8 +3,8 @@ title: How to Build a Video Editor App for iPhone: The Architecture of AI Video 
 seoTitle: How to Build a Video Editor App for iPhone (SwiftUI)
 description: A SwiftUI video editor for iPhone: one shared project.json, JSON Patch undo, a Remotion renderer in WKWebView, captions, export, sync and an AI agent.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:10:20+05:30
+updatedAt: 2026-12-01T03:31:01+05:30
 order: 91
 readTime: 21 min
 primaryKeyword: build video editor app iphone

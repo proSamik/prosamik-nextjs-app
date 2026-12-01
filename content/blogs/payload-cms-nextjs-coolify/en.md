@@ -3,8 +3,8 @@ title: How to Deploy Payload CMS with Next.js on Coolify (Docker, Postgres)
 seoTitle: How to Deploy Payload CMS with Next.js on Coolify
 description: Deploy Payload CMS inside a Next.js app on Coolify: standalone Dockerfile, PAYLOAD_SECRET and DATABASE_URL, Postgres, uploads storage and a healthcheck.
 category: Self-hosting
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T21:54:00+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 43
 readTime: 10 min
 primaryKeyword: deploy payload cms coolify

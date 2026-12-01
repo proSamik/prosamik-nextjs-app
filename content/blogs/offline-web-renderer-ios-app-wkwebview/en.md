@@ -3,8 +3,8 @@ title: How to Make a Web-Based Renderer Work Offline Inside an iOS App
 seoTitle: How to Make a WKWebView Renderer Work Offline on iOS
 description: Run a Remotion or HyperFrames renderer offline in an iOS app: find hidden CDN requests, bundle runtimes and fonts, localize media and rebase loopback URLs.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:12:16+05:30
+updatedAt: 2026-12-01T02:12:16+05:30
 order: 115
 readTime: 14 min
 primaryKeyword: wkwebview offline

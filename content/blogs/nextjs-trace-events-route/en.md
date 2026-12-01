@@ -3,8 +3,8 @@ title: How to Build a Safe Events Route in Next.js (First-Party Trace and Analyt
 seoTitle: How to Build a Safe Events Route in Next.js
 description: Build a Next.js route handler that receives client events, validates and rate limits them, then forwards to your backend. Includes the PostHog rewrite option.
 category: Observability
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T21:54:53+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 35
 readTime: 10 min
 primaryKeyword: nextjs events route handler

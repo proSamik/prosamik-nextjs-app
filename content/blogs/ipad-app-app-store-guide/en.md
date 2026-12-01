@@ -3,8 +3,8 @@ title: How to Launch an iPad App: Universal Apps, Screenshots and App Store Setu
 seoTitle: How to Launch an iPad App on the App Store
 description: Make your iPhone app work on iPad with a universal target, adaptive layouts and multitasking, prepare iPad screenshots and submit through App Store Connect.
 category: Apple App Store
-publishedAt: 2026-11-19
-updatedAt: 2026-11-19
+publishedAt: 2026-11-20T22:54:22+05:30
+updatedAt: 2026-11-21T03:12:40+05:30
 order: 70
 readTime: 8 min
 primaryKeyword: launch ipad app

@@ -3,8 +3,8 @@ title: How to Set Up Sign in with Apple for iOS Apps and a Website on One Better
 seoTitle: How to Add Sign in with Apple to iOS and Web in Better Auth
 description: Sign in with Apple for two iOS apps and a website on one Better Auth server: grouped App IDs, Services ID, client secret JWT, email relay and ngrok tests.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:12:52+05:30
+updatedAt: 2026-12-01T02:12:52+05:30
 order: 88
 readTime: 24 min
 primaryKeyword: sign in with apple better auth

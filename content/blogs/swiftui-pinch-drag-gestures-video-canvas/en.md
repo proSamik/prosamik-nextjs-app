@@ -3,8 +3,8 @@ title: How to Build Smooth Pinch, Drag and Select Gestures on a SwiftUI Video Ca
 seoTitle: How to Build Smooth Pinch and Drag Gestures in SwiftUI
 description: Build select, drag, pinch and rotate on a SwiftUI video canvas without jitter: freeze the start box, hold position while pinching and rotate only on intent.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:13:42+05:30
+updatedAt: 2026-12-01T02:13:42+05:30
 order: 113
 readTime: 18 min
 primaryKeyword: swiftui pinch gesture

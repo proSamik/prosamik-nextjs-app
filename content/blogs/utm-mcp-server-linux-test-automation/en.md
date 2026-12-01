@@ -3,8 +3,8 @@ title: How to Use a UTM MCP Server for Linux App Test Automation
 seoTitle: How to Use a UTM MCP Server for Linux Test Automation
 description: Run an Ubuntu ARM64 guest in UTM on Apple Silicon, put a desktop-control MCP server inside it, and let a Mac agent test a Linux GUI app.
 category: VM test automation
-publishedAt: 2026-11-17
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T01:32:37+05:30
+updatedAt: 2026-11-18T05:24:35+05:30
 order: 3
 readTime: 11 min
 primaryKeyword: utm mcp server

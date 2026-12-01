@@ -3,8 +3,8 @@ title: How to Price In-App Credit Passes So You Don't Lose Money (Apple's 30% Cu
 seoTitle: How to Price In-App Credit Passes Without Losing Money
 description: Price iOS credit passes for an AI app: Apple's 30% cut, a 10% fee buffer, cost per credit, the profit formula, credits per dollar and a worked repricing.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:12:22+05:30
+updatedAt: 2026-12-01T03:30:02+05:30
 order: 93
 readTime: 13 min
 primaryKeyword: how to price in-app purchases

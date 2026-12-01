@@ -3,8 +3,8 @@ title: "Apple Sign-In with Supabase: iOS Tutorial"
 seoTitle: "Apple Sign-In with Supabase: iOS Tutorial (SwiftUI)"
 description: Add Sign in with Apple to a SwiftUI app and verify the user in Supabase with signInWithIdToken, including the nonce, capability and Apple Developer setup.
 category: Apple App Store
-publishedAt: 2026-11-21
-updatedAt: 2026-11-21
+publishedAt: 2026-11-21T03:12:04+05:30
+updatedAt: 2026-11-21T03:12:04+05:30
 order: 75
 readTime: 9 min
 primaryKeyword: apple sign in supabase ios

@@ -3,8 +3,8 @@ title: How to SSH into a Linux VM from a Mac
 seoTitle: How to SSH into a Linux VM from a Mac (Step by Step)
 description: Install OpenSSH on Ubuntu, find the VM IP, log in from macOS with ed25519 keys, harden sshd, and tunnel to an MCP server bound to localhost.
 category: Remote access
-publishedAt: 2026-11-17
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T01:33:18+05:30
+updatedAt: 2026-11-18T05:24:35+05:30
 order: 11
 readTime: 8 min
 primaryKeyword: ssh into linux from mac

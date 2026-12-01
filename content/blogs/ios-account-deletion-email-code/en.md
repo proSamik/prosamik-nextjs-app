@@ -3,8 +3,8 @@ title: How to Add Account Deletion with an Email Code to an iOS App (and Send th
 seoTitle: How to Add iOS Account Deletion with an Email Code
 description: Add in-app account deletion confirmed by a 6-digit email code: Better Auth routes, hashed codes in Redis, a SwiftUI sheet, delete hooks and goodbye emails.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:11:31+05:30
+updatedAt: 2026-12-01T02:11:31+05:30
 order: 95
 readTime: 13 min
 primaryKeyword: ios account deletion requirement

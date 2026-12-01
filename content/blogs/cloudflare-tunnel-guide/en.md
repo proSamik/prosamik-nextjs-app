@@ -3,8 +3,8 @@ title: How to Use Cloudflare Tunnel: Expose Local Apps, Home PCs and Coolify
 seoTitle: How to Use Cloudflare Tunnel for Local Apps and Coolify
 description: Set up Cloudflare Tunnel with cloudflared to expose a local app, home computer or Coolify server without opening ports, plus Access rules and safe limits.
 category: Deployment
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T23:44:10+05:30
+updatedAt: 2026-11-18T23:44:10+05:30
 order: 54
 readTime: 11 min
 primaryKeyword: cloudflare tunnel

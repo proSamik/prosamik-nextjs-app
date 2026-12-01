@@ -3,8 +3,8 @@ title: How to Use a UTM MCP Server for Windows App Test Automation
 seoTitle: How to Use a UTM MCP Server for Windows Test Automation
 description: Use UTM as the test rig for an agent-driven Windows MCP server: pick the network mode, find the IP, reset with snapshots, script UTM from the Mac.
 category: VM test automation
-publishedAt: 2026-11-17
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T01:33:11+05:30
+updatedAt: 2026-11-18T05:24:35+05:30
 order: 1
 readTime: 10 min
 primaryKeyword: utm mcp server

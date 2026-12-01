@@ -3,8 +3,8 @@ title: How to Self-Host Postiz on Coolify (Social Media Scheduler)
 seoTitle: How to Self-Host Postiz on Coolify (Social Scheduler)
 description: Self-host Postiz with Docker Compose or Coolify: required env vars, ports, Temporal, closing registration, storage, upgrades and an agent-safe checklist.
 category: Self-hosting
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T21:36:55+05:30
+updatedAt: 2026-11-18T23:36:01+05:30
 order: 42
 readTime: 9 min
 primaryKeyword: self host postiz

@@ -3,8 +3,8 @@ title: How to Use the macOS Terminal: Essential Commands for Developers
 seoTitle: How to Use macOS Terminal Commands as a Developer
 description: The macOS Terminal commands developers use daily: files, processes with top, network checks, ssh, df and du, Homebrew, cache cleanup, and cron vs launchd.
 category: Deployment
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T23:32:44+05:30
+updatedAt: 2026-11-18T23:39:27+05:30
 order: 47
 readTime: 12 min
 primaryKeyword: macos terminal commands

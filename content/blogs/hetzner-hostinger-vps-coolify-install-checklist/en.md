@@ -3,8 +3,8 @@ title: How to Self-Host with Coolify: Hetzner or Hostinger VPS Install Checklist
 seoTitle: How to Install Coolify on a Hetzner or Hostinger VPS
 description: A step-by-step checklist to set up a Hetzner or Hostinger VPS and install Coolify: SSH key, firewall, official script, domain, HTTPS, first app, backups.
 category: Deployment
-publishedAt: 2026-11-18
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T23:32:17+05:30
+updatedAt: 2026-11-18T23:44:28+05:30
 order: 49
 readTime: 10 min
 primaryKeyword: coolify install checklist

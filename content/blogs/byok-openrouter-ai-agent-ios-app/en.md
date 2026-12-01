@@ -3,8 +3,8 @@ title: How to Add a Bring-Your-Own-Key AI Agent (OpenRouter) to an iOS App with 
 seoTitle: How to Add a BYOK OpenRouter AI Agent to an iOS App
 description: Add an OpenRouter bring-your-own-key AI agent to a SwiftUI app: Keychain storage, a model picker, consent, tool schemas, a capped tool-calling loop and credits.
 category: AI agents
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:10:27+05:30
+updatedAt: 2026-12-01T03:30:47+05:30
 order: 92
 readTime: 17 min
 primaryKeyword: openrouter ios app

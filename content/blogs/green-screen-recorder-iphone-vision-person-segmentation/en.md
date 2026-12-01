@@ -3,8 +3,8 @@ title: How to Build a Green-Screen Recorder on iPhone with Vision Person Segment
 seoTitle: How to Build a Green-Screen Recorder on iPhone (Vision)
 description: Record yourself over any clip or photo on iPhone without a green screen: Vision person segmentation, Core Image blendWithMask, AVAssetWriter, measured.
 category: Apple App Store
-publishedAt: 2026-12-01
-updatedAt: 2026-12-01
+publishedAt: 2026-12-01T02:11:18+05:30
+updatedAt: 2026-12-01T02:11:18+05:30
 order: 108
 readTime: 13 min
 primaryKeyword: green screen ios swift

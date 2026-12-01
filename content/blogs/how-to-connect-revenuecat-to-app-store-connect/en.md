@@ -3,8 +3,8 @@ title: "How to Connect RevenueCat to App Store Connect - Complete Setup Guide"
 seoTitle: "How to Connect RevenueCat to App Store Connect"
 description: Link RevenueCat to App Store Connect with the right bundle ID, an In-App Purchase key and an API key so products import and purchases validate.
 category: Apple App Store
-publishedAt: 2026-11-21
-updatedAt: 2026-11-21
+publishedAt: 2026-11-21T03:11:42+05:30
+updatedAt: 2026-11-21T03:11:42+05:30
 order: 80
 readTime: 9 min
 primaryKeyword: connect revenuecat to app store connect

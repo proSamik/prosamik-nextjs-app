@@ -3,8 +3,8 @@ title: How to Launch a Mac App with Payments: Mac App Store vs Selling Direct
 seoTitle: How to Launch a Mac App with Payments: Store vs Direct
 description: Compare selling a Mac app through the Mac App Store with in-app purchase against direct sales with notarization and a payment provider.
 category: Apple App Store
-publishedAt: 2026-11-19
-updatedAt: 2026-11-19
+publishedAt: 2026-11-20T22:54:09+05:30
+updatedAt: 2026-11-21T03:12:32+05:30
 order: 71
 readTime: 9 min
 primaryKeyword: launch mac app with payments

@@ -3,8 +3,8 @@ title: How to Track AI Citations and AI Visibility for Your Website
 seoTitle: How to Track AI Citations and AI Visibility
 description: A manual and automated method to check if ChatGPT, Perplexity and Google AI Overviews cite your site, with a prompt list and a log template.
 category: SEO and AI search
-publishedAt: 2026-11-19
-updatedAt: 2026-11-20
+publishedAt: 2026-11-20T22:50:29+05:30
+updatedAt: 2026-11-20T23:40:59+05:30
 order: 60
 readTime: 9 min
 primaryKeyword: track ai citations

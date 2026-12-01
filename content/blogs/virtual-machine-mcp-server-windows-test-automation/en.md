@@ -3,8 +3,8 @@ title: How to Set Up a Virtual Machine MCP Server for Windows Test Automation
 seoTitle: How to Run Windows Tests with a Virtual Machine MCP Server
 description: A hypervisor-agnostic way to let an agent test Windows apps: architecture, test-case design, golden images, what runs where, and the limits of GUI agents.
 category: VM test automation
-publishedAt: 2026-11-17
-updatedAt: 2026-11-18
+publishedAt: 2026-11-18T01:31:51+05:30
+updatedAt: 2026-11-18T05:24:35+05:30
 order: 7
 readTime: 11 min
 primaryKeyword: virtual machine mcp server
