@@ -25,7 +25,7 @@ export function generateStaticParams() {
     return getBlogSlugs().map((slug) => ({ slug }));
 }
 
-const formatDate = (iso: string) => formatBlogDate(iso, 'long', true);
+const formatDate = (iso: string) => formatBlogDate(iso, 'long');
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
     const { slug } = await params;
