@@ -1,10 +1,9 @@
 // Third column of a /blogs row: topic badge, date, read time, stacked. No hooks, so it renders on the
 // server (BlogsListing) and inside the client-side results (BlogsBrowser) alike.
 
-const formatDate = (iso: string) => {
-    const date = new Date(`${iso}T00:00:00Z`);
-    return Number.isNaN(date.getTime()) ? iso : date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
-};
+import { formatBlogDate } from '@/lib/blogs/dates';
+
+const formatDate = (iso: string) => formatBlogDate(iso, 'short', true);
 
 export default function BlogRowMeta({ category, date, readTime }: { category: string; date: string; readTime: string }) {
     return (
