@@ -291,7 +291,7 @@ If you do it later, the safe order is: put the store behind one interface while 
 
 - **Isolation is now your code's job.** With one shared tool set, a bug in reading the caller could let one agent touch another agent's project. Make bound callers unable to override their project, and test it with parallel calls, as above.
 - **Keep the HTTP server on `127.0.0.1` with a bearer token,** and reject requests whose `Host` header isn't `127.0.0.1` or `localhost`, which blocks DNS rebinding from a web page.
-- **Don't log tool arguments by default.** Agents pass file paths, prompts and sometimes tokens. More on that in [keeping secrets out of logs and AI agent sessions](/blogs/keep-secrets-out-of-logs-ai-agents-servers).
+- **Don't log tool arguments by default.** Agents pass file paths, prompts and sometimes tokens.
 
 ## If you use an AI agent for this
 

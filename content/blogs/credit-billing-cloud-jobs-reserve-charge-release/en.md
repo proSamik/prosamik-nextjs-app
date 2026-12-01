@@ -316,7 +316,7 @@ Use the same coin icon everywhere credits appear, so users learn it once. In Sub
 - **Ownership on every lookup.** Every job query filters by the signed in account, so guessing a job ID gets nothing.
 - **Validate bodies strictly.** Cap the webhook size, validate the schema, and reject unknown outcomes.
 - **Rate limit per user,** and put real flood protection at the edge.
-- **Log failures, not secrets.** Record job ID, phase and error for every failure, never tokens or signed URLs. More on that in [keeping secrets out of logs](/blogs/keep-secrets-out-of-logs-ai-agents-servers).
+- **Log failures, not secrets.** Record job ID, phase and error for every failure, never tokens or signed URLs.
 
 ## If you use an AI agent for this
 

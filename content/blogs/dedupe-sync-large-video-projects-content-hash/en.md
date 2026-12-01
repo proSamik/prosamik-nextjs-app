@@ -221,7 +221,7 @@ At export time, list the ready segments with the same frame rate and quality, re
 - **Scope blobs per account.** Never let a hash alone grant access to a file, or anyone who knows a hash can fetch it. Check that the caller's account references the blob before signing a download URL.
 - **Don't confirm existence across accounts.** Answering "already have it" for a hash another user uploaded leaks that the file exists. Deduplicate within one account, or check references server side without telling the client.
 - **Short-lived, per-file URLs.** Presign uploads and downloads for minutes, for exactly the files in the plan.
-- **Strip account data from packages,** as in "What went wrong first". For credentials around storage and deploy scripts, see [keeping secrets out of logs and AI agent sessions](/blogs/keep-secrets-out-of-logs-ai-agents-servers).
+- **Strip account data from packages,** as in "What went wrong first".
 
 ## If you use an AI agent for this
 

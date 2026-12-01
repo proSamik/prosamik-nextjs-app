@@ -364,8 +364,6 @@ What I have not verified: I tested the transfer part against the Linux box direc
 - **Publish the Linux public key** and the verify command, so users can check `SHA256SUMS.sig` themselves.
 - **Run remote commands at low priority** (`nice -n 10`) if the test machine also does real work.
 
-For keeping tokens out of logs that agents read, see [keeping secrets out of logs](/blogs/keep-secrets-out-of-logs-ai-agents-servers).
-
 ## If you use an AI agent for this
 
 A state file and a `step` command make a release script a good tool for an agent: it can read `status --json`, open the failed step's log, fix the cause and rerun one step. Some rules:

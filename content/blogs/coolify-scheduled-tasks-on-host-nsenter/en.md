@@ -246,7 +246,7 @@ This is the part to read twice.
 
 - **The helper is root on the host.** A privileged container with `pid: host` can enter every namespace and do anything root can. Anyone who can exec into it, or edit its tasks, effectively has root on the server. That includes every Coolify user with write access to the project and every API token with that permission.
 - **Keep it to one server and one project.** Put the helper in a project only you can edit. Don't share that project with teammates who shouldn't have root.
-- **Scope API tokens.** An agent token without the deploy permission can't run tasks or redeploy the helper. Keep it that way, and rotate any token that ends up in a chat or log. See [keeping secrets out of logs when agents run your servers](/blogs/keep-secrets-out-of-logs-ai-agents-servers).
+- **Scope API tokens.** An agent token without the deploy permission can't run tasks or redeploy the helper. Keep it that way, and rotate any token that ends up in a chat or log.
 - **Run jobs as a normal user.** `runuser -l <user>` means a bug in your script can't write as root by accident.
 - **Don't put secrets in the task command.** It's visible in the panel and the API. Keep credentials in files only your user can read.
 - **Prefer the simpler pattern when you can.** If the job fits in an image, run it in a normal container and skip the privileges.

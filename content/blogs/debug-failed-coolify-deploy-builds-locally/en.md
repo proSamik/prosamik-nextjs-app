@@ -301,7 +301,7 @@ You should see the deployment pass the type check (the point where it died befor
 
 ## Security
 
-- **Keep tokens out of chats and logs.** Run API calls with your own token in your own terminal. If a token or database URL shows up in an agent's output, rotate it. See [keeping secrets out of logs when agents run your servers](/blogs/keep-secrets-out-of-logs-ai-agents-servers).
+- **Keep tokens out of chats and logs.** Run API calls with your own token in your own terminal. If a token or database URL shows up in an agent's output, rotate it.
 - **Give agents scoped tokens.** Read-only plus deployment read is enough for diagnosis. Keep deploy rights with you, and you'll see each deploy before it starts.
 - **Don't widen the build context carelessly.** Setting the base directory to the repo root sends every folder to the builder, including anything you forgot to ignore.
 - **Treat migrations as production changes.** A failed deploy can still change your database.
