@@ -4,6 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { extractFaqs } from './faq.ts';
 import { RESERVED_SLUGS } from './pagination.ts';
+import { BLOG_TIMESTAMP } from './dates.ts';
 
 // Guards the data that feeds structured data, the sitemap and llms.txt: every post must have valid dates,
 // the required frontmatter, a real FAQ (for FAQPage schema) and a unique, explicit position.
@@ -34,10 +35,11 @@ for (const slug of slugs) {
         }
         assert.ok(!/\|\s*prosamik/i.test(data.seoTitle), `${slug}: seoTitle should not carry a site-name suffix`);
         if (data.title.startsWith('How to')) assert.ok(data.seoTitle.startsWith('How to'), `${slug}: a How-to post should keep "How to" in its seoTitle`);
-        assert.match(data.publishedAt, /^\d{4}-\d{2}-\d{2}$/);
-        assert.match(data.updatedAt, /^\d{4}-\d{2}-\d{2}$/);
+        assert.match(data.publishedAt, BLOG_TIMESTAMP, `${slug}: publishedAt needs a full timestamp, e.g. 2026-12-01T02:12:39+05:30`);
+        assert.match(data.updatedAt, BLOG_TIMESTAMP, `${slug}: updatedAt needs a full timestamp, e.g. 2026-12-01T02:12:39+05:30`);
+        assert.ok(!Number.isNaN(Date.parse(data.publishedAt)), `${slug}: publishedAt is not a date`);
         assert.ok(!Number.isNaN(Date.parse(data.updatedAt)), `${slug}: updatedAt is not a date`);
-        assert.ok(data.updatedAt >= data.publishedAt, `${slug}: updatedAt is before publishedAt`);
+        assert.ok(Date.parse(data.updatedAt) >= Date.parse(data.publishedAt), `${slug}: updatedAt is before publishedAt`);
         assert.ok(data.description.length >= 90 && data.description.length <= 160, `${slug}: description should be 90-160 characters for search snippets, got ${data.description.length}`);
         assert.ok(data.seoTitle && data.seoTitle.length >= 30 && data.seoTitle.length <= 60, `${slug}: seoTitle should be 30-60 characters, got ${data.seoTitle?.length}`);
         const faqs = extractFaqs(body);

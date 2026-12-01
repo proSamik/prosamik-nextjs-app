@@ -54,3 +54,8 @@ test('sort: default keeps order, date sorts are newest first and do not mutate',
     assert.deepEqual(sortPosts(items, 'modified').map((i) => i.slug), ['b', 'c', 'a', 'd']);
     assert.deepEqual(items.map((i) => i.slug), ['a', 'b', 'c', 'd']);
 });
+
+test('sort: same-day posts put the later curated entry first', () => {
+    const sameDay = [item('old', 'Old', 'X', [], '', '2026-12-01'), item('new', 'New', 'X', [], '', '2026-12-01')];
+    assert.deepEqual(sortPosts(sameDay, 'published').map((i) => i.slug), ['new', 'old']);
+});
