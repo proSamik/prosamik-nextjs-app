@@ -16,7 +16,7 @@ rankizzBlurb: Rankizz tracks how comparison pages like this one rank in Google a
 
 For rendering video from code, Cloudflare Containers and AWS Lambda cost about the same in compute. The difference is everything around it. R2 has no egress fee, so Cloudflare wins clearly when users download the result. Lambda starts faster, has no idle cost, and Remotion maintains it, so it wins for bursty short renders and for teams that want a supported path.
 
-This comparison is for people rendering Remotion or HyperFrames video in the cloud and choosing where. It's written from a real build: I ran the Cloudflare side for the cloud renderer of my desktop video editor, Subclip, and published the design as [a public repo](https://github.com/proSamik/render-remotion-hyperframes-cloudflare). The Cloudflare numbers are measured. **I ran nothing on AWS**, so every AWS number is an estimate from public list prices and Remotion's own published examples.
+This comparison is for people rendering Remotion or HyperFrames video in the cloud and choosing where. It's written from a real build: I ran the Cloudflare side for the cloud renderer of my desktop video editor, Subclip, and published the design as a public repo: [render-remotion-hyperframes-cloudflare](https://github.com/proSamik/render-remotion-hyperframes-cloudflare) on GitHub, with the code, setup steps and the test numbers used below. The Cloudflare numbers are measured. **I ran nothing on AWS**, so every AWS number is an estimate from public list prices and Remotion's own published examples.
 
 Prices are public list prices as of December 2026, read on the providers' pricing pages at the end of November 2026. They change, so check the pages before you commit.
 
