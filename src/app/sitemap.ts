@@ -6,11 +6,12 @@ import { siteMetadata } from '@/utils/siteMetadata';
 import { getAllBlogPosts, getBlogLocales } from '@/lib/blogs/content';
 import { DEFAULT_LOCALE, languageAlternates, localizePath } from '@/lib/i18n/config';
 import { pageHref, totalPages } from '@/lib/blogs/pagination';
+import { blogTime } from '@/lib/blogs/dates';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const randomThoughts = await listRandomThoughtSitemapEntries();
     // The index changes whenever any post does, so its lastmod is the newest post's updatedAt.
-    const newestBlogUpdate = getAllBlogPosts(DEFAULT_LOCALE).map((post) => post.updatedAt).sort().at(-1);
+    const newestBlogUpdate = getAllBlogPosts(DEFAULT_LOCALE).map((post) => post.updatedAt).sort((a, b) => blogTime(a) - blogTime(b)).at(-1);
     const staticRoutes: MetadataRoute.Sitemap = [
         { url: siteMetadata.siteUrl, changeFrequency: 'weekly', priority: 1 },
         { url: `${siteMetadata.siteUrl}/about`, changeFrequency: 'monthly', priority: 0.9 },
