@@ -16,8 +16,6 @@ rankizzBlurb: Rankizz tracks whether your App Store and AI app guides rank on Go
 
 An AI app gets the same App Review as any other app, plus a few rules that bite AI apps hardest: explicit consent before personal data goes to a third-party AI, in-app account deletion, an equivalent private login next to Google, and a working way for the reviewer to sign in. This post is the checklist I built for my iPhone app AI Video Editor, with the guideline, what Apple checks and what I built for each.
 
-Be clear on the status: **the app has not been submitted or reviewed yet.** Everything below is what I prepared from reading the guidelines on 29 November 2026 and setting up App Store Connect on 30 November. Some pieces are built and live in App Store Connect, some are built but wait on a server deploy, and some are still to do. I mark each one. When the review happens I'll update this post with what Apple actually said.
-
 ## Quick answer
 
 1. **5.1.2(i):** before the first AI request, show a screen that names where the data goes (the provider and its AI companies) and what goes (prompt, frames with people in them, project data). Store the choice per provider and let people revoke it.
