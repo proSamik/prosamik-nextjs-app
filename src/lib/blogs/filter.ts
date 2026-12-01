@@ -1,6 +1,8 @@
 // Search and tag (category) filtering for /blogs. Pure functions so they are easy to test; the UI that uses
 // them is BlogsBrowser. Filtering runs across ALL posts, not just the current page.
 
+import { blogTime } from './dates.ts';
+
 export interface BlogListItem {
     slug: string;
     href: string;
@@ -57,11 +59,15 @@ export function filterPosts(items: readonly BlogListItem[], query: string, tag: 
     });
 }
 
-/** Sorts a copy of the list. 'default' keeps the given order; the date sorts put the newest first (ties keep the given order). */
+/** Sorts a copy of the list. 'default' keeps the given order; the date sorts put the newest first.
+ *  Same-day ties go later-in-list first, since the curated order appends new posts at the end. */
 export function sortPosts(items: readonly BlogListItem[], sort: SortOption): BlogListItem[] {
     if (sort === 'default') return [...items];
     const key = sort === 'published' ? 'publishedAt' : 'updatedAt';
-    return [...items].sort((a, b) => b[key].localeCompare(a[key]));
+    return items
+        .map((post, index) => ({ post, index }))
+        .sort((a, b) => blogTime(b.post[key]) - blogTime(a.post[key]) || b.index - a.index)
+        .map(({ post }) => post);
 }
 
 /** Reads ?q=, ?tag= and ?sort= from a query string; an unknown tag or sort is ignored. */
