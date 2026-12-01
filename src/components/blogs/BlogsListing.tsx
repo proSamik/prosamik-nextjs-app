@@ -5,6 +5,7 @@ import BlogsBrowser from '@/components/blogs/BlogsBrowser';
 import BlogsIndexMotion from '@/components/blogs/BlogsIndexMotion';
 import Pagination from '@/components/blogs/Pagination';
 import { getAllBlogPosts } from '@/lib/blogs/content';
+import { blogTime } from '@/lib/blogs/dates';
 import { buildTags, type BlogListItem } from '@/lib/blogs/filter';
 import { BLOGS_PER_PAGE, pageHref, paginate, totalPages } from '@/lib/blogs/pagination';
 import { DEFAULT_LOCALE, localizePath } from '@/lib/i18n/config';
@@ -26,7 +27,7 @@ export default function BlogsListing({ page }: { page: number }) {
         publishedAt: post.publishedAt, updatedAt: post.updatedAt,
     }));
     const tags = buildTags(items);
-    const newestUpdate = all.map((post) => post.updatedAt).sort().at(-1);
+    const newestUpdate = all.map((post) => post.updatedAt).sort((a, b) => blogTime(a) - blogTime(b)).at(-1);
     const list = {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
