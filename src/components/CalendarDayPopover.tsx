@@ -1,5 +1,7 @@
 'use client';
 
+import { getConsistencyStrings } from '@/lib/i18n/consistency-strings';
+import { useSiteLocale } from '@/lib/i18n/use-site-locale';
 import {
     useEffect,
     useLayoutEffect,
@@ -70,6 +72,7 @@ export function CalendarDayPopover({
     children: ReactNode;
     footer?: ReactNode;
 }) {
+    const t = getConsistencyStrings(useSiteLocale().locale).popover;
     const card = useRef<HTMLDivElement>(null);
     const [position, setPosition] = useState({ left: 12, top: 12 });
     useLayoutEffect(() => {
@@ -131,7 +134,7 @@ export function CalendarDayPopover({
         <div
             ref={card}
             role="dialog"
-            aria-label="Day details"
+            aria-label={t.details}
             onMouseEnter={onEnter}
             onMouseLeave={onLeave}
             className="fixed z-[1100] flex max-h-[min(360px,calc(100dvh-24px))] w-80 max-w-[calc(100vw-24px)] flex-col overflow-hidden rounded-xl border border-gray-200 bg-white text-sm shadow-xl"
@@ -142,7 +145,7 @@ export function CalendarDayPopover({
                     <button
                         type="button"
                         onClick={onClose}
-                        aria-label="Close day details"
+                        aria-label={t.close}
                         className="float-right ml-2 rounded px-2 text-gray-500 hover:bg-gray-100"
                     >
                         ×
