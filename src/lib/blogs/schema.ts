@@ -3,12 +3,14 @@ import { localizePath } from '@/lib/i18n/config';
 import type { BlogPost } from './content';
 import { postUrl } from './render';
 import { faqPlainText } from './faq';
+import { getBlogStrings } from '@/lib/i18n/blog-strings';
 
 const author = { '@type': 'Person', name: 'Samik Choudhury', url: siteMetadata.siteUrl };
 
 /** BlogPosting + BreadcrumbList (+ FAQPage when the post has an FAQ section), as one JSON-LD graph. */
 export function buildBlogJsonLd(post: BlogPost) {
     const url = postUrl(post);
+    const t = getBlogStrings(post.contentLocale);
     const graph: Record<string, unknown>[] = [
         {
             '@type': 'BlogPosting',
@@ -22,7 +24,7 @@ export function buildBlogJsonLd(post: BlogPost) {
             inLanguage: post.contentLocale,
             keywords: [post.primaryKeyword, ...post.keywords].join(', '),
             articleSection: post.category,
-            isPartOf: { '@type': 'Blog', name: 'Blogs by Samik Choudhury', url: `${siteMetadata.siteUrl}${localizePath('/blogs', post.locale)}` },
+            isPartOf: { '@type': 'Blog', name: t.blogName, url: `${siteMetadata.siteUrl}${localizePath('/blogs', post.locale)}` },
             author,
             publisher: author,
             image: { '@type': 'ImageObject', url: `${url}/opengraph-image`, width: 1200, height: 630 },
@@ -30,8 +32,8 @@ export function buildBlogJsonLd(post: BlogPost) {
         {
             '@type': 'BreadcrumbList',
             itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteMetadata.siteUrl}${localizePath('/', post.locale)}` },
-                { '@type': 'ListItem', position: 2, name: 'Blogs', item: `${siteMetadata.siteUrl}${localizePath('/blogs', post.locale)}` },
+                { '@type': 'ListItem', position: 1, name: t.home, item: `${siteMetadata.siteUrl}${localizePath('/', post.locale)}` },
+                { '@type': 'ListItem', position: 2, name: t.blogs, item: `${siteMetadata.siteUrl}${localizePath('/blogs', post.locale)}` },
                 { '@type': 'ListItem', position: 3, name: post.title, item: url },
             ],
         },
