@@ -3,6 +3,7 @@
 // A locale without an entry here falls back to English, so enabling a language never breaks a page.
 
 import { DEFAULT_LOCALE, type Locale } from './config.ts';
+import { TRANSLATIONS } from './locales/index.ts';
 import { blogsDescription, blogsTitle } from '../blogs/seo.ts';
 
 export interface BlogStrings {
@@ -107,62 +108,8 @@ const en: BlogStrings = {
     logo: (name) => `${name} logo`,
 };
 
-const es: BlogStrings = {
-    dateLocale: 'es-ES',
-    home: 'Inicio',
-    blogs: 'Blog',
-    blogName: 'Blog de Samik Choudhury',
-    indexHeading: ['Notas de', 'mis experimentos.'],
-    indexLede: ['Guías con los comandos reales', 'y los errores que encontré por el camino.'],
-    indexTitle: (page) => page <= 1 ? 'Guías de servidores MCP, pruebas en VM y Coolify' : `Guías de MCP, pruebas en VM y Coolify, página ${page}`,
-    indexDescription: (page, pages) => page <= 1
-        ? 'Guías prácticas de Samik: servidores MCP, automatización de pruebas en VM, SSH y despliegue de Next.js en Coolify, con los comandos reales.'
-        : `Página ${page} de ${pages} de las guías prácticas de Samik sobre servidores MCP, pruebas en VM y despliegue de Next.js.`,
-    pageOf: (page, pages) => `Página ${page} de ${pages}`,
-    guidesCount: (count) => `${count} ${count === 1 ? 'guía' : 'guías'}`,
-    readTime: (readTime) => `${readTime} de lectura`,
-    updated: 'Actualizado',
-    markdownForAgents: 'Markdown para agentes',
-    onThisPage: 'En esta página',
-    keepReading: 'Sigue leyendo',
-    relatedGuides: 'Guías relacionadas',
-    morePosts: 'Más artículos',
-    allBlogs: 'Todo el blog',
-    permalink: 'Enlace permanente',
-    blogPages: 'Páginas del blog',
-    newer: 'Más recientes',
-    older: 'Anteriores',
-    previousPage: 'Página anterior',
-    nextPage: 'Página siguiente',
-    pageLabel: (page) => `Página ${page}`,
-    searchPlaceholder: 'Buscar guías: UTM, SSH, Coolify, MCP…',
-    searchLabel: 'Buscar guías',
-    clearSearch: 'Borrar búsqueda',
-    sortLabel: 'Ordenar guías',
-    sortDefault: 'Predeterminado',
-    sortPublished: 'Publicación',
-    sortModified: 'Modificación',
-    filterByTopic: 'Filtrar por tema',
-    all: 'Todas',
-    found: (count) => `${count} ${count === 1 ? 'guía encontrada' : 'guías encontradas'}`,
-    clearFilters: 'Quitar filtros',
-    noMatchTitle: 'Ninguna guía coincide.',
-    noMatchHint: 'Prueba otra palabra o elige otro tema.',
-    showAll: 'Ver todas las guías',
-    guides: 'Guías',
-    language: 'Idioma',
-    changeLanguage: 'Cambiar idioma',
-    promoHeading: 'Herramientas que uso para esto',
-    promoLabel: 'Herramientas mencionadas en esta guía',
-    promoDisclosure: 'Creo Subclip y Rankizz, así que los enlazo donde de verdad encajan.',
-    promoWhat: {
-        subclip: 'grabador de pantalla, streaming en directo y editor de vídeo con IA con servidor MCP',
-        rankizz: 'espacio de trabajo de SEO y visibilidad en búsquedas con IA, con API REST y servidor MCP',
-    },
-    logo: (name) => `Logo de ${name}`,
-};
 
-const STRINGS: Partial<Record<Locale, BlogStrings>> = { en, es };
+const STRINGS: Partial<Record<Locale, BlogStrings>> = { en, ...Object.fromEntries(Object.entries(TRANSLATIONS).map(([locale, t]) => [locale, t.blog])) };
 
 export function getBlogStrings(locale: Locale = DEFAULT_LOCALE): BlogStrings {
     return STRINGS[locale] ?? en;
