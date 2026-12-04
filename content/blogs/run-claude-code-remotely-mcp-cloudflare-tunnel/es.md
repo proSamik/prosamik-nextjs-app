@@ -14,7 +14,7 @@ subclipBlurb: Subclip graba y edita demos de pantalla, así que puedes capturar 
 rankizzBlurb: Rankizz te muestra cómo posicionan tus guías y si las citan los buscadores con IA, algo útil cuando mantienes guías de self-hosting como esta.
 ---
 
-![An AI assistant in the cloud reaching a laptop and a home server through a secure tunnel](https://cdn.prosamik.com/blogs/run-claude-code-remotely-mcp-cloudflare-tunnel/hero-20261126.webp)
+![Un asistente de IA en la nube que llega a un portátil y a un servidor doméstico a través de un túnel seguro](https://cdn.prosamik.com/blogs/run-claude-code-remotely-mcp-cloudflare-tunnel/hero-20261126.webp)
 
 Puedes dejar que Claude (claude.ai, la app de Claude en el móvil o Claude Desktop) lance trabajos reales de Claude Code y Codex en tu propio ordenador, estés donde estés. Un pequeño servidor MCP que alojas tú ejecuta `claude -p` y `codex exec` por ti, Cloudflare Tunnel lo hace accesible sin abrir ningún puerto, y OAuth más tu aprobación deciden quién puede usarlo. En esta guía lo monto con [desktop-bridge](https://github.com/proSamik/desktop-bridge), el servidor de código abierto que hice para mi propio Mac y mi equipo Linux.
 
@@ -202,15 +202,15 @@ En Claude, abre Settings, Connectors, **Add custom connector**, e introduce `htt
 
 En una red que hayas puesto en la lista de permitidas, la página muestra el cliente, su dirección de redirección y tu IP, además de un formulario de contraseña y autenticador:
 
-![Consent page on an allowlisted network with client details and a password and code form](https://cdn.prosamik.com/blogs/run-claude-code-remotely-mcp-cloudflare-tunnel/consent-allowlisted-20261126.webp)
+![Página de consentimiento en una red permitida, con los datos del cliente y un formulario de contraseña y código](https://cdn.prosamik.com/blogs/run-claude-code-remotely-mcp-cloudflare-tunnel/consent-allowlisted-20261126.webp)
 
 Desde cualquier otra red (el punto de acceso del móvil, una cafetería, una IP de casa que cambió) la misma página muestra "Waiting for approval" y ningún formulario de contraseña, de modo que tu contraseña de administrador nunca queda expuesta a internet:
 
-![Consent page from an unknown network waiting for approval in the admin panel](https://cdn.prosamik.com/blogs/run-claude-code-remotely-mcp-cloudflare-tunnel/consent-waiting-20261126.webp)
+![Página de consentimiento desde una red desconocida, a la espera de aprobación en el panel de administración](https://cdn.prosamik.com/blogs/run-claude-code-remotely-mcp-cloudflare-tunnel/consent-waiting-20261126.webp)
 
 Abre el panel de administración en `http://127.0.0.1:8788`, inicia sesión con tu contraseña y tu código, y pulsa **Approve** en *Connection requests waiting*. La página de consentimiento continúa sola y Claude termina de conectarse.
 
-![Admin panel overview with a waiting connection request and a run held for review](https://cdn.prosamik.com/blogs/run-claude-code-remotely-mcp-cloudflare-tunnel/admin-overview-20261126.webp)
+![Vista general del panel de administración con una solicitud de conexión pendiente y una ejecución retenida para revisión](https://cdn.prosamik.com/blogs/run-claude-code-remotely-mcp-cloudflare-tunnel/admin-overview-20261126.webp)
 
 Todas las capturas de esta guía vienen de una instancia de demo con datos de ejemplo.
 
@@ -229,7 +229,7 @@ Pídele a Claude algo como "Ejecuta la batería de tests de ~/code/my-app en mi 
 
 La página Runs muestra cada trabajo con su veredicto de revisión, su prompt, su duración y su coste:
 
-![Runs page with succeeded, running, held and refused runs and their review verdicts](https://cdn.prosamik.com/blogs/run-claude-code-remotely-mcp-cloudflare-tunnel/admin-runs-20261126.webp)
+![Página Runs con ejecuciones completadas, en curso, retenidas y rechazadas, y sus veredictos de revisión](https://cdn.prosamik.com/blogs/run-claude-code-remotely-mcp-cloudflare-tunnel/admin-runs-20261126.webp)
 
 Por defecto se ejecutan hasta seis trabajos a la vez (de 1 a 10 en Settings); los demás hacen cola y `get_run` muestra su posición. Dos ejecuciones que continúan la misma sesión nunca corren a la vez. Dentro de una sola ejecución, Claude Code también puede lanzar sus propios subagentes.
 
@@ -258,13 +258,13 @@ MB_REMOTES=build-box=http://127.0.0.1:18798
 
 Tras reiniciar, la cabecera del panel muestra una pestaña por máquina con las mismas páginas:
 
-![Admin panel switched to the remote build-box machine showing its runs](https://cdn.prosamik.com/blogs/run-claude-code-remotely-mcp-cloudflare-tunnel/admin-remote-runs-20261126.webp)
+![Panel de administración cambiado a la máquina remota build-box, mostrando sus ejecuciones](https://cdn.prosamik.com/blogs/run-claude-code-remotely-mcp-cloudflare-tunnel/admin-remote-runs-20261126.webp)
 
 Dale a la remota su propio hostname y su propia URL de conector. Esa separación importa: cuando tu portátil está cerrado, la máquina de compilación sigue sirviendo su conector. Solo la aprobación de una conexión nueva espera hasta que vuelvas a abrir el panel.
 
 ## Paso 8: ajusta la configuración, las notificaciones y los reinicios
 
-![Settings page with kill switch, permission mode, Codex sandbox, concurrency, subagents, notification grouping and IP allowlist](https://cdn.prosamik.com/blogs/run-claude-code-remotely-mcp-cloudflare-tunnel/admin-settings-20261126.webp)
+![Página Settings con interruptor de emergencia, modo de permisos, sandbox de Codex, concurrencia, subagentes, agrupación de notificaciones y lista de IP permitidas](https://cdn.prosamik.com/blogs/run-claude-code-remotely-mcp-cloudflare-tunnel/admin-settings-20261126.webp)
 
 Los ajustes que cambié o revisé primero:
 
@@ -278,7 +278,7 @@ Los reinicios no pierden trabajo. Si el servicio se reinicia a mitad de una ejec
 
 La página Requests es el registro de auditoría: cada llamada con hora, cliente, IP, ray id de Cloudflare, herramienta y estado.
 
-![Requests audit log with client, IP, Cloudflare ray, tool and status for each call](https://cdn.prosamik.com/blogs/run-claude-code-remotely-mcp-cloudflare-tunnel/admin-requests-20261126.webp)
+![Registro de auditoría Requests con cliente, IP, ray de Cloudflare, herramienta y estado de cada llamada](https://cdn.prosamik.com/blogs/run-claude-code-remotely-mcp-cloudflare-tunnel/admin-requests-20261126.webp)
 
 ## Solución de problemas
 
