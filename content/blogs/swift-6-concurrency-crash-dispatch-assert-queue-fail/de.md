@@ -1,7 +1,7 @@
 ---
 title: Swift-6-Concurrency-Crashes (dispatch_assert_queue_fail) in Speech-, Kamera- und Photos-Callbacks beheben
 seoTitle: Swift 6 dispatch_assert_queue_fail Crash beheben
-description: Swift-6-Crashes mit EXC_BREAKPOINT in SFSpeechRecognizer, PHPhotoLibrary, AVCapture und Audio-Taps beheben: Log lesen, Closures als @Sendable markieren, zurückspringen.
+description: Swift-6-Crash EXC_BREAKPOINT in SFSpeechRecognizer, PHPhotoLibrary, AVCapture und Audio-Taps beheben: Log lesen, @Sendable setzen, zurück auf Main springen.
 category: Apple App Store
 publishedAt: 2026-12-01T02:13:21+05:30
 updatedAt: 2026-12-01T02:13:21+05:30
@@ -315,7 +315,7 @@ Es bedeutet, dass ein Isolation-Check zur Laufzeit fehlgeschlagen ist. Mit `_swi
 
 Weil viele Callback-Parameter von Apple im SDK nicht als `@Sendable` markiert sind. Eine Closure in einem `@MainActor`-Typ wird dann als Main-Actor-Code abgeleitet, und nur die Laufzeit sieht, dass das Framework sie woanders aufruft.
 
-### Ist `@MainActor` an der Closure ein Fix?
+### Ist @MainActor an der Closure ein Fix?
 
 Nein. Das macht die Closure ausdrücklich zu Main-Actor-Code, und der Check schlägt weiter fehl, wenn das Framework sie auf seiner Queue aufruft. Markiere sie als `@Sendable` und spring innen auf den Main Actor.
 
