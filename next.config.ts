@@ -8,7 +8,9 @@ const nextConfig: NextConfig = {
         '/blogs/[slug]': ['./content/blogs/**/*'],
         '/md/[...path]': ['./content/blogs/**/*'],
         '/llms.txt': ['./content/blogs/**/*'],
-        '/sitemap.xml': ['./content/blogs/**/*'],
+        '/[locale]/blogs/[slug]': ['./content/blogs/**/*'],
+        '/sitemap-blogs.xml': ['./content/blogs/**/*'],
+        '/sitemap-blogs-es.xml': ['./content/blogs/**/*'],
     },
     images: {
         remotePatterns: [
