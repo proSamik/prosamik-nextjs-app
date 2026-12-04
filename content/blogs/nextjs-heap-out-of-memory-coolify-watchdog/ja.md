@@ -1,10 +1,10 @@
 ---
-title: "Next.js の JavaScript heap out of memory を Coolify で乗り切る:サイトを落とさなかった方法"
-seoTitle: Next.js の heap out of memory を Coolify で解決
+title: "Coolify で Next.js の JavaScript heap out of memory を解決する方法（サイトを落とさずに）"
+seoTitle: Coolify で Next.js の heap out of memory を解決する方法
 description: メモリリークで Coolify 上の Next.js が再起動されず 503 を返し続けました。クラッシュログの読み方、Docker が再起動しなかった理由、追加した監視 cron を紹介します。
 category: デプロイ
 publishedAt: 2026-12-04T08:50:00+05:30
-updatedAt: 2026-12-04T08:50:00+05:30
+updatedAt: 2026-12-04T17:34:00+05:30
 order: 148
 readTime: 12 min
 primaryKeyword: nextjs javascript heap out of memory
@@ -231,6 +231,17 @@ chmod +x ~/bin/app-watchdog.sh
 
 監視とヒープ上限を組み合わせれば、サイトは落ちずに済みます。ただし、リークそのものは直りません。
 
+## 次のインシデントの前にメモリ上限を設定する
+
+小さなサーバーが Next.js アプリにメモリを食われるのは、リークだけが原因ではありません。ビルドやオンデマンドのレンダリングでも起きます。どちらも事前に上限をかけられます。
+
+1. **ビルドワーカーに上限をかけます。** `next.config.ts` に `experimental: { cpus: 2 }` を書きます。静的生成ワーカーは 1 つあたり約 1 GB を使うことがあり、Coolify はアプリが動くのと同じサーバーでビルドします。
+2. **ヒープに上限をかけます。** `NODE_OPTIONS=--max-old-space-size=<MB>` を実行時専用の変数として設定します。Coolify では「Available at Buildtime」のチェックを外してください。そうしないと `next build` も同じ小さなヒープで動き、失敗します。
+3. **コンテナのメモリ上限を設定します。** ヒープ上限より約 400 MB 多くしておけば、アプリがデータベースを圧迫する前に、カーネルが再起動してくれます。
+4. **プリレンダできるものはプリレンダします。** `opengraph-image` のルートも含め、データベース読み取りは `unstable_cache` でキャッシュします。
+
+それぞれの効果は、4,800 ページのビルドで前後の数値を測りました。[VPS 上の Next.js アプリのメモリ上限を設定する方法](/blogs/nextjs-memory-limits-vps-coolify)にまとめています。
+
 ## リークを探す
 
 1 時間ごとの再起動は解決ではありません。何がメモリを抱えているのか調べるには、ヒープスナップショットが必要です。ヒープ上のすべてのオブジェクトと、それを生かしているものが書かれたファイルです。
@@ -319,6 +330,7 @@ V8 がヒープ上限の近くで完全なガベージコレクションを実�
 
 ## 次のステップ
 
+- 次のインシデントの前に、ビルド時と実行時のメモリに上限をかけましょう:[VPS 上の Next.js アプリのメモリ上限を設定する方法](/blogs/nextjs-memory-limits-vps-coolify)
 - ヘルスチェックが軽く、正しく設定されているか確認しましょう:[Coolify での Next.js ヘルスチェック](/blogs/coolify-healthcheck-nextjs-docker-railpack)
 - Coolify からアプリのログを読みましょう:[Coolify での Next.js ログ確認](/blogs/nextjs-logs-in-coolify)
 - 同じ 503 を起こすもう 1 つの原因も切り分けましょう:[スクレイパーで Coolify 上の Next.js アプリが落ちた話](/blogs/nextjs-dynamic-routes-503-scraper-coolify)
