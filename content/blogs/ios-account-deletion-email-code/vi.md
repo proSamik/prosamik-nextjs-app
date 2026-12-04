@@ -1,7 +1,7 @@
 ---
 title: Cách thêm tính năng xóa tài khoản bằng mã gửi qua email vào app iOS (và gửi đúng các email)
 seoTitle: Xóa tài khoản app iOS bằng mã email: hướng dẫn
-description: Thêm tính năng xóa tài khoản ngay trong app, xác nhận bằng mã 6 số gửi qua email: route Better Auth, mã băm trong Redis, màn hình SwiftUI, hook và email tạm biệt.
+description: Thêm xóa tài khoản ngay trong app, xác nhận bằng mã 6 số gửi qua email: route Better Auth, mã băm trong Redis, màn hình SwiftUI, hook và email tạm biệt.
 category: Apple App Store
 publishedAt: 2026-12-01T02:11:31+05:30
 updatedAt: 2026-12-01T02:11:31+05:30
