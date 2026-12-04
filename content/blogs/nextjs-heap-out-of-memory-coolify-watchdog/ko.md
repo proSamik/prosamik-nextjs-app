@@ -1,10 +1,10 @@
 ---
-title: "Coolify에서 Next.js JavaScript heap out of memory가 났을 때, 사이트를 살려 둔 방법"
-seoTitle: Coolify의 Next.js heap out of memory 해결 방법
+title: "Coolify에서 Next.js JavaScript heap out of memory 해결하는 방법 (사이트를 살려 두면서)"
+seoTitle: Coolify에서 Next.js heap out of memory 해결하는 방법
 description: 메모리 누수 때문에 Coolify의 Next.js 앱이 재시작도 없이 503만 내보냈어요. 크래시 로그를 읽는 법, Docker가 재시작하지 않은 이유, 추가한 워치독 cron을 정리했어요.
 category: 배포
 publishedAt: 2026-12-04T08:50:00+05:30
-updatedAt: 2026-12-04T08:50:00+05:30
+updatedAt: 2026-12-04T17:34:00+05:30
 order: 148
 readTime: 12 min
 primaryKeyword: nextjs javascript heap out of memory
@@ -231,6 +231,17 @@ chmod +x ~/bin/app-watchdog.sh
 
 워치독과 힙 한도만으로도 사이트는 살아 있어요. 다만 누수를 고치지는 못해요.
 
+## 다음 사고가 나기 전에 메모리 한도를 걸어요
+
+누수만이 Next.js 앱이 작은 서버를 갉아먹는 방법은 아니에요. 빌드와 온디맨드 렌더링도 그래요. 둘 다 미리 한도를 걸 수 있어요.
+
+1. **빌드 워커를 제한해요.** `next.config.ts`에 `experimental: { cpus: 2 }`를 넣어요. 정적 생성 워커 하나가 약 1GB를 쓸 수 있고, Coolify는 앱이 도는 같은 서버에서 빌드해요.
+2. **힙을 제한해요.** `NODE_OPTIONS=--max-old-space-size=<MB>`를 런타임 전용 변수로 설정해요. Coolify에서는 "Available at Buildtime"을 해제하세요. 안 그러면 `next build`도 같은 작은 힙으로 돌다가 실패해요.
+3. **컨테이너 메모리 한도를 걸어요.** 힙 한도보다 약 400MB 높게 잡으면, 앱이 데이터베이스를 굶기기 전에 커널이 앱을 재시작해요.
+4. **가능한 건 프리렌더해요.** `opengraph-image` 라우트도 포함이고, 데이터베이스 읽기는 `unstable_cache`로 캐시해요.
+
+4,800페이지 빌드에서 각각을 전후 수치와 함께 측정한 내용은 [VPS에서 Next.js 앱 메모리 한도 설정하는 방법](/blogs/nextjs-memory-limits-vps-coolify)에 있어요.
+
 ## 누수 찾기
 
 1시간마다 재시작하는 건 해결책이 아니에요. 무엇이 메모리를 쥐고 있는지 찾으려면 힙 스냅샷이 필요해요. 힙에 있는 모든 객체와, 그것을 살려 두는 것이 적힌 파일이에요.
@@ -319,6 +330,7 @@ V8이 힙 한도 근처에서 풀 가비지 컬렉션을 돌렸는데 거의 아
 
 ## 다음 단계
 
+- 다음 사고가 나기 전에 빌드와 런타임 메모리에 한도를 걸어요: [VPS에서 Next.js 앱 메모리 한도 설정하는 방법](/blogs/nextjs-memory-limits-vps-coolify).
 - 헬스체크가 가볍고 제대로 설정돼 있는지 확인해요: [Coolify에서 Next.js 헬스체크](/blogs/coolify-healthcheck-nextjs-docker-railpack).
 - Coolify에서 앱 로그를 읽어요: [Coolify의 Next.js 로그](/blogs/nextjs-logs-in-coolify).
 - 같은 503을 일으키는 다른 원인을 배제해요: [스크레이퍼 때문에 Coolify의 Next.js 앱이 멈춘 이야기](/blogs/nextjs-dynamic-routes-503-scraper-coolify).
