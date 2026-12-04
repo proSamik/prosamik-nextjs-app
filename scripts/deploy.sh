@@ -16,6 +16,7 @@
 #                  name does not resolve.
 #   IMAGE          default ghcr.io/prosamik/prosamik-nextjs-app
 #   NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN, NEXT_PUBLIC_POSTHOG_HOST   baked into the browser bundle
+#   NEXT_BUILD_CPUS  prerender workers on the build box, ~1 GB each. Default 3 (4-core, 7 GB box with apps open)
 #   COOLIFY_TOKEN  Coolify API token (only for the deploy step; never stored by this script)
 #   COOLIFY_URL    default https://panel.prosamik.com
 #   COOLIFY_APP    default x7z8lp59trw4m5yxq5dve9g7 (prosamik-nextjs-app)
@@ -79,6 +80,7 @@ echo "==> building"
 ssh "$HOST" "cd $REMOTE_DIR && DOCKER_BUILDKIT=1 docker build $SECRET_ARG \
   --build-arg NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN='${NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN:-}' \
   --build-arg NEXT_PUBLIC_POSTHOG_HOST='${NEXT_PUBLIC_POSTHOG_HOST:-}' \
+  --build-arg NEXT_BUILD_CPUS='${NEXT_BUILD_CPUS:-3}' \
   -t $IMAGE:$TAG -t $IMAGE:latest ."
 
 if [ "$MODE" = build ]; then
