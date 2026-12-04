@@ -4,9 +4,9 @@ seoTitle: How to Automate Browser Forms on Mac with AppleScript
 description: Drive multi-step web forms in your own signed-in Chrome or Comet tab from the terminal, with AppleScript, a few lines of JavaScript and a Python loop.
 category: Developer tools
 publishedAt: 2026-12-04T08:37:01+05:30
-updatedAt: 2026-12-04T08:37:01+05:30
+updatedAt: 2026-12-04T11:40:00+05:30
 order: 147
-readTime: 14 min
+readTime: 19 min
 primaryKeyword: automate browser forms mac applescript
 keywords: [applescript execute javascript chrome, automate web forms mac, comet browser automation, chrome applescript tab, allow javascript from apple events, fill multi step form script, ai agent browser automation mac, osascript chrome javascript]
 related: [ai-agent-api-wrapper-script-no-mcp, app-store-connect-api-iap-territories-browser-fallback, codex-daily-email-automation]
@@ -208,6 +208,175 @@ This is the part that makes the whole approach simple. Many sites save your prof
 
 If a later form has a new required question, the error check in Step 5 catches it and marks that item `STUCK` instead of submitting something half done.
 
+## Step 7: Let an agent fill the first form, then save its snippets as scripts
+
+Step 6 says to fill the first form by hand. You can also hand that first form to an AI agent in your terminal (Claude Code, Codex) and sit next to it. The agent uses the same `osascript` route: it reads the form, fills each field with a small JavaScript snippet, and stops before Submit. Every snippet that works becomes a script file, so form 2 and later run as a loop instead of a conversation.
+
+![Diagram: left to right. The agent reads the fields of form 1 with a JavaScript snippet. It fills text fields, dropdowns, tags and repeatable sections. A human attaches the file and confirms Submit. The snippets that worked are saved as js.sh, fill.js and pick.sh. Then the scripts run forms 2 to N as a loop.](https://cdn.prosamik.com/blogs/automate-browser-forms-mac-applescript-javascript/agent-first-form-20261204.svg)
+
+### 7.1 A runner that targets the tab by URL
+
+Agents work best with one small command they can call over and over. This runner reads a JavaScript file and runs it in the tab whose URL contains your form's domain, so it never lands in the wrong tab:
+
+```bash
+# js.sh  (usage: ./js.sh snippet.js)
+osascript - "$1" <<'AS'
+on run argv
+  set js to read POSIX file (item 1 of argv) as «class utf8»
+  tell application "Comet"
+    repeat with w in windows
+      repeat with t in tabs of w
+        if URL of t contains "forms.example.com" then return (execute t javascript js)
+      end repeat
+    end repeat
+  end tell
+end run
+AS
+```
+
+Keeping the JavaScript in a file means no quote escaping at all. Make it executable with `chmod +x js.sh`.
+
+### 7.2 Read the form's fields first
+
+Before filling anything, list every field with its id, type and whether it is required. Many form builders put the field key in an `id` or a `formelement` attribute:
+
+```javascript
+// list-fields.js
+(() => [...document.querySelectorAll('input, textarea, [formelement]')]
+  .map(e => [
+    e.tagName,
+    e.type || '',
+    e.id || e.getAttribute('formelement') || e.name || '',
+    e.required || e.classList.contains('required') ? 'REQ' : '',
+  ].join(' | '))
+  .join('\n'))()
+```
+
+```bash
+./js.sh list-fields.js
+```
+
+You should see one line per field, for example `INPUT | text | /candidate/firstName | REQ`. That list is the plan for the rest of the form. Custom dropdowns show up as elements without an `input`, so note their ids separately.
+
+### 7.3 Fill text fields so the framework notices
+
+Setting `input.value = 'x'` changes what you see, but Angular, React and Vue forms often keep their own copy of the value and never hear about it. Use the native value setter and fire `input` and `change` events, like a keystroke would:
+
+```javascript
+// fill.js
+(() => {
+  const values = {
+    'first-name': 'Alex',
+    'last-name': 'Example',
+    'city': 'Sample City',
+  };
+  const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+  return Object.entries(values).map(([id, value]) => {
+    const el = document.getElementById(id);
+    el.focus();
+    setValue.call(el, value);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+    el.blur();
+    return `${id}=${el.value}`;
+  }).join('\n');
+})()
+```
+
+For a `textarea`, use `HTMLTextAreaElement.prototype` instead. If a field still says it is empty after this, it is probably an autocomplete box that wants real keystrokes. See "What went wrong first" below.
+
+### 7.4 Pick an option in a custom dropdown
+
+Modern dropdowns are not `select` elements. They are a button that opens an overlay with a search box and a list. The pattern is always the same three moves: click the trigger, type into the overlay's search box, click the option with the exact text. Split it into three calls with a short pause, because the overlay needs a moment to render:
+
+```bash
+# pick.sh  (usage: ./pick.sh <dropdown id> "<option text>")
+ID="$1"; TEXT="$2"
+printf '(() => { document.getElementById("%s").click(); return "open"; })()' "$ID" > /tmp/open.js
+./js.sh /tmp/open.js; sleep 0.8
+
+printf '(() => {
+  const box = document.querySelector(".cdk-overlay-pane input[type=search]");
+  if (!box) return "no search";
+  const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+  set.call(box, "%s");
+  box.dispatchEvent(new Event("input", { bubbles: true }));
+  return "typed";
+})()' "$TEXT" > /tmp/search.js
+./js.sh /tmp/search.js; sleep 0.8
+
+printf '(() => {
+  const options = [...document.querySelectorAll("[role=option], [role=treeitem]")];
+  const match = options.find(o => o.innerText.trim() === "%s");
+  if (!match) return "NO MATCH: " + options.map(o => o.innerText.trim()).join(" | ");
+  match.click();
+  return "picked";
+})()' "$TEXT" > /tmp/pick.js
+./js.sh /tmp/pick.js
+```
+
+```bash
+./pick.sh country "Sample Country"
+```
+
+You should see `picked`. If you see `NO MATCH`, the output lists the real options, so you can retry with the exact text. The `.cdk-overlay-pane` selector fits Angular Material style overlays. For other libraries, open the dropdown once and look at the page to find the overlay's class.
+
+### 7.5 Add tags with Enter
+
+Skill or keyword fields are often chip inputs: you type a word and press Enter to turn it into a tag. A synthetic Enter keydown is enough for most of them:
+
+```javascript
+// tags.js
+(() => {
+  const el = document.getElementById('skills');
+  const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+  for (const tag of ['TypeScript', 'Python', 'SQL']) {
+    set.call(el, tag);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 13, bubbles: true }));
+  }
+  return el.closest('[formelement], form').innerText;
+})()
+```
+
+Read the returned text to confirm every tag appears.
+
+### 7.6 Fill repeatable sections: Add, fill, Save, verify
+
+Education, work history and languages are usually lists. Each entry is the same small loop:
+
+1. Click that section's **Add** button.
+2. List the new fields with `list-fields.js`. They appear only after Add.
+3. Fill them with `fill.js` and `pick.sh`.
+4. Click **Save** for that entry.
+5. Read the section text to check the entry is there.
+
+Dates are the usual trap. Read the field's `placeholder` first (for example `mm/dd/yyyy`) and type the date in exactly that format. If the list view hides a value, for example the start date of a current job, open the entry with Edit and read the fields back before you trust it.
+
+### 7.7 Check every required field before Submit
+
+Most form libraries mark fields with `ng-invalid`, `aria-invalid="true"` or an error class. List the invalid ones:
+
+```javascript
+// check.js
+(() => [...document.querySelectorAll('.ng-invalid, [aria-invalid=true]')]
+  .map(e => e.id || e.getAttribute('formelement') || e.name)
+  .filter(Boolean)
+  .join('\n') || 'all valid')()
+```
+
+You want `all valid`. Wrapper elements sometimes show up even when their inner input is fine, so check those by hand once.
+
+### 7.8 What the agent cannot do for you
+
+- **Attach the file.** Browsers open a file picker only for a real user gesture. JavaScript `click()` on a file input does nothing, on purpose. Either attach the file yourself once, or let the agent send a real mouse click, which needs Accessibility permission for your terminal.
+- **Count on Accessibility staying on.** macOS can turn the terminal's Accessibility permission off, for example after an update. Then real clicks silently do nothing, and System Settings may pop up. The JavaScript route keeps working, because it uses Automation, not Accessibility.
+- **Press the final Submit without you.** Submitting is usually final. Have the agent stop with the form complete, look at it yourself, and say "submit" only then. A good agent setup will refuse to submit on its own anyway.
+
+### 7.9 From one conversation to a loop
+
+When the first form is done, you have `js.sh`, `fill.js`, `pick.sh`, `tags.js` and `check.js`, all tested on the real form. For each later form, the work becomes a short script: run `list-fields.js`, run `fill.js` with that form's values, run `pick.sh` for each dropdown, run `check.js`, and stop for your review. If the site saved your profile, most of those fields are already filled, and the Step 5 loop only clicks through.
+
 ## What went wrong first
 
 I did not start with this script. The first attempt used accessibility automation: reading the window's accessibility tree and pressing elements one by one. It worked for links and plain buttons, and it was painful for the rest.
@@ -240,6 +409,8 @@ Once the first form was done by hand and the site had saved the profile, the Jav
 | `Expected end of line` from osascript | A double quote or backslash was not escaped | Use single quotes in JS and the `js()` helper |
 | Clicks work but the form says a field is empty | Field ignores programmatic values | Type that field once with real keystrokes, or fill it in the first form by hand |
 | Script clicked in the wrong tab | Targeted the active tab | Use `find_tab()` by URL |
+| Real clicks do nothing and System Settings opens | Terminal lost Accessibility permission | Re-enable it in Privacy & Security > Accessibility, or attach the file yourself |
+| `NO MATCH` from `pick.sh` | Option text differs from what you typed | Copy the exact text from the listed options |
 
 ## Security
 
@@ -277,6 +448,10 @@ Safari has its own command, `do JavaScript "..." in document 1`, and needs Devel
 ### Why not use Playwright or Selenium?
 
 They start a separate browser profile, so you have to sign in again and may hit bot checks. AppleScript drives the browser you already use, with your existing session, which is simpler for a short personal batch.
+
+### Can an AI agent fill a form the first time?
+
+Yes, field by field. It lists the fields with a JavaScript snippet, fills text fields with the native value setter and input events, picks dropdown options through the overlay, and stops before Submit. You attach files and confirm the submit yourself.
 
 ### Can the script upload files?
 
