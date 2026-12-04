@@ -1,7 +1,7 @@
 ---
 title: GSAP-Animation wird vor Clip-Ende leer: Debugging in HyperFrames (data-duration)
 seoTitle: GSAP-Animation wird zu früh leer: So fixt du es
-description: Dein HyperFrames- oder GSAP-Layer wird vor Clip-Ende leer? data-duration an den Slot anpassen, letzten Frame halten, Auto-Play stoppen und veraltete Loads ignorieren.
+description: HyperFrames- oder GSAP-Layer wird vor Clip-Ende leer? data-duration an den Slot anpassen, letzten Frame halten, Auto-Play stoppen, veraltete Loads ignorieren.
 category: Apple App Store
 publishedAt: 2026-12-01T02:11:24+05:30
 updatedAt: 2026-12-01T02:11:24+05:30
