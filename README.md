@@ -95,9 +95,10 @@ Production runs a Docker image. The image is built on a home Linux box (x86_64, 
 ### Deploy a change
 
 ```bash
-export COOLIFY_TOKEN=...   # Coolify API token, only for this shell
 npm run deploy
 ```
+
+The Coolify API token is read from `COOLIFY_TOKEN` in `.env` (gitignored, see `.env.example`). Create one in Coolify under Keys & Tokens with deploy permission, and replace the line in `.env` when you rotate it.
 
 The script (`scripts/deploy.sh`):
 
@@ -126,7 +127,7 @@ Set these in your shell or in `.env.deploy` (also gitignored):
 
 | Variable | Default | What it is |
 | --- | --- | --- |
-| `COOLIFY_TOKEN` | none | Coolify API token. Needed for `npm run deploy` only |
+| `COOLIFY_TOKEN` | from `.env` | Coolify API token. Needed for `npm run deploy` only |
 | `BUILD_HOST` | `air`, then `air-tunnel` | SSH host of the build box |
 | `NEXT_BUILD_CPUS` | `3` | Prerender workers on the build box (about 1 GB each). The build on its own defaults to 2, the limit for a build on the shared VPS |
 | `IMAGE` | `ghcr.io/prosamik/prosamik-nextjs-app` | Image name |

@@ -17,7 +17,7 @@
 #   IMAGE          default ghcr.io/prosamik/prosamik-nextjs-app
 #   NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN, NEXT_PUBLIC_POSTHOG_HOST   baked into the browser bundle
 #   NEXT_BUILD_CPUS  prerender workers on the build box, ~1 GB each. Default 3 (4-core, 7 GB box with apps open)
-#   COOLIFY_TOKEN  Coolify API token (only for the deploy step; never stored by this script)
+#   COOLIFY_TOKEN  Coolify API token for the deploy step. Also read from .env (COOLIFY_TOKEN=...)
 #   COOLIFY_URL    default https://panel.prosamik.com
 #   COOLIFY_APP    default x7z8lp59trw4m5yxq5dve9g7 (prosamik-nextjs-app)
 #
@@ -26,6 +26,10 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 [ -f .env.deploy ] && set -a && . ./.env.deploy && set +a
+# The Coolify token can also live in .env (gitignored), next to the app's own settings.
+if [ -z "${COOLIFY_TOKEN:-}" ] && [ -f .env ]; then
+  COOLIFY_TOKEN="$(grep -E '^COOLIFY_TOKEN=' .env | tail -1 | cut -d= -f2- | sed -E 's/^["\x27]//; s/["\x27]$//')"
+fi
 
 MODE=deploy
 case "${1:-}" in
@@ -50,7 +54,7 @@ pick_host() {
 }
 
 if [ "$MODE" = deploy ] && [ -z "${COOLIFY_TOKEN:-}" ]; then
-  echo "COOLIFY_TOKEN is not set. Export it for this shell, or run with --no-deploy." >&2
+  echo "COOLIFY_TOKEN is not set. Add COOLIFY_TOKEN=... to .env, or run with --no-deploy." >&2
   exit 1
 fi
 
