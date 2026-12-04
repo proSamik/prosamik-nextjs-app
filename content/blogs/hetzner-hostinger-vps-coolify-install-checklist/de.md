@@ -143,7 +143,7 @@ Erlaube 22 vor `ufw enable`, sonst sperrst du dich aus. Eine Warnung aus dem all
 
 ## Checkliste 8: Cloudflare Tunnel von Anfang an
 
-- [ ] Leg die Domain bei Cloudflare ab (Nameserver), bevor du etwas deployst.
+- [ ] Stell die Domain auf Cloudflare um (Nameserver), bevor du etwas deployst.
 - [ ] Erstelle einen Tunnel und starte `cloudflared` auf dem Server.
 - [ ] Veröffentliche das Coolify-Dashboard und deine Apps über den Tunnel.
 - [ ] Schließe die Ports 80, 443 und 8000 in beiden Firewalls.
