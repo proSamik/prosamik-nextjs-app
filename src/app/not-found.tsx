@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Caveat } from 'next/font/google';
 import { ArrowUpRight } from 'lucide-react';
 
-const hand = Caveat({ subsets: ['latin'], weight: ['700'], variable: '--font-hand', display: 'swap' });
+const hand = Caveat({ subsets: ['latin', 'latin-ext', 'cyrillic'], weight: ['700'], variable: '--font-hand', display: 'swap' });
 
 export const metadata: Metadata = {
     title: 'Page not found',
