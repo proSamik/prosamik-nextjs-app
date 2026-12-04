@@ -1,10 +1,10 @@
 ---
-title: "Next.js JavaScript heap out of memory trên Coolify: cách mình giữ site luôn sống"
-seoTitle: Next.js heap out of memory trên Coolify: giữ site sống
+title: "Cách sửa lỗi JavaScript heap out of memory của Next.js trên Coolify (và giữ site sống)"
+seoTitle: Cách sửa heap out of memory của Next.js trên Coolify
 description: Memory leak khiến app Next.js trên Coolify trả 503 mà không tự restart. Mình đọc log crash, tìm hiểu vì sao Docker không restart và thêm cron watchdog.
 category: Deployment
 publishedAt: 2026-12-04T08:50:00+05:30
-updatedAt: 2026-12-04T08:50:00+05:30
+updatedAt: 2026-12-04T17:34:00+05:30
 order: 148
 readTime: 12 min
 primaryKeyword: nextjs javascript heap out of memory
@@ -231,6 +231,17 @@ App đã tăng từ khoảng 950 MB lên 3,1 GB trong một giờ. `docker resta
 
 Watchdog cộng giới hạn heap là đủ để giữ site sống. Nó không sửa được con leak.
 
+## Đặt giới hạn bộ nhớ trước sự cố tiếp theo
+
+Leak không phải cách duy nhất khiến app Next.js ngốn hết một server nhỏ. Build và render theo yêu cầu cũng làm vậy, và bạn có thể giới hạn cả hai từ trước:
+
+1. **Giới hạn build worker** bằng `experimental: { cpus: 2 }` trong `next.config.ts`. Mỗi static generation worker có thể giữ khoảng 1 GB, và Coolify build ngay trên server mà app đang chạy.
+2. **Giới hạn heap** bằng `NODE_OPTIONS=--max-old-space-size=<MB>` dưới dạng biến chỉ có lúc runtime. Trong Coolify, bỏ tick "Available at Buildtime", nếu không `next build` chạy với cùng cái heap nhỏ đó và thất bại.
+3. **Đặt giới hạn bộ nhớ cho container** cao hơn mức heap khoảng 400 MB, để kernel restart app trước khi nó bóp nghẹt database.
+4. **Prerender những gì có thể**, kể cả các route `opengraph-image`, và cache các lần đọc database bằng `unstable_cache`.
+
+Mình đã đo từng cách này trên một lần build 4.800 trang, kèm số liệu trước và sau, trong [cách đặt giới hạn bộ nhớ cho app Next.js trên VPS](/blogs/nextjs-memory-limits-vps-coolify).
+
 ## Tìm ra con leak
 
 Restart mỗi giờ không phải cách sửa. Để tìm ra thứ giữ bộ nhớ, bạn cần heap snapshot: một file liệt kê mọi object trong heap và thứ đang giữ chúng sống.
@@ -319,6 +330,7 @@ Có, nếu job bỏ qua lúc deploy và rolling deploy, và để yên các cont
 
 ## Bước tiếp theo
 
+- Giới hạn bộ nhớ lúc build và lúc chạy trước sự cố tiếp theo: [Cách đặt giới hạn bộ nhớ cho app Next.js trên VPS](/blogs/nextjs-memory-limits-vps-coolify).
 - Đảm bảo healthcheck của bạn nhẹ và được cấu hình đúng: [Healthcheck cho Next.js trong Coolify](/blogs/coolify-healthcheck-nextjs-docker-railpack).
 - Đọc log của app từ Coolify: [Log Next.js trong Coolify](/blogs/nextjs-logs-in-coolify).
 - Loại trừ nguyên nhân còn lại của cùng cái 503 này: [Scraper đã làm sập app Next.js của mình trên Coolify như thế nào](/blogs/nextjs-dynamic-routes-503-scraper-coolify).
