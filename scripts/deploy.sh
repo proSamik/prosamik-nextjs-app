@@ -93,11 +93,18 @@ build_local() {
   cpus=$(( mem_gb / 3 )); [ "$cpus" -lt 1 ] && cpus=1; [ "$cpus" -gt 3 ] && cpus=3
   [ -f .env.build ] && secret=(--secret id=buildenv,src=.env.build)
   echo "==> building on this Mac (linux/amd64 via Rosetta, ${mem_gb} GB for the Docker VM, ${NEXT_BUILD_CPUS:-$cpus} workers)"
-  DOCKER_BUILDKIT=1 docker build --platform linux/amd64 "${secret[@]}" \
-    --build-arg NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN="${NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN:-}" \
-    --build-arg NEXT_PUBLIC_POSTHOG_HOST="${NEXT_PUBLIC_POSTHOG_HOST:-}" \
-    --build-arg NEXT_BUILD_CPUS="${NEXT_BUILD_CPUS:-$cpus}" \
-    -t "$IMAGE:$TAG" -t "$IMAGE:latest" .
+  local build=(docker build --platform linux/amd64 "${secret[@]}"
+    --build-arg NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN="${NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN:-}"
+    --build-arg NEXT_PUBLIC_POSTHOG_HOST="${NEXT_PUBLIC_POSTHOG_HOST:-}"
+    --build-arg NEXT_BUILD_CPUS="${NEXT_BUILD_CPUS:-$cpus}"
+    -t "$IMAGE:$TAG" -t "$IMAGE:latest" .)
+  # A freshly booted VM can drop connections for its first minute (Google Fonts downloads fail with "issue
+  # establishing a connection"), so retry once. Finished steps come from the cache, so the retry is cheap.
+  if ! DOCKER_BUILDKIT=1 "${build[@]}"; then
+    echo "==> build failed, retrying once in 20 s"
+    sleep 20
+    DOCKER_BUILDKIT=1 "${build[@]}"
+  fi
 }
 
 if [ "$MODE" = deploy ] && [ -z "${COOLIFY_TOKEN:-}" ]; then
