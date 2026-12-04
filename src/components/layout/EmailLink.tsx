@@ -1,6 +1,8 @@
 'use client';
 
 import { useRef, useState, type ComponentType, type MouseEvent } from 'react';
+import { getSiteStrings } from '@/lib/i18n/site-strings';
+import { useSiteLocale } from '@/lib/i18n/use-site-locale';
 import { Camera, Check, Coffee, Copy, Gamepad2, Headphones, Laptop, Mail, Music, RotateCw, Smartphone, X } from 'lucide-react';
 
 // The address is stored reversed as char codes and only decoded after the challenge is solved.
@@ -36,6 +38,8 @@ type Step = 'checkbox' | 'checking' | 'grid' | 'solved';
 
 export default function EmailLink({ className }: { className?: string }) {
     const dialog = useRef<HTMLDialogElement>(null);
+    const t = getSiteStrings(useSiteLocale().locale).email;
+    const tileName = (name: string) => t.tiles[name] ?? name;
     const [step, setStep] = useState<Step>('checkbox');
     const [challenge, setChallenge] = useState(newChallenge);
     const [selected, setSelected] = useState<number[]>([]);
@@ -75,10 +79,10 @@ export default function EmailLink({ className }: { className?: string }) {
 
     const verify = (e: MouseEvent<HTMLButtonElement>) => {
         if (!e.isTrusted) return;
-        if (Date.now() - challenge.shownAt < MIN_SOLVE_MS) return reshuffle('That was a little too fast. Try again.');
+        if (Date.now() - challenge.shownAt < MIN_SOLVE_MS) return reshuffle(t.tooFast);
         const answer = challenge.grid.flatMap((t, i) => (t === challenge.target ? [i] : []));
         const correct = answer.length === selected.length && answer.every(i => selected.includes(i));
-        if (!correct) return reshuffle('Not quite. Here is a new set.');
+        if (!correct) return reshuffle(t.notQuite);
         setEmail(decodeEmail());
         setStep('solved');
     };
@@ -91,7 +95,7 @@ export default function EmailLink({ className }: { className?: string }) {
     return (
         <>
             <button type="button" className={className} onClick={open}>
-                Email me
+                {t.button}
             </button>
             <dialog
                 ref={dialog}
@@ -101,18 +105,18 @@ export default function EmailLink({ className }: { className?: string }) {
             >
                 <div className="email-captcha-panel">
                     <header>
-                        <h3 id="email-captcha-title">{step === 'solved' ? 'Here you go' : 'View email address'}</h3>
-                        <button type="button" className="email-captcha-close" aria-label="Close" onClick={() => dialog.current?.close()}>
+                        <h3 id="email-captcha-title">{step === 'solved' ? t.solvedTitle : t.title}</h3>
+                        <button type="button" className="email-captcha-close" aria-label={t.close} onClick={() => dialog.current?.close()}>
                             <X size={18} />
                         </button>
                     </header>
 
                     {(step === 'checkbox' || step === 'checking') && (
                         <>
-                            <p>Quick check so bots don&apos;t fill my inbox.</p>
+                            <p>{t.intro}</p>
                             <button type="button" className="captcha-box" onClick={startCheck} disabled={step === 'checking'}>
                                 <span className={`captcha-tick${step === 'checking' ? ' is-spinning' : ''}`} aria-hidden="true" />
-                                I&apos;m not a robot
+                                {t.notRobot}
                             </button>
                         </>
                     )}
@@ -120,14 +124,14 @@ export default function EmailLink({ className }: { className?: string }) {
                     {step === 'grid' && (
                         <>
                             <div className="captcha-prompt">
-                                Select all images with a <strong>{challenge.target.name}</strong>
+                                {t.selectAll(tileName(challenge.target.name))[0]} <strong>{t.selectAll(tileName(challenge.target.name))[1]}</strong>
                             </div>
-                            <div className="captcha-grid" role="group" aria-label={`Select every ${challenge.target.name}`}>
+                            <div className="captcha-grid" role="group" aria-label={t.selectEvery(t.tiles[challenge.target.name] ?? challenge.target.name)}>
                                 {challenge.grid.map(({ name, Icon }, i) => (
                                     <button
                                         key={`${challenge.shownAt}-${i}`}
                                         type="button"
-                                        aria-label={name}
+                                        aria-label={t.tiles[name] ?? name}
                                         aria-pressed={selected.includes(i)}
                                         onClick={() => toggle(i)}
                                     >
@@ -138,11 +142,11 @@ export default function EmailLink({ className }: { className?: string }) {
                             </div>
                             <p className="captcha-error" role="status">{error}</p>
                             <div className="captcha-actions">
-                                <button type="button" aria-label="New challenge" onClick={() => reshuffle('')}>
+                                <button type="button" aria-label={t.newChallenge} onClick={() => reshuffle('')}>
                                     <RotateCw size={18} />
                                 </button>
                                 <button type="button" className="button button-primary" onClick={verify}>
-                                    Verify
+                                    {t.verify}
                                 </button>
                             </div>
                         </>
@@ -153,10 +157,10 @@ export default function EmailLink({ className }: { className?: string }) {
                             <p className="captcha-email">{email}</p>
                             <div className="captcha-actions">
                                 <button type="button" className="button button-secondary" onClick={copy}>
-                                    {copied ? <Check size={16} /> : <Copy size={16} />} {copied ? 'Copied' : 'Copy'}
+                                    {copied ? <Check size={16} /> : <Copy size={16} />} {copied ? t.copied : t.copy}
                                 </button>
                                 <a className="button button-primary" href={`mailto:${email}`}>
-                                    <Mail size={16} /> Open mail app
+                                    <Mail size={16} /> {t.openMail}
                                 </a>
                             </div>
                         </>
