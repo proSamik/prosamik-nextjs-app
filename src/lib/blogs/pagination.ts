@@ -13,8 +13,10 @@ export function paginate<T>(items: readonly T[], page: number, perPage: number =
     return items.slice(start, start + perPage);
 }
 
-export function pageHref(page: number): string {
-    return page <= 1 ? '/blogs' : `/blogs/page/${page}`;
+/** `/blogs`, `/blogs/page/2`; with a non-English locale, `/es/blogs`, `/es/blogs/page/2`. */
+export function pageHref(page: number, locale: string = 'en'): string {
+    const prefix = locale === 'en' ? '' : `/${locale}`;
+    return page <= 1 ? `${prefix}/blogs` : `${prefix}/blogs/page/${page}`;
 }
 
 /** "2" -> 2; anything that is not a positive whole number (or has leading zeros) -> null. */
