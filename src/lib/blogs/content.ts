@@ -112,3 +112,21 @@ export function getAllBlogPosts(locale: Locale = DEFAULT_LOCALE): BlogPost[] {
         .filter((post): post is BlogPost => post !== null)
         .sort((a, b) => (a.order ?? 1000) - (b.order ?? 1000) || blogTime(a.publishedAt) - blogTime(b.publishedAt) || a.title.localeCompare(b.title));
 }
+
+/**
+ * Posts written in `locale`. English lists every post; another language lists only the posts that have a
+ * translated file, so /<locale>/blogs never shows English text under a translated URL.
+ */
+export function getLocalizedBlogPosts(locale: Locale = DEFAULT_LOCALE): BlogPost[] {
+    return getAllBlogPosts(locale).filter((post) => post.contentLocale === locale);
+}
+
+let manifest: Record<string, Locale[]> | null = null;
+
+/** slug -> languages, for posts that exist in more than English. Small enough to send to the nav switcher. */
+export function getBlogLocaleManifest(): Record<string, Locale[]> {
+    if (manifest) return manifest;
+    const entries = getBlogSlugs().map((slug) => [slug, getBlogLocales(slug)] as const).filter(([, locales]) => locales.length > 1);
+    manifest = Object.fromEntries(entries);
+    return manifest;
+}
