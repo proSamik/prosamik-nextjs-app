@@ -11,6 +11,14 @@ const nextConfig: NextConfig = {
         '/[locale]/blogs/[slug]': ['./content/blogs/**/*'],
         '/sitemap-blogs.xml': ['./content/blogs/**/*'],
         '/sitemap-blogs-es.xml': ['./content/blogs/**/*'],
+        '/sitemap-blogs-fr.xml': ['./content/blogs/**/*'],
+        '/sitemap-blogs-de.xml': ['./content/blogs/**/*'],
+        '/sitemap-blogs-pt.xml': ['./content/blogs/**/*'],
+        '/sitemap-blogs-ru.xml': ['./content/blogs/**/*'],
+        '/sitemap-blogs-ja.xml': ['./content/blogs/**/*'],
+        '/sitemap-blogs-zh.xml': ['./content/blogs/**/*'],
+        '/sitemap-blogs-ko.xml': ['./content/blogs/**/*'],
+        '/sitemap-blogs-vi.xml': ['./content/blogs/**/*'],
     },
     images: {
         remotePatterns: [
