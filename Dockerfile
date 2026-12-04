@@ -37,6 +37,8 @@ RUN --mount=type=secret,id=buildenv,target=/app/.env.production,required=false \
 
 FROM node:22-bookworm-slim AS runtime
 WORKDIR /app
+# curl is for the Coolify health check, which runs inside the container.
+RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 COPY --from=prod-deps --chown=node:node /app/node_modules ./node_modules
 # The app without node_modules (above) and without .next/cache (build-only, ~180 MB).
