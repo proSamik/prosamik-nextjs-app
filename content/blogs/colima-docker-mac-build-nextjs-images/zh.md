@@ -1,6 +1,6 @@
 ---
-title: "Mac 上的 Colima Docker：不用 Docker Desktop，为 Coolify 构建 Next.js 镜像"
-seoTitle: "Mac 上用 Colima Docker 构建 Next.js 镜像，部署到 Coolify"
+title: "如何在 Mac 上用 Colima Docker 构建 Next.js 镜像（不用 Docker Desktop）"
+seoTitle: "如何在 Mac 上用 Colima Docker 构建 Next.js 镜像"
 description: 我怎么把 Next.js 构建从 Coolify VPS 挪到家里的 Linux 旧电脑，再挪到装了 Docker Desktop 和 Colima 的 Mac。附上踩过的每个坑，以及每种方案的构建耗时。
 category: 部署
 publishedAt: 2026-12-05T04:30:00+05:30
