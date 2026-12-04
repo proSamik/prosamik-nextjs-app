@@ -4,18 +4,20 @@ import BlogRowMeta from '@/components/blogs/BlogRowMeta';
 import BlogsBrowser from '@/components/blogs/BlogsBrowser';
 import BlogsIndexMotion from '@/components/blogs/BlogsIndexMotion';
 import Pagination from '@/components/blogs/Pagination';
-import { getAllBlogPosts } from '@/lib/blogs/content';
+import { getLocalizedBlogPosts } from '@/lib/blogs/content';
 import { blogTime } from '@/lib/blogs/dates';
 import { buildTags, type BlogListItem } from '@/lib/blogs/filter';
 import { BLOGS_PER_PAGE, pageHref, paginate, totalPages } from '@/lib/blogs/pagination';
-import { DEFAULT_LOCALE, localizePath } from '@/lib/i18n/config';
+import { localizePath, type Locale } from '@/lib/i18n/config';
+import { getBlogStrings } from '@/lib/i18n/blog-strings';
 import { siteMetadata } from '@/utils/siteMetadata';
 
 const slugify = (value: string) => value.toLowerCase().replace(/\W+/g, '-');
 
-/** The /blogs index for one page of results. Page 1 is /blogs, later pages are /blogs/page/<n>. */
-export default function BlogsListing({ page }: { page: number }) {
-    const all = getAllBlogPosts(DEFAULT_LOCALE);
+/** The /blogs index for one page of results. Page 1 is /blogs, later pages are /blogs/page/<n> (prefixed per locale). */
+export default function BlogsListing({ page, locale = 'en' }: { page: number; locale?: Locale }) {
+    const t = getBlogStrings(locale);
+    const all = getLocalizedBlogPosts(locale);
     const pages = totalPages(all.length);
     const posts = paginate(all, page);
     const categories = Array.from(new Set(posts.map((post) => post.category)));
@@ -31,10 +33,11 @@ export default function BlogsListing({ page }: { page: number }) {
     const list = {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: page > 1 ? `Blogs by Samik Choudhury, page ${page}` : 'Blogs by Samik Choudhury',
-        url: `${siteMetadata.siteUrl}${pageHref(page)}`,
+        name: page > 1 ? `${t.blogName}, ${t.pageLabel(page).toLowerCase()}` : t.blogName,
+        inLanguage: locale,
+        url: `${siteMetadata.siteUrl}${pageHref(page, locale)}`,
         dateModified: newestUpdate,
-        isPartOf: { '@type': 'Blog', name: 'Blogs by Samik Choudhury', url: `${siteMetadata.siteUrl}/blogs` },
+        isPartOf: { '@type': 'Blog', name: t.blogName, url: `${siteMetadata.siteUrl}${pageHref(1, locale)}` },
         mainEntity: {
             '@type': 'ItemList',
             itemListElement: posts.map((post, index) => ({
@@ -49,11 +52,11 @@ export default function BlogsListing({ page }: { page: number }) {
         <div className="portfolio-page page-width blog-index" data-blogs-root>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(list) }} />
             <header className="page-heading blog-index-head" data-blogs-head>
-                <h1>Notes from<br />my experiments.</h1>
-                <p>Guides with the real commands,<br />and the errors I hit on the way.{pages > 1 && <span className="blog-page-note">Page {page} of {pages}</span>}</p>
+                <h1>{t.indexHeading[0]}<br />{t.indexHeading[1]}</h1>
+                <p>{t.indexLede[0]}<br />{t.indexLede[1]}{pages > 1 && <span className="blog-page-note">{t.pageOf(page, pages)}</span>}</p>
             </header>
             <div className="blog-index-body" data-blogs-body>
-                <BlogsBrowser items={items} tags={tags}>
+                <BlogsBrowser items={items} tags={tags} locale={locale}>
                     {categories.map((category) => (
                         <section key={category} className="blog-group" aria-labelledby={`cat-${slugify(category)}`}>
                             <h2 id={`cat-${slugify(category)}`}>{category}</h2>
@@ -63,14 +66,14 @@ export default function BlogsListing({ page }: { page: number }) {
                                         <Link href={localizePath(`/blogs/${post.slug}`, post.locale)}>
                                             <span className="blog-row-title">{post.title}<ArrowUpRight size={20} /></span>
                                             <span className="blog-row-desc">{post.description}</span>
-                                            <BlogRowMeta category={post.category} date={post.publishedAt} readTime={post.readTime} />
+                                            <BlogRowMeta category={post.category} date={post.publishedAt} readTime={post.readTime} locale={locale} />
                                         </Link>
                                     </li>
                                 ))}
                             </ul>
                         </section>
                     ))}
-                    <Pagination current={page} total={pages} />
+                    <Pagination current={page} total={pages} locale={locale} />
                 </BlogsBrowser>
             </div>
             <BlogsIndexMotion />
