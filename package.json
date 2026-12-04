@@ -17,7 +17,10 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "build": "next build",
-    "test:blogs": "node --experimental-strip-types --test ./src/lib/blogs/*.test.ts ./src/lib/sliding-window.test.ts ./src/lib/i18n/*.test.ts ./src/lib/sitemap/*.test.ts ./src/utils/*.test.ts"
+    "test:blogs": "node --experimental-strip-types --test ./src/lib/blogs/*.test.ts ./src/lib/sliding-window.test.ts ./src/lib/i18n/*.test.ts ./src/lib/sitemap/*.test.ts ./src/utils/*.test.ts",
+    "deploy": "bash scripts/deploy.sh",
+    "deploy:build": "bash scripts/deploy.sh --build-only",
+    "deploy:push": "bash scripts/deploy.sh --no-deploy"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.851.0",
