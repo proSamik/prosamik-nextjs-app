@@ -1,10 +1,10 @@
 import NewsletterSignup from '@/components/NewsletterSignup';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Caveat } from 'next/font/google';
 import { SiModelcontextprotocol } from 'react-icons/si';
 import { ArrowUpRight, Cloud, Monitor, Smartphone, Puzzle, Mic, Video, Phone } from 'lucide-react';
 import DeviceStory from './DeviceStory';
+import HeroFit from './HeroFit';
 import SelectedWork from './SelectedWork';
 import Reveal from './Reveal';
 import SkoolText from './SkoolText';
@@ -13,22 +13,31 @@ import { Notebook } from './Visuals';
 import { portfolioLinks, portfolioAsset } from '@/utils/portfolio';
 import { localizePath, type Locale } from '@/lib/i18n/config';
 import { getSiteStrings } from '@/lib/i18n/site-strings';
+import { handFontClass } from '@/lib/fonts/hand';
 
-// Handwritten face for the rotating hero word.
-const hand = Caveat({ subsets: ['latin'], weight: ['700'], variable: '--font-hand', display: 'swap' });
+// Rotating hero words are sized for English ("Desktop Apps" is the widest). Longer translations shrink to
+// fit: this server-side estimate avoids a jump on first paint, and HeroFit measures the real width in the
+// browser. Widths are rough per-character estimates for each handwritten font (see src/lib/fonts/hand.ts):
+// CJK glyphs are about 1em, Caveat about 0.47em, Shantell Sans (Vietnamese) about 0.62em.
+const FLIP_MAX_EM = 6;
+function flipFit(text: string, locale: Locale): { fontSize: string } | undefined {
+    const latin = locale === 'vi' ? 0.62 : 0.47;
+    const width = [...text].reduce((sum, char) => sum + (/[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(char) ? 1 : latin), 0);
+    return width > FLIP_MAX_EM ? { fontSize: `${(FLIP_MAX_EM / width).toFixed(3)}em` } : undefined;
+}
 
 export default function HomePage({ locale = 'en' }: { locale?: Locale }) {
     const t = getSiteStrings(locale).home;
     const cta = getSiteStrings(locale).nav.letsTalk;
     return <>
         <DeviceStory intro={<>
-            <h1 className={`hero-title ${hand.variable}`}>{t.hero[0]}<br />{t.hero[1]}<br /><span className="sr-only">{t.heroSr} </span><span className="hero-flip" aria-hidden="true">
-                <span className="flip-saas"><Cloud /><span className="hero-flip-text">{t.flip.saas}</span></span>
-                <span className="flip-desktop"><Monitor /><span className="hero-flip-text">{t.flip.desktop}</span></span>
-                <span className="flip-extension"><Puzzle /><span className="hero-flip-text">{t.flip.extensions}</span></span>
-                <span className="flip-mobile"><Smartphone /><span className="hero-flip-text">{t.flip.mobile}</span></span>
-                <span className="flip-mcp"><SiModelcontextprotocol /><span className="hero-flip-text">{t.flip.mcp}</span></span>
-            </span></h1>
+            <h1 className={`hero-title ${handFontClass(locale)}`}>{t.hero[0]}<br />{t.hero[1]}<br /><span className="sr-only">{t.heroSr} </span><span className="hero-flip" aria-hidden="true">
+                <span className="flip-saas" style={flipFit(t.flip.saas, locale)}><Cloud /><span className="hero-flip-text">{t.flip.saas}</span></span>
+                <span className="flip-desktop" style={flipFit(t.flip.desktop, locale)}><Monitor /><span className="hero-flip-text">{t.flip.desktop}</span></span>
+                <span className="flip-extension" style={flipFit(t.flip.extensions, locale)}><Puzzle /><span className="hero-flip-text">{t.flip.extensions}</span></span>
+                <span className="flip-mobile" style={flipFit(t.flip.mobile, locale)}><Smartphone /><span className="hero-flip-text">{t.flip.mobile}</span></span>
+                <span className="flip-mcp" style={flipFit(t.flip.mcp, locale)}><SiModelcontextprotocol /><span className="hero-flip-text">{t.flip.mcp}</span></span>
+            </span></h1><HeroFit />
             <div className="hero-actions"><BookCall className="button button-primary">{cta} <ArrowUpRight size={18} /></BookCall><div><a className="button button-secondary" href={portfolioLinks.community} target="_blank" rel="noopener noreferrer">{t.joinCommunity} <ArrowUpRight size={18} /></a><span className="button-caption">{t.communityCaption} <SkoolText /></span></div></div>
         </>} />
         <Reveal><SelectedWork /></Reveal>
