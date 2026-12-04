@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { getConsistencyStrings } from '@/lib/i18n/consistency-strings';
+import { useSiteLocale } from '@/lib/i18n/use-site-locale';
 import { Check, Copy, Image as ImageIcon, Share2 } from 'lucide-react';
 import type { ConsistencyCardKind, ConsistencyPlatform } from '@/lib/consistencyCardData';
 
@@ -23,6 +25,8 @@ export default function ShareConsistencyCard({ platform, card, className = '' }:
         return () => document.removeEventListener('mousedown', close);
     }, []);
 
+    const t = getConsistencyStrings(useSiteLocale().locale).share;
+
     const imageUrl = () => {
         const isLocal = window.location.hostname === 'localhost'
             || window.location.hostname === '127.0.0.1';
@@ -40,16 +44,16 @@ export default function ShareConsistencyCard({ platform, card, className = '' }:
         try {
             const blob = await fetch(image).then((response) => response.blob());
             await navigator.clipboard.write([new ClipboardItem({ [blob.type]: blob })]);
-            complete('Image copied');
+            complete(t.imageCopied);
         } catch {
             await navigator.clipboard.writeText(image);
-            complete('Image URL copied');
+            complete(t.imageUrlCopied);
         }
     };
 
     const copyImageUrl = async () => {
         await navigator.clipboard.writeText(imageUrl());
-        complete('Image URL copied');
+        complete(t.imageUrlCopied);
     };
 
     return (
@@ -58,7 +62,7 @@ export default function ShareConsistencyCard({ platform, card, className = '' }:
                 type="button"
                 onClick={() => setOpen((value) => !value)}
                 className="rounded-lg border border-gray-200 bg-white/95 p-2 text-gray-500 shadow-sm transition hover:bg-gray-50 hover:text-gray-900"
-                aria-label={`Share ${platform} ${card} card`}
+                aria-label={t.label(platform, card)}
                 aria-expanded={open}
             >
                 <Share2 className="h-4 w-4" />
@@ -69,8 +73,8 @@ export default function ShareConsistencyCard({ platform, card, className = '' }:
                         <div className="flex items-center gap-2 px-3 py-2 text-green-700"><Check className="h-4 w-4" />{done}</div>
                     ) : (
                         <>
-                            <button type="button" onClick={copyImage} className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left hover:bg-gray-100"><ImageIcon className="h-4 w-4" />Copy image</button>
-                            <button type="button" onClick={copyImageUrl} className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left hover:bg-gray-100"><Copy className="h-4 w-4" />Copy image URL</button>
+                            <button type="button" onClick={copyImage} className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left hover:bg-gray-100"><ImageIcon className="h-4 w-4" />{t.copyImage}</button>
+                            <button type="button" onClick={copyImageUrl} className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left hover:bg-gray-100"><Copy className="h-4 w-4" />{t.copyImageUrl}</button>
                         </>
                     )}
                 </div>
