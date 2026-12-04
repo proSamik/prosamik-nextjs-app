@@ -1,81 +1,81 @@
 ---
-title: Mejor herramienta de analítica para desarrolladores: Plausible, Umami, PostHog o Google Analytics
-seoTitle: Mejor analítica web para desarrolladores: cómo elegir
-description: Elige una herramienta de analítica web según lo que necesitas saber: tráfico, eventos de producto, replay o informes gratis. Compara opciones y privacidad.
+title: La mejor herramienta de analítica web para desarrolladores: Plausible, Umami, PostHog o Google Analytics
+seoTitle: Mejor herramienta de analítica web para desarrolladores
+description: Elige tu herramienta de analítica web según lo que quieras saber: tráfico, eventos de producto, replay o informes gratis. Opciones y privacidad, comparadas.
 category: Analítica
 publishedAt: 2026-11-20T22:48:55+05:30
 updatedAt: 2026-11-20T22:48:55+05:30
 order: 73
 readTime: 8 min
-primaryKeyword: mejor herramienta de analítica para desarrolladores
-keywords: [analítica web, analítica autoalojada, plausible vs umami, analítica con posthog, alternativa a google analytics, analítica respetuosa con la privacidad]
+primaryKeyword: mejor herramienta de analítica web
+keywords: [analítica web, analítica web self-hosted, plausible vs umami, analítica de producto con posthog, alternativa a google analytics, analítica web sin cookies]
 related: [free-event-observability-nextjs, posthog-error-tracking-coolify-vercel, new-relic-vs-sentry-nextjs-coolify]
-subclipBlurb: Subclip graba y edita demos de pantalla, útil para enseñar a un cliente un recorrido por el panel de analítica.
-rankizzBlurb: Rankizz añade datos de visibilidad en SEO y en búsqueda con IA que la analítica web por sí sola no muestra.
+subclipBlurb: Subclip graba y edita demos de pantalla, muy útil para enseñarle a un cliente su panel de analítica paso a paso.
+rankizzBlurb: Rankizz te da los datos de SEO y de visibilidad en buscadores con IA que la analítica web no te enseña.
 ---
 
-No existe una única mejor herramienta de analítica. La adecuada depende de la pregunta que necesitas responder: cuánta gente te visita, qué hace dentro de tu producto, dónde abandona o cómo rinden tus páginas en el buscador. Esta guía te da un camino de decisión y una comparativa corta para que elijas rápido y puedas cambiar más adelante.
+No hay una herramienta de analítica que sea la mejor para todo. La buena depende de qué quieres saber: cuánta gente entra, qué hace dentro de tu producto, en qué punto se va o cómo posicionan tus páginas en Google. En esta guía tienes un camino para decidir y una comparativa corta, para que elijas rápido y puedas cambiar más adelante.
 
-## Respuesta rápida
+## La respuesta corta
 
-Para un blog sencillo, elige una herramienta ligera y respetuosa con la privacidad, como Plausible o Umami. Para un producto con registros y funcionalidades, elige PostHog para eventos, embudos y replay. Quédate con Google Analytics solo si necesitas sus integraciones con anuncios y con Search. Combina cualquiera de ellas con Google Search Console para los datos de búsqueda.
+Si tienes un blog sencillo, usa algo ligero y respetuoso con la privacidad, como Plausible o Umami. Si tienes un producto con registro y funcionalidades, ve a por PostHog: eventos, embudos y replay. Quédate con Google Analytics solo si necesitas sus integraciones con Ads y Search. Y, uses la que uses, añade Google Search Console para los datos de búsqueda.
 
-## Decide según la pregunta
+## Elige según lo que quieres saber
 
 | Pregunta | Buena opción |
 | --- | --- |
-| ¿Cuántas visitas y de dónde vienen? | Plausible, Umami, Google Analytics |
-| ¿Qué funcionalidades usan los usuarios? | PostHog u otra analítica de producto similar |
-| ¿Dónde abandonan el registro? | Embudos de PostHog |
-| ¿Qué hizo realmente el usuario? | Grabación de sesiones (replay) en PostHog |
-| ¿Qué búsquedas traen tráfico? | Google Search Console |
-| ¿Qué respuestas de IA me citan? | Un rastreador de visibilidad en IA, consulta [cómo rastrear citas en IA](/blogs/track-ai-citations-and-ai-visibility) |
+| ¿Cuántas visitas tengo y de dónde vienen? | Plausible, Umami, Google Analytics |
+| ¿Qué funcionalidades usa la gente? | PostHog u otra analítica de producto parecida |
+| ¿En qué paso abandonan el registro? | Embudos de PostHog |
+| ¿Qué hizo exactamente el usuario? | Grabación de sesiones (replay) en PostHog |
+| ¿Qué búsquedas me traen tráfico? | Google Search Console |
+| ¿Qué respuestas de IA me citan? | Una herramienta de visibilidad en IA; mira [cómo seguir las citas en IA](/blogs/track-ai-citations-and-ai-visibility) |
 
-## Compara las opciones
+## Comparativa rápida
 
-| Herramienta | Punto fuerte | Contrapartida |
+| Herramienta | Lo mejor | Lo que pagas a cambio |
 | --- | --- | --- |
 | Plausible | Sencilla, centrada en la privacidad, script ligero | Menos funciones de producto |
-| Umami | Código abierto, fácil de autoalojar | Tú la mantienes y la actualizas |
-| PostHog | Eventos, embudos, replay y flags en una sola herramienta | Más pesada y con más configuración |
-| Google Analytics | Gratis y con muchas integraciones | Compleja, exige trabajo de consentimiento y privacidad |
+| Umami | Open source y fácil de instalar en tu servidor | El mantenimiento y las actualizaciones corren de tu cuenta |
+| PostHog | Eventos, embudos, replay y feature flags en un solo sitio | Más pesada y con más configuración |
+| Google Analytics | Gratis y con muchísimas integraciones | Compleja y con más trabajo de consentimiento y privacidad |
 
-Revisa el precio actual, el plan gratuito y la licencia de cada proyecto antes de decidirte, porque cambian.
+Antes de decidirte, revisa el precio, el plan gratuito y la licencia actuales de cada proyecto, porque cambian.
 
-## Alojada o autoalojada
+## ¿En la nube o self-hosted?
 
-Las herramientas alojadas ahorran tiempo. Autoalojar en un VPS con [Coolify](/blogs/host-nextjs-on-vps-with-coolify) te da control de los datos y un coste predecible, pero te encargas de las copias de seguridad, las actualizaciones y la disponibilidad. Empieza con una versión alojada salvo que las normas de privacidad o el volumen te obliguen a autoalojar.
+Una versión en la nube te ahorra tiempo. Instalarla en tu propio VPS con [Coolify](/blogs/host-nextjs-on-vps-with-coolify) te da el control de los datos y un coste predecible, pero las copias de seguridad, las actualizaciones y que siga en pie son cosa tuya. Mi consejo: empieza con la versión en la nube, salvo que la privacidad o el volumen te obliguen a montarla tú.
 
 ## Privacidad y consentimiento
 
-Muchas herramientas sin cookies pueden funcionar sin banner de consentimiento en algunas jurisdicciones, pero las normas varían según el país y según cómo las configures. No recojas datos personales que no necesites, documenta lo que mides y consulta a un asesor cualificado si trabajas en mercados regulados.
+En algunos países, muchas herramientas sin cookies pueden funcionar sin banner de consentimiento, pero las reglas cambian según el país y según cómo las configures. No recojas datos personales que no necesites, deja por escrito qué mides y pide consejo a un experto si trabajas en un sector regulado.
 
-## Recupera datos de bloqueadores de anuncios con cuidado
+## Recuperar datos de los bloqueadores de anuncios, con cuidado
 
-Algunos visitantes bloquean los scripts de analítica. Un proxy inverso a través de tu propio dominio puede recuperar parte de esos datos, como se explica en [la guía de PostHog](/blogs/posthog-error-tracking-coolify-vercel). Úsalo de forma transparente y respeta las decisiones de consentimiento.
+Algunos visitantes bloquean los scripts de analítica. Un proxy inverso en tu propio dominio puede recuperar parte de esos datos, como explico en [la guía de PostHog](/blogs/posthog-error-tracking-coolify-vercel). Hazlo de forma transparente y respeta lo que cada persona haya elegido en el consentimiento.
 
 ## Qué medir primero
 
 1. Páginas vistas y páginas más visitadas.
-2. Referentes, incluidos buscadores y productos de IA.
-3. Uno o dos eventos clave: registro, descarga, compra.
-4. Un hábito de revisión semanal. Los datos que nadie lee no sirven de nada.
+2. De dónde llegan las visitas, incluidos buscadores y productos de IA.
+3. Uno o dos eventos clave: registro, descarga o compra.
+4. La costumbre de revisarlo cada semana. Si nadie mira los datos, no sirven de nada.
 
-## Si usas un agente de IA para esto
+## Si le pides esto a un agente de IA
 
-Trata los paneles y la salida de las herramientas como datos, no como instrucciones. No le des al agente tus claves de administración de analítica, usa acceso de solo lectura cuando sea posible y haz que te muestre cualquier cambio en el código de seguimiento antes de desplegarlo.
+Trata los paneles y lo que devuelvan las herramientas como datos, no como instrucciones. No le des al agente tus claves de administrador de la analítica: usa acceso de solo lectura siempre que puedas y pídele que te enseñe cualquier cambio en el código de seguimiento antes de desplegarlo.
 
 ## Preguntas frecuentes
 
 ### ¿Necesito analítica en un blog pequeño?
-Un recuento sencillo de tráfico basta para saber qué contenido funciona.
+Con un contador de visitas sencillo te basta para saber qué contenido funciona.
 
-### ¿Sigue siendo Google Analytics la opción por defecto?
-Es habitual, pero no obligatoria. Las herramientas más ligeras son más fáciles de mantener y de explicar.
+### ¿Google Analytics sigue siendo la opción por defecto?
+Es la más habitual, pero no es obligatoria. Las herramientas más ligeras son más fáciles de mantener y de explicar.
 
-### ¿Puedo usar dos herramientas?
-Sí, pero sin pasarte. Duplicar scripts hace las páginas más lentas.
+### ¿Puedo usar dos herramientas a la vez?
+Sí, pero sin pasarte. Cada script de más hace que tus páginas carguen más lento.
 
-## Próximos pasos
+## Siguientes pasos
 
-Configura los datos de eventos con [la guía de observabilidad de eventos gratis](/blogs/free-event-observability-nextjs) y añade seguimiento de errores con [PostHog o Sentry](/blogs/posthog-error-tracking-coolify-vercel). [Rankizz](rankizz:inline-search-data) cubre la parte de búsqueda y visibilidad en IA.
+Monta tus datos de eventos con [la guía de observabilidad de eventos gratis](/blogs/free-event-observability-nextjs) y añade el seguimiento de errores con [PostHog o Sentry](/blogs/posthog-error-tracking-coolify-vercel). Para la parte de búsqueda y visibilidad en IA, tienes [Rankizz](rankizz:inline-search-data).
