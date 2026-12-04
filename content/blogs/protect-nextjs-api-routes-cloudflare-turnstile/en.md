@@ -116,7 +116,7 @@ export async function getBotCheckToken(action: string): Promise<string | null> {
       host.remove();
       resolve(token);
     };
-    const timer = setTimeout(() => finish(null), 15_000);
+    const timer = setTimeout(() => finish(null), 8_000);
 
     widgetId = api.render(host, {
       sitekey: siteKey,
@@ -303,13 +303,61 @@ A little, mostly before the request is sent. These are typical figures; I haven'
 | Background check that makes the token | Every request | About 0.3 to 1.5 s, slower on weak phones |
 | Server calls siteverify | Every logged-out request | About 50 to 150 ms |
 
-Next to a download that takes 5 to 60 seconds, that's hard to notice. The bad case is a visitor whose check never finishes: the client waits for its 15-second timeout before sending the request without a token. I saw one of those in the logs, a 12.6-second request that then got the sign-in modal.
+Next to a download that takes 5 to 60 seconds, that's hard to notice. The bad case is a visitor whose check never finishes: the client used to wait out a 15-second timeout before sending the request without a token. I saw one of those in the logs, a 12.6-second request that then got the sign-in modal.
 
-Three ways to hide the delay:
+I made two changes to hide the delay.
 
-1. **Start the check early.** Ask for the token when the visitor pastes a link, not when they click the button. A token lasts five minutes.
-2. **Load the script with the page** on tool pages, or add `<link rel="preconnect" href="https://challenges.cloudflare.com">`.
-3. **Shorten the timeout** to about 6 seconds so blocked visitors see the sign-in modal sooner.
+**1. Start the check when the link is pasted.** Visitors paste a link, look at it, then press the button. That gap is usually longer than the check. One listener on the document starts the check as soon as a supported video link lands in any input, so no tool page needs its own code:
+
+```ts
+const SUPPORTED_LINK = /(youtube\.com|youtu\.be|tiktok\.com|instagram\.com|x\.com)\//i;
+
+useEffect(() => {
+  const onInput = (event: Event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return;
+    const pasted = event instanceof ClipboardEvent ? event.clipboardData?.getData('text') ?? '' : '';
+    if (SUPPORTED_LINK.test(pasted) || SUPPORTED_LINK.test(target.value)) prefetchBotCheckToken();
+  };
+  document.addEventListener('paste', onInput, true);
+  document.addEventListener('input', onInput, true);
+  return () => {
+    document.removeEventListener('paste', onInput, true);
+    document.removeEventListener('input', onInput, true);
+  };
+}, []);
+```
+
+Rename the Step 2 function to `createBotCheckToken` and put a small cache in front of it. The token is kept as a promise, so a click that comes while the check is still running waits for that check instead of starting a second one:
+
+```ts
+const PREFETCH_MAX_AGE_MS = 240_000; // tokens are valid for 300 s
+let prefetched: { token: Promise<string | null>; at: number } | null = null;
+
+export function prefetchBotCheckToken(): void {
+  if (prefetched && Date.now() - prefetched.at < PREFETCH_MAX_AGE_MS) return;
+  const entry = { token: createBotCheckToken('prefetch'), at: Date.now() };
+  prefetched = entry;
+  void entry.token.then((token) => {
+    if (!token && prefetched === entry) prefetched = null;
+  });
+}
+
+export async function getBotCheckToken(action: string): Promise<string | null> {
+  const ready = prefetched;
+  prefetched = null; // tokens are single-use
+  if (ready && Date.now() - ready.at < PREFETCH_MAX_AGE_MS) return ready.token;
+  return createBotCheckToken(action);
+}
+```
+
+Three details matter here:
+
+- **Tokens are single-use,** so the cache is cleared the moment a request takes the token.
+- **A failed prefetch is returned as it is.** Running the same check again on click would only double the wait for a blocked visitor.
+- **Loading Cloudflare's script also moves to the paste,** so I didn't need a separate `preconnect` tag. If your tool has no input to watch, `<link rel="preconnect" href="https://challenges.cloudflare.com">` on the tool pages is the simpler option.
+
+**2. Shorten the timeout from 15 to 8 seconds.** A normal check finishes in under 2 seconds, even on slower phones. If it hasn't finished after 8, it almost never will, and the visitor is better off seeing the sign-in modal.
 
 ## Privacy policy
 
