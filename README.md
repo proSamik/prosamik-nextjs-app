@@ -71,17 +71,93 @@ Open `http://localhost:3000`. The portfolio and blog work without any environmen
 | `npm run test:accountability` | Admin, MCP and media tests |
 | `npm run migrate:db` | Apply database migrations (explicit, never part of the build) |
 | `npm run r2:cors` | Set the R2 bucket's CORS rule for direct uploads |
+| `npm run deploy` | Build the Docker image on the home build box, push it to GHCR, and deploy it on Coolify ([Deploy](#deploy)) |
+| `npm run deploy:build` | Build the image on the build box only, to check that it builds. Nothing is pushed or deployed |
+| `npm run deploy:push` | Build and push the image, without asking Coolify to deploy |
 
 ## Self-host on Coolify
 
 The short version:
 
-1. Create a Postgres database and an application from this repo in Coolify (Railpack build pack, port `3000`).
+1. Create a Postgres database and an application in Coolify, port `3000`. Production uses the Docker Image build pack with the image from [Deploy](#deploy); the Railpack build pack from this repo also works, but builds on the server.
 2. Set the environment variables (only `NEXT_PUBLIC_SITE_URL` and `DATABASE_URL` are needed for the public site). Set `NODE_OPTIONS=--max-old-space-size=384` as **runtime only**.
 3. Add the healthcheck (`/api/health`) and a 4-hourly scheduled task for the GitHub and YouTube sync.
 4. Deploy, then run `npm run migrate:db` once.
 
 The full guide, with every variable, the memory settings, cron and troubleshooting, is in **[docs/self-hosting-coolify.md](docs/self-hosting-coolify.md)**.
+
+## Deploy
+
+Production runs a Docker image. The image is built on a home Linux box (x86_64, same as the VPS), pushed to the GitHub Container Registry, and Coolify only pulls and starts it. The VPS never runs `next build`, so a deploy can't starve the other apps on it, and no GitHub Actions minutes are used.
+
+![How prosamik.com is built and deployed: npm run deploy on your Mac sends the source and .env.build over SSH (LAN or Cloudflare tunnel) to a home x86_64 Linux build box, which runs docker build with a layer cache and .env.build as a BuildKit secret. The box pushes the image to the GitHub Container Registry as ghcr.io/prosamik/prosamik-nextjs-app with a commit tag and latest. The Mac then calls the Coolify API to deploy, and the Coolify VPS pulls latest and restarts the Next.js container behind Traefik with runtime env from Coolify. After the build .env.build is deleted from the box and the image holds no secrets. Before, Railpack ran next build on the VPS itself, about 3.3 GB of RAM and most of the CPU for 20 minutes, which starved subclip.app on the same server.](docs/images/build-and-deploy-flow.svg)
+
+### Deploy a change
+
+```bash
+export COOLIFY_TOKEN=...   # Coolify API token, only for this shell
+npm run deploy
+```
+
+The script (`scripts/deploy.sh`):
+
+1. Picks the build box: `BUILD_HOST` if set, else the `air` SSH host, else `air-tunnel` (the same box through Cloudflare).
+2. Sends the working tree: tracked files plus new files that aren't gitignored. `node_modules`, `.next` and `.env*` stay on your machine.
+3. Sends `.env.build` for the build only, then deletes it from the box when the script ends.
+4. Builds the image with `docker build`. The box keeps the Docker layer cache, so a rebuild after a content change skips `npm ci`.
+5. Pushes `ghcr.io/prosamik/prosamik-nextjs-app:<commit>` and `:latest`. Uncommitted changes get a `<commit>-dirty-<time>` tag.
+6. Asks Coolify to deploy (`/api/v1/deploy`). Coolify pulls `:latest` and restarts the app.
+
+### Build-time variables (`.env.build`)
+
+`next build` reads the database, auth and API settings while it prerenders pages, so the build needs the same server-side variables as production. Keep them in `.env.build` at the repo root (gitignored by the `.env*` rule, keep it `chmod 600`). The script sends it to the build box, and the `Dockerfile` mounts it as a BuildKit secret named `buildenv`, seen as `.env.production` by `next build` only. It is never written into an image layer, so the pushed image holds no secrets. Runtime values still come from Coolify's environment variables.
+
+The variables are the ones listed in [docs/self-hosting-coolify.md](docs/self-hosting-coolify.md), including the public PostHog values (`NEXT_PUBLIC_*` are inlined into the browser bundle at build time). To copy the current production values from the running container:
+
+```bash
+ssh <vps> "docker exec \$(docker ps --format '{{.Names}}' | grep ^<coolify-app-uuid> | head -1) env" \
+  | grep -E '^(DATABASE_URL|BETTER_AUTH_|GOOGLE_CLIENT_|R2_|GITHUB_|YOUTUBE_|PLUNK_|CRON_SECRET|AUTH_ADMIN_EMAIL|NEXT_PUBLIC_)' > .env.build
+chmod 600 .env.build
+```
+
+### Settings
+
+Set these in your shell or in `.env.deploy` (also gitignored):
+
+| Variable | Default | What it is |
+| --- | --- | --- |
+| `COOLIFY_TOKEN` | none | Coolify API token. Needed for `npm run deploy` only |
+| `BUILD_HOST` | `air`, then `air-tunnel` | SSH host of the build box |
+| `IMAGE` | `ghcr.io/prosamik/prosamik-nextjs-app` | Image name |
+| `COOLIFY_URL` | `https://panel.prosamik.com` | Coolify panel |
+| `COOLIFY_APP` | `x7z8lp59trw4m5yxq5dve9g7` | Coolify application UUID |
+
+### One-time setup
+
+On the build box (any x86_64 Linux machine you can SSH into):
+
+```bash
+sudo apt-get install -y docker.io docker-buildx
+sudo usermod -aG docker "$USER"            # then log in again
+docker login ghcr.io -u <github-user>      # token with write:packages
+```
+
+If `~/.docker` was created by `sudo docker ...`, give it back to your user: `sudo chown -R "$USER": ~/.docker`.
+
+In Coolify, for the application:
+
+1. **Build Pack:** Docker Image, image `ghcr.io/prosamik/prosamik-nextjs-app`, tag `latest`, port `3000`.
+2. **Git:** turn off automatic deploys on push, so a push to `main` doesn't start a build on the VPS.
+3. **GHCR package:** make it public in the package settings on GitHub, or add a GHCR login on the server, so Coolify can pull it.
+
+### Test the image without deploying
+
+```bash
+npm run deploy:build                      # build on the box only
+ssh air 'docker run --rm -p 3000:3000 --env-file builds/prosamik-nextjs-app.build.env ghcr.io/prosamik/prosamik-nextjs-app:latest'
+```
+
+The second line needs `.env.build` on the box, so copy it first with `scp .env.build air:builds/prosamik-nextjs-app.build.env` and delete it afterwards.
 
 ## Memory on a small VPS
 
@@ -118,6 +194,11 @@ The diagrams in this README are Excalidraw drawings in [`docs/images/`](docs/ima
 | A translated post redirects to English | The `<locale>.md` file is missing, or its frontmatter fails `npm run test:blogs` |
 | Database pages error locally | Set `DATABASE_URL` and run `npm run migrate:db` |
 | Stale build output | `rm -rf .next` and rebuild |
+| `npm run deploy` says no build host is reachable | `ssh air` needs the box on the same network (its `.local` name only resolves over mDNS); `air-tunnel` needs `cloudflared`. Or set `BUILD_HOST` |
+| `BuildKit is enabled but the buildx component is missing` | Install `docker-buildx` on the build box |
+| `open ~/.docker/buildx/.lock: permission denied` | `sudo chown -R "$USER": ~/.docker` on the build box |
+| Build fails with `Google OAuth is not configured` or other missing variables | `.env.build` is missing or incomplete |
+| Coolify can't pull the image | Make the GHCR package public, or log the server in to `ghcr.io` |
 
 ## License
 
