@@ -1,10 +1,10 @@
 ---
-title: "Next.js JavaScript Heap Out of Memory on Coolify: How I Kept the Site Up"
-seoTitle: Next.js JavaScript Heap Out of Memory on Coolify
+title: How to Fix Next.js JavaScript Heap Out of Memory on Coolify (and Keep the Site Up)
+seoTitle: How to Fix Next.js Heap Out of Memory on Coolify
 description: A memory leak made my Next.js app on Coolify serve 503s with no restart. How I read the crash, why Docker never restarted it, and the watchdog cron I added.
 category: Deployment
 publishedAt: 2026-12-04T08:50:00+05:30
-updatedAt: 2026-12-04T08:50:00+05:30
+updatedAt: 2026-12-04T17:34:00+05:30
 order: 148
 readTime: 12 min
 primaryKeyword: nextjs javascript heap out of memory
@@ -231,6 +231,17 @@ The app had grown from about 950 MB to 3.1 GB in an hour. `docker restart` took 
 
 The watchdog plus a heap limit is enough to keep the site up. It doesn't fix the leak.
 
+## Set memory limits before the next incident
+
+A leak isn't the only way a Next.js app eats a small server. Builds and on-demand rendering do it too, and you can cap both ahead of time:
+
+1. **Cap the build workers** with `experimental: { cpus: 2 }` in `next.config.ts`. Each static generation worker can hold about 1 GB, and Coolify builds on the same server the app runs on.
+2. **Cap the heap** with `NODE_OPTIONS=--max-old-space-size=<MB>` as a runtime-only variable. In Coolify, untick "Available at Buildtime", or `next build` runs with the same small heap and fails.
+3. **Set a container memory limit** about 400 MB above the heap cap, so the kernel restarts the app before it starves the database.
+4. **Prerender what you can**, including `opengraph-image` routes, and cache database reads with `unstable_cache`.
+
+I measured each of these on a 4,800-page build, with the numbers before and after, in [how to set memory limits for a Next.js app on a VPS](/blogs/nextjs-memory-limits-vps-coolify).
+
 ## Finding the leak
 
 A restart every hour isn't a fix. To find what holds the memory, you need a heap snapshot: a file listing every object in the heap and what keeps it alive.
@@ -319,6 +330,7 @@ Yes, if the job skips deploys and rolling deploys and leaves new containers alon
 
 ## Next steps
 
+- Cap build and runtime memory before the next incident: [How to set memory limits for a Next.js app on a VPS](/blogs/nextjs-memory-limits-vps-coolify).
 - Make sure your healthcheck is cheap and set up right: [Healthchecks for Next.js in Coolify](/blogs/coolify-healthcheck-nextjs-docker-railpack).
 - Read your app's logs from Coolify: [Next.js logs in Coolify](/blogs/nextjs-logs-in-coolify).
 - Rule out the other cause of the same 503: [How a scraper took down my Next.js app on Coolify](/blogs/nextjs-dynamic-routes-503-scraper-coolify).
