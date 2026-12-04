@@ -1,7 +1,7 @@
 ---
 title: So läuft ein webbasierter Renderer offline in einer iOS-App
 seoTitle: WKWebView-Renderer offline in iOS-Apps betreiben
-description: Remotion- oder HyperFrames-Renderer offline in einer iOS-App: versteckte CDN-Requests finden, Runtimes und Fonts bündeln, Medien lokal ablegen, Loopback-URLs anpassen.
+description: Remotion- oder HyperFrames-Renderer offline in einer iOS-App: versteckte CDN-Requests finden, Runtimes und Fonts bündeln, Medien lokal ablegen.
 category: Apple App Store
 publishedAt: 2026-12-01T02:12:16+05:30
 updatedAt: 2026-12-01T02:12:16+05:30
