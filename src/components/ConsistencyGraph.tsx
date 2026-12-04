@@ -7,6 +7,8 @@ import {
 } from '@/components/CalendarDayPopover';
 import ShareConsistencyCard from '@/components/ShareConsistencyCard';
 import type { ContributionDay } from '@/lib/githubContributions';
+import { getConsistencyStrings } from '@/lib/i18n/consistency-strings';
+import { useSiteLocale } from '@/lib/i18n/use-site-locale';
 
 interface ConsistencyGraphProps {
     days: ContributionDay[];
@@ -53,10 +55,13 @@ export default function ConsistencyGraph({
     renderDayDetails,
     profileUrl = 'https://github.com/proSamik',
 }: ConsistencyGraphProps) {
-    const [locale, setLocale] = useState('en-US');
+    const { locale: siteLocale } = useSiteLocale();
+    const t = getConsistencyStrings(siteLocale);
+    const [locale, setLocale] = useState(t.dateLocale);
     useEffect(() => {
-        setLocale(navigator.languages[0] ?? navigator.language);
-    }, []);
+        // English pages follow the visitor's own date format; translated pages use their language.
+        setLocale(siteLocale === 'en' ? navigator.languages[0] ?? navigator.language : t.dateLocale);
+    }, [siteLocale, t.dateLocale]);
     const monthFormatter = useMemo(
         () =>
             new Intl.DateTimeFormat(locale, {
@@ -201,11 +206,8 @@ export default function ConsistencyGraph({
                     (shareable && (
                         <ShareConsistencyCard platform="github" card="graph" />
                     ))}
-                <h2 className="text-xl font-semibold">Contribution graph</h2>
-                <p className="mt-2 text-gray-600">
-                    Contribution data will appear after the first scheduled
-                    sync.
-                </p>
+                <h2 className="text-xl font-semibold">{t.graph.heading}</h2>
+                <p className="mt-2 text-gray-600">{t.graph.empty}</p>
             </section>
         );
     }
@@ -227,21 +229,21 @@ export default function ConsistencyGraph({
                             </span>
                         )}
                         {graph.total.toLocaleString(locale)}{' '}
-                        {activityLabels ? 'completed days' : 'contributions'}{' '}
+                        {activityLabels ? t.graph.completedDays : t.graph.contributions}{' '}
                         {view.mode === 'rolling'
-                            ? 'in the last 365 days'
-                            : `in ${graph.selectedYear}`}
+                            ? t.graph.lastYear
+                            : t.graph.inYear(graph.selectedYear)}
                     </h2>
 
                     <div ref={calendar} className="mt-5 overflow-x-auto pb-3">
                         <div className="flex min-w-max">
                             <div className="mr-2 mt-7 grid h-[102px] grid-rows-7 gap-[3px] text-xs text-gray-500">
                                 <span />
-                                <span>Mon</span>
+                                <span>{t.graph.mon}</span>
                                 <span />
-                                <span>Wed</span>
+                                <span>{t.graph.wed}</span>
                                 <span />
-                                <span>Fri</span>
+                                <span>{t.graph.fri}</span>
                                 <span />
                             </div>
 
@@ -268,8 +270,8 @@ export default function ConsistencyGraph({
                                     role="group"
                                     aria-label={
                                         view.mode === 'rolling'
-                                            ? `${title ?? 'GitHub contribution'} calendar for the last 365 days`
-                                            : `${title ?? 'GitHub contribution'} calendar for ${graph.selectedYear}`
+                                            ? t.graph.calendarLastYear(title ?? t.graph.defaultTitle)
+                                            : t.graph.calendarYear(title ?? t.graph.defaultTitle, graph.selectedYear)
                                     }
                                     className="grid grid-flow-col grid-rows-7 gap-[3px]"
                                     style={{ gridAutoColumns: '12px' }}
@@ -327,10 +329,10 @@ export default function ConsistencyGraph({
                                             aria-label={
                                                 day
                                                     ? day.isFuture
-                                                        ? `No contribution data yet for ${dateFormatter.format(new Date(`${day.date}T00:00:00.000Z`))}`
+                                                        ? t.graph.noData(dateFormatter.format(new Date(`${day.date}T00:00:00.000Z`)))
                                                         : activityLabels
-                                                          ? `${statuses?.[day.date] === 'complete' ? 'Completed' : statuses?.[day.date] === 'incomplete' ? 'Incomplete' : 'Not updated'} on ${dateFormatter.format(new Date(`${day.date}T00:00:00Z`))} IST`
-                                                          : `${day.count.toLocaleString(locale)} ${day.count === 1 ? 'contribution' : 'contributions'} on ${dateFormatter.format(new Date(`${day.date}T00:00:00.000Z`))}`
+                                                          ? `${t.graph.on(statuses?.[day.date] === 'complete' ? t.graph.completed : statuses?.[day.date] === 'incomplete' ? t.graph.incomplete : t.graph.notUpdated, dateFormatter.format(new Date(`${day.date}T00:00:00Z`)))} IST`
+                                                          : t.graph.on(`${day.count.toLocaleString(locale)} ${day.count === 1 ? t.graph.contribution : t.graph.contributions}`, dateFormatter.format(new Date(`${day.date}T00:00:00.000Z`)))
                                                     : undefined
                                             }
                                         />
@@ -343,10 +345,10 @@ export default function ConsistencyGraph({
                     <div className="mt-2 flex flex-wrap items-center justify-end gap-3 text-xs text-gray-500">
                         {statuses ? (
                             [
-                                { color: '#00b983', label: 'Completed' },
-                                { color: '#ebedf0', label: 'Incomplete' },
-                                { color: '#ebedf0', label: 'Not updated' },
-                                { color: '#ebedf0', label: 'Future' },
+                                { color: '#00b983', label: t.graph.completed },
+                                { color: '#ebedf0', label: t.graph.incomplete },
+                                { color: '#ebedf0', label: t.graph.notUpdated },
+                                { color: '#ebedf0', label: t.graph.future },
                             ].map((item) => (
                                 <span
                                     key={item.label}
@@ -361,7 +363,7 @@ export default function ConsistencyGraph({
                             ))
                         ) : (
                             <>
-                                <span>Less</span>
+                                <span>{t.graph.less}</span>
                                 {LEVEL_COLORS.map((color) => (
                                     <span
                                         key={color}
@@ -369,7 +371,7 @@ export default function ConsistencyGraph({
                                         style={{ backgroundColor: color }}
                                     />
                                 ))}
-                                <span>More</span>
+                                <span>{t.graph.more}</span>
                             </>
                         )}
                     </div>
@@ -377,7 +379,7 @@ export default function ConsistencyGraph({
 
                 <div
                     className={`flex gap-2 overflow-x-auto ${activityLabels ? '' : 'xl:max-h-[220px] xl:w-32 xl:flex-col xl:overflow-y-auto xl:pr-1'}`}
-                    aria-label="Contribution range"
+                    aria-label={t.graph.range}
                 >
                     <button
                         type="button"
@@ -402,7 +404,7 @@ export default function ConsistencyGraph({
                                 : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
                         }`}
                     >
-                        Last 365 days
+                        {t.graph.last365}
                     </button>
                     {availableYears.map((year) => (
                         <button
@@ -461,16 +463,16 @@ export default function ConsistencyGraph({
                     </strong>
                     <p className="mt-2 text-gray-600">
                         {popover.selection.value.isFuture
-                            ? 'Future date'
+                            ? t.graph.futureDate
                             : activityLabels
                               ? statuses?.[popover.selection.value.date] ===
                                 'complete'
-                                  ? 'Completed'
+                                  ? t.graph.completed
                                   : statuses?.[popover.selection.value.date] ===
                                       'incomplete'
-                                    ? 'Incomplete'
-                                    : 'Not updated'
-                              : `${popover.selection.value.count} contributions`}
+                                    ? t.graph.incomplete
+                                    : t.graph.notUpdated
+                              : `${popover.selection.value.count} ${t.graph.contributions}`}
                     </p>
                     {renderDayDetails?.(popover.selection.value.date)}
                     {!activityLabels && !popover.selection.value.isFuture && (
@@ -480,7 +482,7 @@ export default function ConsistencyGraph({
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            View activity on GitHub ↗
+                            {t.graph.viewOnGitHub}
                         </a>
                     )}
                 </CalendarDayPopover>
