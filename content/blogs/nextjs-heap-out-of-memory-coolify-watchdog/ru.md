@@ -1,10 +1,10 @@
 ---
-title: "Next.js: JavaScript heap out of memory на Coolify и как я сохранил сайт живым"
-seoTitle: Next.js heap out of memory на Coolify: как спасти сайт
+title: "Как исправить JavaScript heap out of memory в Next.js на Coolify (и не уронить сайт)"
+seoTitle: Как исправить heap out of memory в Next.js на Coolify
 description: Утечка памяти уронила мой Next.js на Coolify: 503 и никакого рестарта. Как я разобрал крах, почему Docker не помог и какой watchdog-cron добавил.
 category: Деплой
 publishedAt: 2026-12-04T08:50:00+05:30
-updatedAt: 2026-12-04T08:50:00+05:30
+updatedAt: 2026-12-04T17:34:00+05:30
 order: 148
 readTime: 12 min
 primaryKeyword: nextjs javascript heap out of memory
@@ -231,6 +231,17 @@ chmod +x ~/bin/app-watchdog.sh
 
 Watchdog плюс лимит кучи достаточно, чтобы сайт оставался живым. Но саму утечку это не чинит.
 
+## Задай лимиты памяти до следующего инцидента
+
+Утечка не единственный способ, которым приложение на Next.js съедает маленький сервер. Сборки и рендер по запросу делают то же самое, и оба можно ограничить заранее:
+
+1. **Ограничь воркеры сборки** через `experimental: { cpus: 2 }` в `next.config.ts`. Каждый воркер статической генерации может занимать около 1 ГБ, а Coolify собирает на том же сервере, где работает приложение.
+2. **Ограничь кучу** через `NODE_OPTIONS=--max-old-space-size=<MB>` как переменную только для рантайма. В Coolify сними галочку «Available at Buildtime», иначе `next build` запустится с той же маленькой кучей и упадёт.
+3. **Задай лимит памяти контейнера** примерно на 400 МБ выше лимита кучи, чтобы ядро перезапустило приложение раньше, чем оно задушит базу.
+4. **Предрендери всё, что можно**, включая роуты `opengraph-image`, и кэшируй чтения из базы через `unstable_cache`.
+
+Я замерил каждый из этих шагов на сборке в 4 800 страниц, с цифрами до и после, в посте [как задать лимиты памяти для Next.js на VPS](/blogs/nextjs-memory-limits-vps-coolify).
+
 ## Ищем утечку
 
 Перезапуск раз в час — это не решение. Чтобы найти, что держит память, нужен снимок кучи: файл со списком всех объектов в куче и тем, что их удерживает.
@@ -319,6 +330,7 @@ V8 провёл полную сборку мусора около лимита �
 
 ## Что дальше
 
+- Ограничь память сборки и рантайма до следующего инцидента: [Как задать лимиты памяти для Next.js на VPS](/blogs/nextjs-memory-limits-vps-coolify).
 - Убедись, что healthcheck дешёвый и настроен правильно: [Healthcheck для Next.js в Coolify](/blogs/coolify-healthcheck-nextjs-docker-railpack).
 - Читай логи своего приложения из Coolify: [Логи Next.js в Coolify](/blogs/nextjs-logs-in-coolify).
 - Исключи вторую причину того же 503: [Как скрапер положил моё приложение на Next.js в Coolify](/blogs/nextjs-dynamic-routes-503-scraper-coolify).
