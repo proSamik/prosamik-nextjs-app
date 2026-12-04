@@ -10,12 +10,13 @@
 export const DEFAULT_LOCALE = 'en' as const;
 
 // Codes reserved for future translations. They are recognised in URLs but not served until enabled.
-export const RESERVED_LOCALES = ['es', 'fr', 'de', 'pt', 'ja', 'zh', 'ko', 'ru', 'hi', 'ar', 'it', 'nl', 'tr', 'id'] as const;
+export const RESERVED_LOCALES = ['es', 'fr', 'de', 'pt', 'ja', 'zh', 'ko', 'ru', 'hi', 'ar', 'it', 'nl', 'tr', 'id', 'vi'] as const;
 
 export type Locale = typeof DEFAULT_LOCALE | (typeof RESERVED_LOCALES)[number];
 
 // Locales that are live today. Only blog posts are translated; the rest of the site stays English.
-export const ENABLED_LOCALES: readonly Locale[] = [DEFAULT_LOCALE, 'es'];
+// Subclip's languages plus Vietnamese. The order here is the order in the language switcher.
+export const ENABLED_LOCALES: readonly Locale[] = [DEFAULT_LOCALE, 'es', 'fr', 'de', 'pt', 'ru', 'ja', 'zh', 'ko', 'vi'];
 
 const ALL_LOCALES: readonly string[] = [DEFAULT_LOCALE, ...RESERVED_LOCALES];
 
@@ -54,7 +55,7 @@ export function languageAlternates(path: string, available: readonly Locale[], s
 
 export const OPEN_GRAPH_LOCALE: Record<Locale, string> = {
     en: 'en_US', es: 'es_ES', fr: 'fr_FR', de: 'de_DE', pt: 'pt_BR', ja: 'ja_JP', zh: 'zh_CN',
-    ko: 'ko_KR', ru: 'ru_RU', hi: 'hi_IN', ar: 'ar_AE', it: 'it_IT', nl: 'nl_NL', tr: 'tr_TR', id: 'id_ID',
+    ko: 'ko_KR', ru: 'ru_RU', hi: 'hi_IN', ar: 'ar_AE', it: 'it_IT', nl: 'nl_NL', tr: 'tr_TR', id: 'id_ID', vi: 'vi_VN',
 };
 
 /** Native name first (what a reader looks for), English name second. */
@@ -74,6 +75,7 @@ export const LOCALE_NAMES: Record<Locale, { native: string; english: string }> =
     nl: { native: 'Nederlands', english: 'Dutch' },
     tr: { native: 'Türkçe', english: 'Turkish' },
     id: { native: 'Bahasa Indonesia', english: 'Indonesian' },
+    vi: { native: 'Tiếng Việt', english: 'Vietnamese' },
 };
 
 /** Enabled locales other than English: the ones that get a /<locale> URL prefix. */
