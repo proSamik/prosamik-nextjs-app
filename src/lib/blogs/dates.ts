@@ -16,11 +16,11 @@ export function blogTime(value: string): number {
 }
 
 /** "Dec 1, 2026" (short) or "December 1, 2026" (long); withTime adds "2:12 AM IST". */
-export function formatBlogDate(value: string, month: 'short' | 'long' = 'short', withTime = false): string {
+export function formatBlogDate(value: string, month: 'short' | 'long' = 'short', withTime = false, intlLocale = 'en-US'): string {
     const date = parseBlogDate(value);
     if (Number.isNaN(date.getTime())) return value;
-    const day = date.toLocaleDateString('en-US', { year: 'numeric', month, day: 'numeric', timeZone: BLOG_TIME_ZONE });
+    const day = date.toLocaleDateString(intlLocale, { year: 'numeric', month, day: 'numeric', timeZone: BLOG_TIME_ZONE });
     if (!withTime || /^\d{4}-\d{2}-\d{2}$/.test(value)) return day;
-    const time = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: BLOG_TIME_ZONE });
+    const time = date.toLocaleTimeString(intlLocale, { hour: 'numeric', minute: '2-digit', timeZone: BLOG_TIME_ZONE });
     return `${day}, ${time} IST`;
 }
