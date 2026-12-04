@@ -2,9 +2,9 @@ import { linkProviders } from './providers';
 import 'server-only';
 import { Marked, Renderer, type Tokens } from 'marked';
 import { siteMetadata } from '@/utils/siteMetadata';
-import { localizePath } from '@/lib/i18n/config';
+import { DEFAULT_LOCALE, localizePath, type Locale } from '@/lib/i18n/config';
 import { AUTHOR_DISCLOSURE, PROMO_PRODUCTS, resolvePromoLinks, utmUrl, type PostPromo } from './promo';
-import type { BlogPost } from './content';
+import { getBlogLocales, type BlogPost } from './content';
 
 export interface TocItem {
     id: string;
@@ -33,7 +33,15 @@ export function getToc(body: string): TocItem[] {
     return toc;
 }
 
-function createRenderer(): Renderer {
+/** In a translated post, `/blogs/<slug>` links point at that post's translation when it exists. */
+function localizeBlogHref(href: string, locale: Locale): string {
+    if (locale === DEFAULT_LOCALE) return href;
+    const match = /^\/blogs\/([a-z0-9-]+)(#.*)?$/.exec(href);
+    if (!match || !getBlogLocales(match[1]).includes(locale)) return href;
+    return `${localizePath(`/blogs/${match[1]}`, locale)}${match[2] ?? ''}`;
+}
+
+function createRenderer(locale: Locale = DEFAULT_LOCALE): Renderer {
     const renderer = new Renderer();
     const used = new Map<string, number>();
     renderer.heading = function ({ tokens, depth }: Tokens.Heading) {
@@ -50,6 +58,7 @@ function createRenderer(): Renderer {
     };
     renderer.link = function ({ href, title, tokens }: Tokens.Link) {
         const inner = this.parser.parseInline(tokens);
+        href = localizeBlogHref(href, locale);
         const external = /^https?:\/\//.test(href);
         const own = href.startsWith(siteMetadata.siteUrl);
         const attrs = [
@@ -72,7 +81,7 @@ function createRenderer(): Renderer {
 
 /** Raw HTML in post bodies is escaped; only markdown syntax produces markup. */
 export function renderPostHtml(post: BlogPost): string {
-    const marked = new Marked({ gfm: true, renderer: createRenderer() });
+    const marked = new Marked({ gfm: true, renderer: createRenderer(post.contentLocale) });
     // `::youtube[VIDEO_ID] Title` on its own line becomes a privacy-friendly, lazy-loaded player.
     marked.use({
         extensions: [
