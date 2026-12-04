@@ -6,6 +6,13 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 
+# Production dependencies only, cached until package-lock.json changes. In the final image they are their own layer,
+# so a deploy that only changes code or content doesn't upload them again.
+FROM node:22-bookworm-slim AS prod-deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --no-audit --no-fund
+
 FROM node:22-bookworm-slim AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -31,7 +38,9 @@ RUN --mount=type=secret,id=buildenv,target=/app/.env.production,required=false \
 FROM node:22-bookworm-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
-COPY --from=build --chown=node:node /app ./
+COPY --from=prod-deps --chown=node:node /app/node_modules ./node_modules
+# The app without node_modules (above) and without .next/cache (build-only, ~180 MB).
+COPY --from=build --chown=node:node --exclude=node_modules --exclude=.next/cache /app ./
 USER node
 EXPOSE 3000
 CMD ["npm", "start"]
