@@ -3,25 +3,22 @@
 // so slugs and URLs never change between languages.
 
 import { projects as englishProjects, type Project } from '@/data/projects';
-import { projectsEs } from '@/data/i18n/es/projects';
-import { timelineEs } from '@/data/i18n/es/timeline';
-import { milestoneSummariesEs } from '@/data/i18n/es/milestoneSummaries';
-import type { ProjectTranslation, TimelineTranslation } from '@/data/i18n/types';
+import { DATA_TRANSLATIONS } from '@/data/i18n';
 import { milestoneYears as englishYears } from '@/utils/milestones';
 import { getMilestoneSummary as englishSummary } from '@/utils/milestoneSummaries';
 import { getMilestoneSlug } from '@/utils/slugs';
 import type { TimelineEvent, YearRange } from '@/types/timeline';
 import { DEFAULT_LOCALE, type Locale } from './config';
 
-const PROJECTS: Partial<Record<Locale, Record<string, ProjectTranslation>>> = { es: projectsEs };
-const TIMELINE: Partial<Record<Locale, TimelineTranslation>> = { es: timelineEs };
-const SUMMARIES: Partial<Record<Locale, Record<string, string>>> = { es: milestoneSummariesEs };
+const PROJECTS = (locale: Locale) => DATA_TRANSLATIONS[locale]?.projects;
+const TIMELINE = (locale: Locale) => DATA_TRANSLATIONS[locale]?.timeline;
+const SUMMARIES = (locale: Locale) => DATA_TRANSLATIONS[locale]?.milestoneSummaries;
 
 /** A project with translated text. `englishType` is kept for the Apps / Extensions filter. */
 export type LocalizedProject = Project & { englishType: string };
 
 function localizeProject(project: Project, locale: Locale): LocalizedProject {
-    const t = PROJECTS[locale]?.[project.slug];
+    const t = PROJECTS(locale)?.[project.slug];
     if (!t) return { ...project, englishType: project.type };
     return {
         ...project,
@@ -49,13 +46,9 @@ export function getProject(slug: string, locale: Locale = DEFAULT_LOCALE): Local
 /** A timeline event with translated text. `sourceTitle` is the English title, which slugs and summaries key on. */
 export type LocalizedEvent = TimelineEvent & { sourceTitle: string; slug: string };
 
-const MONTHS_ES: Record<string, string> = { Jan: 'Ene', Feb: 'Feb', Mar: 'Mar', Apr: 'Abr', May: 'May', Jun: 'Jun', July: 'Julio', Jul: 'Jul', Aug: 'Ago', Sep: 'Sep', Oct: 'Oct', Nov: 'Nov', Dec: 'Dic' };
-
-/** "Present" and month names in a year label ("July '24") for the locale. */
+/** "Present" and month labels ("July '24") in the locale; plain years stay as they are. */
 export function localizeYearLabel(label: string, locale: Locale): string {
-    if (locale !== 'es') return label;
-    if (label === 'Present') return 'Actualidad';
-    return label.replace(/\b[A-Z][a-z]+\b/g, (word) => MONTHS_ES[word] ?? word);
+    return TIMELINE(locale)?.yearLabels[label] ?? label;
 }
 
 function localizeEvent(event: TimelineEvent, locale: Locale): LocalizedEvent {
@@ -66,7 +59,7 @@ function localizeEvent(event: TimelineEvent, locale: Locale): LocalizedEvent {
         const project = getProject(event.projectSlug, locale);
         return project ? { ...base, description: project.description } : base;
     }
-    const t = TIMELINE[locale]?.events[slug];
+    const t = TIMELINE(locale)?.events[slug];
     return t ? { ...base, title: t.title, description: t.description } : base;
 }
 
@@ -84,7 +77,7 @@ export function getMilestoneYears(locale: Locale = DEFAULT_LOCALE): LocalizedPer
         year: period.year,
         yearRange: {
             ...period.yearRange,
-            description: TIMELINE[locale]?.periods[period.year]?.description ?? period.yearRange.description,
+            description: TIMELINE(locale)?.periods[period.year]?.description ?? period.yearRange.description,
         },
         startLabel: localizeYearLabel(period.yearRange.start, locale),
         endLabel: localizeYearLabel(period.yearRange.end, locale),
@@ -109,5 +102,5 @@ export function getMilestone(year: string, slug: string, locale: Locale = DEFAUL
 
 export function getMilestoneSummary(event: LocalizedEvent, locale: Locale = DEFAULT_LOCALE): string {
     if (locale === DEFAULT_LOCALE) return englishSummary(event);
-    return SUMMARIES[locale]?.[event.sourceTitle] ?? event.description.replace(/^[-\s]+/, '').split('\n')[0];
+    return SUMMARIES(locale)?.[event.sourceTitle] ?? event.description.replace(/^[-\s]+/, '').split('\n')[0];
 }
