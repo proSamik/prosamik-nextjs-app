@@ -128,6 +128,7 @@ Set these in your shell or in `.env.deploy` (also gitignored):
 | --- | --- | --- |
 | `COOLIFY_TOKEN` | none | Coolify API token. Needed for `npm run deploy` only |
 | `BUILD_HOST` | `air`, then `air-tunnel` | SSH host of the build box |
+| `NEXT_BUILD_CPUS` | `3` | Prerender workers on the build box (about 1 GB each). The build on its own defaults to 2, the limit for a build on the shared VPS |
 | `IMAGE` | `ghcr.io/prosamik/prosamik-nextjs-app` | Image name |
 | `COOLIFY_URL` | `https://panel.prosamik.com` | Coolify panel |
 | `COOLIFY_APP` | `x7z8lp59trw4m5yxq5dve9g7` | Coolify application UUID |
@@ -163,7 +164,7 @@ The second line needs `.env.build` on the box, so copy it first with `scp .env.b
 
 ![Where a Next.js app uses memory on a small VPS: at build time, next build runs a main process and N workers of about 1 GB each; 7 workers peaked at 5.9 GB and experimental.cpus 2 peaks at 2.9 GB. At runtime, the Node heap is capped with NODE_OPTIONS as a runtime-only variable, the container gets a memory limit, pages and share images are prerendered, and database reads are cached with unstable_cache and revalidateTag. Under load the server stays at 530 to 580 MB with 0 errors.](docs/images/memory-build-vs-runtime.svg)
 
-The build and the server share one VPS with other apps, so both are capped: `experimental.cpus: 2` in `next.config.ts` for the build, `NODE_OPTIONS` and a container limit for the server. The measurements behind these numbers are in [How to Set Memory Limits for a Next.js App on a VPS](https://www.prosamik.com/blogs/nextjs-memory-limits-vps-coolify).
+The build and the server share one VPS with other apps, so both are capped: `experimental.cpus` in `next.config.ts` for the build (2 by default, `NEXT_BUILD_CPUS` on the build box), `NODE_OPTIONS` and a container limit for the server. The measurements behind these numbers are in [How to Set Memory Limits for a Next.js App on a VPS](https://www.prosamik.com/blogs/nextjs-memory-limits-vps-coolify).
 
 ## Repository map
 
