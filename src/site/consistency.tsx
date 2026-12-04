@@ -8,11 +8,11 @@ import ConsistencySummaryCard, { formatConsistencyDate, formatConsistencyRange, 
 import ShareConsistencyCard from '@/components/ShareConsistencyCard';
 import YouTubeConsistency from '@/components/YouTubeConsistency';
 import { emptyGitHubConsistencyData, emptySubclipYouTubeConsistencyData, emptyYouTubeConsistencyData } from '@/lib/consistencyFallbacks';
-import { getConsistencyData } from '@/lib/githubContributions';
+import { getCachedGitHubConsistencyData, getCachedSubclipYouTubeConsistencyData, getCachedYouTubeConsistencyData } from '@/lib/consistencyEmbed';
 import { getConsistencyStrings } from '@/lib/i18n/consistency-strings';
 import { localizePath, type Locale } from '@/lib/i18n/config';
 import { localeAlternates, openGraphLocale } from '@/lib/i18n/metadata';
-import { getYouTubeConsistencyData, youtubeChannels, type YouTubeChannelKey } from '@/lib/youtubeConsistency';
+import { youtubeChannels, type YouTubeChannelKey } from '@/lib/youtubeConsistency';
 import { siteMetadata } from '@/utils/siteMetadata';
 
 // /consistency and /consistency/<platform>, in any enabled language. Live data, rendered per request.
@@ -34,9 +34,9 @@ export async function ConsistencyView({ locale }: { locale: Locale }) {
     let youtubeData = emptyYouTubeConsistencyData;
     let subclipData = emptySubclipYouTubeConsistencyData;
     const [githubResult, youtubeResult, subclipResult] = await Promise.allSettled([
-        getConsistencyData(),
-        getYouTubeConsistencyData(),
-        getYouTubeConsistencyData('subclip'),
+        getCachedGitHubConsistencyData(),
+        getCachedYouTubeConsistencyData(),
+        getCachedSubclipYouTubeConsistencyData(),
     ]);
 
     if (githubResult.status === 'fulfilled') githubData = githubResult.value;
@@ -152,7 +152,7 @@ async function GitHubConsistency({ locale }: { locale: Locale }) {
     const s = getConsistencyStrings(locale);
     let data = emptyGitHubConsistencyData;
     try {
-        data = await getConsistencyData();
+        data = await getCachedGitHubConsistencyData();
     } catch (error) {
         console.error('Unable to render GitHub consistency data:', error);
     }
@@ -210,7 +210,7 @@ async function GitHubConsistency({ locale }: { locale: Locale }) {
 async function YouTubeChannelConsistency({ channel, locale }: { channel: YouTubeChannelKey; locale: Locale }) {
     let data = channel === 'subclip' ? emptySubclipYouTubeConsistencyData : emptyYouTubeConsistencyData;
     try {
-        data = await getYouTubeConsistencyData(channel);
+        data = await (channel === 'subclip' ? getCachedSubclipYouTubeConsistencyData() : getCachedYouTubeConsistencyData(channel));
     } catch (error) {
         console.error(`Unable to render ${channel} YouTube consistency data:`, error);
     }
