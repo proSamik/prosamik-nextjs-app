@@ -96,6 +96,6 @@ Guides get pasted into agents, so write them as if the reader's agent will act o
 
 ## Translations
 
-A translated post is `content/blogs/<slug>/<locale>.md` next to `en.md` (Spanish today: `es.md`, served at `/es/blogs/<slug>`).
-Keep the same frontmatter keys in the same order, keep `publishedAt`, `updatedAt`, `order` and `related` identical, and translate the rest. The Spanish FAQ heading is `## Preguntas frecuentes`.
+A translated post is `content/blogs/<slug>/<locale>.md` next to `en.md` (e.g. `es.md`, served at `/es/blogs/<slug>`; languages: es, fr, de, pt, ru, ja, zh, ko, vi).
+Keep the same frontmatter keys in the same order, keep `publishedAt`, `updatedAt`, `order` and `related` identical, and translate the rest. The FAQ heading is translated; the accepted headings per language are listed in `docs/localization.md`.
 Internal `/blogs/<slug>` links switch to the translated post automatically when it exists. See `docs/localization.md`.
