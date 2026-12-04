@@ -66,6 +66,11 @@ const nextConfig: NextConfig = {
         dangerouslyAllowSVG: true,
         contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     },
+    experimental: {
+        // Cap build workers: each one holds ~1 GB while prerendering ~4,800 pages and share images,
+        // and the build runs on the same VPS as the live apps.
+        cpus: 2,
+    },
     reactStrictMode: false,
     productionBrowserSourceMaps: true,
 };
