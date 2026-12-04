@@ -8,7 +8,7 @@ export interface BlogFaq {
 /** Pulls `### question` + answer pairs out of the "## FAQ" section (for schema.org FAQPage). */
 export function extractFaqs(body: string): BlogFaq[] {
     const lines = body.split(/\r?\n/);
-    const start = lines.findIndex((line) => /^##\s+(?:FAQ|Frequently asked questions)\s*$/i.test(line));
+    const start = lines.findIndex((line) => /^##\s+(?:FAQ|Frequently asked questions|Preguntas frecuentes)\s*$/i.test(line));
     if (start === -1) return [];
     const end = lines.findIndex((line, index) => index > start && /^##\s/.test(line));
     const section = lines.slice(start + 1, end === -1 ? undefined : end).join('\n');
