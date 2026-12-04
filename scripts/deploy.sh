@@ -12,8 +12,9 @@
 # only, is mounted as a BuildKit secret (never stored in the image), and is deleted from the box afterwards.
 #
 # Settings (environment or .env.deploy, which is gitignored by the .env* rule):
-#   BUILD_HOST     ssh host of the build box. Default: air, falling back to air-tunnel (Cloudflare) when the LAN
-#                  name does not resolve.
+#   BUILD_HOST     ssh host of the build box. Default: air, then air-tunnel (Cloudflare), then this Mac when
+#                  neither answers. BUILD_HOST=local always builds on this Mac (Docker Desktop, started and
+#                  stopped by this script; needs `docker login ghcr.io` on the Mac).
 #   IMAGE          default ghcr.io/prosamik/prosamik-nextjs-app
 #   NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN, NEXT_PUBLIC_POSTHOG_HOST   baked into the browser bundle
 #   NEXT_BUILD_CPUS  prerender workers on the build box, ~1 GB each. Default 3 (4-core, 7 GB box with apps open)
@@ -49,8 +50,43 @@ pick_host() {
   for host in air air-tunnel; do
     if ssh -o BatchMode=yes -o ConnectTimeout=8 "$host" true 2>/dev/null; then echo "$host"; return; fi
   done
-  echo "no build host reachable (tried air, air-tunnel)" >&2
+  if docker desktop version >/dev/null 2>&1; then
+    echo "build box not reachable (tried air, air-tunnel): building on this Mac instead" >&2
+    echo local; return
+  fi
+  echo "no build host reachable (tried air, air-tunnel) and Docker Desktop is not installed" >&2
   exit 1
+}
+
+# Mac fallback: Docker Desktop builds linux/amd64 through Rosetta. It is started only for the build and stopped
+# again afterwards, unless it was already running before the deploy.
+STARTED_DESKTOP=0
+start_desktop() {
+  if docker info >/dev/null 2>&1; then return; fi
+  echo "==> starting Docker Desktop"
+  docker desktop start >/dev/null
+  STARTED_DESKTOP=1
+  for _ in $(seq 1 60); do docker info >/dev/null 2>&1 && return; sleep 3; done
+  echo "Docker Desktop did not start" >&2
+  exit 1
+}
+stop_desktop() {
+  if [ "$STARTED_DESKTOP" = 1 ]; then echo "==> stopping Docker Desktop"; docker desktop stop >/dev/null 2>&1 || true; fi
+}
+
+build_local() {
+  start_desktop
+  # About 3 GB of Docker memory per prerender worker, at least 1 and at most 3.
+  local mem_gb cpus secret=()
+  mem_gb=$(( $(docker info --format '{{.MemTotal}}') / 1073741824 ))
+  cpus=$(( mem_gb / 3 )); [ "$cpus" -lt 1 ] && cpus=1; [ "$cpus" -gt 3 ] && cpus=3
+  [ -f .env.build ] && secret=(--secret id=buildenv,src=.env.build)
+  echo "==> building on this Mac (linux/amd64 via Rosetta, ${mem_gb} GB for Docker, ${NEXT_BUILD_CPUS:-$cpus} workers)"
+  DOCKER_BUILDKIT=1 docker build --platform linux/amd64 "${secret[@]}" \
+    --build-arg NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN="${NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN:-}" \
+    --build-arg NEXT_PUBLIC_POSTHOG_HOST="${NEXT_PUBLIC_POSTHOG_HOST:-}" \
+    --build-arg NEXT_BUILD_CPUS="${NEXT_BUILD_CPUS:-$cpus}" \
+    -t "$IMAGE:$TAG" -t "$IMAGE:latest" .
 }
 
 if [ "$MODE" = deploy ] && [ -z "${COOLIFY_TOKEN:-}" ]; then
@@ -62,6 +98,16 @@ TAG="$(git rev-parse --short=12 HEAD)"
 [ -n "$(git status --porcelain)" ] && TAG="$TAG-dirty-$(date +%Y%m%d%H%M%S)"
 HOST="$(pick_host)"
 echo "==> build host: $HOST, image: $IMAGE:$TAG"
+
+if [ "$HOST" = local ]; then
+  trap stop_desktop EXIT
+  build_local
+  if [ "$MODE" = build ]; then echo "==> built $IMAGE:$TAG on this Mac (not pushed)"; exit 0; fi
+  echo "==> pushing"
+  docker push "$IMAGE:$TAG" && docker push "$IMAGE:latest"
+  docker image prune -f >/dev/null
+  stop_desktop; STARTED_DESKTOP=0
+else
 
 # Send the working tree: tracked files plus new files that are not gitignored (.env*, node_modules, .next stay here).
 echo "==> sending source"
@@ -96,6 +142,7 @@ echo "==> pushing"
 ssh "$HOST" "docker push $IMAGE:$TAG && docker push $IMAGE:latest"
 # Keep the box tidy: drop dangling layers from older builds (the build cache stays for fast rebuilds).
 ssh "$HOST" "docker image prune -f >/dev/null"
+fi
 
 if [ "$MODE" = push ]; then
   echo "==> pushed $IMAGE:$TAG"
