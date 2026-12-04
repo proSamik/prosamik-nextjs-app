@@ -3,6 +3,7 @@
 // to English. Long-form content (project stories, timeline) lives in src/data/i18n/<locale>/.
 
 import { DEFAULT_LOCALE, type Locale } from './config.ts';
+import { TRANSLATIONS } from './locales/index.ts';
 
 export interface SiteStrings {
     nav: { work: string; blogs: string; journey: string; letsTalk: string; home: string; main: string; open: string; close: string };
@@ -91,61 +92,8 @@ const en: SiteStrings = {
     },
 };
 
-const es: SiteStrings = {
-    nav: { work: 'Proyectos', blogs: 'Blog', journey: 'Trayectoria', letsTalk: 'Hablemos', home: 'Inicio de prosamik', main: 'Navegación principal', open: 'Abrir navegación', close: 'Cerrar navegación' },
-    footer: { heading: ['Sigamos', 'en contacto.'], explore: 'Explorar', efforts: 'Constancia', findMe: 'Encuéntrame', backToTop: 'Volver arriba', footerNav: 'Navegación del pie de página', socialNav: 'Redes sociales', peekAlt: 'Samik asomándose desde el final de la página' },
-    email: {
-        button: 'Escríbeme', title: 'Ver dirección de correo', solvedTitle: 'Aquí la tienes', close: 'Cerrar', intro: 'Una comprobación rápida para que los bots no llenen mi bandeja.', notRobot: 'No soy un robot',
-        selectAll: (name) => ['Selecciona todas las imágenes con', name], selectEvery: (name) => `Selecciona cada ${name}`, tooFast: 'Ha sido demasiado rápido. Inténtalo de nuevo.', notQuite: 'No del todo. Aquí tienes otro conjunto.',
-        newChallenge: 'Nuevo desafío', verify: 'Verificar', copy: 'Copiar', copied: 'Copiado', openMail: 'Abrir correo',
-        tiles: { laptop: 'un portátil', phone: 'un teléfono', camera: 'una cámara', 'coffee cup': 'una taza de café', headphones: 'unos auriculares', 'game controller': 'un mando de juego', 'music note': 'una nota musical' },
-    },
-    newsletter: {
-        title: 'Recibe la próxima guía por correo', body: 'Self-hosting, servidores MCP y agentes de IA, escrito a partir de lo que uso. Sin spam, date de baja con un clic.',
-        done: 'Listo, te escribiremos pronto :)', name: 'Nombre', namePlaceholder: 'Tu nombre', email: 'Correo', subscribe: 'Suscribirme', subscribing: 'Suscribiendo…',
-        error: 'Algo salió mal. Inténtalo de nuevo.', network: 'Error de red. Inténtalo de nuevo.',
-    },
-    home: {
-        title: 'Hola, soy Samik Choudhury 👋',
-        description: 'Samik Choudhury es un indie hacker que crea y lanza SaaS, apps de escritorio, apps móviles, extensiones de Chrome y servidores MCP, como Subclip y Rankizz.',
-        ogAlt: 'Samik Choudhury: creo y lanzo SaaS, apps de escritorio, apps móviles, extensiones y servidores MCP, como Subclip y Rankizz',
-        hero: ['Creo', 'y lanzo'], heroSr: 'SaaS, apps de escritorio, extensiones, apps móviles y servidores MCP',
-        flip: { saas: 'SaaS', desktop: 'Apps de escritorio', extensions: 'Extensiones', mobile: 'Apps móviles', mcp: 'Servidores MCP' },
-        joinCommunity: 'Únete a Zero to One', communityCaption: 'Comunidad para principiantes en',
-        workHeading: ['Algunas cosas', 'que he hecho.'], allProjects: 'Todos los proyectos',
-        featured: { rankizz: 'La búsqueda, más clara.', subclip: 'Herramientas de vídeo para creadores.', captions: 'Subtítulos con un toque.' }, captionsTitle: 'Subclip Captions',
-        readStory: 'Leer la historia', dragHint: 'Arrastra o desliza para explorar', selectedProjects: 'Proyectos destacados', prevProject: 'Proyecto anterior', nextProject: 'Proyecto siguiente',
-        journeyHeading: ['Todavía lo', 'estoy descubriendo.'], journeyLede: ['Lo que probé. Lo que funcionó.', 'Lo que no.'], started: 'Empecé ingeniería', independent: 'Me independicé', now: 'Hoy', next: 'Creando lo siguiente', readJourney: 'Lee mi trayectoria',
-        communityHeading: ['Empieza con', 'una idea.'], communityLede: ['Zero to One. Una comunidad', 'para quienes empiezan.'], on: 'En', communityAlt: 'Un cero y un uno blancos con una hoja de preguntas de principiante entre ellos',
-        callHeading: ['Pregúntame', 'lo que quieras.'], callLede: ['SEO, cómo construir,', 'agentes o cómo vender.'], callNote: 'Agenda una llamada de 30 min',
-    },
-    about: {
-        title: '¿Quién es Samik Choudhury?',
-        description: 'Hola, soy Samik Choudhury. Me titulé en Ingeniería Electrónica y de Telecomunicaciones, pero lo mío es convertir la curiosidad en código y entender los productos de software.',
-        ogAlt: 'Samik | Trayectoria y experiencia', heading: ['Un trabajo', 'en curso.'], lede: ['Las decisiones, los desvíos', 'y lo que aprendí.'],
-        bio: [
-            'Soy Samik Choudhury. Estudié Ingeniería Electrónica y de Telecomunicaciones, pero la curiosidad me llevó al software. Empecé mi camino como independiente el 17 de diciembre de 2024.',
-            'Todavía estoy descubriendo cómo vivir de lo que construyo. Me gusta crear contenido educativo y compartir lo que he aprendido. Estos son los capítulos del camino.',
-        ],
-        chapterFallback: 'Un capítulo del camino', moments: (count) => `${count} momentos, lecciones y proyectos`, everydayEffort: 'El esfuerzo de cada día',
-    },
-    projects: {
-        title: 'Proyectos — Samik Choudhury',
-        description: 'Productos y experimentos creados por Samik, con los problemas, la motivación, los errores, los aprendizajes y los logros detrás de cada proyecto.',
-        heading: ['Las cosas', 'que estoy creando.'], lede: ['Apps, extensiones y experimentos.', 'Cada uno tiene su historia.'],
-        filters: { All: 'Todos', Apps: 'Apps', Extensions: 'Extensiones' }, filterLabel: 'Filtrar proyectos', count: (count) => `${count} ${count === 1 ? 'proyecto' : 'proyectos'}`,
-        storySuffix: 'Historia del proyecto', notFound: 'Proyecto no encontrado', visit: (title) => `Visitar ${title}`, contents: 'Contenido de la historia', allProjects: '← Todos los proyectos', nextProject: (title) => `Siguiente proyecto: ${title} →`, moreProjects: 'Más proyectos',
-        sections: { problem: 'El problema', motivation: 'La motivación', mistakes: 'Errores', learnings: 'Aprendizajes', achievements: 'Logros' },
-        headlines: { subclip: 'Haciendo sitio para la edición.', rankizz: 'La búsqueda, más clara.', 'track-bad-habits': 'Detecta los patrones.', 'vm-mcp-test-lab': 'Deja que el agente haga los clics.' },
-    },
-    journey: {
-        journey: 'Trayectoria', yearTitle: (range) => `Hitos ${range}`, yearDescription: (start, end) => `Los hitos de Samik de ${start} a ${end}.`, changeOfDirection: 'Un cambio de rumbo.',
-        allPeriods: '← Todas las etapas', nextPeriod: 'Siguiente etapa →', periodsNav: 'Etapas de la trayectoria', milestoneTitle: (title) => `${title} — Hito de Samik Choudhury`,
-        backToPeriod: '← Volver a esta etapa', nextChapter: 'Siguiente capítulo →', chaptersNav: 'Más capítulos', skills: 'Habilidades y lecciones', notFound: 'Hito no encontrado', present: 'Actualidad',
-    },
-};
 
-const STRINGS: Partial<Record<Locale, SiteStrings>> = { en, es };
+const STRINGS: Partial<Record<Locale, SiteStrings>> = { en, ...Object.fromEntries(Object.entries(TRANSLATIONS).map(([locale, t]) => [locale, t.site])) };
 
 export function getSiteStrings(locale: Locale = DEFAULT_LOCALE): SiteStrings {
     return STRINGS[locale] ?? en;
