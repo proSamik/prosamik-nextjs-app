@@ -1,10 +1,10 @@
 ---
-title: "Next.js 在 Coolify 上报 JavaScript heap out of memory：我是怎么让网站保持在线的"
-seoTitle: Next.js 在 Coolify 上 heap out of memory 的解决办法
+title: "如何解决 Next.js 在 Coolify 上的 JavaScript heap out of memory（并让网站保持在线）"
+seoTitle: 如何解决 Next.js 在 Coolify 上的 heap out of memory
 description: 内存泄漏让 Coolify 上的 Next.js 应用一直返回 503，还不会自动重启。这篇讲我怎么读崩溃日志、Docker 为什么没重启容器，以及我加的看门狗 cron。
 category: 部署
 publishedAt: 2026-12-04T08:50:00+05:30
-updatedAt: 2026-12-04T08:50:00+05:30
+updatedAt: 2026-12-04T17:34:00+05:30
 order: 148
 readTime: 12 min
 primaryKeyword: nextjs javascript heap out of memory
@@ -231,6 +231,17 @@ chmod +x ~/bin/app-watchdog.sh
 
 看门狗加堆上限足够让网站保持在线，但它修不好泄漏本身。
 
+## 在下次故障之前设好内存限制
+
+泄漏不是 Next.js 应用吃光小服务器的唯一原因。构建和按需渲染也会，而这两样都可以提前设上限：
+
+1. **限制构建 worker 数量**：在 `next.config.ts` 里加 `experimental: { cpus: 2 }`。每个静态生成 worker 大约要占 1 GB，而 Coolify 就在应用所在的服务器上构建。
+2. **限制堆内存**：把 `NODE_OPTIONS=--max-old-space-size=<MB>` 设成仅运行时可用的变量。在 Coolify 里要取消勾选 “Available at Buildtime”，否则 `next build` 也会用同样小的堆，然后失败。
+3. **设置容器内存限制**：比堆上限高约 400 MB，这样内核会在应用拖垮数据库之前先重启它。
+4. **能预渲染的都预渲染**，包括 `opengraph-image` 路由，数据库读取用 `unstable_cache` 缓存。
+
+这几项我都在一次 4,800 页的构建上实测过，前后的数据都在 [如何给 VPS 上的 Next.js 应用设置内存限制](/blogs/nextjs-memory-limits-vps-coolify)里。
+
 ## 找出泄漏
 
 每小时重启一次不算修复。要找出是什么占着内存，需要一份堆快照：一个列出堆里每个对象以及是什么让它存活的文件。
@@ -319,6 +330,7 @@ V8 在接近堆上限时做了一次完整的垃圾回收，几乎什么也没�
 
 ## 下一步
 
+- 在下次故障之前限制构建和运行时的内存：[如何给 VPS 上的 Next.js 应用设置内存限制](/blogs/nextjs-memory-limits-vps-coolify)。
 - 确认你的健康检查足够轻量、配置正确：[Coolify 中 Next.js 的健康检查](/blogs/coolify-healthcheck-nextjs-docker-railpack)。
 - 在 Coolify 里查看应用日志：[Coolify 中的 Next.js 日志](/blogs/nextjs-logs-in-coolify)。
 - 排除同样会造成这种 503 的另一个原因：[爬虫是怎么让我在 Coolify 上的 Next.js 应用挂掉的](/blogs/nextjs-dynamic-routes-503-scraper-coolify)。
