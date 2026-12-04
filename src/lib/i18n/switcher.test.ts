@@ -1,16 +1,19 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { languageOptions } from './switcher.ts';
+import { ENABLED_LOCALES } from './config.ts';
 
 const manifest = { 'translated-post': ['en', 'es'] as const };
 
 test('translated site pages offer every enabled language at the same path', () => {
-    assert.deepEqual(languageOptions('/about', manifest), [
+    const about = languageOptions('/about', manifest);
+    assert.equal(about?.length, ENABLED_LOCALES.length);
+    assert.deepEqual(about?.slice(0, 2), [
         { locale: 'en', href: '/about', current: true },
         { locale: 'es', href: '/es/about', current: false },
     ]);
-    assert.deepEqual(languageOptions('/es', manifest)?.map((o) => [o.href, o.current]), [['/', false], ['/es', true]]);
-    assert.deepEqual(languageOptions('/es/projects/subclip', manifest)?.map((o) => o.href), ['/projects/subclip', '/es/projects/subclip']);
+    assert.deepEqual(languageOptions('/vi', manifest)?.filter((o) => o.current).map((o) => o.href), ['/vi']);
+    assert.deepEqual(languageOptions('/ja/projects/subclip', manifest)?.map((o) => o.href).slice(0, 2), ['/projects/subclip', '/es/projects/subclip']);
 });
 
 test('a blog post offers only the languages it exists in, and none when it is English only', () => {
@@ -22,7 +25,7 @@ test('a blog post offers only the languages it exists in, and none when it is En
 });
 
 test('later blog pages send other languages to their first page', () => {
-    assert.deepEqual(languageOptions('/blogs/page/3', manifest)?.map((o) => o.href), ['/blogs/page/3', '/es/blogs']);
+    assert.deepEqual(languageOptions('/blogs/page/3', manifest)?.map((o) => o.href).slice(0, 3), ['/blogs/page/3', '/es/blogs', '/fr/blogs']);
 });
 
 test('English-only pages get no switcher', () => {

@@ -16,8 +16,8 @@ test('splitLocalePath separates the locale from the page path', () => {
 });
 
 test('hreflang only lists enabled locales that have the page, plus x-default', () => {
-    assert.deepEqual(ENABLED_LOCALES, ['en', 'es']);
-    assert.deepEqual(languageAlternates('/blogs/x', ['en', 'es', 'fr'], 'https://www.prosamik.com'), {
+    assert.deepEqual(ENABLED_LOCALES, ['en', 'es', 'fr', 'de', 'pt', 'ru', 'ja', 'zh', 'ko', 'vi']);
+    assert.deepEqual(languageAlternates('/blogs/x', ['en', 'es', 'it'], 'https://www.prosamik.com'), {
         en: 'https://www.prosamik.com/blogs/x',
         es: 'https://www.prosamik.com/es/blogs/x',
         'x-default': 'https://www.prosamik.com/blogs/x',

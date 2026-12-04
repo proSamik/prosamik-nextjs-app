@@ -16,13 +16,14 @@ test('every enabled locale has blog and site strings of its own', () => {
     }
 });
 
-test('blog index titles are 30-60 characters and descriptions at most 160', () => {
+test('blog index titles are 30-60 characters (12-60 for ja/zh/ko) and descriptions at most 160', () => {
     for (const locale of ENABLED_LOCALES) {
         const t = getBlogStrings(locale);
         for (const page of [1, 2, 12]) {
             const title = t.indexTitle(page);
             const description = t.indexDescription(page, 12);
-            assert.ok(title.length >= 30 && title.length <= 60, `${locale} page ${page}: title is ${title.length} characters`);
+            const min = ['ja', 'zh', 'ko'].includes(locale) ? 12 : 30;
+            assert.ok(title.length >= min && title.length <= 60, `${locale} page ${page}: title is ${title.length} characters`);
             assert.ok(description.length <= 160, `${locale} page ${page}: description is ${description.length} characters`);
         }
     }
