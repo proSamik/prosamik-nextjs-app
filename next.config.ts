@@ -67,9 +67,9 @@ const nextConfig: NextConfig = {
         contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     },
     experimental: {
-        // Cap build workers: each one holds ~1 GB while prerendering ~4,800 pages and share images,
-        // and the build runs on the same VPS as the live apps.
-        cpus: 2,
+        // Build workers: each one holds ~1 GB while prerendering ~4,800 pages and share images. Defaults to 2 so a
+        // build on the shared VPS can't starve the live apps; the home build box sets NEXT_BUILD_CPUS (scripts/deploy.sh).
+        cpus: Number(process.env.NEXT_BUILD_CPUS) || 2,
     },
     reactStrictMode: false,
     productionBrowserSourceMaps: true,
