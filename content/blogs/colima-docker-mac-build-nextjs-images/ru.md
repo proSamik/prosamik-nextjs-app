@@ -1,6 +1,6 @@
 ---
-title: "Colima Docker на Mac: собираем образы Next.js для Coolify без Docker Desktop"
-seoTitle: "Colima Docker на Mac: сборка образов Next.js для Coolify"
+title: "Как собирать Docker-образы Next.js на Mac с Colima (без Docker Desktop)"
+seoTitle: "Как использовать Colima Docker на Mac для сборки Next.js"
 description: "Как я убрал сборку Next.js с VPS на Coolify: сначала Linux-ноутбук, потом Mac с Docker Desktop и Colima. Все ошибки и время сборки."
 category: Деплой
 publishedAt: 2026-12-05T04:30:00+05:30
