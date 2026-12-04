@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import MainLayout from '@/components/MainLayout';
+import { getBlogLocaleManifest } from '@/lib/blogs/content';
 import { siteMetadata } from '@/utils/siteMetadata';
 import '@/styles/globals.css';
 
@@ -93,7 +94,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', '${GA_MEASUREMENT_ID}');`}
                 </Script>
-                <MainLayout>{children}</MainLayout>
+                <MainLayout blogLocales={getBlogLocaleManifest()}>{children}</MainLayout>
             </body>
         </html>
     );
