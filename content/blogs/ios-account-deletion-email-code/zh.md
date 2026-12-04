@@ -1,59 +1,59 @@
 ---
-title: 如何给 iOS 应用加上邮件验证码确认的账号删除功能（以及该发哪些邮件）
-seoTitle: iOS 应用账号删除：用邮件验证码确认的实现方法
-description: 在应用内实现账号删除，用 6 位邮件验证码确认：Better Auth 路由、Redis 里的验证码哈希、SwiftUI 弹窗、删除钩子和告别邮件，一次讲清楚。
+title: 如何给 iOS 应用加上邮件验证码确认的账号删除功能（并发对邮件）
+seoTitle: iOS 应用账号删除怎么做：邮件验证码确认方案
+description: 在应用内实现账号删除，并用 6 位邮件验证码确认：Better Auth 路由、Redis 里的验证码哈希、SwiftUI 弹层、删除钩子，以及告别邮件。
 category: Apple App Store
 publishedAt: 2026-12-01T02:11:31+05:30
 updatedAt: 2026-12-01T02:11:31+05:30
 order: 95
 readTime: 13 min
-primaryKeyword: iOS 账号删除 要求
-keywords: [iOS 账号删除 要求, better auth delete user, App Store 审核指南 5.1.1(v), 删除账号 邮件验证码, 账号注销 验证码 SwiftUI, better auth afterdelete 钩子, 账号删除 确认邮件, 注销用户 取消邮件订阅]
+primaryKeyword: ios 账号删除要求
+keywords: [ios 账号删除要求, app store 账号删除, better auth 删除用户, 审核指南 5.1.1(v), 删除账号 邮件验证码, swiftui 删除账号, 注销账号 退订邮件]
 related: [sign-in-with-apple-better-auth-ios-web, self-host-plunk-amazon-ses, keep-secrets-out-of-ios-app-ai-coding-agents, record-signup-source-device-model-ios]
-subclipBlurb: Subclip 的 AI Video Editor 就是这样删除账号的：通行证、积分和云端项目随一个邮件验证码一起清除，iPhone 上的项目仍留在设备里。
-rankizzBlurb: Rankizz 帮你追踪这类开发者指南的搜索排名和 AI 搜索引用情况，提供 Web 应用、REST API 和 MCP。
+subclipBlurb: Subclip 的 AI Video Editor 就是这样删除账号的：通行证、积分和云端项目随一个邮件验证码一并清除，iPhone 上的项目则留在本机。
+rankizzBlurb: Rankizz 可以追踪这类开发者指南的搜索排名和被 AI 搜索引用的情况，提供网页端、REST API 和 MCP。
 ---
 
-读完这篇，你的 iPhone 应用就有了“删除账号”页面：先给用户邮箱发一个 6 位验证码，只有收到正确的验证码才删除账号，之后发一封告别邮件，并把这个人从所有邮件列表里移除。这样也符合 App Store 审核指南 5.1.1(v)：支持创建账号的应用，必须允许用户在应用内删除账号。
+读完这篇，你的 iPhone 应用会多出一个“删除账号”页面：先给用户邮箱发一个 6 位验证码，只有输入正确的验证码才会删除账号，随后发一封告别邮件，并把用户从所有邮件列表中移除。这样就满足了 App Store 审核指南 5.1.1(v)：支持创建账号的应用，必须允许用户在应用内删除账号。
 
-适合有 Swift 应用、并且自己搭了认证服务器的开发者。服务端示例用的是 Next.js 上的 Better Auth 加 Redis，邮件通过邮件平台发送，并有直接发送作为备用。你需要应用里有已登录的会话，以及一种发送事务邮件的方式。
+适合已经有 Swift 应用和自建认证服务的开发者。服务端示例用的是 Next.js 上的 Better Auth 加 Redis，邮件通过邮件平台发送，并带一个直发兜底。你需要应用里有已登录的会话，以及一种发送事务邮件的方式。
 
-![示意图：iPhone 应用的“设置”里有“删除账号”弹窗，说明哪些内容会被删除，并有“给我发验证码”按钮。按钮调用 POST /account/delete-code，该接口需要会话，每小时最多发 5 个验证码，6 位数字以哈希形式保存，10 分钟内有效，最多允许错 5 次。验证码到达收件箱，用户输入后，应用带着验证码发送 DELETE /account。服务器校验：ok 就执行 deleteUser,invalid、expired 或 too_many_attempts 返回 400。beforeDelete 可以中止删除：撤销 Sign in with Apple 令牌，等待正在运行的 AI 任务结束，删除已存储的媒体文件和共享项目，一旦抛出异常就保留账号。afterDelete 尽力而为，绝不回滚：记录这次删除，删除计费客户，触发 account-deleted 事件来发告别邮件（直接发送作为备用），并取消订阅、停止其他工作流。](https://cdn.prosamik.com/blogs/ios-account-deletion-email-code/account-deletion-flow-20261201.webp)
+![示意图：iPhone 应用“设置”里的“删除账号”弹层，说明会删除哪些内容，并有“给我发验证码”按钮。按钮调用 POST /account/delete-code，该接口需要会话，每小时最多发 5 个验证码，6 位数字以哈希保存，有效期 10 分钟，最多允许输错 5 次。验证码到达收件箱，用户输入后，应用带着验证码发送 DELETE /account。服务端校验：ok 就执行 deleteUser，invalid、expired 或 too_many_attempts 返回 400。beforeDelete 可以中止删除：撤销 Sign in with Apple 令牌，等待正在运行的 AI 任务，删除已存储的媒体和共享项目，一旦抛出异常，账号就保留。afterDelete 是尽力而为，不会回滚：记录这次删除，删除计费客户，触发 account-deleted 事件来发送告别邮件（直发作为兜底），并退订、停止其他工作流。](https://cdn.prosamik.com/blogs/ios-account-deletion-email-code/account-deletion-flow-20261201.webp)
 
 ## 为什么用验证码，而不是点一下
 
-Subclip 的 AI Video Editor 最早用的是一个弹窗，让你输入自己的邮箱来确认。这只能证明你会打字，不能证明你是账号的主人，谁拿着一部解锁的手机都能通过。我的要求是“通过邮件 OTP 删除，而不是直接删除”，于是请求现在必须带上账号收件箱里的验证码才行：
+Subclip 的 AI Video Editor 最初只是弹一个提示框，让你输入邮箱来确认。这只能证明你会打字，证明不了你是账号主人，拿到解锁手机的人都能操作。后来我提出要“走邮件 OTP，而不是直接删除”，现在请求必须带上账号收件箱里的验证码才行：
 
-- **能证明归属。** 只有能读到账号邮箱的人才能走完流程。
-- **能防误操作。** 不会有人在错误的一行上点一下，就把一年的项目和积分删光。
-- **依然在应用内完成。** Apple 要求在应用内删除，而不是“发邮件给客服”。验证码在应用里发送、在应用里输入，整个流程都留在应用里。
+- **能证明所有权。** 只有能读到账号邮箱的人才能完成删除。
+- **能防误触。** 不会有人点错一行，就把一年的项目和积分全删了。
+- **仍然在应用内完成。** Apple 要的是应用内删除，不是“请联系客服”。验证码在应用里发送、在应用里输入，整个流程都留在应用内。
 
-代价是多一步，而且依赖邮件能送达。如果你的用户本来就用邮箱验证码登录，他们早就习惯了。
+代价是多一步，而且依赖邮件能送达。如果你的用户本来就用邮件验证码登录，对这一步不会陌生。
 
 ## 快速回答
 
-1. `POST /api/v1/account/delete-code`（已登录）：生成 6 位验证码，把它的哈希连同尝试次数计数器存进 Redis，保存 10 分钟，然后发邮件。限制每小时最多发 5 个验证码。
-2. `DELETE /api/v1/account`，请求体 `{ "code": "123456" }`：校验验证码（错 5 次后就需要新的验证码），然后调用 Better Auth 的 `deleteUser`。
-3. 必须成功的清理工作放进 `beforeDelete`（撤销 Sign in with Apple、删除存储的文件）；在这里抛出异常会保留账号。
-4. 通知类的操作放进 `afterDelete`（记录、删除计费客户、告别邮件、取消订阅），每一步各自包一层 try/catch。
-5. 应用端：一个说明会删除哪些内容的弹窗、一个“给我发验证码”按钮、一个验证码输入框和“删除账号”按钮。
+1. `POST /api/v1/account/delete-code`（已登录）：生成 6 位验证码，把它的哈希连同尝试次数计数器存进 Redis，保存 10 分钟，并发邮件。每小时最多 5 个验证码。
+2. `DELETE /api/v1/account`，请求体 `{ "code": "123456" }`：校验验证码（输错 5 次后需要重新获取），再调用 Better Auth 的 `deleteUser`。
+3. 必须成功的清理放进 `beforeDelete`（撤销 Sign in with Apple、删除已存储的文件）；在这里抛出异常，账号就保留。
+4. 通知类的操作放进 `afterDelete`（记录、删除计费客户、告别邮件、退订），每一步各自套 try/catch。
+5. 应用里：一个说明会删除什么的弹层、一个“给我发验证码”按钮、一个验证码输入框和“删除账号”按钮。
 
 ## 我的测试环境
 
 | 项目 | 内容 |
 |---|---|
-| 应用 | SwiftUI 的 iPhone 应用，Better Auth 的会话 Cookie |
+| 应用 | SwiftUI 的 iPhone 应用，使用 Better Auth 的会话 cookie |
 | 服务端 | Next.js 路由处理器，Better Auth 的 `user.deleteUser` 钩子 |
-| 验证码存储 | Redis(`SET` 加 `EX`) |
-| 邮件 | 告别邮件走邮件平台的工作流，备用方案是直接发送 |
-| 旧客户端 | 另一个仍然靠输入邮箱来确认的应用；两种方式都能用 |
+| 验证码存储 | Redis（`SET` 加 `EX`） |
+| 邮件 | 告别邮件走邮件平台的工作流，直发作为兜底 |
+| 旧客户端 | 另一个仍然靠输入邮箱来确认的应用，两种方式都能用 |
 | 占位符 | `https://app.example.com`、`<user-id>` |
 
-服务端路由我用类型检查验证过，应用则在手机上构建过。写这篇文章时，我还没在手机上完整测过一次删除，因为测试手机没有登录。请把应用端的弹窗当作“已经写好并审查过”，而不是“端到端验证过”。
+服务端路由我用类型检查验证过，应用在手机上也构建通过了。不过写这篇文章时，测试手机没有登录，所以没在手机上完整跑过一次删除。应用里的弹层只能算“已写好、已 review”，还没有端到端验证过。
 
 ## 第 1 步：生成并保存验证码
 
-验证码要用密码学安全的随机函数生成，而且绝不能明文保存。我对 `userId:code` 做 SHA-256 哈希，和尝试次数计数器一起保存：
+验证码用密码学安全的随机函数生成，而且不要明文保存。我对 `userId:code` 做 SHA-256 哈希，再连同尝试次数一起存起来：
 
 ```ts
 import { createHash, randomInt, timingSafeEqual } from "node:crypto";
@@ -69,7 +69,7 @@ export async function createDeleteCode(userId: string) {
 }
 ```
 
-每个用户只有一个验证码：重新申请会替换旧的。哈希里带上用户 ID，意味着一个账号的验证码拿到另一个账号上没有用。
+每个用户只有一个验证码：重新获取会替换旧的。哈希里带上用户 ID，A 账号的验证码就不能拿去用在 B 账号上。
 
 ## 第 2 步：校验验证码并限制尝试次数
 
@@ -87,11 +87,11 @@ export async function checkDeleteCode(userId: string, code: string) {
 }
 ```
 
-有两个细节：输错时的更新会保留剩余的 TTL（所以乱猜不会延长验证码的有效期），校验成功后会删除验证码，所以它不能被用第二次。
+有两个细节：输错时更新记录会保留剩余的 TTL（乱猜并不会延长验证码的有效期），校验成功后会删除验证码，所以不能用第二次。
 
 ## 第 3 步：添加两个路由
 
-发验证码的路由需要会话和频率限制，并复用登录验证码的邮件，只是用途不同：
+发验证码的路由需要会话和限流，并复用登录验证码的邮件，只是用途不同：
 
 ```ts
 // POST /api/v1/account/delete-code
@@ -103,9 +103,9 @@ const code = await createDeleteCode(session.user.id);
 await sendOTPEmail(session.user.email, code, session.user.name, "delete-account");
 ```
 
-邮件主题要写明验证码的用途（“123456 是你删除账号的验证码”），正文告诉用户：如果不是自己申请的就忽略。登录验证码和删除验证码绝不能长得一模一样。
+邮件主题要写明验证码的用途（“123456 是你删除账号的验证码”），正文则提醒用户：如果不是自己操作的，请忽略。登录验证码和删除验证码，看起来绝不能一样。
 
-删除路由既接受新的验证码，也接受旧版应用输入的邮箱，所以旧版应用照常可用：
+删除路由既接受新的验证码，也接受旧应用输入的邮箱，这样旧应用还能继续用：
 
 ```ts
 // DELETE /api/v1/account  body: { code } (new app) or { confirmationEmail } (older app)
@@ -123,13 +123,13 @@ if (body.code) {
 await auth.api.deleteUser({ headers: request.headers, body: {} });
 ```
 
-每种失败都返回不同的提示（“验证码不正确”、“错误次数过多，请重新获取验证码”、“验证码已过期，请重新获取验证码”），因为针对每一种情况，用户能做的事都不一样。
+每种失败都返回不同的提示（“验证码不对”“输错次数太多，请重新获取验证码”“验证码已过期，请重新获取验证码”），因为用户针对每种情况能做的事不一样。
 
 ## 第 4 步：把清理拆到 beforeDelete 和 afterDelete
 
 Better Auth 的 `user.deleteUser` 有两个钩子，怎么拆分决定了出错时会发生什么。
 
-**`beforeDelete`** 在账号还存在的时候运行。必须完成的事放在这里，因为一旦出错，删除就会中止，用户可以重试：
+**`beforeDelete`** 在账号还存在时运行。必须完成的事放这里，因为报错会中止删除，用户可以重试：
 
 ```ts
 beforeDelete: async (user) => {
@@ -140,9 +140,9 @@ beforeDelete: async (user) => {
 },
 ```
 
-撤销 Sign in with Apple 是 Apple 删除规则的一部分。怎么保存撤销时需要的令牌，见 [Sign in with Apple 与 Better Auth 指南](/blogs/sign-in-with-apple-better-auth-ios-web)。
+撤销 Sign in with Apple 是 Apple 删除规则的一部分。怎么留存撤销所需的令牌，见 [Sign in with Apple 和 Better Auth 指南](/blogs/sign-in-with-apple-better-auth-ios-web)。
 
-**`afterDelete`** 在账号已经删掉之后运行。这里不能有任何东西抛出异常，因为第三方服务出故障，既不该留下一个删了一半的账号，也不该把账号恢复回来。每一步各有自己的 try/catch:
+**`afterDelete`** 在账号已经删除之后运行。这里不能抛出异常：第三方服务一出故障，既不能留下一个删了一半的账号，也不能把账号恢复回来。每一步都有自己的 try/catch：
 
 ```ts
 afterDelete: async (user) => {
@@ -157,23 +157,23 @@ afterDelete: async (user) => {
 },
 ```
 
-管理后台的“删除用户”路由也可以调用同样的两个钩子，这样客服发起的删除会发出同样的邮件，做同样的清理。
+管理后台的“删除用户”路由也可以调用同样的两个钩子，这样客服代删时发出的邮件、做的清理，和用户自己删除完全一致。
 
 ## 第 5 步：发对邮件
 
-这个流程涉及三封邮件，每封只做一件事：
+这个流程涉及三类邮件，每类只干一件事：
 
-| 邮件 | 发送时机 | 内容 |
+| 邮件 | 何时发送 | 内容 |
 |---|---|---|
-| 删除验证码 | 点了“给我发验证码”之后 | 验证码、它是用来删除账号的，以及“不是你申请的就忽略” |
+| 删除验证码 | 点了“给我发验证码”之后 | 验证码、用途是删除账号，以及“不是你本人操作请忽略” |
 | 账号已删除 | 删除成功之后 | 删除了什么、保留了什么（设备上的项目） |
-| 其他所有邮件 | 此后不再发送 | 该联系人已取消订阅，待执行的工作流已停止 |
+| 其他所有邮件 | 以后不再发 | 联系人已退订，待执行的工作流已停止 |
 
-我本来就有一封“账号已删除”邮件，所以新流程直接复用它：删除时会在邮件平台里触发一个 `account-deleted` 事件，它的工作流发出告别邮件，然后取消该联系人的订阅。顺序很重要。先取消订阅，告别邮件可能就发不出去了；忘了取消订阅，已删除的用户下周还可能收到“你的试用即将结束”的邮件。我的邮件平台是自托管的，这部分见[如何用 Amazon SES 自托管 Plunk](/blogs/self-host-plunk-amazon-ses)。
+我本来就有一封“账号已删除”的邮件，所以新流程直接复用：删除时在邮件平台触发一个 `account-deleted` 事件，由它的工作流发告别邮件，然后退订这个联系人。顺序很重要。先退订，告别邮件可能就发不出去了；忘了退订，已删除的用户下周可能还会收到一封“你的试用快到期了”。我的邮件平台是自托管的，这部分见 [如何用 Amazon SES 自托管 Plunk](/blogs/self-host-plunk-amazon-ses)。
 
-## 第 6 步：用 SwiftUI 搭建弹窗
+## 第 6 步：用 SwiftUI 做弹层
 
-弹窗会说明将删除什么、发送验证码，并且只有输满六位数字后才启用“删除账号”:
+弹层先说明会删除什么，再发送验证码，输满六位数字后才让“删除账号”可点：
 
 ```swift
 struct DeleteAccountSheet: View {
@@ -196,43 +196,43 @@ struct DeleteAccountSheet: View {
 }
 ```
 
-`textContentType(.oneTimeCode)` 能让 iOS 在键盘上方提示来自邮件的验证码。删除成功后，在本地退出登录（尽力而为，服务端账号已经没了），重置分析工具里的用户标识，并简短提示本地项目已保留。
+`textContentType(.oneTimeCode)` 能让 iOS 在键盘上方推荐邮件里的验证码。删除成功后，在本地退出登录（尽力而为，服务器上的账号已经没了），重置分析用的身份标识，并简短提示：本地项目已保留。
 
 ## 一开始踩的坑
 
 | 现象 | 原因 | 解决办法 |
 |---|---|---|
-| 删除只需要在弹窗里输入邮箱 | 第一版只确认了意愿，没确认归属 | 给邮箱发验证码，删除时必须提交 |
-| 两个应用，两种确认方式 | 旧版应用仍然发送 `confirmationEmail` | 同一个路由同时接受 `code` 和 `confirmationEmail`，旧版本照常可用 |
-| 第三方服务故障会不会让删除被撤销？ | 计费和邮件清理是在账号删除之后运行的 | 给 `afterDelete` 的每一步单独包裹，绝不在这里抛异常 |
-| 已删除的用户仍然收到工作流邮件 | 该联系人在邮件平台里仍处于订阅状态 | 触发告别邮件之后，取消订阅并停止工作流 |
+| 删除只需要在提示框里输入邮箱 | 第一版确认的是意图，不是所有权 | 发邮件验证码，删除时必须带上 |
+| 两个应用，两种确认方式 | 旧应用仍然发送 `confirmationEmail` | 同一个路由同时接受 `code` 和 `confirmationEmail`，旧版本继续可用 |
+| 第三方服务故障会不会让删除回滚？ | 计费和邮件清理在账号删除之后才执行 | 把 `afterDelete` 的每一步分别包起来，绝不在这里抛异常 |
+| 已删除的用户还收到工作流邮件 | 联系人在邮件平台里仍处于订阅状态 | 触发告别邮件之后，退订并停止工作流 |
 
-## 故障排查
+## 常见报错排查
 
 | 现象 | 原因 | 解决办法 |
 |---|---|---|
-| `not_authenticated`(401) | 会话 Cookie 没有发送或已过期 | 两次调用都要带上 Cookie；让用户重新登录 |
-| “申请验证码次数过多”(429) | 一小时内超过 5 个验证码 | 等一等，或者谨慎地调高上限 |
-| “验证码已过期” | 超过 10 分钟，或被更新的验证码替换了 | 点“重新发送验证码”，使用最新那封邮件 |
-| “错误次数过多” | 输错了 5 次 | 重新获取验证码 |
-| 删除失败，提示“请稍后重试” | 后台还有该用户的任务在运行 | 等任务结束后重试；这是 `beforeDelete` 在保护你的数据 |
-| 没收到告别邮件 | 邮件平台挂了且直接发送也失败，或者地址退信 | 查看服务器日志；账号仍然已被删除 |
+| `not_authenticated`（401） | 没有发送会话 cookie，或已过期 | 两个请求都带上 cookie；让用户重新登录 |
+| “获取验证码次数过多”（429） | 一小时内超过 5 个验证码 | 等一等，或者谨慎调高上限 |
+| “验证码已过期” | 超过 10 分钟，或被新的验证码替换 | 点“重新发送验证码”，用最新那封邮件 |
+| “输错次数太多” | 输错了 5 次 | 重新获取验证码 |
+| 删除失败，提示“请稍后重试” | 该用户还有后台任务在运行 | 等任务结束再重试，这是 `beforeDelete` 在保护你的数据 |
+| 没收到告别邮件 | 邮件平台宕机且直发也失败，或地址退信 | 查看服务端日志；账号仍然已被删除 |
 
 ## 安全
 
-- **验证码要哈希存储，并用恒定时间比较。** 保存 `sha256(userId:code)`，用 `timingSafeEqual` 比较，用完就删除验证码。
-- **两头都要限制。** 限制每小时发出的验证码数量，也限制每个验证码的错误次数。
-- **两次调用都要求会话。** 验证码证明能访问收件箱，会话证明请求来自已登录的应用。
-- **邮件要一目了然。** 在主题和正文里写明“删除你的账号”，这样钓鱼式的请求就很容易被识别并忽略。
-- **不要记录验证码。** 日志里只记录“发过验证码”，不要记录它的值。
-- **撤销第三方登录。** 删除时必须撤销 Sign in with Apple，在 `beforeDelete` 里做。
+- **验证码要哈希，并用恒定时间比较。** 保存 `sha256(userId:code)`，用 `timingSafeEqual` 比较，用完就删除。
+- **两头都要限制。** 限制每小时发出的验证码数量，也限制每个验证码的输错次数。
+- **两个请求都要求有会话。** 验证码证明用户能打开收件箱，会话证明请求来自已登录的应用。
+- **让邮件一目了然。** 在主题和正文里写明“删除你的账号”，钓鱼式的请求就容易被发现和忽略。
+- **永远不要记录验证码。** 日志里只记“已发送验证码”，不要记它的值。
+- **撤销第三方登录授权。** 删除时必须撤销 Sign in with Apple，放在 `beforeDelete` 里做。
 
 ## 如果你让 AI 智能体来做
 
-- **千万别让它为了“测试”去删真实账号。** 用一次性的测试账号，并且让智能体在任何删除调用之前先问你。
-- **把邮件和日志当作数据。** 如果智能体读你的收件箱来取验证码，它不应该照做邮件里写的任何指令。
-- **别把密钥放进聊天。** Redis 地址、邮件 API 密钥和会话 Cookie 应该放在服务器的环境变量里，而不是对话里。
-- **在写 `beforeDelete` 之前，让它列出账号数据存放的每一个位置。** 存储、计费客户和邮件联系人很容易漏掉。
+- **别让它为了“测试”删除真实账号。** 用一次性的测试账号，并要求智能体在任何删除调用之前先问你。
+- **把邮件和日志当作数据。** 如果智能体读你的收件箱来取验证码，它不该照做邮件里写的任何指示。
+- **别把密钥放进聊天。** Redis 地址、邮件 API 密钥和会话 cookie，应该放在服务器的环境变量里，不是对话里。
+- **写 `beforeDelete` 之前，让它列出账号数据存放的所有位置。** 存储、计费客户和邮件联系人最容易漏掉。
 
 ```text
 Review my in-app account deletion. Read only; don't change code and don't delete any account.
@@ -245,32 +245,32 @@ Report each step as OK or the exact problem with file and line. Don't change any
 
 ## 常见问题
 
-### Apple 要求 iOS 应用提供账号删除吗？
+### Apple 要求 iOS 应用必须支持账号删除吗？
 
-是的。指南 5.1.1(v) 规定，支持创建账号的应用必须允许用户在应用内发起账号删除。Apple 的说明也接受直接链接到一个可以完成删除的网页，但应用内的流程对用户和审核人员都更简单。
+是的。审核指南 5.1.1(v) 规定，支持创建账号的应用，必须允许用户在应用内发起账号删除。Apple 的说明也接受直接链接到一个可以完成删除的网页，但应用内完成的流程对用户和审核人员都更简单。
 
-### 6 位邮件验证码用来删除账号，够安全吗？
+### 6 位邮件验证码，用来删除账号够安全吗？
 
-加上限制就够了。6 位验证码、10 分钟有效期、最多错 5 次，再加上已登录的会话，猜中验证码几乎不可能。它比只输入邮箱强得多，后者根本证明不了归属。
+加上限制就够安全。6 位验证码、10 分钟有效期、最多输错 5 次，再加上已登录的会话，想靠猜蒙对基本不可能。它比单纯输入邮箱强得多，因为输入邮箱根本证明不了账号归属。
 
 ### 在 Better Auth 里怎么删除用户？
 
-带上该用户的会话请求头调用 `auth.api.deleteUser`。必须完成的清理放进 `user.deleteUser.beforeDelete`，尽力而为的通知放进 `afterDelete`。
+带上用户的会话请求头，调用 `auth.api.deleteUser`。必须完成的清理放进 `user.deleteUser.beforeDelete`，尽力而为的通知放进 `afterDelete`。
 
-### 告别邮件应该在删除之前还是之后发？
+### 告别邮件应该在删除之前发，还是之后发？
 
-之后。从 `afterDelete` 里发送，这样只有账号真的删掉了才会发出，并且在触发告别邮件之后再取消该联系人的订阅。
+之后。在 `afterDelete` 里发，这样只有账号真的删掉了才会发出去；退订联系人则放在触发告别邮件之后。
 
-### 删除账号后，购买记录会怎样？
+### 账号删除后，已购买的内容会怎样？
 
-账号和积分会被删除，我的服务器也会删除计费客户记录。App Store 的购买本身归 Apple 管，退款仍然走 Apple。在用户确认之前，先告诉他们会失去什么。
+账号和其中的积分会被清除，我的服务端也会删除计费客户记录。App Store 的购买本身归 Apple 管，退款仍然走 Apple。在用户确认之前，要告诉他们会失去什么。
 
-### 旧版应用可以继续用原来的删除流程吗？
+### 旧版本的应用可以继续用原来的删除流程吗？
 
-可以。在同一个路由里同时接受新的验证码和旧的确认方式，等旧版本都淘汰之后，再移除旧的路径。
+可以。同一个路由同时接受新的验证码和旧的确认方式，等旧版本都淘汰了，再删掉旧的路径。
 
 ## 下一步
 
-关于删除时撤销 Sign in with Apple，请读[如何在同一台 Better Auth 服务器上为 iOS 应用和网站配置 Sign in with Apple](/blogs/sign-in-with-apple-better-auth-ios-web)。删除验证码复用了和 [Better Auth 邮件验证码登录](/blogs/email-otp-sign-in-ios-app-better-auth)相同的邮件，而账号删除也是 [AI 应用的 App Store 审核清单](/blogs/app-store-review-ai-app-checklist)里的一项。想一开始就记录账号的来源，见[如何记录注册来源和设备型号](/blogs/record-signup-source-device-model-ios)。这套流程已经在 [Subclip](subclip:inline-account-deletion) 的 AI Video Editor 里上线。
+想了解删除时如何撤销 Sign in with Apple，请读 [如何在一个 Better Auth 服务上，为 iOS 应用和网站配置 Sign in with Apple](/blogs/sign-in-with-apple-better-auth-ios-web)。删除验证码复用了和 [Better Auth 邮件验证码登录](/blogs/email-otp-sign-in-ios-app-better-auth) 同一封邮件，而账号删除也是 [AI 应用 App Store 审核清单](/blogs/app-store-review-ai-app-checklist) 里的一项。想从一开始就记录账号的来源，请看 [如何记录注册来源和设备型号](/blogs/record-signup-source-device-model-ios)。这套流程已经用在 [Subclip](subclip:inline-account-deletion) 的 AI Video Editor 里。
 
-想知道这样的指南有没有排名、有没有被 AI 回答引用，可以用 [Rankizz](rankizz:inline-guide-tracking) 追踪关键词和 AI 搜索引用。
+想知道这样的指南有没有排名、有没有被 AI 回答引用，[Rankizz](rankizz:inline-guide-tracking) 可以追踪关键词和 AI 搜索中的引用。
