@@ -93,3 +93,9 @@ Guides get pasted into agents, so write them as if the reader's agent will act o
 - Do not add a "Sources" line or section. Verify facts from official docs, but readers do not see a source list.
 - Name an external provider or tool (Hetzner, Cloudflare, Sentry, ...) in plain prose. The site links the first prose mention of each one to its official site with `rel="nofollow"` automatically (`src/lib/blogs/providers.ts`). Add a row there for a new provider; never hand-write provider homepage links.
 - Firewall advice for any VPS post: use the provider's dashboard firewall (it filters outside the server, so attacks are stopped before they reach it) and `ufw` as a second layer.
+
+## Translations
+
+A translated post is `content/blogs/<slug>/<locale>.md` next to `en.md` (Spanish today: `es.md`, served at `/es/blogs/<slug>`).
+Keep the same frontmatter keys in the same order, keep `publishedAt`, `updatedAt`, `order` and `related` identical, and translate the rest. The Spanish FAQ heading is `## Preguntas frecuentes`.
+Internal `/blogs/<slug>` links switch to the translated post automatically when it exists. See `docs/localization.md`.
