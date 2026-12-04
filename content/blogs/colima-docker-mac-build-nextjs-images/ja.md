@@ -1,6 +1,6 @@
 ---
-title: "Mac の Colima Docker で Next.js イメージをビルドして Coolify にデプロイする（Docker Desktop なし）"
-seoTitle: Mac の Colima Docker で Next.js イメージを Coolify 用にビルド
+title: "Mac で Colima Docker を使って Next.js の Docker イメージをビルドする方法（Docker Desktop なし）"
+seoTitle: "Mac の Colima Docker で Next.js イメージをビルドする方法"
 description: Next.js のビルドを Coolify の VPS から Linux 機へ、さらに Docker Desktop と Colima を入れた Mac へ移した記録です。失敗談とビルド時間をすべて載せています。
 category: デプロイ
 publishedAt: 2026-12-05T04:30:00+05:30
