@@ -99,7 +99,7 @@ if [ "$MODE" = push ]; then
 fi
 
 echo "==> deploying on Coolify"
-curl --fail-with-body -sS -H "Authorization: Bearer $COOLIFY_TOKEN" \
+curl --fail-with-body -sS -X POST -H "Authorization: Bearer $COOLIFY_TOKEN" \
   "$COOLIFY_URL/api/v1/deploy?uuid=$COOLIFY_APP&force=false"
 echo
 echo "==> deploy queued for $IMAGE:$TAG"
