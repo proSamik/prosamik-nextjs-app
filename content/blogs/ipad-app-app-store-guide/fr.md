@@ -1,7 +1,7 @@
 ---
 title: Comment lancer une appli iPad : apps universelles, captures d'écran et réglages App Store
 seoTitle: Comment lancer une appli iPad sur l'App Store
-description: Fais tourner ton appli iPhone sur iPad avec une cible universelle, des layouts adaptatifs et le multitâche, prépare les captures et envoie tout via App Store Connect.
+description: Fais tourner ton appli iPhone sur iPad avec une cible universelle, un layout adaptatif et le multitâche, prépare les captures et envoie via App Store Connect.
 category: App Store d'Apple
 publishedAt: 2026-11-20T22:54:22+05:30
 updatedAt: 2026-11-21T03:12:40+05:30
