@@ -1,4 +1,4 @@
-// Pure helpers for the "## FAQ" section of a post. No server-only imports so tests can run them directly.
+// Pure helpers for the "## FAQ" section of a post (the heading is translated in each language's posts). No server-only imports so tests can run them directly.
 
 export interface BlogFaq {
     question: string;
@@ -8,7 +8,7 @@ export interface BlogFaq {
 /** Pulls `### question` + answer pairs out of the "## FAQ" section (for schema.org FAQPage). */
 export function extractFaqs(body: string): BlogFaq[] {
     const lines = body.split(/\r?\n/);
-    const start = lines.findIndex((line) => /^##\s+(?:FAQ|Frequently asked questions|Preguntas frecuentes)\s*$/i.test(line));
+    const start = lines.findIndex((line) => /^##\s+(?:FAQ|Frequently asked questions|Preguntas frecuentes|Questions fréquentes|Häufige Fragen|Perguntas frequentes|Частые вопросы|よくある質問|常见问题|자주 묻는 질문|Câu hỏi thường gặp)\s*$/i.test(line));
     if (start === -1) return [];
     const end = lines.findIndex((line, index) => index > start && /^##\s/.test(line));
     const section = lines.slice(start + 1, end === -1 ? undefined : end).join('\n');
