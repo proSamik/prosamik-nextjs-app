@@ -2,15 +2,16 @@
 // server (BlogsListing) and inside the client-side results (BlogsBrowser) alike.
 
 import { formatBlogDate } from '@/lib/blogs/dates';
+import { getBlogStrings } from '@/lib/i18n/blog-strings';
+import type { Locale } from '@/lib/i18n/config';
 
-const formatDate = (iso: string) => formatBlogDate(iso, 'short');
-
-export default function BlogRowMeta({ category, date, readTime }: { category: string; date: string; readTime: string }) {
+export default function BlogRowMeta({ category, date, readTime, locale = 'en' }: { category: string; date: string; readTime: string; locale?: Locale }) {
+    const t = getBlogStrings(locale);
     return (
         <span className="blog-row-meta">
             <span className="blog-row-badge">{category}</span>
-            <time dateTime={date}>{formatDate(date)}</time>
-            <span>{readTime} read</span>
+            <time dateTime={date}>{formatBlogDate(date, 'short', false, t.dateLocale)}</time>
+            <span>{t.readTime(readTime)}</span>
         </span>
     );
 }
