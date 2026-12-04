@@ -1,6 +1,7 @@
 import type { TimelineTranslation } from '../types';
 
 export const timelineEs: TimelineTranslation = {
+    yearLabels: { Present: 'Actualidad', "July '24": "Julio '24", "Dec '24": "Dic '24" },
     periods: {
         '2025-present': {
             description: 'Los productos que he construido y lanzado durante mi camino como indie hacker',
