@@ -1,24 +1,53 @@
 # Localization
 
-English is the only enabled language today. The foundation is in place so a language can be switched on without reworking the blog.
+Enabled languages: English (default, no URL prefix) and Spanish (`/es/...`).
 
-## What already exists
+## What is translated
 
-- `src/lib/i18n/config.ts`: `DEFAULT_LOCALE`, `ENABLED_LOCALES`, reserved locale codes, `localizePath`, `splitLocalePath`, `languageAlternates` (hreflang).
-- Blog content is per locale: `content/blogs/<slug>/<locale>.md`. A post with no translation serves its English file.
-- `src/proxy.ts` routes `/<locale>/...` to the unprefixed route and sets `x-prosamik-locale` once a locale is enabled. Disabled locale prefixes are left alone.
-- Sitemap and page metadata emit `alternates.languages` only for locales that have the page.
-- Agent Markdown (`/blogs/<slug>.md`) and `/llms.txt` serve English; per-locale twins follow the same file layout.
+| Translated (every enabled language) | English only |
+| --- | --- |
+| `/`, `/about`, `/projects`, `/projects/<slug>`, `/milestone/<year>`, `/milestone/<year>/<slug>`, `/consistency`, `/consistency/<platform>`, `/blogs`, `/blogs/page/<n>`, `/blogs/<slug>` (only posts with a translation) | `/t/**` and `/random-thoughts/**` (stored in the database), admin, API, embed cards, agent Markdown (`*.md`, `/llms.txt`) |
 
-## Turning a language on (example: Spanish)
+Slugs never change between languages: `/projects/subclip` and `/es/projects/subclip` are the same page.
 
-1. Add `content/blogs/<slug>/es.md` for each translated post (same frontmatter keys; translate `title`, `description`, `subclipBlurb`, `rankizzBlurb`, body; keep slugs and `related` the same).
-2. Add `'es'` to `ENABLED_LOCALES` in `src/lib/i18n/config.ts`.
-3. Make the routes locale-aware. Subclip does this by moving its pages under a `[siteLocale]` segment that the proxy rewrites into. For this site:
-   - Move `src/app/**` page routes under `src/app/[locale]/` (home, `/about`, `/projects`, `/blogs`, `/consistency`, `/milestone`, `/t`), keeping `api`, `md`, `llms.txt`, `sitemap`, and `.well-known` at the top level.
-   - Add `generateStaticParams` returning `ENABLED_LOCALES` and pass `params.locale` into `getBlogPost(slug, locale)`.
-   - Set `<html lang>` from the locale in the root layout (read it from `params`, not from headers, to keep pages static).
-   - Translate page copy (home, about, navigation, footer) into a per-locale dictionary.
-4. Update `src/proxy.ts` matcher so `/<locale>/blogs/...` also reaches the markdown negotiation.
+## Where things live
 
-Step 3 is the real work; steps 1, 2 and 4 are small.
+- `src/lib/i18n/config.ts`: `ENABLED_LOCALES`, `LOCALE_NAMES`, `localizePath`, `languageAlternates` (hreflang), `isTranslatedPath`.
+- `src/lib/i18n/site-strings.ts`: UI copy for nav, footer, home, about, projects, journey, newsletter, email reveal.
+- `src/lib/i18n/blog-strings.ts`: UI copy for the blog (index, post, pagination, search, promos, switcher).
+- `src/lib/i18n/consistency-strings.ts`: UI copy for `/consistency` (cards, calendars, share menu). The shared client components read the language from the URL, so admin and embeds stay English.
+- `src/data/i18n/<locale>/`: long-form translations. `projects.ts` (project stories), `timeline.ts` (journey periods and chapters), `milestoneSummaries.ts`. Merged over the English source in `src/lib/i18n/site-data.ts`.
+- `content/blogs/<slug>/<locale>.md`: translated posts. Same frontmatter keys and order as `en.md`; translate `title`, `seoTitle`, `description`, `category`, keywords and blurbs; keep dates, `order` and `related`. The FAQ heading for Spanish is `## Preguntas frecuentes`.
+
+## Routes
+
+- English pages are the unprefixed routes in `src/app/` (unchanged URLs).
+- Other languages are real routes under `src/app/[locale]/`. Both call the same views in `src/site/`, passing the locale.
+- `app/[locale]/layout.tsx` builds only `PREFIXED_LOCALES`; any other first segment is a 404 (`/en/...` too, so English has one URL).
+- `/es/blogs/<slug>` without `es.md` redirects (307) to the English post. `/es/blogs` lists only Spanish posts.
+- `<main lang>` and `document.documentElement.lang` follow the page's language.
+
+## Language switcher
+
+`src/components/layout/LanguageSwitcher.tsx`, placed after "Let's talk" in the header (inside the menu on mobile).
+It shows only on translated pages, and on a blog post only when the post exists in more than one language. Logic is in `src/lib/i18n/switcher.ts`.
+
+## Sitemaps (one per section and language, like Subclip)
+
+`/sitemap.xml` is an index of:
+
+- `/sitemap-pages.xml`, `/sitemap-pages-<locale>.xml`: home, about, projects, journey, consistency.
+- `/sitemap-blogs.xml`, `/sitemap-blogs-<locale>.xml`: blog index, later pages and the posts written in that language.
+- `/sitemap-thoughts.xml`: `/t/<slug>` notes from the database.
+
+Every translated URL carries its full hreflang set (`en`, `es`, ..., `x-default`).
+
+## Adding a language (example: French)
+
+1. Add `'fr'` to `ENABLED_LOCALES` in `src/lib/i18n/config.ts`.
+2. Add `fr` entries to `site-strings.ts`, `blog-strings.ts` and `consistency-strings.ts`.
+3. Add `src/data/i18n/fr/{projects,timeline,milestoneSummaries}.ts` and register them in `src/lib/i18n/site-data.ts`.
+4. Copy `src/app/sitemap-pages-es.xml` and `src/app/sitemap-blogs-es.xml` to `-fr` and change the locale; add `/sitemap-blogs-fr.xml` to `outputFileTracingIncludes` in `next.config.ts`.
+5. Translate posts as `content/blogs/<slug>/fr.md`.
+
+`npm run test:blogs` checks the strings exist, the SEO lengths, the sitemap routes, project translations and every translated post.
