@@ -1,6 +1,6 @@
 ---
-title: "Mac에서 Colima Docker로 Next.js 이미지 빌드하기: Docker Desktop 없이 Coolify에 배포"
-seoTitle: Mac에서 Colima Docker로 Coolify용 Next.js 이미지 빌드
+title: "Mac에서 Colima Docker로 Next.js 이미지를 빌드하는 방법 (Docker Desktop 없이)"
+seoTitle: "Mac에서 Colima Docker로 Next.js 이미지 빌드하는 방법"
 description: Coolify VPS에서 하던 Next.js 빌드를 리눅스 노트북으로, 다시 Docker Desktop과 Colima를 쓰는 Mac으로 옮긴 과정이에요. 실수와 빌드 시간을 전부 정리했어요.
 category: 배포
 publishedAt: 2026-12-05T04:30:00+05:30
