@@ -19,4 +19,13 @@ export interface TimelineTranslation {
     periods: Record<string, { description: string }>;
     /** Keyed by milestone slug (getMilestoneSlug(englishTitle)): the event's title and description. */
     events: Record<string, { title: string; description: string }>;
+    /** Display text for the English period labels that need it, e.g. { Present: 'Actualidad', "July '24": "Julio '24" }. */
+    yearLabels: Record<string, string>;
+}
+
+export interface DataTranslation {
+    projects: Record<string, ProjectTranslation>;
+    timeline: TimelineTranslation;
+    /** One-sentence chapter summaries, keyed by the ENGLISH milestone title. */
+    milestoneSummaries: Record<string, string>;
 }
