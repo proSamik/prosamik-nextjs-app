@@ -5,3 +5,9 @@ node_modules
 !.env.example
 tsconfig.tsbuildinfo
 *.log
+# Deploy tooling and docs: changing these must not trigger a full `next build`.
+Dockerfile
+.dockerignore
+scripts/deploy.sh
+README.md
+docs
