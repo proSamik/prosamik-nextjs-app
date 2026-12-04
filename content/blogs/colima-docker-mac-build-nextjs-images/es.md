@@ -1,6 +1,6 @@
 ---
-title: "Colima Docker en Mac: compila imágenes de Next.js para Coolify sin Docker Desktop"
-seoTitle: "Colima Docker en Mac: imágenes de Next.js para Coolify"
+title: "Cómo compilar imágenes Docker de Next.js en Mac con Colima (sin Docker Desktop)"
+seoTitle: "Cómo usar Colima Docker en Mac para imágenes de Next.js"
 description: Cómo saqué los builds de Next.js de mi VPS con Coolify a un Linux y luego a mi Mac con Docker Desktop y Colima, con cada error y los tiempos de build.
 category: Despliegue
 publishedAt: 2026-12-05T04:30:00+05:30
