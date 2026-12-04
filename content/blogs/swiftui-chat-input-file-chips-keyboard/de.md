@@ -1,7 +1,7 @@
 ---
 title: So baust du ein KI-Chat-Eingabefeld in SwiftUI: Return für neue Zeile, Datei-Chips im Text und immer über der Tastatur
 seoTitle: KI-Chat-Eingabefeld in SwiftUI bauen
-description: Baue eine KI-Prompt-Leiste in SwiftUI: Return macht eine neue Zeile, Dateien stehen als Chips im Text, das Feld wächst bis 4 Zeilen und die Tastatur verdeckt nichts.
+description: Baue eine KI-Prompt-Leiste in SwiftUI: Return macht eine neue Zeile, Dateien stehen als Chips im Text, das Feld wächst auf 4 Zeilen, die Tastatur bleibt weg.
 category: Apple App Store
 publishedAt: 2026-12-01T02:13:36+05:30
 updatedAt: 2026-12-01T02:13:36+05:30
