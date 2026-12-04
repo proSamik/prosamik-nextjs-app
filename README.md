@@ -102,7 +102,7 @@ The Coolify API token is read from `COOLIFY_TOKEN` in `.env` (gitignored, see `.
 
 The script (`scripts/deploy.sh`):
 
-1. Picks the build box: `BUILD_HOST` if set, else the `air` SSH host, else `air-tunnel` (the same box through Cloudflare).
+1. Picks the build box: `BUILD_HOST` if set, else the `air` SSH host, else `air-tunnel` (the same box through Cloudflare), else this Mac (see [Build on the Mac](#build-on-the-mac-fallback)).
 2. Sends the working tree: tracked files plus new files that aren't gitignored. `node_modules`, `.next` and `.env*` stay on your machine.
 3. Sends `.env.build` for the build only, then deletes it from the box when the script ends.
 4. Builds the image with `docker build`. The box keeps the Docker layer cache, so a rebuild after a content change skips `npm ci`.
@@ -128,7 +128,7 @@ Set these in your shell or in `.env.deploy` (also gitignored):
 | Variable | Default | What it is |
 | --- | --- | --- |
 | `COOLIFY_TOKEN` | from `.env` | Coolify API token. Needed for `npm run deploy` only |
-| `BUILD_HOST` | `air`, then `air-tunnel` | SSH host of the build box |
+| `BUILD_HOST` | `air`, then `air-tunnel`, then the Mac | SSH host of the build box. `local` always builds on this Mac |
 | `NEXT_BUILD_CPUS` | `3` | Prerender workers on the build box (about 1 GB each). The build on its own defaults to 2, the limit for a build on the shared VPS |
 | `IMAGE` | `ghcr.io/prosamik/prosamik-nextjs-app` | Image name |
 | `COOLIFY_URL` | `https://panel.prosamik.com` | Coolify panel |
@@ -150,7 +150,23 @@ In Coolify, for the application:
 
 1. **Build Pack:** Docker Image, image `ghcr.io/prosamik/prosamik-nextjs-app`, tag `latest`, port `3000`.
 2. **Git:** turn off automatic deploys on push, so a push to `main` doesn't start a build on the VPS.
-3. **GHCR package:** make it public in the package settings on GitHub, or add a GHCR login on the server, so Coolify can pull it.
+3. **GHCR package:** make it public in the package settings on GitHub, or add a GHCR login on the server, so Coolify can pull it. The package is private, so the server is logged in with a `read:packages` token (as root, because Coolify runs Docker as root): `sudo docker login ghcr.io -u <github-user> --password-stdin`.
+
+### Build on the Mac (fallback)
+
+When the build box doesn't answer, or with `BUILD_HOST=local npm run deploy`, the image is built on this Mac with Docker Desktop. The Mac is ARM, so Docker builds `linux/amd64` through Rosetta: slower than the build box, but it works.
+
+- The script starts Docker Desktop for the build and stops it afterwards, also when the build fails. If Docker Desktop was already running, it is left running.
+- Prerender workers follow Docker's memory: about 3 GB each, 1 to 3 workers. `NEXT_BUILD_CPUS` overrides it.
+
+One-time setup on the Mac:
+
+```bash
+brew install --cask docker-desktop
+pbpaste | docker login ghcr.io -u <github-user> --password-stdin   # token with write:packages
+```
+
+In Docker Desktop settings: **Resources > Memory** at least 10 GB (12 GB recommended), Rosetta on (**General > Use Rosetta for x86_64/amd64 emulation**, the default), and **General > Start Docker Desktop when you sign in** off so it only runs during a deploy.
 
 ### Test the image without deploying
 
@@ -196,7 +212,8 @@ The diagrams in this README are Excalidraw drawings in [`docs/images/`](docs/ima
 | A translated post redirects to English | The `<locale>.md` file is missing, or its frontmatter fails `npm run test:blogs` |
 | Database pages error locally | Set `DATABASE_URL` and run `npm run migrate:db` |
 | Stale build output | `rm -rf .next` and rebuild |
-| `npm run deploy` says no build host is reachable | `ssh air` needs the box on the same network (its `.local` name only resolves over mDNS); `air-tunnel` needs `cloudflared`. Or set `BUILD_HOST` |
+| `npm run deploy` says no build host is reachable | `ssh air` needs the box on the same network (its `.local` name only resolves over mDNS); `air-tunnel` needs `cloudflared`. Without either, it builds on the Mac if Docker Desktop is installed. Or set `BUILD_HOST` |
+| Mac build is killed or runs out of memory | Raise Docker Desktop's memory (Settings > Resources), or set `NEXT_BUILD_CPUS=1` |
 | `BuildKit is enabled but the buildx component is missing` | Install `docker-buildx` on the build box |
 | `open ~/.docker/buildx/.lock: permission denied` | `sudo chown -R "$USER": ~/.docker` on the build box |
 | Build fails with `Google OAuth is not configured` or other missing variables | `.env.build` is missing or incomplete |
