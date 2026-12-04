@@ -12,6 +12,7 @@ export default function ConsistencyStreakCard({
     longestRange,
     share,
     compact = false,
+    numberLocale = 'en-US',
 }: {
     total: number;
     current: number;
@@ -24,6 +25,8 @@ export default function ConsistencyStreakCard({
     longestRange?: string;
     share?: ReactNode;
     compact?: boolean;
+    /** Intl locale for the total, e.g. es-ES on Spanish pages. */
+    numberLocale?: string;
 }) {
     return (
         <section
@@ -34,7 +37,7 @@ export default function ConsistencyStreakCard({
                 className={`flex flex-col items-center justify-center px-2 py-5 text-center sm:px-6 ${compact ? 'xl:py-2' : 'min-h-36 sm:min-h-44 sm:py-7'}`}
             >
                 <strong className="text-2xl font-bold sm:text-3xl">
-                    {total.toLocaleString('en-US')}
+                    {total.toLocaleString(numberLocale)}
                 </strong>
                 <span
                     className={`mt-3 text-xs text-gray-700 ${compact ? 'sm:text-sm' : 'sm:text-base'}`}
