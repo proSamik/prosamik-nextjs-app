@@ -12,9 +12,9 @@
 # only, is mounted as a BuildKit secret (never stored in the image), and is deleted from the box afterwards.
 #
 # Settings (environment or .env.deploy, which is gitignored by the .env* rule):
-#   BUILD_HOST     ssh host of the build box. Default: air, then air-tunnel (Cloudflare), then this Mac when
-#                  neither answers. BUILD_HOST=local always builds on this Mac (Docker Desktop, started and
-#                  stopped by this script; needs `docker login ghcr.io` on the Mac).
+#   BUILD_HOST     where to build. Default: this Mac (Colima, else Docker Desktop; started and stopped by this
+#                  script; needs `docker login ghcr.io` on the Mac), then the air / air-tunnel build box. Set
+#                  BUILD_HOST=air (or air-tunnel) to use the box, or BUILD_HOST=local to force the Mac.
 #   IMAGE          default ghcr.io/prosamik/prosamik-nextjs-app
 #   NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN, NEXT_PUBLIC_POSTHOG_HOST   baked into the browser bundle
 #   NEXT_BUILD_CPUS  prerender workers on the build box, ~1 GB each. Default 3 (4-core, 7 GB box with apps open)
@@ -47,41 +47,52 @@ REMOTE_DIR="builds/prosamik-nextjs-app"
 
 pick_host() {
   if [ -n "${BUILD_HOST:-}" ]; then echo "$BUILD_HOST"; return; fi
+  # 1. this Mac, when it has a Docker VM (Colima, or Docker Desktop)
+  if command -v colima >/dev/null 2>&1 || docker desktop version >/dev/null 2>&1; then echo local; return; fi
+  # 2. the build box at home, on the LAN or through the Cloudflare tunnel
   for host in air air-tunnel; do
     if ssh -o BatchMode=yes -o ConnectTimeout=8 "$host" true 2>/dev/null; then echo "$host"; return; fi
   done
-  if docker desktop version >/dev/null 2>&1; then
-    echo "build box not reachable (tried air, air-tunnel): building on this Mac instead" >&2
-    echo local; return
-  fi
-  echo "no build host reachable (tried air, air-tunnel) and Docker Desktop is not installed" >&2
+  # 3. nothing: stop. Coolify never builds; prosamik.com keeps running the current image.
+  echo "no build host: no Colima or Docker Desktop on this Mac, and air / air-tunnel did not answer" >&2
   exit 1
 }
 
-# Mac fallback: Docker Desktop builds linux/amd64 through Rosetta. It is started only for the build and stopped
-# again afterwards, unless it was already running before the deploy.
-STARTED_DESKTOP=0
-start_desktop() {
+# Mac builds run linux/amd64 through Rosetta in a Docker VM that only runs for the build: Colima (no app, no menu
+# bar icon) or else Docker Desktop. The VM is stopped afterwards, unless it was already running before the deploy.
+STARTED_VM=""
+start_vm() {
   if docker info >/dev/null 2>&1; then return; fi
-  echo "==> starting Docker Desktop"
-  docker desktop start >/dev/null
-  STARTED_DESKTOP=1
+  if command -v colima >/dev/null 2>&1; then
+    echo "==> starting Colima"
+    # First run creates the VM; later runs reuse its settings.
+    colima start --vm-type vz --vz-rosetta --arch aarch64 --cpu "${COLIMA_CPUS:-8}" --memory "${COLIMA_MEMORY_GB:-12}" --disk 60 >/dev/null 2>&1
+    STARTED_VM=colima
+  else
+    echo "==> starting Docker Desktop"
+    docker desktop start >/dev/null
+    STARTED_VM=desktop
+  fi
   for _ in $(seq 1 60); do docker info >/dev/null 2>&1 && return; sleep 3; done
-  echo "Docker Desktop did not start" >&2
+  echo "Docker VM did not start" >&2
   exit 1
 }
-stop_desktop() {
-  if [ "$STARTED_DESKTOP" = 1 ]; then echo "==> stopping Docker Desktop"; docker desktop stop >/dev/null 2>&1 || true; fi
+stop_vm() {
+  case "$STARTED_VM" in
+    colima) echo "==> stopping Colima"; colima stop >/dev/null 2>&1 || true ;;
+    desktop) echo "==> stopping Docker Desktop"; docker desktop stop >/dev/null 2>&1 || true ;;
+  esac
+  STARTED_VM=""
 }
 
 build_local() {
-  start_desktop
+  start_vm
   # About 3 GB of Docker memory per prerender worker, at least 1 and at most 3.
   local mem_gb cpus secret=()
   mem_gb=$(( $(docker info --format '{{.MemTotal}}') / 1073741824 ))
   cpus=$(( mem_gb / 3 )); [ "$cpus" -lt 1 ] && cpus=1; [ "$cpus" -gt 3 ] && cpus=3
   [ -f .env.build ] && secret=(--secret id=buildenv,src=.env.build)
-  echo "==> building on this Mac (linux/amd64 via Rosetta, ${mem_gb} GB for Docker, ${NEXT_BUILD_CPUS:-$cpus} workers)"
+  echo "==> building on this Mac (linux/amd64 via Rosetta, ${mem_gb} GB for the Docker VM, ${NEXT_BUILD_CPUS:-$cpus} workers)"
   DOCKER_BUILDKIT=1 docker build --platform linux/amd64 "${secret[@]}" \
     --build-arg NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN="${NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN:-}" \
     --build-arg NEXT_PUBLIC_POSTHOG_HOST="${NEXT_PUBLIC_POSTHOG_HOST:-}" \
@@ -100,13 +111,13 @@ HOST="$(pick_host)"
 echo "==> build host: $HOST, image: $IMAGE:$TAG"
 
 if [ "$HOST" = local ]; then
-  trap stop_desktop EXIT
+  trap stop_vm EXIT
   build_local
   if [ "$MODE" = build ]; then echo "==> built $IMAGE:$TAG on this Mac (not pushed)"; exit 0; fi
   echo "==> pushing"
   docker push "$IMAGE:$TAG" && docker push "$IMAGE:latest"
   docker image prune -f >/dev/null
-  stop_desktop; STARTED_DESKTOP=0
+  stop_vm
 else
 
 # Send the working tree: tracked files plus new files that are not gitignored (.env*, node_modules, .next stay here).
