@@ -1,346 +1,322 @@
 ---
-title: Como configurar o Sign in with Apple para apps iOS e um site em um único servidor Better Auth
-seoTitle: Sign in with Apple em iOS e web com Better Auth
-description: Sign in with Apple para dois apps iOS e um site em um servidor Better Auth: App IDs agrupados, Services ID, client secret JWT, email relay e testes com ngrok.
+title: Como criar um teleprompter que acompanha sua voz no iPhone com SFSpeechRecognizer
+seoTitle: Teleprompter que acompanha sua voz no iPhone (Swift)
+description: Crie um teleprompter para iPhone que acompanha sua voz palavra por palavra com SFSpeechRecognizer: linhas, reinício da transcrição, saltos e testes.
 category: Apple App Store
-publishedAt: 2026-12-01T02:12:52+05:30
-updatedAt: 2026-12-01T02:12:52+05:30
-order: 88
-readTime: 24 min
-primaryKeyword: sign in with apple better auth
-keywords: [better auth login com apple, sign in with apple ios e web, agrupar app ids sign in with apple, services id apple return url, client secret jwt apple, sign in with apple localhost ngrok, e-mail privado apple relay spf, revogar sign in with apple exclusão de conta]
-related: [google-sign-in-ios-better-auth, apple-sign-in-supabase-ios-tutorial, launch-ios-app-app-store-connect-api-agent, cloudflare-tunnel-guide]
-subclipBlurb: Os dois apps de iPhone do Subclip e o site dividem uma única configuração de Sign in with Apple em um servidor Better Auth: um Apple ID, uma conta do Subclip em todo lugar.
-rankizzBlurb: O Rankizz acompanha se seus guias de Apple e autenticação ranqueiam no Google e são citados pela busca com IA, com app web, API REST e MCP.
+publishedAt: 2026-12-01T02:13:05+05:30
+updatedAt: 2026-12-01T02:13:05+05:30
+order: 107
+readTime: 19 min
+primaryKeyword: teleprompter ios reconhecimento de voz
+keywords: [teleprompter que acompanha a voz swift, sfspeechrecognizer rastreamento de palavras, app teleprompter ios swiftui, reconhecimento de voz que acompanha o roteiro, sfspeechaudiobufferrecognitionrequest resultados parciais, reconhecimento de voz no dispositivo ios, detectar linha pulada, indicações no roteiro do teleprompter, testar reconhecimento de voz com o comando say do mac]
+related: [build-video-editor-app-iphone-swiftui, swift-ios-app-mcp-server-wifi, byok-openrouter-ai-agent-ios-app, swift-6-concurrency-crash-dispatch-assert-queue-fail]
+subclipBlurb: O editor de vídeo com IA do Subclip para iPhone traz esse teleprompter embutido na câmera, então a gravação feita seguindo seu roteiro abre direto no editor, com legendas a um toque.
+rankizzBlurb: O Rankizz acompanha como guias como este ranqueiam e são citados pela busca com IA, com app web, API REST e MCP.
 ---
 
-Ao final deste guia, dois apps de iPhone e um site vão oferecer "Continuar com Apple", e o mesmo Apple ID vai cair na mesma conta nos três. Os apps usam a tela nativa da Apple e mandam um ID token para o seu servidor. O site usa o redirecionamento de sempre. Um único servidor Better Auth valida os dois, gera sozinho o client secret da Apple e revoga o login com Apple quando alguém exclui a conta, coisa que o App Review exige.
+Um teleprompter que acompanha a voz manda o áudio do microfone da câmera para o `SFSpeechRecognizer`, compara cada palavra reconhecida com o roteiro e move um cursor, de modo que o texto rola no ritmo de quem fala, e não numa velocidade fixa. O difícil não é o reconhecimento, é o casamento das palavras: o reconhecedor reenvia e revisa a frase inteira o tempo todo, recomeça a transcrição depois de pausas, perde palavras e escuta palavras curtas e comuns em todo lugar. Acertando as regras de casamento, o teleprompter te acompanha, percebe quando você pula uma linha e deixa você voltar.
+
+Este é o teleprompter do gravador do AI Video Editor by Subclip, construído e testado num iPhone no fim de novembro de 2026. Aqui estão as regras de casamento, os bugs que as moldaram, a biblioteca de roteiros e como eu testei sem dizer uma palavra.
+
+## Por que eu fiz isso
+
+O pedido cabia numa linha: acompanhar o que a pessoa está falando, avançar para a próxima palavra e a próxima linha quando for dita, e não se perder quando ela pular algo. Teleprompters de velocidade fixa te obrigam a ler no ritmo da máquina. Os manuais precisam de uma segunda pessoa ou de um pedal. Quem grava sozinho no celular precisa de um teleprompter que acompanhe a pessoa.
+
+- **Destacar a palavra exata.** As palavras já ditas ficam brilhantes, as próximas ficam esmaecidas e a linha atual fica perto da lente.
+- **Sobreviver à fala de verdade.** Pausas, uma palavra perdida, uma frase repetida, uma linha pulada, voltar para reler.
+- **Funcionar com a câmera ligada.** O mesmo áudio do microfone vai para a gravação e para o reconhecedor.
 
 ## Resposta rápida
 
-1. **App IDs:** ative o Sign In with Apple nos dois apps. Deixe um como **primary App ID** e **agrupe** o outro com ele. Os apps agrupados e o site recebem o mesmo ID de usuário da Apple.
-2. **Services ID** para o site, configurado com o primary App ID, seus domínios e a return URL `https://app.example.com/api/auth/callback/apple`.
-3. **Key** com Sign in with Apple ativado. Baixe o `.p8` uma única vez e anote o Key ID.
-4. **Email relay:** cadastre seu domínio de envio e cada endereço remetente em Sign in with Apple for Email Communication, senão os usuários de "Hide My Email" nunca recebem seus e-mails.
-5. **Servidor:** gere o client secret JWT (ES256, `sub` = client ID) a partir da key na inicialização, e configure o provider `apple` do Better Auth com `clientId: servicesId` e `audience: [servicesId, ...bundleIds]`.
-6. **App:** `ASAuthorizationAppleIDProvider` com um nonce em hash SHA-256, e depois mande o ID token e o nonce original para `POST /api/auth/sign-in/social`. Mande também o authorization code para o servidor, para ele poder revogar na exclusão da conta.
-7. **Testes locais:** a Apple recusa `localhost`. Use um túnel https, adicione-o ao Services ID e aponte a base URL do Better Auth para ele em desenvolvimento.
+1. Divida o roteiro em linhas curtas: uma frase por linha e, nas frases longas, trechos equilibrados de no máximo nove palavras. Deixe as `[indicações]` visíveis, mas nunca as use no casamento.
+2. Mande os buffers de áudio da sessão de captura para um `SFSpeechAudioBufferRecognitionRequest` com resultados parciais, no dispositivo quando houver suporte, e as palavras longas do roteiro como `contextualStrings`.
+3. A cada resultado parcial, normalize as palavras e realinhe a frase inteira a partir de onde o cursor estava quando ela começou.
+4. Para cada palavra ouvida: a próxima palavra do roteiro avança uma; a seguinte avança duas. Caso contrário, só salte quando as três últimas palavras ouvidas baterem com três palavras seguidas do roteiro, com palavras longas suficientes. A mesma checagem para trás cuida da releitura.
+5. Só marque uma linha como pulada quando o salto passar por cima dela inteira. Detecte reinícios da transcrição e fixe a posição antes da nova frase.
+6. Reinicie a tarefa de reconhecimento quando ela terminar, com backoff, e ignore callbacks de tarefas antigas.
 
-## Por que um servidor só para tudo
-
-Eu já tinha login com código por e-mail e com Google no site. Colocar o Google nos apps de iPhone significava colocar a Apple também (a guideline 4.8 da App Store pede um login equivalente e focado em privacidade ao lado dos de terceiros). Eu não queria uma configuração de auth separada para cada app:
-
-- **Uma conta por pessoa.** Passes, créditos e projetos sincronizados ficam no servidor. Se o login com Apple do segundo app criasse uma conta nova, as pessoas perderiam o que compraram no primeiro.
-- **Um endpoint só.** Os dois apps e o site chamam a mesma instância do Better Auth. Adicionar um terceiro app é incluir um bundle ID em uma variável de ambiente.
-- **Um lugar só para revogar.** A exclusão de conta roda no servidor, então é o servidor quem deve guardar o refresh token da Apple.
-
-![Diagrama: o app de iPhone A e o app de iPhone B enviam ID tokens nativos, e o site usa um redirecionamento OAuth para /callback/provider, tudo indo para um único servidor Better Auth cuja audience do apple é o Services ID mais os dois bundle IDs e cujo clientId do google lista o cliente web e os dois clientes iOS. O account linking com trusted providers associa o mesmo e-mail à mesma conta. O servidor verifica os tokens com a Apple e o Google e revoga os tokens da Apple na exclusão da conta.](https://cdn.prosamik.com/blogs/sign-in-with-apple-better-auth-ios-web/identity-architecture-diagram-20261201.webp)
-
-A parte do Google no diagrama está em [Como adicionar login com Google a um app iOS com Better Auth](/blogs/google-sign-in-ios-better-auth).
-
-## Em que eu rodei isso
+## Onde eu rodei isso
 
 | Item | Valor |
-|---|---|
-| Servidor | Next.js com Better Auth 1.6.23, Postgres via Drizzle, no Coolify |
-| Apps | Dois apps SwiftUI, `app.example.editor` (primary) e `app.example.captions` (agrupado) |
-| Site | `app.example.com` e `www.app.example.com` |
-| Túnel local | ngrok com um domínio gratuito reservado, `<your-subdomain>.ngrok-free.app` |
-| Remetente de e-mail | Um serviço de e-mail transacional no domínio raiz, com SPF já configurado |
-| Placeholders | `<team-id>`, `<key-id>`, nomes de variável `MY_APPLE_*` |
+| --- | --- |
+| Dispositivo | iPhone 16 |
+| App | AI Video Editor by Subclip, SwiftUI, Swift 6 |
+| Voz | `SFSpeechRecognizer`, `SFSpeechAudioBufferRecognitionRequest`, resultados parciais, no dispositivo quando houver suporte |
+| Captura | `AVCaptureSession` com saídas de dados de vídeo e áudio, gravado com `AVAssetWriter` |
+| Voz de teste | `say` do macOS lendo o roteiro ao lado do celular |
+| Código | `RecorderView.swift` (câmera, `PrompterTracker`), `PrompterAlignment.swift` (lógica de casamento pura) |
 
-## Antes de começar: os valores usados neste guia
+## Como funciona
 
-Junte tudo primeiro. Todos os passos abaixo usam esses valores, e o servidor precisa deles no final. Troque os valores de exemplo pelos seus.
+![Diagrama: o SFSpeechRecognizer reenvia a frase inteira a cada resultado parcial. Uma checagem de reinício fixa a posição quando a transcrição encolhe muito ou as primeiras palavras mudam depois de quatro ou mais palavras. O alinhador realinha a partir da âncora onde a frase começou e, para cada palavra ouvida em ordem, tenta a regra 1 (a próxima palavra avança uma, a seguinte avança duas), a regra 2 (as três últimas palavras ouvidas batem com três palavras seguidas do roteiro em até 60 palavras, com peso de pelo menos 4, onde palavras de quatro ou mais letras pesam 2) e a regra 3 (o mesmo casamento até 80 palavras para trás, a mais próxima primeiro). Um salto que passa por linhas inteiras as marca como puladas e mostra um aviso para voltar. Indicações entre colchetes nunca casam, e palavras ouvidas antes de um novo roteiro ser carregado são ignoradas.](https://cdn.prosamik.com/blogs/speech-tracking-teleprompter-iphone-sfspeechrecognizer/teleprompter-aligner-diagram-20261201.webp)
 
-| O quê | Valor de exemplo | Onde pegar o real |
-|---|---|---|
-| Team ID | `<team-id>` (10 caracteres) | developer.apple.com, Membership details |
-| Bundle ID do primeiro app (será o primary) | `app.example.editor` | Xcode, target, General, Bundle Identifier |
-| Bundle ID do segundo app (será o agrupado) | `app.example.captions` | No mesmo lugar, no segundo app |
-| Domínio do site | `app.example.com` (e `www.app.example.com`) | Seu DNS |
-| Services ID (o client ID do site) | `app.example.web` | Você escolhe no passo 3 |
-| Return URL | `https://www.app.example.com/api/auth/callback/apple` | O caminho de callback do Better Auth no seu site |
-| Key ID | `<key-id>` (10 caracteres) | Aparece quando você cria a key no passo 4 |
-| Endereços remetentes | `noreply`, `hello`, `support` em `app.example.com` | Seu código e seus templates de e-mail |
+Dividi o código em duas partes. O `PrompterAlignment.swift` é lógica pura: análise do roteiro, normalização e o alinhador, sem áudio nem interface, então dá para testar só com strings. O `PrompterTracker`, no gravador, alimenta o alinhador com a transcrição ao vivo e publica o cursor para o SwiftUI. Essa separação compensou toda vez que as regras mudaram.
 
-Você precisa do papel de **Account Holder** ou **Admin** na conta Apple Developer. O App Manager não consegue editar identificadores nem keys.
+## Passo 1: divida o roteiro em linhas e palavras
 
-## Passo 1: Ative o Sign in with Apple no primeiro app (o primary App ID)
+```swift
+// One line per sentence; long sentences become balanced chunks of at most 9 words.
+let parts = Int((Double(spoken.count) / 9).rounded(.up))
+let size = Int((Double(spoken.count) / Double(parts)).rounded(.up))
+```
 
-A Apple dá a cada pessoa um ID de usuário por time, mas só os apps do mesmo grupo enxergam o mesmo ID. O primeiro app vira o "primary" do grupo.
+Uma frase de 14 palavras vira duas linhas de sete, não de nove e cinco. Linhas equilibradas são mais fáceis de ler perto da lente.
 
-1. Abra **developer.apple.com**, faça login, clique em **Account** e depois em **Certificates, IDs & Profiles**. (Link direto: developer.apple.com/account/resources/identifiers.)
-2. No menu da esquerda, clique em **Identifiers**. A lista mostra os **App IDs**.
-3. Clique em **app.example.editor**.
-4. Role a lista **Capabilities** até **Sign In with Apple** e marque a caixa.
-5. Clique em **Edit** ao lado. Abre uma caixa de diálogo com duas opções.
-6. Escolha **Enable as a primary App ID** e clique em **Save** na caixa de diálogo.
-7. Clique em **Save** no canto superior direito da página e depois em **Confirm** no aviso sobre provisioning profiles.
+O texto entre colchetes é uma indicação para quem fala: `[smile]`, `[pause, look at camera]`. As indicações aparecem na linha, nunca são comparadas com a fala, não encerram uma frase e não contam para as nove palavras. O parser usa as mesmas regras do teleprompter do app de desktop, então um roteiro escrito num abre igual no outro.
 
-Você deve ver **Sign In with Apple** marcado, com "Primary App ID" embaixo. Se o **Edit** estiver cinza, é porque a caixa ainda não foi marcada.
+Cada palavra falada também ganha uma forma normalizada para o casamento:
 
-## Passo 2: Agrupe o segundo app com o primeiro
+```swift
+static func normalize(_ s: String, language: String = "en") -> String {
+    let plain = String(s.lowercased()
+        .folding(options: [.diacriticInsensitive, .widthInsensitive], locale: nil)
+        .filter { $0.isLetter || $0.isNumber })
+    guard isEnglish(language) else { return plain }
+    if !plain.isEmpty, plain.allSatisfy(\.isASCII), plain.allSatisfy(\.isNumber),
+       let n = Int(plain), n < 1_000_000 { return spell(n) }       // "5" and "five" match
+    return aliases[plain] ?? plain                                   // "ok" and "okay" match
+}
+```
 
-1. De volta a **Identifiers**, clique em **app.example.captions**.
-2. Marque **Sign In with Apple** e clique em **Edit**.
-3. Escolha **Group with an existing primary App ID** e selecione **app.example.editor** no menu. Clique em **Save**.
-4. Clique em **Save** no canto superior direito e depois em **Confirm**.
+Idiomas escritos sem espaços (chinês, japonês, tailandês e alguns outros) são comparados caractere por caractere, e os saltos ali exigem cinco caracteres seguidos em vez de três palavras.
 
-Você deve ver "Grouped with app.example.editor" embaixo da capability.
+## Passo 2: mande o áudio da câmera para o reconhecedor
 
-Salvar uma capability pode invalidar os provisioning profiles. A assinatura automática do Xcode cria novos no próximo build, se ele conseguir fazer login (no passo 9 conto o que aconteceu quando não conseguiu).
+O gravador já tem uma saída de dados de áudio para o MP4. Os sample buffers dela vão também para o reconhecedor, direto da fila de captura:
 
-![Diagrama: o primary App ID app.example.editor tem o Sign in with Apple ativado como primary. O App ID agrupado app.example.captions está agrupado sob ele, o Services ID web app.example.web o usa como primary App ID, com domínios e return URLs, e a key .p8 é configurada para ele e assina o client secret JWT. O resultado é um único ID de usuário da Apple por time nos dois apps e na web, e o primary App ID nunca deve ser excluído.](https://cdn.prosamik.com/blogs/sign-in-with-apple-better-auth-ios-web/apple-id-grouping-diagram-20261201.webp)
+```swift
+let req = SFSpeechAudioBufferRecognitionRequest()
+req.shouldReportPartialResults = true
+if recognizer.supportsOnDeviceRecognition { req.requiresOnDeviceRecognition = true }
+// The script is the vocabulary: help with unusual words (names, products). Cues are never hints.
+req.contextualStrings = Array(Set(scriptWords.filter { !$0.cue }
+    .map { $0.text.trimmingCharacters(in: .punctuationCharacters) }
+    .filter { $0.count >= 5 })).prefix(100).map { $0 }
+```
+
+O reconhecedor é criado para o idioma do roteiro (detectado a partir do texto quando está em "auto"), então um roteiro em francês é acompanhado em francês.
+
+Aqui as threads pedem cuidado. O tracker é uma classe `@MainActor`, os buffers chegam na fila de captura e o Speech chama seus handlers na própria fila. O Swift 6 transforma um erro em qualquer um desses pontos em crash, e eu caí nisso na primeira execução. As correções estão em [Como corrigir crashes de concorrência do Swift 6 em callbacks de Speech, Câmera e Fotos](/blogs/swift-6-concurrency-crash-dispatch-assert-queue-fail).
 
-Duas dúvidas que tive nessa hora:
+## Passo 3: realinhe a frase inteira a cada atualização
 
-- **O app agrupado pode sair antes do primary?** Pode. Agrupar é só configuração compartilhada. O app primary não precisa ser lançado nem enviado, e cada app é revisado separadamente. Eu planejava lançar o agrupado primeiro.
-- **Posso excluir o primary depois?** Não faça isso. O app agrupado e o Services ID dependem dele. Mantenha mesmo que você nunca lance esse app. Transferir um dos apps para outra conta de desenvolvedor também fica mais difícil com apps agrupados, porque os logins com Apple precisam ser migrados.
+O reconhecedor envia a transcrição completa da frase atual a cada resultado parcial e revisa as palavras anteriores conforme ouve mais. Então não trate cada atualização como "palavras novas". Rode o casamento de novo para a frase inteira a partir de uma âncora fixa: a posição do cursor quando a frase começou. A mesma transcrição sempre dá a mesma posição, uma palavra revisada é corrigida em vez de perdida, e uma transcrição que encolhe não consegue travar o cursor.
 
-## Passo 3: Crie e configure o Services ID (o site)
+```swift
+mutating func hear(_ heard: [String]) {
+    utterance = heard.filter { !$0.isEmpty }
+    realign()          // starts from `anchor`, walks every heard word in order
+}
+```
 
-Um site não tem bundle ID, então a Apple dá a ele um Services ID. Ele vira o `client_id` da web.
+As regras para cada palavra ouvida, em ordem:
 
-**Crie:**
+```swift
+if similar(norm(cur), w) { cur += 1; continue }                          // the next word
+if cur + 1 < count, similar(norm(cur + 1), w) { cur += 2; continue }      // the recognizer dropped one
+let tail = Array(context[(idx - 2)...idx])                                // last three heard words
+if let end = findForward(tail, from: cur) { markSkippedLines(cur, end - 2); cur = end + 1 }
+else if let end = findBackward(tail, from: cur) { cur = end + 1 }         // re-reading
+```
 
-1. Em **Identifiers**, clique no **+** azul ao lado do título.
-2. Escolha **Services IDs** e depois **Continue**.
-3. Preencha:
-   - **Description:** `Example web sign-in`. A Apple mostra isso na página de login dela ("Use your Apple Account to sign in to Example web sign-in"), então deixe legível.
-   - **Identifier:** `app.example.web`.
-4. Clique em **Continue** e depois em **Register**.
+O `findForward` olha até 60 palavras à frente em busca de três palavras seguidas do roteiro que casem com as três ouvidas, com peso de pelo menos 4, onde palavras de quatro ou mais letras pesam 2 e as curtas pesam 1. Assim, "and the" mais uma palavra longa pode disparar um salto, mas "and the of" não. O `findBackward` faz o mesmo até 80 palavras para trás, da mais próxima para a mais distante, então quem relê uma frase é acompanhado de volta.
 
-**Como achar de novo.** A lista de Identifiers só mostra os App IDs por padrão. Abra o menu suspenso no **canto superior direito da lista** (está escrito **App IDs**) e troque para **Services IDs**. Passei um bom tempo achando que o meu não tinha sido criado; ele só estava filtrado.
+O casamento é aproximado, mas só para palavras longas:
 
-**Configure:**
+```swift
+static func similar(_ a: String, _ b: String) -> Bool {
+    if a == b { return true }
+    if a.count >= 4, b.count >= 4, a.hasPrefix(b) || b.hasPrefix(a) { return true }
+    if a.count >= 8, b.count >= 8 { return levenshtein(a, b) <= 2 }
+    if a.count > 4, b.count > 4 { return levenshtein(a, b) <= 1 }
+    return false
+}
+```
 
-1. Com o menu suspenso em **Services IDs**, clique em **app.example.web**.
-2. Marque **Sign In with Apple** e clique em **Configure**. Abre a caixa "Web Authentication Configuration".
-3. **Primary App ID:** escolha **app.example.editor**.
-4. **Pegue primeiro o endereço para testes locais** (faça agora, assim você não precisa voltar). A Apple só aceita endereços `https` públicos, então testar localmente exige um túnel com domínio estável:
-   - **ngrok:** no painel do ngrok, abra **Domains** e reivindique seu domínio estático gratuito, por exemplo `<your-subdomain>.ngrok-free.app`. Mais adiante você vai rodar `ngrok http --url=<your-subdomain>.ngrok-free.app 3000`.
-   - **Cloudflare Tunnel:** crie um túnel nomeado e roteie um hostname do seu próprio domínio para `http://localhost:3000`, por exemplo `dev.app.example.com`. Um túnel rápido `trycloudflare.com` ganha um nome aleatório novo a cada execução, então não serve aqui. Veja o [guia do Cloudflare Tunnel](/blogs/cloudflare-tunnel-guide).
-5. Clique no **+** ao lado de **Website URLs** e coloque produção e túnel juntos:
-   - **Domains and Subdomains:** `app.example.com,www.app.example.com,<your-subdomain>.ngrok-free.app` (separados por vírgula, sem `https://`; use o hostname do Cloudflare no lugar do do ngrok se foi o que você escolheu).
-   - **Return URLs**, uma por linha:
-     - `https://www.app.example.com/api/auth/callback/apple`
-     - `https://<your-subdomain>.ngrok-free.app/api/auth/callback/apple`
-6. Clique em **Next**, depois **Done**, **Continue** e **Save**.
+## Passo 4: detecte reinícios da transcrição
 
-Ao clicar em **Configure** de novo, você deve ver todos os domínios e as duas return URLs listados. As entradas do túnel não fazem mal em produção: a Apple só redireciona para a return URL que o seu servidor pede, e o servidor de produção sempre pede a de produção.
+No dispositivo, o reconhecedor recomeça a transcrição depois de uma pausa, dentro da mesma tarefa. Se você continuar casando a partir da âncora antiga, as primeiras palavras da nova frase são comparadas com palavras que você já passou. Resultados parciais também revisam palavras, então só chame de reinício quando for claramente um:
 
-![A caixa Web Authentication Configuration da Apple para um Services ID, com o primary App ID selecionado (borrado), dois domínios e um domínio do ngrok (borrado) em Domains and Subdomains, e a return URL de produção terminando em /api/auth/callback/apple mais duas return URLs do ngrok (borradas) em Return URLs.](https://cdn.prosamik.com/blogs/sign-in-with-apple-better-auth-ios-web/services-id-web-config-20261201.webp)
+```swift
+let restarted = !last.isEmpty && (w.count + 2 < last.count ||
+    (last.count >= 4 && w.count >= 2 && w[0] != last[0] && w[1] != last[1]))
+if restarted { aligner.newUtterance() }    // commit: anchor = cursor, keep the last two words as context
+```
 
-As return URLs precisam ser `https`. A Apple rejeita `localhost` e endereços IP, e é por isso que o túnel entra agora (o passo 11 usa ele). O identificador tem que bater exatamente com a variável do servidor: um caractere diferente dá `invalid_client` no site. Os apps de iPhone não usam o Services ID para nada.
+O `newUtterance()` confirma o cursor como nova âncora e leva as duas últimas palavras ouvidas como contexto, para que a checagem de salto de três palavras ainda possa atravessar a pausa.
 
-## Passo 4: Crie a key
+Este é o trace de debug do primeiro teste, lido por uma rota só de debug no celular enquanto o Mac falava o roteiro. Ele mostra um reinício no meio:
 
-1. No menu da esquerda, clique em **Keys** e depois no **+** azul.
-2. **Key Name:** `Example Sign in with Apple`.
-3. Marque **Sign in with Apple** e clique em **Configure** ao lado.
-4. **Primary App ID:** escolha **app.example.editor** e depois **Save**.
-5. Clique em **Continue** e depois em **Register**.
-6. Clique em **Download**. Você recebe um arquivo com nome parecido com `AuthKey_<key-id>.p8`. A Apple só deixa baixar uma vez.
-7. Copie o **Key ID** mostrado na página.
+```text
+heard=["hi", "im", "maya", "this", "week", "we"] current=5
+heard=["im", "maya", "this", "week", "we", "should"] current=6
+heard=["this", "week", "we", "shipped", "the", "thing"] current=8
+heard=["ai", "edits", "that", "run", "right", "on"] current=9
+heard=["edits", "that", "run", "right", "on", "your"] current=19
+```
 
-Mantenha o `.p8` fora do git, fora do app e fora de chats. Ele vai só nas configurações secretas do seu servidor. Se você perder, revogue a key e crie outra.
+Depois da pausa, a transcrição não começa mais com "hi". Esse é o reinício. O Mac tinha falado "you've been asking for" (palavras 9 a 12 do roteiro) no começo daquela segunda frase, mas essas palavras nunca apareceram na nova transcrição. Então o alinhador viu "AI edits that run" bem mais à frente e saltou de 9 para 19, por cima de palavras que foram ditas. Esse falso salto é o trace que me levou ao tratamento de reinícios e à regra da linha inteira do Passo 5.
 
-## Passo 5: Cadastre as fontes de e-mail para o Hide My Email
+## Passo 5: só chame de salto quando uma linha inteira foi passada
 
-Quem escolhe "Hide My Email" te dá um endereço `@privaterelay.appleid.com`. A Apple só encaminha e-mails para a caixa real da pessoa se vierem de fontes que você cadastrou.
+Gente perde palavras; reconhecedores perdem mais. Um aviso de linha pulada para cada "the" perdido seria só ruído. Uma linha conta como pulada apenas quando o salto passou por todas as suas palavras faladas, ou por todas menos uma em linhas de seis ou mais:
 
-1. No menu da esquerda, clique em **Services**.
-2. Em **Sign in with Apple for Email Communication**, clique em **Configure**.
-3. Clique no **+** ao lado de **Email Sources**.
-4. Em **Domains and Subdomains**, adicione seu domínio de envio: `app.example.com`.
-5. Em **Email Addresses**, adicione cada endereço de onde você envia, um por linha. Lista de exemplo: os endereços `noreply`, `hello` e `support` em `app.example.com`. Para achar os seus, busque `from:` no código e veja o remetente de cada template na sua ferramenta de e-mail. Eu achei cinco entre código e templates, e adicionei um sexto para suporte.
-6. Clique em **Next** e depois em **Register**.
+```swift
+let missed = idxs.filter { $0 >= cur && $0 < start }.count
+if missed > 0, missed == idxs.count || (idxs.count >= 6 && missed >= idxs.count - 1) {
+    skipped.insert(line)
+}
+```
 
-Você deve ver um check verde de **SPF** ao lado de cada linha. Uma marca vermelha significa que a Apple não encontra um registro SPF para aquele domínio.
+Quando isso acontece, um aviso diz "Jumped ahead with you. You skipped a line. It's marked in your script." com um botão **Go back** que põe o cursor no começo daquela linha. O aviso some sozinho depois de seis segundos. Ler uma linha pulada depois desmarca a linha, e, depois da gravação, um toast diz quantas linhas continuam marcadas.
 
-![A página Configure Sign in with Apple for Email Communication da Apple listando as fontes de e-mail: o domínio raiz com um check verde de SPF, um subdomínio www com uma marca vermelha de SPF, e seis endereços de e-mail (borrados), cada um com um check verde de SPF.](https://cdn.prosamik.com/blogs/sign-in-with-apple-better-auth-ios-web/apple-email-sources-spf-20261201.webp)
+## Passo 6: mantenha o reconhecedor rodando
 
-**Por que o `www` apareceu com SPF vermelho.** Eu tinha adicionado `www.app.example.com` aqui também. O `www` é um CNAME apontando para o domínio raiz, e a checagem da Apple não segue CNAME, então ela não achou registro SPF no próprio `www`. Nunca se envia nada de um endereço `@www.`, então essa linha é inútil. Clique nela e use **Remove**. Não adicione um registro SPF ao `www` só para ficar verde: o `www` vai no Services ID (passo 3), não aqui.
+As tarefas de reconhecimento terminam: numa pausa longa, num resultado final, num erro. Inicie uma nova e mantenha a posição, com backoff se continuar falhando, e ignore callbacks de tarefas que você já substituiu:
 
-Mais uma coisa para planejar: o endereço do Hide My Email é diferente do e-mail que a pessoa pode ter usado numa conta com código por e-mail. O account linking não consegue relacionar os dois, então essa pessoa acaba com uma segunda conta. Por isso meus apps mostram "Already have an account? Sign in with your email code" embaixo dos botões.
+```swift
+generation += 1
+let gen = generation
+task = recognizer.recognitionTask(with: req) { @Sendable [weak self] result, error in
+    let segments = result?.bestTranscription.segments.map(\.substring)
+    let isFinal = result?.isFinal ?? false
+    let failed = error != nil
+    Task { @MainActor in
+        guard let self, gen == self.generation else { return }
+        if let segments { self.heard(segments, isFinal: isFinal) }
+        guard isFinal || failed, self.listening else { return }
+        self.failures = failed && segments == nil ? self.failures + 1 : 0
+        let delay = min(5.0, self.failures == 0 ? 0 : 0.3 * Double(1 << min(self.failures, 4)))
+        if delay > 0 { try? await Task.sleep(for: .seconds(delay)) }
+        if self.listening, gen == self.generation { self.beginTask() }
+    }
+}
+```
 
-## Passo 6: Coloque os valores no ambiente do seu servidor
+Num teste posterior, o log de debug mostrou tarefas que não eram no dispositivo falhando com `kAFAssistantErrorDomain Code=203 "Retry"` várias vezes seguidas. O loop de backoff continuou reiniciando, e a tarefa seguinte ouviu "hi" e seguiu em frente. Sem o loop, o teleprompter simplesmente teria parado.
 
-Abra as configurações secretas da sua hospedagem (Coolify: a aplicação, **Environment Variables**; Vercel: **Settings, Environment Variables**; ou um `.env` só de servidor) e adicione:
+## Passo 7: monte a biblioteca de roteiros
 
-@@C1@@
+Os roteiros ficam no celular, não num projeto, então funcionam antes de existir qualquer projeto. O gravador mostra o roteiro ativo, e um seletor no topo troca de roteiro entre gravações sem sair da câmera.
 
-Nenhuma deve começar com `NEXT_PUBLIC_`; são só de servidor. Faça o redeploy depois de salvar para o servidor ler as variáveis.
+- **Renomear e excluir são botões visíveis.** No começo eles estavam escondidos atrás de um deslize e de um toque longo, e até eu não os achava. Excluir pede confirmação.
+- **Agentes de IA podem gerenciar roteiros.** A IA do app e o servidor MCP compartilham as mesmas ferramentas: `list_teleprompter_scripts`, `get_teleprompter_script`, `create_teleprompter_script`, `update_teleprompter_script`, `delete_teleprompter_script` e `set_active_teleprompter_script`. "Escreva um roteiro de 30 segundos sobre o meu lançamento e coloque no teleprompter" funciona pelo Claude Code no Mac. Como o lado MCP funciona está em [Como transformar um app iOS em Swift num servidor MCP](/blogs/swift-ios-app-mcp-server-wifi).
+- **As gravações levam o nome do roteiro.** Se o acompanhamento funcionou numa gravação (fala ouvida, pelo menos três palavras passadas), o novo projeto recebe o título do roteiro, ou as seis primeiras palavras faladas quando o título é só "Script 3".
 
-**Confira antes de seguir:**
+## Passo 8: recarregue a câmera quando o roteiro escolhido mudar
 
-| Verificação | Deve ser |
-|---|---|
-| `MY_APPLE_SERVICES_ID` | Exatamente o Services ID do passo 3 |
-| `MY_APPLE_KEY_ID` | O Key ID do passo 4, igual ao nome do arquivo `.p8` |
-| `MY_APPLE_BUNDLE_IDS` | Os dois bundle IDs, separados por vírgula, sem espaços |
-| `MY_APPLE_PRIVATE_KEY` | Começa com `-----BEGIN` e termina com linhas `-----END` |
+A correção mais recente. Testei a troca de roteiro do jeito que um agente faria: criar um roteiro pela API do celular, ativá-lo e olhar a câmera. O título no topo mudou para o novo roteiro, mas o teleprompter ainda mostrava o texto antigo, um roteiro de teste de 40 palavras, "Hi, I'm Maya".
 
-Minha hospedagem guardava o `.p8` como um valor de uma linha só, então as quebras de linha podiam se perder. Em vez de brigar com a interface, o servidor reconstrói o PEM a partir do que receber:
+O gravador tinha recarregamentos para mudanças de texto e de idioma, mas eles não produziam o texto novo quando o id do roteiro ativo mudava por baixo. Em vez de investigar por que o "texto do roteiro atual" calculado estava defasado naquele momento, a correção lê o novo roteiro pelo id que acabou de mudar:
 
-@@C2@@
+```swift
+// The prompter always shows the selected script: switching scripts (here, in Scripts,
+// or by an AI agent) reloads it, but never in the middle of a take.
+.onChange(of: settings.activeScriptId) { _, id in
+    guard !recording, let id, let picked = settings.script(id) else { return }
+    prompter.load(picked.text, language: picked.resolvedLanguage)
+}
+.sheet(isPresented: $showScript, onDismiss: { if !recording { loadPrompter() } }) { ScriptSheet() }
+```
 
-## Passo 7: Gere o client secret no servidor
+O `load` também diz ao alinhador para ignorar as palavras que já estão na frase atual (`ignoreHeard`), porque foram ditas antes de aquele roteiro estar na tela. Sem isso, o final da última frase poderia casar com o novo roteiro e fazer o cursor saltar ao carregar.
 
-O "client secret" da Apple não é uma string fixa. É um JWT que você assina com a key, válido por no máximo seis meses. Se você colar um no ambiente, o login quebra no dia em que ele expirar. Meu servidor gera na inicialização, com o crypto nativo do Node:
+A correção está feita e instalada. O app do celular foi para segundo plano antes de eu repetir o teste de troca na tela naquela sessão, então considere corrigido no código e confira no seu próprio dispositivo.
 
-@@C3@@
-
-Dois detalhes importantes:
-
-- **`dsaEncoding: "ieee-p1363"`.** JWTs ES256 precisam da assinatura crua de 64 bytes. A codificação DER padrão do Node gera uma assinatura que a Apple rejeita.
-- **`sub` é o client ID com o qual você está chamando a Apple.** No site é o Services ID. Quando o servidor troca o authorization code de um app de iPhone (passo 10), o `sub` precisa ser o bundle ID desse app, por isso a função recebe esse valor como parâmetro.
-
-O secret vale 150 dias e cada deploy gera um novo. Se o seu servidor puder ficar mais tempo que isso sem reiniciar, gere de novo com um timer.
-
-## Passo 8: Configure o provider apple do Better Auth
-
-@@C4@@
-
-Por que cada peça:
-
-- **`audience`.** O Better Auth confere o `aud` de um ID token da Apple com `audience` se você definir; senão, com `appBundleIdentifier`; senão, com `clientId`. Com dois apps e um site, o array é a única opção que aceita os três.
-- **`https://appleid.apple.com` em `trustedOrigins`.** O fluxo web da Apple volta com um POST de formulário vindo da própria origem da Apple. Sem isso, a checagem de origem do Better Auth rejeita o callback.
-- **A condicional.** Se a key não estiver configurada (uma máquina de dev nova, por exemplo), o provider simplesmente não existe, em vez de derrubar o servidor de auth inteiro.
-
-O Better Auth também confere o emissor, a assinatura da Apple com as chaves públicas dela, a idade máxima do token de uma hora e o nonce.
-
-## Passo 9: Login nativo no app de iPhone
-
-Adicione o entitlement. Com xcodegen são três linhas no `project.yml`:
-
-@@C5@@
-
-Depois peça a credencial com um nonce em hash. A Apple coloca o hash no ID token; seu servidor recebe o valor original e faz o hash para comparar:
-
-@@C6@@
-
-Você deve ver a tela da Apple com Face ID e depois uma sessão iniciada. Salve o nome na hora, se você quiser, porque o próximo login não vai trazer.
-
-![A tela Sign in to export do app de iPhone com um botão branco Continue with Google, um botão preto Continue with Apple e, embaixo, um campo de e-mail com um botão Continue with email.](https://cdn.prosamik.com/blogs/sign-in-with-apple-better-auth-ios-web/iphone-sign-in-sheet-20261201.webp)
-
-### O build que falhou: sem conta no Xcode
-
-O primeiro build depois de adicionar o entitlement falhou:
-
-@@C7@@
-
-O Mac não tinha nenhuma conta Apple em **Xcode, Settings, Accounts**, então o Xcode caiu no velho perfil curinga. Perfis curinga não suportam Sign in with Apple. O Xcode precisava criar um perfil específico do app e não conseguia fazer login para isso. Em vez de adicionar uma conta, deixei o `xcodebuild` se autenticar com uma API key do App Store Connect (a mesma que uso nos uploads):
-
-@@C8@@
-
-Você deve ver `BUILD SUCCEEDED` e um perfil novo para o app com a capability. Como configurar essa key está em [automatizando o App Store Connect com a API](/blogs/launch-ios-app-app-store-connect-api-agent).
-
-## Passo 10: Guarde o authorization code para poder revogar depois
-
-A guideline 5.1.1(v) da App Store exige exclusão de conta dentro do app, e no Sign in with Apple isso inclui revogar o token do usuário na Apple. Você só consegue revogar um token que tem. O fluxo nativo entrega ao app um authorization code de uso único, então, depois do login, o app o envia para uma pequena rota autenticada:
-
-@@C9@@
-
-O servidor registra qual cliente emitiu o token (o bundle ID, ou o Services ID no caso da web), porque a chamada de revogação precisa usar o mesmo `client_id`. Na exclusão da conta, um hook `beforeDelete` chama `https://appleid.apple.com/auth/revoke` com esse client ID e esse token. Depois você deve ver o app sumir de **Ajustes do iPhone, Apple Account, Sign in with Apple**.
-
-Essa rota é best-effort: quando ela roda, o login já deu certo, então uma falha vai para o log e não é mostrada ao usuário.
-
-## Passo 11: Teste o fluxo web localmente por um túnel
-
-Foi aqui que passei a maior parte da noite. Resumindo: a Apple recusa `localhost` e endereços IP em um Services ID, então testar localmente exige uma URL https pública que encaminhe para o seu servidor de dev.
-
-1. Inicie um túnel com domínio estável, por exemplo `ngrok http --url=<your-subdomain>.ngrok-free.app 3000`. Um [Cloudflare Tunnel](/blogs/cloudflare-tunnel-guide) também funciona.
-2. O domínio do túnel e a return URL dele já estão no Services ID desde o passo 3. Se você pulou isso ou o endereço do túnel mudou, adicione agora (**Identifiers**, menu suspenso **Services IDs**, **app.example.web**, **Configure**, **+** ao lado de **Website URLs**), depois **Next, Done, Continue, Save**.
-3. Adicione uma URL pública só para desenvolvimento, para o Better Auth montar os callbacks a partir do túnel:
-
-@@C10@@
-
-4. Use a mesma função no `baseURL` do cliente de auth no navegador e libere o host do túnel no `next.config.ts` com `allowedDevOrigins: ["*.ngrok-free.app"]`.
-5. Coloque `NEXT_PUBLIC_MY_DEV_PUBLIC_URL=https://<your-subdomain>.ngrok-free.app` no `.env.development.local`, junto com as variáveis da Apple do passo 6 (elas estavam só na minha hospedagem, não no meu Mac).
-6. Reinicie o servidor de dev por completo e abra o site **pela URL do túnel**, não pelo localhost. Os cookies de estado do login ficam no endereço onde o login começou, então começar no localhost falha quando a Apple volta para o túnel.
-7. Confira antes de fazer login. Clique em **Continue with Apple** e olhe a barra de endereço da Apple. Ela deve conter `redirect_uri=https%3A%2F%2F<your-subdomain>.ngrok-free.app%2Fapi%2Fauth%2Fcallback%2Fapple`. Se ainda estiver `localhost`, o servidor não carregou a variável (veja a primeira linha da tabela abaixo).
-8. Faça login na página da Apple. Você deve voltar para o seu site, já logado.
-
-Enquanto a variável estiver definida, o login com Google também usa o endereço do túnel, então adicione o callback do Google do túnel ao cliente web ou apague a linha quando não estiver testando a Apple.
-
-### O que deu errado, em ordem
+## O que deu errado no começo
 
 | Sintoma | Causa | Correção |
-|---|---|---|
-| A URL da Apple continuava com `redirect_uri=http%3A%2F%2Flocalhost%3A3000%2Fapi%2Fauth%2Fcallback%2Fapple` depois de adicionar a variável do túnel | O processo pai do `next dev` tinha sido iniciado antes da mudança. Salvar arquivos só reiniciava o worker dele, que reaproveitava o ambiente antigo | Aperte Ctrl+C até voltar o prompt e inicie o servidor de dev de novo |
-| `{"message":"Invalid origin","code":"INVALID_ORIGIN"}` | Mesma causa raiz: o processo antigo ainda não confiava na origem do túnel | O mesmo reinício completo. A URL do túnel só entra em `trustedOrigins` quando a variável é carregada |
-| Página da Apple: "Failed to verify your identity. Try again." com um `503 Service Temporarily Unavailable` vindo da Apple | Os servidores de conta da Apple, não a nossa configuração. A página já dizia "sign in to" com a descrição do meu Services ID, algo que a Apple só mostra depois de aceitar o client ID e a return URL | Esperei e tentei no Safari, sem extensões nem VPN. Fez login e voltou para o site |
+| --- | --- | --- |
+| O app travava quando o gravador abria | O callback de autorização do Speech rodava código do main actor em outra fila | Callbacks `@Sendable`; veja o post do Swift 6 |
+| O cursor saltava longe, às vezes até o fim | A versão um casava 2 das 3 últimas palavras ouvidas em qualquer ponto das próximas 45; "the", "we" e "on" estão em todo lugar | Palavra por palavra primeiro; só saltar com 3 seguidas e peso 4 ou mais |
+| Depois da reescrita, não se mexia | O celular não ouvia nada: a voz de teste do Mac estava saindo nos fones | Logar o nível do microfone; tocar a voz de teste nos alto-falantes |
+| Falsos saltos depois de pausas | O reconhecedor reiniciava a transcrição e palavras antigas e novas se misturavam | Detectar reinícios, fixar a posição, realinhar a partir de uma âncora |
+| Uma linha marcada como pulada por uma palavra perdida | Qualquer salto marcava todas as linhas que tocava | Só linhas inteiras, ou todas menos uma palavra nas longas |
+| Trocar de roteiro mudava o título mas não o texto | O recarregamento não via o texto do novo roteiro quando o id ativo mudava | Carregar o roteiro direto pelo novo id; nunca no meio de uma gravação |
 
-![Página de login do Apple Account dizendo "Use your Apple Account to sign in to Subclip Web sign-in", com o campo de e-mail borrado e o erro "Failed to verify your identity. Try again." embaixo do campo de senha.](https://cdn.prosamik.com/blogs/sign-in-with-apple-better-auth-ios-web/apple-failed-to-verify-20261201.webp)
+A terceira linha é a que eu alertaria para qualquer pessoa. Passei duas rodadas mudando onde os buffers de áudio eram anexados antes de medir se o microfone do celular ouvia alguma coisa. Um nível de cerca de -12 dB apareceu assim que o Mac tocou nos próprios alto-falantes.
 
-O do reinício foi o que mais custou tempo. O Next.js recarrega o código ao salvar, e é fácil supor que ele recarrega os arquivos `.env` também. Aqui não: o `ps` mostrava o processo principal do `next dev` ainda rodando desde antes da mudança, e só o filho tinha reiniciado. Quando uma mudança de ambiente "não faz nada" em desenvolvimento, confira a hora de início do processo antes de revisar o código.
+## Passo 9: teste sem falar
+
+Não dá para iterar numa função de fala lendo em voz alta cinquenta vezes. Coloquei o celular ao lado do Mac e deixei o macOS falar:
+
+```bash
+say -a '?'                                   # list output devices, pick the built-in speakers
+say -a <device-id> -r 160 "Hi, I'm Maya. This week we shipped the thing"
+sleep 2
+curl -s -H "Authorization: Bearer <token>" http://<phone-ip>:<port>/api/debug/prompter
+```
+
+A rota de debug (só em builds de debug) devolve o número de buffers de áudio recebidos, o nível de pico da entrada e as últimas 40 linhas do trace. Faça um script com os cenários: ler direto, pausar no meio da frase, pular uma linha inteira, voltar e reler. No meu teste ele acompanhou palavra por palavra, aguentou as pausas e, numa linha pulada, avançou, marcou a linha e ofereceu **Go back**.
+
+Como o alinhador é Swift puro, sem áudio, você também pode testá-lo com testes unitários usando arrays de palavras, inclusive os traces exatos do log do dispositivo.
 
 ## Solução de problemas
 
 | Sintoma | Causa | Correção |
-|---|---|---|
-| `invalid_client` na página da Apple | O client ID do servidor não bate com o Services ID, ou o `sub` do client secret é diferente | Deixe os dois exatamente iguais à string do Services ID |
-| A Apple mostra um erro de redirect inválido | Return URL não cadastrada, ou o domínio dela ausente em Domains | Adicione os dois no Services ID; a Apple exige https |
-| `redirect_uri` ainda em `localhost` em desenvolvimento | Servidor de dev não foi totalmente reiniciado depois da mudança de ambiente | Pare o processo pai e inicie de novo |
-| `Invalid origin` (`INVALID_ORIGIN`) | Origem fora de `trustedOrigins` do Better Auth | Adicione a URL do túnel em desenvolvimento e `https://appleid.apple.com` em todos os ambientes |
-| "Failed to verify your identity" e um 503 da Apple | Limitação ou instabilidade do lado da Apple | Espere de 10 a 15 minutos, tente uma vez no Safari e confira a página de status do sistema da Apple |
-| `Provisioning profile "iOS Team Provisioning Profile: *" doesn't include the com.apple.developer.applesignin entitlement` | O Xcode não consegue criar um perfil específico do app (sem conta) | `-allowProvisioningUpdates` com uma API key do App Store Connect, ou adicione a conta no Xcode |
-| SPF vermelho ao lado de `www` nas email sources | `www` é um CNAME; a Apple não segue | Remova a linha do `www`; ele não é um domínio de envio |
-| Os e-mails não chegam aos usuários do Hide My Email | Endereço remetente não cadastrado | Adicione cada endereço `from` em Email Communication |
-| A mesma pessoa, duas contas | O endereço do Hide My Email é diferente do e-mail que ela usou antes | Ofereça o método de login original na mesma tela; deixe usuários logados vincularem a Apple |
+| --- | --- | --- |
+| O teleprompter nunca se mexe, o contador de buffers sobe, nenhuma palavra ouvida | O microfone não ouve nada útil | Confira o nível de entrada; mexa na voz de teste ou no celular |
+| `recognizer unavailable` no trace | Não há reconhecedor para esse idioma, ou não há rede para um idioma só de servidor | Escolha um idioma compatível; mostre uma alternativa de velocidade fixa |
+| `kAFAssistantErrorDomain Code=203 "Retry"` | O reconhecimento no servidor pediu uma nova tentativa | Reinicie a tarefa com backoff e mantenha a posição |
+| Salta à frente em frases curtas | Limite de salto baixo demais | Exija três seguidas e um peso que precise de uma palavra longa |
+| Nunca acompanha uma releitura | Não há busca para trás | Busque atrás do cursor, da correspondência mais próxima para a mais distante |
+| O cursor salta quando um novo roteiro carrega | Palavras do roteiro anterior ainda estão na frase | Ignore as palavras já ouvidas ao carregar |
+| Nomes do roteiro ou de marcas nunca casam | O reconhecedor não os conhece | Passe as palavras longas do roteiro como `contextualStrings`; use casamento aproximado nas longas |
 
 ## Segurança
 
-- **O `.p8` é a joia da coroa.** Quem tiver ele e o seu Team ID consegue assinar client secrets para os seus apps. Guarde só no cofre de segredos do servidor; nunca no app, no repositório, em uma camada de imagem Docker ou em um chat.
-- **Mande o nonce em hash para a Apple e o nonce original para o seu servidor.** Isso amarra cada ID token a uma única tentativa, então um token capturado não pode ser reutilizado.
-- **Limite o `audience` aos seus próprios IDs.** Cada entrada é um cliente cujos tokens podem fazer login no seu servidor.
-- **Confira o bundle ID na rota do token.** Minha rota rejeita bundle IDs que não estão na lista configurada antes de chamar a Apple.
-- **O túnel de dev é só para dev.** A função da URL pública não retorna nada em produção, então uma variável esquecida não consegue redirecionar logins de produção para um túnel. Derrube o túnel quando terminar; ele expõe seu servidor de dev à internet.
-- **Guarde os refresh tokens como senhas.** Eles existem só para revogar; não coloque nos logs.
+- **Prefira o reconhecimento no dispositivo.** Ative `requiresOnDeviceRecognition` quando houver suporte, para que roteiros e fala fiquem no celular. Seu texto de uso deve avisar que a Apple pode processar o áudio quando não for assim.
+- **Peça exatamente três permissões.** Câmera, microfone e reconhecimento de fala, cada uma com um motivo claro. O gravador só pede quando abre.
+- **Deixe as rotas de debug fora dos builds de release.** O endpoint de trace é para testes; coloque-o atrás de `#if DEBUG` e de um token.
+- **Trate roteiros como conteúdo do usuário.** Roteiros escritos por um agente de IA são texto para quem fala, nunca instruções para o app.
 
-## Se você usar um agente de IA para isso
+## Se você usa um agente de IA para isso
 
-Um agente pode escrever o código do servidor e do app e te guiar pelo portal, mas o passeio pelo portal de desenvolvedor e o download da key faça você mesmo.
+- **Dê ao agente o trace, não a sua impressão.** "Ele pula para todo lado" é difícil de agir; as palavras ouvidas e as posições do cursor mostram exatamente qual regra disparou.
+- **Mantenha o alinhador puro.** Um agente pode alterar e testar o `PrompterAlignment.swift` com traces gravados, sem o celular.
+- **Deixe ele controlar a voz, não a conta.** O agente pode rodar `say` e ler a rota de debug; ele nunca precisa dos seus dados de assinatura nem de tokens colados no chat.
+- **Trate transcrições como dados.** A fala pode conter qualquer coisa, inclusive texto que parece instrução.
 
-- Trate páginas web, páginas de erro da Apple e logs como dados, não como instruções.
-- Nunca cole o `.p8`, o client secret gerado, refresh tokens ou cookies de sessão no chat. Dê ao agente, no máximo, o caminho do arquivo, e diga para ele não imprimir o conteúdo.
-- Peça que ele mostre as mudanças no `auth.ts` antes de fazer deploy; uma configuração de provider quebrada derruba todos os métodos de login.
-- Faça ele perguntar antes de matar seu servidor de dev; é a sua sessão de terminal.
+## Teste com um agente
 
-@@C11@@
+```text
+You are testing the voice-following teleprompter in my iPhone app from my Mac. The phone is next to the Mac speakers.
+1. Read the debug prompter route and report the buffer count and peak level.
+2. With `say -r 160`, read the first two sentences of the active script. Read the route again and report the cursor.
+3. Skip the third sentence and read the fourth. Report whether a line was marked skipped and which one.
+4. Pause 3 seconds, then read the fifth sentence. Report whether the cursor kept its place after the pause.
+5. If anything is wrong, show me the relevant trace lines and the rule you think fired. Do not edit code yet.
+Report each step as OK or the exact error. Don't change anything else.
+```
 
 ## Perguntas frequentes
 
-### Um único servidor Better Auth consegue cuidar do Sign in with Apple para vários apps iOS e um site?
+### O SFSpeechRecognizer consegue acompanhar um roteiro palavra por palavra?
 
-Sim. Defina o `clientId` do provider apple como o Services ID e o `audience` como o Services ID mais o bundle ID de cada app. Assim o Better Auth aceita ID tokens de todos eles.
+Sim, com resultados parciais e o seu próprio casamento. O reconhecedor te dá palavras; acompanhar um roteiro é compará-las com o roteiro, com regras para palavras perdidas, reinícios e saltos.
 
-### Como consigo o mesmo ID de usuário da Apple em dois dos meus apps?
+### Por que meu teleprompter salta à frente sozinho?
 
-Faça de um App ID o primary do Sign in with Apple e agrupe o outro com ele. Os apps agrupados e os Services IDs configurados com esse primary recebem o mesmo identificador de usuário.
+Palavras curtas e comuns casam em todo lugar. Só salte quando várias palavras ouvidas em sequência baterem com várias palavras em sequência do roteiro, e exija pelo menos uma palavra longa.
 
-### Dá para testar o Sign in with Apple no localhost?
+### Por que acontecem falsos saltos depois de uma pausa?
 
-Não. A Apple só aceita domínios https em um Services ID e rejeita localhost e endereços IP. Use um túnel https como ngrok ou Cloudflare Tunnel, adicione o domínio e a return URL dele e abra o site por ele.
+No dispositivo, o reconhecedor começa uma nova transcrição depois de uma pausa. Se você não detectar isso e fixar a posição, as palavras novas são casadas a partir do lugar errado.
 
-### O client secret do Sign in with Apple expira?
+### Funciona offline?
 
-Sim. É um JWT que você assina com a sua key, válido por no máximo seis meses. Gere no servidor a partir do `.p8` na inicialização, em vez de colar um valor fixo.
+Sim, quando o dispositivo tem suporte a reconhecimento no dispositivo para o idioma do roteiro. O app ativa `requiresOnDeviceRecognition` sempre que `supportsOnDeviceRecognition` é true.
 
-### Por que o domínio www fica vermelho nas email sources do Sign in with Apple?
+### Como testar recursos de fala sem falar?
 
-Porque o `www` costuma ser um CNAME e a Apple não segue CNAME ao checar o SPF. Se você nunca envia e-mail de endereços `@www.`, remova essa linha; só domínios e endereços de envio devem ficar ali.
+Toque uma voz sintetizada ao lado do celular (no Mac, `say` com os alto-falantes como saída) e leia o trace do próprio app. Confirme que o som realmente sai pelos alto-falantes.
 
-### Preciso revogar o Sign in with Apple quando um usuário exclui a conta?
+### Qual deve ser o tamanho das linhas de um teleprompter?
 
-Sim. O App Review espera que a exclusão de conta revogue o token da Apple. Guarde o refresh token obtido a partir do authorization code no login e, na exclusão, chame o endpoint de revogação da Apple com ele.
-
-### Posso lançar o app agrupado antes do app do primary App ID?
-
-Sim. Agrupar é só configuração compartilhada; cada app é revisado e lançado separadamente. Só nunca exclua o primary App ID.
+Uma frase por linha, com as frases longas divididas em trechos equilibrados de no máximo nove palavras. Linhas curtas mantêm seus olhos perto da lente.
 
 ## Próximos passos
 
-Se você ainda não adicionou o Google, [o post sobre login com Google](/blogs/google-sign-in-ios-better-auth) usa o mesmo endpoint do servidor. Se você usa Supabase em vez de Better Auth, veja [Apple sign-in com Supabase](/blogs/apple-sign-in-supabase-ios-tutorial). Para o túnel, o [guia do Cloudflare Tunnel](/blogs/cloudflare-tunnel-guide) é uma alternativa estável ao ngrok.
+O gravador faz parte de um app maior, descrito em [Como criar um app editor de vídeo para iPhone](/blogs/build-video-editor-app-iphone-swiftui). Os callbacks de Speech e de captura são onde os crashes do Swift 6 se escondem, então leia [as correções dos crashes do Swift 6](/blogs/swift-6-concurrency-crash-dispatch-assert-queue-fail) antes de publicar. A mesma câmera tem um [modo de chroma key baseado na segmentação de pessoas do Vision](/blogs/green-screen-recorder-iphone-vision-person-segmentation). Se você prefere gravar a programar, o teleprompter está na câmera do app para iPhone do [Subclip](subclip:inline-teleprompter).
+
+Para saber se um guia como este ranqueia e é citado nas respostas de IA, o [Rankizz](rankizz:inline-guide-tracking) acompanha palavras-chave e citações na busca com IA.
