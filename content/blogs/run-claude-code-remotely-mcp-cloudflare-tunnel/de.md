@@ -1,7 +1,7 @@
 ---
 title: Claude Code und Codex per Cloudflare Tunnel aus der Ferne auf deinem Rechner laufen lassen
 seoTitle: Claude Code remote ausführen per Cloudflare Tunnel
-description: Lass Claude Claude Code und Codex auf deinem Mac, Linux- oder Windows-Rechner starten, über einen selbst gehosteten MCP-Server und Cloudflare Tunnel, mit Freigabe.
+description: Lass Claude Claude Code und Codex auf deinem Mac, Linux- oder Windows-Rechner starten, per selbst gehostetem MCP-Server und Cloudflare Tunnel, mit Freigabe.
 category: Fernzugriff
 publishedAt: 2026-11-26T15:37:28+05:30
 updatedAt: 2026-11-26T15:52:31+05:30
