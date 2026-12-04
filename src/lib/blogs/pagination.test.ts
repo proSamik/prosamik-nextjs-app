@@ -20,6 +20,8 @@ test('paginate slices the right window and never goes negative', () => {
 test('page 1 is /blogs and later pages are /blogs/page/<n>', () => {
     assert.equal(pageHref(1), '/blogs');
     assert.equal(pageHref(2), '/blogs/page/2');
+    assert.equal(pageHref(1, 'es'), '/es/blogs');
+    assert.equal(pageHref(3, 'es'), '/es/blogs/page/3');
 });
 
 test('parsePage only accepts positive whole numbers without leading zeros', () => {
