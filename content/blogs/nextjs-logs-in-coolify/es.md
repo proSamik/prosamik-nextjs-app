@@ -1,7 +1,7 @@
 ---
 title: Cómo ver los logs de Next.js en Coolify (Runtime Logs, Deployment Logs y log drains)
 seoTitle: Cómo ver los logs de Next.js en Coolify (Runtime y Drains)
-description: Encuentra los logs de runtime y de deploy de Next.js en Coolify, escribe logs en JSON que el visor pueda expandir, léelos con docker logs y envíalos con log drains.
+description: Encuentra los logs de runtime y de deploy de Next.js en Coolify, escríbelos en JSON expandible, léelos con docker logs y envíalos con log drains.
 category: Observabilidad
 publishedAt: 2026-11-18T22:04:19+05:30
 updatedAt: 2026-11-18T23:36:01+05:30
