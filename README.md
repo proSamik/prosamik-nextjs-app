@@ -157,8 +157,8 @@ In Coolify, for the application:
 `npm run deploy` builds on this Mac first, with [Colima](https://github.com/abiosoft/colima): a command-line Linux VM that runs the normal Docker engine, with no app window and no menu bar icon. The Mac is ARM, so the VM builds `linux/amd64` through Rosetta. It is about twice as fast as the build box (about 11 minutes against 25).
 
 - The script starts Colima for the build and stops it afterwards, also when the build fails. If it was already running, it is left running.
-- The first run creates the VM (8 CPUs, 12 GB, 60 GB disk; change with `COLIMA_CPUS` and `COLIMA_MEMORY_GB`). Images and the build cache stay on that disk between builds; `colima delete --data` removes everything.
-- Prerender workers follow the VM's memory: about 3 GB each, 1 to 3 workers. `NEXT_BUILD_CPUS` overrides it.
+- The first run creates the VM (8 CPUs, 16 GB, 60 GB disk; change with `COLIMA_CPUS` and `COLIMA_MEMORY_GB`). Images and the build cache stay on that disk between builds; `colima delete --data` removes everything.
+- Prerender workers follow the VM's memory: about 3 GB each, 1 to 4 workers. `NEXT_BUILD_CPUS` overrides it.
 - Without Colima the script uses Docker Desktop if it is installed, and without either it goes to the build box.
 
 One-time setup on the Mac:
@@ -216,7 +216,7 @@ The diagrams in this README are Excalidraw drawings in [`docs/images/`](docs/ima
 | Database pages error locally | Set `DATABASE_URL` and run `npm run migrate:db` |
 | Stale build output | `rm -rf .next` and rebuild |
 | `npm run deploy` says no build host is reachable | `ssh air` needs the box on the same network (its `.local` name only resolves over mDNS); `air-tunnel` needs `cloudflared`. The Mac is tried first when Colima or Docker Desktop is installed. Or set `BUILD_HOST` |
-| Mac build is killed or runs out of memory | `colima delete` then deploy with `COLIMA_MEMORY_GB=14`, or set `NEXT_BUILD_CPUS=1` |
+| Mac build is killed or runs out of memory | deploy with `COLIMA_MEMORY_GB=18`, or set `NEXT_BUILD_CPUS=1` |
 | `BuildKit is enabled but the buildx component is missing` | Install `docker-buildx` on the build box |
 | `open ~/.docker/buildx/.lock: permission denied` | `sudo chown -R "$USER": ~/.docker` on the build box |
 | Build fails with `Google OAuth is not configured` or other missing variables | `.env.build` is missing or incomplete |

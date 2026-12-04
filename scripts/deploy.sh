@@ -66,7 +66,7 @@ start_vm() {
   if command -v colima >/dev/null 2>&1; then
     echo "==> starting Colima"
     # First run creates the VM; later runs reuse its settings.
-    colima start --vm-type vz --vz-rosetta --arch aarch64 --cpu "${COLIMA_CPUS:-8}" --memory "${COLIMA_MEMORY_GB:-12}" --disk 60 >/dev/null 2>&1
+    colima start --vm-type vz --vz-rosetta --arch aarch64 --cpu "${COLIMA_CPUS:-8}" --memory "${COLIMA_MEMORY_GB:-16}" --disk 60 >/dev/null 2>&1
     STARTED_VM=colima
   else
     echo "==> starting Docker Desktop"
@@ -87,10 +87,10 @@ stop_vm() {
 
 build_local() {
   start_vm
-  # About 3 GB of Docker memory per prerender worker, at least 1 and at most 3.
+  # About 3 GB of VM memory per prerender worker, at least 1 and at most 4.
   local mem_gb cpus secret=()
   mem_gb=$(( $(docker info --format '{{.MemTotal}}') / 1073741824 ))
-  cpus=$(( mem_gb / 3 )); [ "$cpus" -lt 1 ] && cpus=1; [ "$cpus" -gt 3 ] && cpus=3
+  cpus=$(( mem_gb / 3 )); [ "$cpus" -lt 1 ] && cpus=1; [ "$cpus" -gt 4 ] && cpus=4
   [ -f .env.build ] && secret=(--secret id=buildenv,src=.env.build)
   echo "==> building on this Mac (linux/amd64 via Rosetta, ${mem_gb} GB for the Docker VM, ${NEXT_BUILD_CPUS:-$cpus} workers)"
   local build=(docker build --platform linux/amd64 "${secret[@]}"
