@@ -136,3 +136,28 @@
 @media(max-width:700px){.hero-copy h1.hero-title{font-size:clamp(54px,13vw,80px);line-height:.95}}
 @media(max-width:370px){.hero-copy h1.hero-title{font-size:50px}}
 .hero-title .hero-flip{font-size:1em}
+
+/* Header actions: "Let's talk" then the language switcher (translated pages only). */
+.nav-actions{display:flex;align-items:center;gap:18px}
+.lang-switch{position:relative}
+.lang-switch-button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px 0 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:600;letter-spacing:.3px;cursor:pointer;transition:border-color .2s,background .2s}
+.lang-switch-button:hover{border-color:#cfcfcf;background:#fafafa}
+.lang-switch-chevron{color:#8a8a8a;transition:transform .2s}
+.lang-switch-button[aria-expanded=true] .lang-switch-chevron{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:220px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 30px #0000000f}
+.lang-menu[hidden]{display:none}
+.lang-option{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 12px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px}
+.lang-option:hover{background:#f5f5f5}
+.lang-option.is-current{font-weight:600}
+.lang-option-names{display:flex;flex-direction:column;gap:1px}
+.lang-option-english{font-size:12px;font-weight:400;color:#8a8a8a}
+.lang-option-code{font-size:11px;font-weight:600;letter-spacing:.4px;color:#9a9a9a}
+.lang-inline{display:none}
+@media(max-width:700px){
+.nav-actions .lang-switch{display:none}
+.site-navigation .lang-inline{display:block;border-top:1px solid #eee;margin-top:8px;padding-top:12px}
+.lang-inline-label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:#8a8a8a;margin-bottom:4px}
+.lang-inline ul{margin:0;padding:0;list-style:none}
+.site-navigation .lang-inline .lang-option{display:flex;min-height:48px;padding:0;font-size:17px}
+.site-navigation .lang-inline .lang-option:hover{background:none;color:#707070}
+}
