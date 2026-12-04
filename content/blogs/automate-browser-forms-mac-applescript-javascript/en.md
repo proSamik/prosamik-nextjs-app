@@ -18,6 +18,8 @@ You can drive a multi-step web form in your own browser, in the tab where you ar
 
 This guide is for developers who repeat the same form many times, for example applying to several roles on one careers site, filing the same support request for a list of items, or submitting an internal form per record. It is written from a real run: I had an AI coding agent submit a batch of applications on a careers site from my own Comet browser. The code below is a cleaned-up, generic version of that script. It uses placeholder URLs and labels, never real account data.
 
+![Diagram: top row, a terminal running form_driver.py sends commands through osascript with execute javascript into your signed-in tab in Chrome, Comet or Brave. Bottom row, the loop for each item: 1, open the form URL. 2, read the tab title to see which step you are on. 3, click Continue or Submit. 4, check the page text. If the confirmation text is there the item is marked SUBMITTED. If an error shows or 12 steps pass it is marked STUCK. Otherwise the loop goes back to reading the title for the next step.](https://cdn.prosamik.com/blogs/automate-browser-forms-mac-applescript-javascript/form-loop-20261204.svg)
+
 ## Quick answer
 
 1. Turn on **View > Developer > Allow JavaScript from Apple Events** in your Chromium browser.
@@ -195,6 +197,8 @@ You should see one line per item:
 Anything marked `STUCK` needs a human look. The script never guesses an answer it does not have.
 
 ## Step 6: Fill the first one by hand, then automate the rest
+
+![Diagram: four boxes from left to right. Form 1 by hand, where you upload the file and answer every question. Then the site saves your profile, file and answers. Then the script runs forms 2 to N, which arrive pre-filled, so it only clicks. Finally results.jsonl gets one line per item.](https://cdn.prosamik.com/blogs/automate-browser-forms-mac-applescript-javascript/first-by-hand-20261204.svg)
 
 This is the part that makes the whole approach simple. Many sites save your profile, uploaded files and standard answers after the first submission, and pre-fill them next time. So:
 
