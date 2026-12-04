@@ -2,6 +2,7 @@
 // The components are also used by the admin and the embed cards, which keep the English default.
 
 import { DEFAULT_LOCALE, type Locale } from './config.ts';
+import { TRANSLATIONS } from './locales/index.ts';
 
 export interface ConsistencyStrings {
     dateLocale: string;
@@ -86,59 +87,8 @@ const en: ConsistencyStrings = {
     share: { imageCopied: 'Image copied', imageUrlCopied: 'Image URL copied', label: (platform, card) => `Share ${platform} ${card} card`, copyImage: 'Copy image', copyImageUrl: 'Copy image URL' },
 };
 
-const es: ConsistencyStrings = {
-    dateLocale: 'es-ES',
-    efforts: 'Constancia',
-    noActiveStreak: 'Sin racha activa',
-    waitingForSync: 'Esperando la primera sincronización',
-    present: 'Actualidad',
-    totalContributions: 'Contribuciones totales',
-    totalUploads: 'Vídeos publicados',
-    currentStreak: 'Racha actual',
-    longestStreak: 'Racha más larga',
-    viewDetails: (name) => `Ver los detalles de la racha de ${name}`,
-    index: {
-        title: 'Mis rachas de constancia',
-        description: 'Las rachas de contribuciones en GitHub y de publicaciones en YouTube de Samik, medidas a diario en UTC.',
-        ogTitle: 'Las rachas de constancia de Samik Choudhury',
-        ogDescription: 'Explora la constancia de Samik en sus contribuciones de GitHub y sus publicaciones en YouTube.',
-        heading: 'Mis contribuciones :)',
-        platforms: 'Plataformas de constancia',
-        personalChannel: 'Canal personal',
-        subclipChannel: 'YouTube de Subclip',
-        jsonLdName: 'Las rachas de constancia de Samik Choudhury',
-    },
-    platform: {
-        title: (name) => `Mi constancia en ${name}`,
-        github: 'La racha de contribuciones de Samik en GitHub, su historial y el calendario de actividad anual.',
-        youtube: 'Las rachas de publicación de Samik en YouTube, con Shorts, vídeos largos y calendarios de publicación anuales.',
-        subclip: 'Las rachas de publicación del canal de YouTube de Subclip, con Shorts, vídeos largos y calendarios anuales.',
-        notFound: 'Plataforma no encontrada',
-        timezone: 'Zona horaria: UTC',
-        lastSynced: 'Última sincronización',
-        githubJsonLd: 'La racha de contribuciones de Samik en GitHub',
-    },
-    graph: {
-        heading: 'Gráfico de contribuciones', completedDays: 'días completados', contributions: 'contribuciones', contribution: 'contribución',
-        lastYear: 'en los últimos 365 días', inYear: (year) => `en ${year}`, mon: 'lun', wed: 'mié', fri: 'vie', defaultTitle: 'Contribuciones de GitHub',
-        calendarLastYear: (title) => `Calendario de ${title} de los últimos 365 días`, calendarYear: (title, year) => `Calendario de ${title} de ${year}`,
-        noData: (date) => `Aún no hay datos de contribuciones del ${date}`, on: (status, date) => `${status} el ${date}`,
-        completed: 'Completado', incomplete: 'Incompleto', notUpdated: 'Sin actualizar', future: 'Futuro', futureDate: 'Fecha futura',
-        less: 'Menos', more: 'Más', range: 'Periodo de contribuciones', last365: 'Últimos 365 días', viewOnGitHub: 'Ver la actividad en GitHub ↗',
-        empty: 'Los datos de contribuciones aparecerán tras la primera sincronización programada.',
-    },
-    youtube: {
-        defaultTitle: 'Mi constancia en YouTube', shorts: 'Shorts', longForm: 'Vídeos largos', calendar: 'Calendario de publicaciones en YouTube',
-        dayUploads: (shorts, longForm, date) => `${shorts} Shorts y ${longForm} vídeos largos el ${date}`,
-        noUploads: 'Sin publicaciones', uploads: (count) => `${count} publicaciones`, range: 'Periodo de YouTube', uploadsLabel: 'Publicaciones', currentStreak: 'Racha actual',
-        empty: 'Los datos de YouTube aparecerán tras la primera sincronización.', noData: 'Aún no hay datos de publicaciones.', noVideos: 'No se publicaron vídeos.',
-        heading: (shorts, longForm, period) => `${shorts} Shorts y ${longForm} vídeos largos ${period}`,
-    },
-    popover: { details: 'Detalles del día', close: 'Cerrar detalles del día' },
-    share: { imageCopied: 'Imagen copiada', imageUrlCopied: 'URL de la imagen copiada', label: (platform, card) => `Compartir la tarjeta ${card} de ${platform}`, copyImage: 'Copiar imagen', copyImageUrl: 'Copiar URL de la imagen' },
-};
 
-const STRINGS: Partial<Record<Locale, ConsistencyStrings>> = { en, es };
+const STRINGS: Partial<Record<Locale, ConsistencyStrings>> = { en, ...Object.fromEntries(Object.entries(TRANSLATIONS).map(([locale, t]) => [locale, t.consistency])) };
 
 export function getConsistencyStrings(locale: Locale = DEFAULT_LOCALE): ConsistencyStrings {
     return STRINGS[locale] ?? en;
