@@ -7,6 +7,10 @@
 #   scripts/deploy.sh --build-only  build on the box only (no push, no deploy): checks the Dockerfile
 #   scripts/deploy.sh --no-deploy   build and push, skip the Coolify call
 #
+# Build-time env: put the server-side values the build needs (same as Coolify's build variables: DATABASE_URL,
+# BETTER_AUTH_*, GOOGLE_CLIENT_*, R2_*, ...) in .env.build (gitignored). It goes to the build box for the build
+# only, is mounted as a BuildKit secret (never stored in the image), and is deleted from the box afterwards.
+#
 # Settings (environment or .env.deploy, which is gitignored by the .env* rule):
 #   BUILD_HOST     ssh host of the build box. Default: air, falling back to air-tunnel (Cloudflare) when the LAN
 #                  name does not resolve.
@@ -61,8 +65,18 @@ git ls-files -z --cached --others --exclude-standard \
   | COPYFILE_DISABLE=1 xargs -0 tar -cf - --no-recursion --no-mac-metadata \
   | ssh "$HOST" "tar -xf - -C $REMOTE_DIR"
 
+SECRET_ARG=""
+if [ -f .env.build ]; then
+  echo "==> sending build env (.env.build)"
+  ssh "$HOST" "umask 077 && cat > $REMOTE_DIR.build.env" < .env.build
+  trap 'ssh "$HOST" "rm -f $REMOTE_DIR.build.env" >/dev/null 2>&1 || true' EXIT
+  SECRET_ARG="--secret id=buildenv,src=\$HOME/$REMOTE_DIR.build.env"
+else
+  echo "==> no .env.build: building without server-side env" >&2
+fi
+
 echo "==> building"
-ssh "$HOST" "cd $REMOTE_DIR && DOCKER_BUILDKIT=1 docker build \
+ssh "$HOST" "cd $REMOTE_DIR && DOCKER_BUILDKIT=1 docker build $SECRET_ARG \
   --build-arg NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN='${NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN:-}' \
   --build-arg NEXT_PUBLIC_POSTHOG_HOST='${NEXT_PUBLIC_POSTHOG_HOST:-}' \
   -t $IMAGE:$TAG -t $IMAGE:latest ."
