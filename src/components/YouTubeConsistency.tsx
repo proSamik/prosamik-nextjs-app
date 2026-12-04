@@ -15,6 +15,9 @@ import type {
     YouTubePublishingStats,
     YouTubeVideo,
 } from '@/lib/youtubeConsistency';
+import type { Locale } from '@/lib/i18n/config';
+import { formatConsistencyDay, getConsistencyStrings } from '@/lib/i18n/consistency-strings';
+import { useSiteLocale } from '@/lib/i18n/use-site-locale';
 
 interface YouTubeConsistencyProps {
     data: YouTubeConsistencyData;
@@ -35,16 +38,6 @@ interface CalendarDay {
 const DAY_IN_MILLISECONDS = 86_400_000;
 const EMPTY_COLOR = '#ebedf0';
 const UPLOAD_COLORS = ['#ebedf0', '#fecaca', '#f87171', '#ef4444', '#b91c1c'];
-const MONTH_FORMATTER = new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    timeZone: 'UTC',
-});
-const DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'UTC',
-});
 
 function toDateString(date: Date) {
     return date.toISOString().slice(0, 10);
@@ -60,23 +53,22 @@ function startOfUtcDay(date = new Date()) {
     );
 }
 
-function formatStreak(streak: StreakRange) {
-    if (!streak.start || !streak.end) return 'No active streak';
-    const start = DATE_FORMATTER.format(
-        new Date(`${streak.start}T00:00:00.000Z`),
-    );
-    const end = DATE_FORMATTER.format(new Date(`${streak.end}T00:00:00.000Z`));
+function formatStreak(streak: StreakRange, locale: Locale) {
+    const start = formatConsistencyDay(streak.start, locale);
+    const end = formatConsistencyDay(streak.end, locale);
+    if (!start || !end) return getConsistencyStrings(locale).noActiveStreak;
     return start === end ? start : `${start} - ${end}`;
 }
 
-function formatUploadRange(firstDate: string | null, lastDate: string | null) {
-    if (!firstDate || !lastDate) return 'Waiting for first sync';
-    const first = DATE_FORMATTER.format(new Date(`${firstDate}T00:00:00.000Z`));
-    const last = DATE_FORMATTER.format(new Date(`${lastDate}T00:00:00.000Z`));
+function formatUploadRange(firstDate: string | null, lastDate: string | null, locale: Locale) {
+    const first = formatConsistencyDay(firstDate, locale);
+    const last = formatConsistencyDay(lastDate, locale);
+    if (!first || !last) return getConsistencyStrings(locale).waitingForSync;
     return first === last ? first : `${first} - ${last}`;
 }
 
-function OverallStatsCard({ stats, platform }: { stats: YouTubePublishingStats; platform: Exclude<ConsistencyPlatform, 'github'> }) {
+function OverallStatsCard({ stats, platform, locale }: { stats: YouTubePublishingStats; platform: Exclude<ConsistencyPlatform, 'github'>; locale: Locale }) {
+    const t = getConsistencyStrings(locale);
     return (
         <article className="relative mx-auto my-8 grid max-w-4xl grid-cols-3 rounded-xl border border-gray-200 bg-white shadow-sm">
             <ShareConsistencyCard platform={platform} card="streak" />
@@ -85,12 +77,13 @@ function OverallStatsCard({ stats, platform }: { stats: YouTubePublishingStats; 
                     {stats.totalUploads}
                 </strong>
                 <span className="mt-2 text-xs text-gray-700 sm:mt-3 sm:text-base">
-                    Total Uploads
+                    {t.totalUploads}
                 </span>
                 <span className="mt-2 text-[10px] leading-4 text-gray-500 sm:mt-3 sm:text-sm">
                     {formatUploadRange(
                         stats.firstUploadDate,
                         stats.lastUploadDate,
+                        locale,
                     )}
                 </span>
             </div>
@@ -103,10 +96,10 @@ function OverallStatsCard({ stats, platform }: { stats: YouTubePublishingStats; 
                     </strong>
                 </div>
                 <span className="mt-2 text-xs font-semibold text-red-600 sm:mt-3 sm:text-base">
-                    Current Streak
+                    {t.currentStreak}
                 </span>
                 <span className="mt-1 text-[10px] leading-4 text-gray-500 sm:mt-2 sm:text-sm">
-                    {formatStreak(stats.currentStreak)}
+                    {formatStreak(stats.currentStreak, locale)}
                 </span>
             </div>
 
@@ -115,10 +108,10 @@ function OverallStatsCard({ stats, platform }: { stats: YouTubePublishingStats; 
                     {stats.longestStreak.length}
                 </strong>
                 <span className="mt-2 text-xs text-gray-700 sm:mt-3 sm:text-base">
-                    Longest Streak
+                    {t.longestStreak}
                 </span>
                 <span className="mt-2 text-[10px] leading-4 text-gray-500 sm:mt-3 sm:text-sm">
-                    {formatStreak(stats.longestStreak)}
+                    {formatStreak(stats.longestStreak, locale)}
                 </span>
             </div>
         </article>
@@ -131,13 +124,16 @@ function PublishingStatsCard({
     colorClass,
     ringClass,
     flameClass,
+    locale,
 }: {
+    locale: Locale;
     title: string;
     stats: YouTubePublishingStats;
     colorClass: string;
     ringClass: string;
     flameClass: string;
 }) {
+    const t = getConsistencyStrings(locale);
     return (
         <article className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7">
             <h3 className={`text-xl font-bold ${colorClass}`}>{title}</h3>
@@ -147,12 +143,13 @@ function PublishingStatsCard({
                         {stats.totalUploads}
                     </strong>
                     <p className="mt-2 text-xs text-gray-600 sm:text-sm">
-                        Uploads
+                        {t.youtube.uploadsLabel}
                     </p>
                     <p className="mt-2 text-[10px] leading-4 text-gray-500 sm:text-xs">
                         {formatUploadRange(
                             stats.firstUploadDate,
                             stats.lastUploadDate,
+                            locale,
                         )}
                     </p>
                 </div>
@@ -168,10 +165,10 @@ function PublishingStatsCard({
                         </strong>
                     </div>
                     <p className="mt-2 text-xs text-gray-600 sm:text-sm">
-                        Current streak
+                        {t.youtube.currentStreak}
                     </p>
                     <p className="mt-2 text-[10px] leading-4 text-gray-500 sm:text-xs">
-                        {formatStreak(stats.currentStreak)}
+                        {formatStreak(stats.currentStreak, locale)}
                     </p>
                 </div>
             </div>
@@ -183,8 +180,11 @@ export default function YouTubeConsistency({
     data,
     standalone = false,
     platform = 'youtube',
-    title = 'My YouTube Consistency',
+    title,
 }: YouTubeConsistencyProps) {
+    const { locale } = useSiteLocale();
+    const t = getConsistencyStrings(locale);
+    const monthFormatter = useMemo(() => new Intl.DateTimeFormat(t.dateLocale, { month: 'short', timeZone: 'UTC' }), [t.dateLocale]);
     const availableYears = useMemo(() => {
         const years = [
             ...new Set(
@@ -261,7 +261,7 @@ export default function YouTubeConsistency({
                     7,
             );
             const monthLabel = {
-                label: MONTH_FORMATTER.format(monthCursor),
+                label: monthFormatter.format(monthCursor),
                 left: Math.max(week, 0) * 15,
                 key: `${monthCursor.getUTCFullYear()}-${monthCursor.getUTCMonth()}`,
             };
@@ -319,25 +319,27 @@ export default function YouTubeConsistency({
                     youtube.com/@{data.handle}
                 </a>
                 <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-                    {title}
+                    {title ?? t.youtube.defaultTitle}
                 </h2>
                 <p className="mt-3 text-sm font-medium text-gray-500">
-                    Timezone - UTC
+                    {t.platform.timezone}
                 </p>
             </header>
 
-            <OverallStatsCard stats={data.overall} platform={platform} />
+            <OverallStatsCard stats={data.overall} platform={platform} locale={locale} />
 
             <div className="my-8 grid gap-5 lg:grid-cols-2">
                 <PublishingStatsCard
-                    title="Shorts"
+                    title={t.youtube.shorts}
+                    locale={locale}
                     stats={data.shorts}
                     colorClass="text-red-600"
                     ringClass="border-red-500"
                     flameClass="fill-red-500 text-red-500"
                 />
                 <PublishingStatsCard
-                    title="Long-form videos"
+                    title={t.youtube.longForm}
+                    locale={locale}
                     stats={data.longForm}
                     colorClass="text-red-600"
                     ringClass="border-red-500"
@@ -349,28 +351,24 @@ export default function YouTubeConsistency({
                 <ShareConsistencyCard platform={platform} card="graph" />
                 {data.videos.length === 0 ? (
                     <p className="text-gray-600">
-                        YouTube data will appear after the first sync.
+                        {t.youtube.empty}
                     </p>
                 ) : (
                     <div className="flex flex-col gap-6 xl:flex-row">
                         <div className="min-w-0 flex-1">
                             <h3 className="pr-10 text-lg font-medium text-gray-700">
-                                {graph.shorts} Shorts and {graph.longForm}{' '}
-                                long-form videos{' '}
-                                {view.mode === 'rolling'
-                                    ? 'in the last 365 days'
-                                    : `in ${graph.selectedYear}`}
+                                {t.youtube.heading(graph.shorts, graph.longForm, view.mode === 'rolling' ? t.graph.lastYear : t.graph.inYear(graph.selectedYear))}
                             </h3>
 
                             <div className="mt-5 overflow-x-auto pb-3">
                                 <div className="flex min-w-max">
                                     <div className="mr-2 mt-7 grid h-[102px] grid-rows-7 gap-[3px] text-xs text-gray-500">
                                         <span />
-                                        <span>Mon</span>
+                                        <span>{t.graph.mon}</span>
                                         <span />
-                                        <span>Wed</span>
+                                        <span>{t.graph.wed}</span>
                                         <span />
-                                        <span>Fri</span>
+                                        <span>{t.graph.fri}</span>
                                         <span />
                                     </div>
                                     <div>
@@ -396,7 +394,7 @@ export default function YouTubeConsistency({
                                         <div
                                             className="grid grid-flow-col grid-rows-7 gap-[3px]"
                                             style={{ gridAutoColumns: '12px' }}
-                                            aria-label="YouTube publishing calendar"
+                                            aria-label={t.youtube.calendar}
                                         >
                                             {graph.cells.map((day, index) =>
                                                 day ? (
@@ -430,7 +428,7 @@ export default function YouTubeConsistency({
                                                             popover.hideLater
                                                         }
                                                         className="h-3 w-3 cursor-pointer rounded-[2px] outline-none ring-red-500 hover:ring-2 focus:ring-2"
-                                                        aria-label={`${day.shorts.length} Shorts and ${day.longForm.length} long-form videos on ${day.date}`}
+                                                        aria-label={t.youtube.dayUploads(day.shorts.length, day.longForm.length, formatConsistencyDay(day.date, locale) ?? day.date)}
                                                         style={{
                                                             backgroundColor:
                                                                 day.isFuture
@@ -461,7 +459,7 @@ export default function YouTubeConsistency({
                             </div>
 
                             <div className="mt-3 flex flex-wrap items-center justify-end gap-1 text-xs text-gray-600">
-                                <span className="mr-1">Less</span>
+                                <span className="mr-1">{t.graph.less}</span>
                                 {UPLOAD_COLORS.map((color, index) => (
                                     <span
                                         key={color}
@@ -469,18 +467,18 @@ export default function YouTubeConsistency({
                                         style={{ backgroundColor: color }}
                                         aria-label={
                                             index === 0
-                                                ? 'No uploads'
-                                                : `${index}${index === 4 ? '+' : ''} uploads`
+                                                ? t.youtube.noUploads
+                                                : t.youtube.uploads(`${index}${index === 4 ? '+' : ''}`)
                                         }
                                     />
                                 ))}
-                                <span className="ml-1">More</span>
+                                <span className="ml-1">{t.graph.more}</span>
                             </div>
                         </div>
 
                         <div
                             className="flex gap-2 overflow-x-auto xl:max-h-[220px] xl:w-32 xl:flex-col xl:overflow-y-auto xl:pr-1"
-                            aria-label="YouTube range"
+                            aria-label={t.youtube.range}
                         >
                             <button
                                 type="button"
@@ -491,7 +489,7 @@ export default function YouTubeConsistency({
                                         : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
                                 }`}
                             >
-                                Last 365 days
+                                {t.graph.last365}
                             </button>
                             {availableYears.map((year) => (
                                 <button
@@ -524,25 +522,23 @@ export default function YouTubeConsistency({
                     onLeave={popover.hideLater}
                 >
                     <p className="font-semibold text-gray-900">
-                        {DATE_FORMATTER.format(
-                            new Date(`${tooltip.date}T00:00:00.000Z`),
-                        )}
+                        {formatConsistencyDay(tooltip.date, locale)}
                     </p>
                     {tooltip.isFuture ? (
                         <p className="mt-2 text-sm text-gray-500">
-                            No publishing data yet.
+                            {t.youtube.noData}
                         </p>
                     ) : tooltip.shorts.length + tooltip.longForm.length ===
                       0 ? (
                         <p className="mt-2 text-sm text-gray-500">
-                            No videos published.
+                            {t.youtube.noVideos}
                         </p>
                     ) : (
                         <div className="mt-3 space-y-4">
                             {tooltip.shorts.length > 0 && (
                                 <div>
                                     <p className="text-xs font-semibold uppercase tracking-wide text-red-600">
-                                        Shorts
+                                        {t.youtube.shorts}
                                     </p>
                                     <ul className="mt-2 space-y-2">
                                         {tooltip.shorts.map((video) => (
@@ -566,7 +562,7 @@ export default function YouTubeConsistency({
                             {tooltip.longForm.length > 0 && (
                                 <div>
                                     <p className="text-xs font-semibold uppercase tracking-wide text-red-600">
-                                        Long-form videos
+                                        {t.youtube.longForm}
                                     </p>
                                     <ul className="mt-2 space-y-2">
                                         {tooltip.longForm.map((video) => (
