@@ -143,6 +143,9 @@ trap stop_vm EXIT
 | --- | --- | --- | --- |
 | Colima, 12 GB | 3 | 13.4 min | about 14 min |
 | Colima, 16 GB | 4 | 6.6 min | 8 min 22 s |
+| Colima, 16 GB | 8 | 9.5 min | about 11 min |
+
+More workers isn't faster: with 8, the workers, the main Next.js process and Rosetta all compete for the VM's 8 CPUs, and pre-rendering took 9.5 minutes instead of 6.6. Four is the sweet spot on this Mac.
 
 With 16 GB and 4 workers, a full deploy (build, upload to GHCR, Coolify swap) takes about **12 minutes**. On the home laptop it took about 30, and on the VPS itself it took 20+ minutes while breaking the other app. During the build the VM uses 16 of my Mac's 24 GB; when it's stopped it uses nothing.
 
@@ -208,7 +211,7 @@ The token only needs the **deploy** permission. I keep it in the project's gitig
 | Mac build died with `error reading from server: EOF` | Docker VM out of memory (3.8 GB) | More VM memory; cap workers |
 | Couldn't change Docker Desktop settings from the terminal | macOS protects its settings file | Colima: settings are flags |
 | A test build of a bigger app died at "Collecting page data using 7 workers" with `cannot allocate memory` | Next.js starts one worker per CPU minus one; 8 CPUs meant 7 copies of a large server bundle | Cap `experimental.cpus` (2 workers fit in 12 GB) |
-| First build on a brand-new Colima VM: Google Fonts failed with "issue establishing a connection" | The new VM's network wasn't settled in its first minute | Retry the build once; finished steps come from the cache, so it's cheap |
+| The first build after every Colima start failed: Google Fonts downloads ended with "issue establishing a connection" | Right after a start, the first x86 programs run slowly under Rosetta (empty translation cache), and the font download gives up; a second try always worked | Warm up before building: run a short x86 Node container that fetches from Google Fonts. The build still retries once as a backup |
 | `colima delete` freed almost no disk | Colima keeps the data disk by default | `colima delete --data` |
 | After uninstalling Docker Desktop, registry logins broke | `credsStore: desktop` points to a helper that ships with Docker Desktop | `brew install docker-credential-helper`, set `"credsStore": "osxkeychain"`, log in again |
 | Deploy step returned 405 | Coolify's deploy endpoint is POST now | `curl -X POST` |
