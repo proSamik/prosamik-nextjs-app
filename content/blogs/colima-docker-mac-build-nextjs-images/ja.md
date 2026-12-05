@@ -4,9 +4,9 @@ seoTitle: "Mac の Colima Docker で Next.js イメージをビルドする方�
 description: Next.js のビルドを Coolify の VPS から Linux 機へ、さらに Docker Desktop と Colima を入れた Mac へ移した記録です。失敗談とビルド時間をすべて載せています。
 category: デプロイ
 publishedAt: 2026-12-05T04:30:00+05:30
-updatedAt: 2026-12-05T04:30:00+05:30
+updatedAt: 2026-12-06T02:00:00+05:30
 order: 150
-readTime: 15 min
+readTime: 19 min
 primaryKeyword: colima docker
 keywords: [colima docker, docker desktop 代替, colima docker desktop 違い, ghcr, github container registry, nextjs docker, docker build platform linux/amd64, docker rosetta, lima vm, orbstack docker desktop 比較]
 related: [nextjs-memory-limits-vps-coolify, nextjs-heap-out-of-memory-coolify-watchdog, coolify-healthcheck-nextjs-docker-railpack, debug-failed-coolify-deploy-builds-locally]
@@ -14,7 +14,7 @@ subclipBlurb: Subclip はデスクトップ向けの動画エディタです。�
 rankizzBlurb: Rankizz は、ページが Google で上位に出ているか、AI 検索で引用されているかを追跡します。デプロイでサイトが落ちれば、数字にそのまま表れます。
 ---
 
-Next.js の Docker イメージは、いまは Mac 上で **Colima Docker** を使ってビルドしています。Colima は無料のコマンドライン版 Docker Desktop 代替ツールです。ビルドしたイメージは GitHub Container Registry（GHCR）に push し、Coolify には pull して動かすだけにしました。VPS で `next build` を走らせることは、もうありません。ここに至るまでは3段階でした。自宅の古い Linux ノート、Mac の Docker Desktop、そして Colima です。この記事では、その全記録を数字、トレードオフ、途中でやらかした失敗ごとまとめます。
+Next.js の Docker イメージは、いまは Mac 上で **Colima Docker** を使ってビルドしています。Colima は無料のコマンドライン版 Docker Desktop 代替ツールです。ビルドしたイメージは GitHub Container Registry（GHCR）に push し、Coolify には pull して動かすだけにしました。VPS で `next build` を走らせることは、もうありません。ここに至るまでは4段階でした。自宅の古い Linux ノート、Mac の Docker Desktop、Colima、そして最後に、ビルドのエミュレーションをやめて約4分まで縮めた Dockerfile の変更1つです。この記事では、その全記録を数字、トレードオフ、途中でやらかした失敗ごとまとめます。
 
 なぜここまでやるのか。Coolify は、アプリを動かしているのと同じサーバーでビルドもするからです。私のサーバーは 2 vCPU、メモリ 8 GB で、複数のアプリが載っています。そこで Next.js をビルドすると、メモリを約 3.3 GB、CPU のほとんどを20分以上使い続けます。その間、同じサーバーの別のアプリがメモリ不足になり、503 を返しました。解決策は言えば単純で、別の場所でビルドして、完成したイメージだけをサーバーに渡すことです。
 
@@ -24,9 +24,10 @@ Next.js の Docker イメージは、いまは Mac 上で **Colima Docker** を�
 
 1. Next.js アプリ用にマルチステージの Dockerfile を書き、`docker build --platform linux/amd64` でビルドします。多くの VPS は x86_64 だからです。
 2. Apple Silicon の Mac では Colima を入れ、Rosetta 付きで起動します: `colima start --vm-type vz --vz-rosetta --cpu 8 --memory 16`。Docker Desktop と同じ Docker エンジンが動きますが、アプリもメニューバーのアイコンもありません。
-3. イメージをレジストリに push します。GHCR は無料で、プライベートにもできます。サーバー側のログインには `read:packages` だけを持つトークンを使います。
-4. Coolify では **Docker Image** ビルドパックを使い、push 時の自動デプロイをオフにして、API（`POST /api/v1/deploy`）でデプロイを起動します。
-5. Next.js のビルドワーカー数（`experimental.cpus`）を、Docker VM のメモリに収まる数に絞ります。そうしないと、ビルドが "cannot allocate memory" で落ちます。
+3. ビルド全体をエミュレートしないでください。インストールとビルドのステージには `FROM --platform=$BUILDPLATFORM` を使い、x86 で動くのはランタイムのステージだけにします。私の Mac では、ビルドが約8分から4分になりました。
+4. イメージをレジストリに push します。GHCR は無料で、プライベートにもできます。サーバー側のログインには `read:packages` だけを持つトークンを使います。
+5. Coolify では **Docker Image** ビルドパックを使い、push 時の自動デプロイをオフにして、API（`POST /api/v1/deploy`）でデプロイを起動します。
+6. Next.js のビルドワーカー数（`experimental.cpus`）を、Docker VM のメモリに収まる数に絞ります。そうしないと、ビルドが "cannot allocate memory" で落ちます。
 
 ## 私の環境
 
@@ -93,7 +94,9 @@ experimental: {
 - **QEMU エミュレーション**は、すべての命令をソフトウェアで変換します。どこでも動きますが何倍も遅く、大きな Next.js のビルドだと何時間もかかったりメモリ不足になったりします。
 - Apple の x86 変換機能である **Rosetta** は、Apple の Virtualization.framework を通して Linux VM の中でも動きます。ずっと速いです。Docker Desktop も Colima も使えます。
 
-![Apple Silicon Mac のレイヤー構成の図。arm64 の macOS には Linux カーネルがないので、ネイティブのコンテナは動きません。Apple の Virtualization.framework が、Docker エンジンを載せた arm64 の Linux VM を動かします。これは Colima（Lima 経由）か Docker Desktop が提供します。VM 内の Rosetta が x86_64 の命令を ARM に高速で変換するので、docker build --platform linux/amd64 では node、npm、next build が x86_64 のコードとして動きます。できあがった linux/amd64 イメージは x86_64 の VPS でそのまま動きます。arm64 のイメージだと、そこでは exec format error で失敗します。Rosetta がなければ QEMU エミュレーションで動きますが、何倍も遅くなります。](https://cdn.prosamik.com/blogs/colima-docker-mac-build-nextjs-images/mac-virtualization-layers-20261205.svg)
+もう1つ、最後に見つけた選択肢があります。ビルドの大半を x86 としては動かさない、という方法です。それがステップ5です。
+
+![Apple Silicon Mac で x86 の Linux イメージをビルドする仕組みの図。arm64 の macOS には Linux カーネルがないので、Apple の Virtualization.framework が Docker エンジンを載せた arm64 の Linux VM を動かします。これは Colima（Lima 経由）か Docker Desktop が提供します。ビルドのステージ（npm ci、next build）は FROM --platform=$BUILDPLATFORM を使い、エミュレーションなしで arm64 のままネイティブに動きます。Rosetta 経由で動くのは、ランタイムのステージ（本番用の node_modules、next start）だけで、こちらは linux/amd64 です。以前はビルド全体が Rosetta 上で動いていて、プリレンダリングに6.5分かかり、Google Fonts のダウンロードがランダムにタイムアウトしていました。今は、プリレンダリングが2分未満、ビルド全体が約4分で、フォントのタイムアウトもありません。できあがる linux/amd64 イメージは、.next の出力がただの JavaScript なので、x86 の VPS でそのまま動きます。](https://cdn.prosamik.com/blogs/colima-docker-mac-build-nextjs-images/mac-virtualization-layers-20261205b.svg)
 
 ## ステップ3: Docker Desktop
 
@@ -137,7 +140,28 @@ stop_vm() { [ "${STARTED_VM:-}" = 1 ] && colima stop; }
 trap stop_vm EXIT
 ```
 
+### デプロイのたびにディスクを空ける
+
+VM を停止すると戻ってくるのはメモリで、ディスクは戻りません。Docker のビルドキャッシュは VM のディスクファイルの中にあり、3回デプロイしたある晩には、そのファイルが 24 GB まで膨らんで、Mac の空き容量は 10 GB になっていました。push が終わればイメージは GHCR にあるので、手元には何も要りません。いまはスクリプトが push の直後に片付けをします。
+
+```bash
+free_disk() {
+  docker builder prune -af          # the build cache
+  docker image prune -af            # local images, already in GHCR
+  colima ssh -- sudo fstrim -a      # give the freed blocks back to macOS
+}
+docker push "$IMAGE:$TAG" && docker push "$IMAGE:latest"
+free_disk
+stop_vm
+```
+
+最後の行が大事です。VM の中でファイルを消しても、Mac 上のディスクファイルは小さくなりません。どのブロックが空いたかを、VM が macOS に伝える必要があるからです。`fstrim /` ではファイルは 21 GB のままでした。Docker のデータが VM 内の別のマウントにあるためです。`fstrim -a` はすべてのマウントを trim するので、ファイルは 21 GB から 2.2 GB になりました。
+
+トレードオフは、次のデプロイがキャッシュなしのビルドになることです。同じ方法でデプロイしている、もっと大きな Next.js アプリでは、14分ではなく約21分かかります。私は空きディスクを選びました。1日に何度もデプロイするなら、キャッシュの一部を残す手もあります: `docker builder prune -af --keep-storage 10GB`。
+
 ### Colima のビルド時間
+
+これはビルド全体を Rosetta で動かした場合の数字です。ステップ5でほぼ半分になります。
 
 | 構成 | ワーカー数 | プリレンダリング | ビルド全体 |
 | --- | --- | --- | --- |
@@ -147,14 +171,55 @@ trap stop_vm EXIT
 
 ワーカーを増やしても速くはなりません。8にすると、ワーカー、Next.js のメインプロセス、Rosetta が VM の 8 CPU を奪い合い、プリレンダリングは6.6分ではなく9.5分かかりました。この Mac では4がちょうどいい数です。
 
-16 GB、4ワーカーなら、デプロイ全体（ビルド、GHCR へのアップロード、Coolify の入れ替え）は約 **12分**です。自宅のノートでは約30分、VPS 自体では他のアプリを巻き込みながら20分以上かかっていました。ビルド中は、Mac の 24 GB のうち 16 GB を VM が使います。停止中は何も使いません。
+16 GB、4ワーカーなら、デプロイ全体（ビルド、GHCR へのアップロード、Coolify の入れ替え）は約 **12分**でした。自宅のノートでは約30分、VPS 自体では他のアプリを巻き込みながら20分以上かかっていました。ビルド中は、Mac の 24 GB のうち 16 GB を VM が使います。停止中は何も使いません。
+
+## ステップ5: $BUILDPLATFORM でビルドのエミュレーションをやめる
+
+Colima は問題なく動いていましたが、数回に1回、ビルドが最初の1分で失敗しました。
+
+```
+There was an issue establishing a connection while requesting https://fonts.gstatic.com/s/...woff2
+Error: Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+```
+
+`next/font/google` はビルド中にフォントファイルをダウンロードします。私のサイトは手書き風フォントを5種類読み込んでいて、その中には、Google が数百の小さなファイルに分割している日本語、中国語、韓国語のものも含まれます。最初は VM のネットワークを疑いましたが、どのテストも問題ありませんでした。まったく同じファイルの 300 並列ダウンロードが、普通のコンテナでも `docker build` のステップの中でも、3回続けて成功したのです。遅かったのはダウンローダー自身でした。ダウンローダーは Turbopack のネイティブバイナリの中で動きます。Mac ではそのバイナリが Rosetta 経由の x86 コードで動いていたので、ときどき時間切れになっていました。
+
+根本的な解決策は、ビルドを x86 で動かさないことです。マルチステージの Dockerfile では、一部のステージをマシン自身の CPU で、最後のステージだけをターゲットの CPU で動かせます。Docker は、すべてのビルドに `$BUILDPLATFORM`（ビルドしているマシン）を渡してくれます。
+
+```dockerfile
+# Install and build on the build machine's own CPU: native arm64 on a Mac, amd64 on an x86 box.
+FROM --platform=$BUILDPLATFORM node:22-bookworm-slim AS deps
+# ...npm ci...
+
+FROM --platform=$BUILDPLATFORM node:22-bookworm-slim AS build
+# ...COPY, npm run build...
+
+# Production dependencies and the runtime stay on the target platform (linux/amd64).
+FROM node:22-bookworm-slim AS prod-deps
+# ...npm ci --omit=dev...
+
+FROM node:22-bookworm-slim AS runtime
+COPY --from=prod-deps /app/node_modules ./node_modules
+COPY --from=build --exclude=node_modules --exclude=.next/cache /app ./
+```
+
+これで安全なのは、`.next` の出力がどの CPU でも動くただの JavaScript と静的ファイルだからです。Next.js アプリで CPU に依存する部分は `node_modules`（`sharp` などのネイティブパッケージ）だけで、ランタイムはそれを amd64 向けにインストールした `prod-deps` から受け取ります。x86 のビルド機では何も変わりません。そこでは `$BUILDPLATFORM` がもともと amd64 だからです。
+
+デプロイする前に結果を確認しました。`docker image inspect` は `amd64` を返し、コンテナ内の `node -p process.arch` は `x64` と出力し、トップページ、ブログ、この記事の3言語版がすべて 200 を返しました。
+
+| Colima、16 GB、4ワーカー | プリレンダリング | ビルド全体 |
+| --- | --- | --- |
+| ビルド全体を Rosetta で実行 | 6.6分 | 8分22秒 |
+| ネイティブのビルドステージ（`$BUILDPLATFORM`） | **2分未満**（116秒） | **4分6秒** |
+
+コードのコンパイルは 13〜21 秒から 8 秒になり、フォントのエラーも出なくなりました。Mac からのデプロイ全体は、いまは約7〜8分で、その大半は自宅からイメージをアップロードする時間です。
 
 ## Colima、Docker Desktop、Linux 機の比較
 
 | | 自宅の Linux 機 | Docker Desktop | Colima |
 | --- | --- | --- | --- |
-| x86 イメージのビルド | ネイティブ | Rosetta 経由 | Rosetta 経由 |
-| ビルド全体（このサイト） | 約25分 | 約11分（15 GB） | 約8.5分（16 GB） |
+| x86 イメージのビルド | ネイティブ | Rosetta 経由（`$BUILDPLATFORM` ならランタイムのステージだけ） | Docker Desktop と同じ |
+| ビルド全体（このサイト） | 約25分 | 約11分（15 GB、ビルド全体を Rosetta で実行） | 約4分（16 GB、ネイティブのビルドステージ） |
 | GUI やメニューバーのアイコン | なし | あり（動作中） | なし |
 | スクリプトからの設定 | 可能 | 不可（保護されたファイル） | 可能（フラグ） |
 | 電源オンと接続が必要 | はい | いいえ | いいえ |
@@ -211,8 +276,9 @@ curl -X POST -H "Authorization: Bearer $COOLIFY_TOKEN" \
 | Mac のビルドが `error reading from server: EOF` で落ちた | Docker VM のメモリ不足（3.8 GB） | VM のメモリを増やし、ワーカー数を絞る |
 | ターミナルから Docker Desktop の設定を変えられなかった | macOS が設定ファイルを保護している | Colima にする。設定はフラグ |
 | もっと大きなアプリのテストビルドが "Collecting page data using 7 workers" で `cannot allocate memory` により落ちた | Next.js は CPU 数マイナス1のワーカーを起動する。8 CPU だと、大きなサーバーバンドルのコピーが7つできる | `experimental.cpus` を絞る（12 GB なら2ワーカーが収まった） |
-| Colima を起動するたびに最初のビルドが失敗した。Google Fonts のダウンロードが "issue establishing a connection" で終わった | 起動直後は、最初の x86 プログラムが Rosetta 上で遅く動き（変換キャッシュが空）、フォントのダウンロードが諦めてしまう。2回目はいつも成功した | ビルド前にウォームアップする。Google Fonts から取得する短い x86 の Node コンテナを動かす。バックアップとして、ビルド側も1回だけ再試行する |
+| Mac でのビルドがランダムに失敗した。Google Fonts のダウンロードが "issue establishing a connection" で終わった | `next build` 全体が Rosetta 上で x86 として動き、Turbopack のフォントダウンローダーがタイムアウトした。VM のネットワークは問題なし: コンテナでもビルドステップでも 300 並列のダウンロードが通った | インストールとビルドのステージに `FROM --platform=$BUILDPLATFORM` を使い、x86 で動くのはランタイムのステージだけにする。ウォームアップ用のコンテナや再試行は、効くこともある程度だった |
 | `colima delete` でもほとんどディスクが空かなかった | Colima はデフォルトでデータディスクを残す | `colima delete --data` |
+| ビルドキャッシュを削除しても Colima のディスクが 21 GB のままだった | VM のディスクファイルは VM が trim したときにしか縮まず、`fstrim /` は Docker のデータのマウントを飛ばしていた | prune のあとに `colima ssh -- sudo fstrim -a`: 21 GB から 2.2 GB に減った |
 | Docker Desktop をアンインストールしたらレジストリログインが壊れた | `credsStore: desktop` は Docker Desktop に付属するヘルパーを指している | `brew install docker-credential-helper` をして、`"credsStore": "osxkeychain"` に設定し、ログインし直す |
 | デプロイ手順が 405 を返した | Coolify のデプロイエンドポイントがいまは POST | `curl -X POST` |
 
@@ -220,7 +286,7 @@ curl -X POST -H "Authorization: Bearer $COOLIFY_TOKEN" \
 
 **メリット**
 
-- 速い: 自宅ノートで25分、VPS で20分以上かかっていたビルドが 8.5分です。
+- 速い: 自宅ノートで25分、VPS で20分以上かかっていたビルドが約4分です。
 - VPS はイメージを pull して動かすだけなので、デプロイで他のアプリが飢餓状態になりません。
 - GitHub Actions の利用時間はかからず、電源を入れておく追加のマシンも要りません。
 - ビルドごとにコミットタグが付くので、ロールバックは古いタグを選ぶだけです。
@@ -228,7 +294,7 @@ curl -X POST -H "Authorization: Bearer $COOLIFY_TOKEN" \
 **デメリット**
 
 - その数分間、Mac は忙しくなります。ファンが回り、メモリを 16 GB 使います。
-- ディスク: VM のディスクとビルドキャッシュが容量を食います。2つ目の大きなアプリをテストしたあと、空き容量が 46 GB から 11 GB になりました。`colima delete --data` で戻りました。
+- ディスク: VM のディスクとビルドキャッシュが容量を食います。2つ目の大きなアプリをテストしたあと、空き容量が 46 GB から 11 GB になりました。いまはスクリプトが push のたびにキャッシュとイメージを削除して VM を trim するので、約 2 GB に収まっています。その代わり、次回のビルドはキャッシュなしになります。
 - 自宅回線から 1 GB のレイヤーをアップロードするには、数分かかります。
 - パイプラインは自分で持つことになります。Coolify や GHCR が何かを変えたとき（POST エンドポイントのように）、スクリプトの修正が必要です。
 
@@ -245,13 +311,16 @@ curl -X POST -H "Authorization: Bearer $COOLIFY_TOKEN" \
 Colima は、Linux VM の中で同じ Docker エンジン（`dockerd`）を動かします。そのため `docker` コマンド、Dockerfile、buildx、レジストリログインはすべて同じように動き、イメージも同一です。省かれているのは、エンジンの周りにあるデスクトップアプリの部分、つまりダッシュボード、拡張機能、メニューバーのアイコンです。
 
 ### Colima と Docker Desktop はどちらを使うべきですか？
-GUI、拡張機能、ワンクリックの Kubernetes がほしいなら Docker Desktop です。Docker をターミナルやスクリプトから使うなら、Colima のほうが軽く、アイコンもなく、設定もコマンドラインのフラグです。私のビルドでは、16 GB の Colima が、試した構成の中でいちばん速かったです。
+GUI、拡張機能、ワンクリックの Kubernetes がほしいなら Docker Desktop です。Docker をターミナルやスクリプトから使うなら、Colima のほうが軽く、アイコンもなく、設定もコマンドラインのフラグです。私のビルドでは、16 GB の Colima とネイティブのビルドステージの組み合わせが、試した構成の中でいちばん速かったです。
 
 ### M1、M2、M3 の Mac で linux/amd64 イメージをビルドするにはどうしますか？
-Rosetta を有効にした VM で Docker を動かし（Colima は `--vz-rosetta`、Docker Desktop は "Use Rosetta for x86_64/amd64 emulation"）、`docker build --platform linux/amd64` でビルドします。platform フラグを付けないと arm64 のイメージができ、x86 のサーバーでは `exec format error` で失敗します。
+Rosetta を有効にした VM で Docker を動かし（Colima は `--vz-rosetta`、Docker Desktop は "Use Rosetta for x86_64/amd64 emulation"）、`docker build --platform linux/amd64` でビルドします。platform フラグを付けないと arm64 のイメージができ、x86 のサーバーでは `exec format error` で失敗します。さらに速くする方法もあります。インストールとビルドのステージを `FROM --platform=$BUILDPLATFORM` でネイティブに動かせば、Rosetta が動かすのは小さなランタイムのステージだけになります。
 
 ### Docker ビルドが "error reading from server: EOF" で失敗したのはなぜですか？
 たいていは Docker VM のメモリが足りなくなり、ビルドの途中でエンジンが強制終了されたのが原因です。VM のメモリを増やすか、ビルドの並列度を下げてください。Next.js なら `experimental.cpus` を下げます。
+
+### Colima が使っているディスク容量を空けるにはどうしますか？
+`docker builder prune -af` と `docker image prune -af` でビルドキャッシュとイメージを削除し、そのあと `colima ssh -- sudo fstrim -a` を実行して、空いた容量を VM から macOS に返します。trim しないと、Mac 上のディスクファイルは小さくなりません。すべてを消すなら、`colima delete --data` で VM とそのデータディスクを削除できます。
 
 ### Coolify は GHCR のプライベートイメージを pull できますか？
 できます。`read:packages` を持つトークンで、Coolify が Docker を動かしているユーザー（標準的なインストールなら root）として、サーバーの Docker を `ghcr.io` にログインさせます。そのあと Docker Image ビルドパックで、イメージ名とタグを指定します。
