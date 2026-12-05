@@ -4,9 +4,9 @@ seoTitle: "如何在 Mac 上用 Colima Docker 构建 Next.js 镜像"
 description: 我怎么把 Next.js 构建从 Coolify VPS 挪到家里的 Linux 旧电脑，再挪到装了 Docker Desktop 和 Colima 的 Mac。附上踩过的每个坑，以及每种方案的构建耗时。
 category: 部署
 publishedAt: 2026-12-05T04:30:00+05:30
-updatedAt: 2026-12-05T04:30:00+05:30
+updatedAt: 2026-12-06T02:00:00+05:30
 order: 150
-readTime: 15 min
+readTime: 19 min
 primaryKeyword: colima docker
 keywords: [colima docker, docker desktop 替代品, colima 和 docker desktop 对比, ghcr, github container registry, nextjs docker, docker build platform linux/amd64, docker rosetta, lima 虚拟机, orbstack 和 docker desktop 对比]
 related: [nextjs-memory-limits-vps-coolify, nextjs-heap-out-of-memory-coolify-watchdog, coolify-healthcheck-nextjs-docker-railpack, debug-failed-coolify-deploy-builds-locally]
@@ -14,7 +14,7 @@ subclipBlurb: Subclip 是一款桌面视频编辑器，官网跑在 Next.js 和 
 rankizzBlurb: Rankizz 会追踪你的页面在 Google 上的排名，以及有没有被 AI 搜索引用，所以部署搞挂网站这种事，会直接反映在你的数据里。
 ---
 
-现在我在 Mac 上用 **Colima Docker** 构建 Next.js 的 Docker 镜像，推送到 GitHub Container Registry（GHCR），Coolify 只负责拉取和运行。Colima 是免费的命令行工具，可以替代 Docker Desktop。我的 VPS 再也不跑 `next build` 了。走到这一步经历了三个阶段：先是家里一台装了 Linux 的旧笔记本，然后是 Mac 上的 Docker Desktop，最后是 Colima。这篇文章讲完整的过程，包括具体数字、各方案的取舍，以及我犯过的每个错误。
+现在我在 Mac 上用 **Colima Docker** 构建 Next.js 的 Docker 镜像，推送到 GitHub Container Registry（GHCR），Coolify 只负责拉取和运行。Colima 是免费的命令行工具，可以替代 Docker Desktop。我的 VPS 再也不跑 `next build` 了。走到这一步经历了四个阶段：先是家里一台装了 Linux 的旧笔记本，然后是 Mac 上的 Docker Desktop，接着是 Colima，最后是改了 Dockerfile 里的一处，不再模拟整个构建，把耗时降到了约 4 分钟。这篇文章讲完整的过程，包括具体数字、各方案的取舍，以及我犯过的每个错误。
 
 为什么要折腾？Coolify 会在运行应用的同一台服务器上构建应用。我的服务器只有 2 个 vCPU 和 8 GB 内存，还跑着不止一个应用。在上面构建一次 Next.js，要占大约 3.3 GB 内存和大部分 CPU，一跑就是 20 多分钟，期间同一台服务器上的另一个应用内存耗尽，一直返回 503。解决办法说起来很简单：换个地方构建，只给服务器一个现成的镜像。
 
@@ -24,9 +24,10 @@ rankizzBlurb: Rankizz 会追踪你的页面在 Google 上的排名，以及有�
 
 1. 给 Next.js 应用写一个多阶段 Dockerfile，用 `docker build --platform linux/amd64` 构建，因为大多数 VPS 是 x86_64。
 2. 在 Apple Silicon 的 Mac 上安装 Colima，并开启 Rosetta 启动：`colima start --vm-type vz --vz-rosetta --cpu 8 --memory 16`。它跑的 Docker 引擎和 Docker Desktop 一样，但没有应用，也没有菜单栏图标。
-3. 把镜像推送到镜像仓库。GHCR 免费，还能设为私有；服务器登录时用只有 `read:packages` 权限的令牌。
-4. 在 Coolify 里选 **Docker Image** 构建方式，关掉 push 时自动部署，用 API（`POST /api/v1/deploy`）触发部署。
-5. 把 Next.js 的构建 worker 数量（`experimental.cpus`）限制在 Docker 虚拟机内存装得下的范围内，否则构建会因为 "cannot allocate memory" 而挂掉。
+3. 不要模拟整个构建：安装和构建阶段用 `FROM --platform=$BUILDPLATFORM`，只有运行阶段是 x86。在我的 Mac 上，构建时间从约 8 分钟降到了 4 分钟。
+4. 把镜像推送到镜像仓库。GHCR 免费，还能设为私有；服务器登录时用只有 `read:packages` 权限的令牌。
+5. 在 Coolify 里选 **Docker Image** 构建方式，关掉 push 时自动部署，用 API（`POST /api/v1/deploy`）触发部署。
+6. 把 Next.js 的构建 worker 数量（`experimental.cpus`）限制在 Docker 虚拟机内存装得下的范围内，否则构建会因为 "cannot allocate memory" 而挂掉。
 
 ## 我的环境
 
@@ -93,7 +94,9 @@ experimental: {
 - **QEMU 模拟**用软件逐条翻译指令。哪里都能用，但慢很多倍，一个大型 Next.js 构建可能要跑好几个小时，或者直接内存不足。
 - **Rosetta** 是 Apple 自带的 x86 翻译器，可以通过 Apple 的 Virtualization.framework 在 Linux 虚拟机里运行，快得多。Docker Desktop 和 Colima 都能用。
 
-![Apple Silicon Mac 上各层关系的示意图：arm64 的 macOS 没有 Linux 内核，所以没有原生容器。Apple 的 Virtualization.framework 运行一个带 Docker 引擎的 arm64 Linux 虚拟机，来自 Colima（基于 Lima）或 Docker Desktop。虚拟机里的 Rosetta 把 x86_64 指令快速翻译成 ARM，所以 docker build --platform linux/amd64 能把 node、npm 和 next build 当作 x86_64 代码来运行。产物是一个 linux/amd64 镜像，可以直接在 x86_64 的 VPS 上运行；arm64 镜像放上去会报 exec format error。没有 Rosetta 时，QEMU 模拟也能用，但慢很多倍。](https://cdn.prosamik.com/blogs/colima-docker-mac-build-nextjs-images/mac-virtualization-layers-20261205.svg)
+还有第三种办法，是我最后才发现的：根本不让大部分构建以 x86 运行。这就是第 5 步。
+
+![Apple Silicon Mac 构建 x86 Linux 镜像的示意图：arm64 的 macOS 没有 Linux 内核，所以 Apple 的 Virtualization.framework 运行一个带 Docker 引擎的 arm64 Linux 虚拟机，来自 Colima（基于 Lima）或 Docker Desktop。构建阶段（npm ci、next build）使用 FROM --platform=$BUILDPLATFORM，以 arm64 原生运行，没有任何模拟。只有运行阶段（生产环境的 node_modules、next start）是 linux/amd64，通过 Rosetta 运行。之前整个构建都跑在 Rosetta 下：预渲染要 6.5 分钟，Google Fonts 下载还会随机超时。现在：预渲染不到 2 分钟，整个构建约 4 分钟，不再有字体超时。产物是一个 linux/amd64 镜像，可以直接在 x86 的 VPS 上运行，因为 .next 的输出只是普通的 JavaScript。](https://cdn.prosamik.com/blogs/colima-docker-mac-build-nextjs-images/mac-virtualization-layers-20261205b.svg)
 
 ## 第 3 步：Docker Desktop
 
@@ -137,7 +140,28 @@ stop_vm() { [ "${STARTED_VM:-}" = 1 ] && colima stop; }
 trap stop_vm EXIT
 ```
 
+### 每次部署后释放磁盘
+
+停掉虚拟机只会还回内存，不会还回磁盘。Docker 的构建缓存放在虚拟机的磁盘文件里，有一个晚上我部署了三次，这个文件涨到了 24 GB，我的 Mac 只剩 10 GB 可用空间。推送完成后，镜像已经在 GHCR 里，本地什么都不需要了。所以现在脚本会在推送之后立刻清理：
+
+```bash
+free_disk() {
+  docker builder prune -af          # the build cache
+  docker image prune -af            # local images, already in GHCR
+  colima ssh -- sudo fstrim -a      # give the freed blocks back to macOS
+}
+docker push "$IMAGE:$TAG" && docker push "$IMAGE:latest"
+free_disk
+stop_vm
+```
+
+最后一行很关键。在虚拟机里删除文件，并不会让 Mac 上的磁盘文件变小：虚拟机得告诉 macOS 哪些块空出来了。用 `fstrim /` 时文件还是 21 GB，因为 Docker 的数据在虚拟机里的另一个挂载点上。`fstrim -a` 会 trim 所有挂载点，文件从 21 GB 降到了 2.2 GB。
+
+代价是下一次部署要在没有缓存的情况下构建。我用同样方式部署的一个更大的 Next.js 应用，构建要约 21 分钟，而不是 14 分钟。我选了空出来的磁盘。如果你一天要部署很多次，可以保留一部分缓存：`docker builder prune -af --keep-storage 10GB`。
+
 ### Colima 构建耗时
+
+以下是整个构建都跑在 Rosetta 下的数据。第 5 步能把它们减半。
 
 | 配置 | Worker 数 | 预渲染 | 整个构建 |
 | --- | --- | --- | --- |
@@ -147,14 +171,55 @@ trap stop_vm EXIT
 
 worker 多了并不会更快：用 8 个时，worker、Next.js 主进程和 Rosetta 一起抢虚拟机的 8 个 CPU，预渲染花了 9.5 分钟，而不是 6.6 分钟。在这台 Mac 上，4 个是最合适的。
 
-用 16 GB 和 4 个 worker，一次完整部署（构建、上传到 GHCR、Coolify 替换容器）大约要 **12 分钟**。在家里那台笔记本上要 30 分钟左右，在 VPS 上构建则要 20 多分钟，还会把另一个应用搞挂。构建期间虚拟机占用我 Mac 24 GB 内存里的 16 GB；停掉之后什么都不占。
+用 16 GB 和 4 个 worker，一次完整部署（构建、上传到 GHCR、Coolify 替换容器）大约用了 **12 分钟**。在家里那台笔记本上要 30 分钟左右，在 VPS 上构建则要 20 多分钟，还会把另一个应用搞挂。构建期间虚拟机占用我 Mac 24 GB 内存里的 16 GB；停掉之后什么都不占。
+
+## 第 5 步：用 $BUILDPLATFORM 不再模拟构建
+
+Colima 用起来没问题，但每隔几次构建就会有一次在第一分钟内失败：
+
+```
+There was an issue establishing a connection while requesting https://fonts.gstatic.com/s/...woff2
+Error: Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+```
+
+`next/font/google` 会在构建时下载字体文件，而我的网站加载了五款手写字体，其中有日文、中文和韩文的，Google 会把它们拆成几百个小文件。我一开始怪虚拟机的网络，但它通过了所有测试：对这些一模一样的文件做 300 个并发下载，在普通容器里和 `docker build` 的某一步里都成功了，连续三次。慢的是下载器本身。它跑在 Turbopack 的原生二进制里，而在 Mac 上，这个二进制是通过 Rosetta 运行的 x86 代码，所以有时会超时。
+
+真正的解决办法，是别再让构建以 x86 运行。多阶段 Dockerfile 可以让一部分阶段跑在机器自己的 CPU 上，只有最后一个阶段跑在目标 CPU 上。Docker 会把 `$BUILDPLATFORM`（你构建所用的机器）传给每次构建：
+
+```dockerfile
+# Install and build on the build machine's own CPU: native arm64 on a Mac, amd64 on an x86 box.
+FROM --platform=$BUILDPLATFORM node:22-bookworm-slim AS deps
+# ...npm ci...
+
+FROM --platform=$BUILDPLATFORM node:22-bookworm-slim AS build
+# ...COPY, npm run build...
+
+# Production dependencies and the runtime stay on the target platform (linux/amd64).
+FROM node:22-bookworm-slim AS prod-deps
+# ...npm ci --omit=dev...
+
+FROM node:22-bookworm-slim AS runtime
+COPY --from=prod-deps /app/node_modules ./node_modules
+COPY --from=build --exclude=node_modules --exclude=.next/cache /app ./
+```
+
+这样做是安全的，因为 `.next` 的输出只是普通的 JavaScript 和静态文件，在任何 CPU 上都能运行。Next.js 应用里唯一和 CPU 相关的部分是 `node_modules`（比如 `sharp` 这类原生包），而运行阶段从 `prod-deps` 拿到的是为 amd64 安装的版本。在 x86 的构建机上什么都不会变，因为那里的 `$BUILDPLATFORM` 本来就是 amd64。
+
+部署之前我先检查了结果：`docker image inspect` 显示 `amd64`，容器里的 `node -p process.arch` 输出 `x64`，首页、博客和这篇文章的三种语言版本都返回了 200。
+
+| Colima，16 GB，4 个 worker | 预渲染 | 整个构建 |
+| --- | --- | --- |
+| 整个构建都在 Rosetta 下 | 6.6 分钟 | 8 分 22 秒 |
+| 原生构建阶段（`$BUILDPLATFORM`） | **不到 2 分钟**（116 秒） | **4 分 6 秒** |
+
+代码编译从 13 到 21 秒降到了 8 秒，字体报错也没有了。现在从 Mac 做一次完整部署大约 7 到 8 分钟，其中大部分时间花在从家里上传镜像上。
 
 ## Colima、Docker Desktop 和 Linux 机器对比
 
 | | 家里的 Linux 机器 | Docker Desktop | Colima |
 | --- | --- | --- | --- |
-| 构建 x86 镜像 | 原生 | 通过 Rosetta | 通过 Rosetta |
-| 整个构建（本站） | 约 25 分钟 | 约 11 分钟（15 GB） | 约 8.5 分钟（16 GB） |
+| 构建 x86 镜像 | 原生 | 通过 Rosetta（用 `$BUILDPLATFORM` 时只有运行阶段） | 和 Docker Desktop 一样 |
+| 整个构建（本站） | 约 25 分钟 | 约 11 分钟（15 GB，整个构建都在 Rosetta 下） | 约 4 分钟（16 GB，原生构建阶段） |
 | 图形界面或菜单栏图标 | 没有 | 运行时有 | 没有 |
 | 能否用脚本改设置 | 能 | 不能（文件受保护） | 能（命令行参数） |
 | 是否必须开机并可访问 | 是 | 否 | 否 |
@@ -211,8 +276,9 @@ curl -X POST -H "Authorization: Bearer $COOLIFY_TOKEN" \
 | Mac 构建挂了，报 `error reading from server: EOF` | Docker 虚拟机内存不足（3.8 GB） | 给虚拟机加内存，并限制 worker 数 |
 | 没法在终端里改 Docker Desktop 的设置 | macOS 保护了它的设置文件 | 换 Colima：设置就是命令行参数 |
 | 测试构建一个更大的应用时，在 "Collecting page data using 7 workers" 阶段挂了，报 `cannot allocate memory` | Next.js 按 CPU 数减一启动 worker；8 个 CPU 就是 7 份很大的服务端 bundle | 限制 `experimental.cpus`（12 GB 能装下 2 个 worker） |
-| 每次启动 Colima 后的第一次构建都失败：Google Fonts 下载以 "issue establishing a connection" 结束 | 刚启动时，第一批 x86 程序在 Rosetta 下跑得很慢（翻译缓存是空的），字体下载就放弃了；再试一次总能成功 | 构建前先预热：运行一个短小的 x86 Node 容器，从 Google Fonts 拉取内容。构建本身仍会重试一次作为兜底 |
+| Mac 上的构建随机失败：Google Fonts 下载以 "issue establishing a connection" 结束 | 整个 `next build` 都以 x86 跑在 Rosetta 下，Turbopack 的字体下载器超时了。虚拟机网络没问题：300 个并发下载在容器里和构建步骤里都通过了 | 安装和构建阶段用 `FROM --platform=$BUILDPLATFORM`，只有运行阶段是 x86。预热容器和重试只是有时管用 |
 | `colima delete` 几乎没释放磁盘 | Colima 默认保留数据盘 | `colima delete --data` |
+| 清理构建缓存后，Colima 磁盘还是 21 GB | 虚拟机的磁盘文件只有在虚拟机执行 trim 时才会缩小，而 `fstrim /` 跳过了 Docker 的数据挂载点 | 清理之后运行 `colima ssh -- sudo fstrim -a`：从 21 GB 降到 2.2 GB |
 | 卸载 Docker Desktop 之后，镜像仓库登录失效 | `credsStore: desktop` 指向的辅助程序是 Docker Desktop 自带的 | `brew install docker-credential-helper`，设置 `"credsStore": "osxkeychain"`，重新登录 |
 | 部署步骤返回 405 | Coolify 的部署接口现在是 POST | `curl -X POST` |
 
@@ -220,7 +286,7 @@ curl -X POST -H "Authorization: Bearer $COOLIFY_TOKEN" \
 
 **优点**
 
-- 快：同样的构建，家里那台笔记本要 25 分钟，VPS 上要 20 多分钟，这里只要 8.5 分钟。
+- 快：同样的构建，家里那台笔记本要 25 分钟，VPS 上要 20 多分钟，这里只要约 4 分钟。
 - VPS 只拉取和运行镜像，部署不会再饿死其他应用。
 - 不用花 GitHub Actions 的分钟数，也不需要另一台必须开着的机器。
 - 每次构建都有提交标签，回滚就是选一个旧标签。
@@ -228,7 +294,7 @@ curl -X POST -H "Authorization: Bearer $COOLIFY_TOKEN" \
 **缺点**
 
 - 这几分钟里 Mac 会很忙：风扇狂转，还要占 16 GB 内存。
-- 磁盘：虚拟机磁盘和构建缓存会占空间。测试第二个更大的应用之后，我的可用磁盘从 46 GB 掉到了 11 GB；`colima delete --data` 把空间还了回来。
+- 磁盘：虚拟机磁盘和构建缓存会占空间。测试第二个更大的应用之后，我的可用磁盘从 46 GB 掉到了 11 GB。现在脚本每次推送后都会删掉缓存和镜像，并对虚拟机执行 trim，所以只占 2 GB 左右；代价是下一次构建没有缓存。
 - 从家里的网络上传一个 1 GB 的层，要好几分钟。
 - 流水线归你自己维护：Coolify 或 GHCR 有改动时（比如 POST 接口那次），脚本就得修。
 
@@ -245,13 +311,16 @@ curl -X POST -H "Authorization: Bearer $COOLIFY_TOKEN" \
 Colima 在 Linux 虚拟机里运行同一个 Docker 引擎（`dockerd`），所以 `docker` 命令、Dockerfile、buildx 和镜像仓库登录的用法都一样，镜像也完全相同。它省掉的是引擎外面那层桌面应用：仪表盘、扩展和菜单栏图标。
 
 ### Colima 和 Docker Desktop 选哪个？
-想要图形界面、扩展或一键开启 Kubernetes，就用 Docker Desktop。如果你在终端或脚本里用 Docker，Colima 更轻，没有图标，设置就是命令行参数。在我的构建里，16 GB 的 Colima 是我试过的方案中最快的。
+想要图形界面、扩展或一键开启 Kubernetes，就用 Docker Desktop。如果你在终端或脚本里用 Docker，Colima 更轻，没有图标，设置就是命令行参数。在我的构建里，16 GB 的 Colima 加原生构建阶段，是我试过的方案中最快的。
 
 ### 怎么在 M1、M2 或 M3 的 Mac 上构建 linux/amd64 镜像？
-在带 Rosetta 的虚拟机里运行 Docker（Colima 用 `--vz-rosetta`；Docker Desktop 用 "Use Rosetta for x86_64/amd64 emulation"），再用 `docker build --platform linux/amd64` 构建。不加 platform 参数，得到的是 arm64 镜像，放到 x86 服务器上会报 `exec format error`。
+在带 Rosetta 的虚拟机里运行 Docker（Colima 用 `--vz-rosetta`；Docker Desktop 用 "Use Rosetta for x86_64/amd64 emulation"），再用 `docker build --platform linux/amd64` 构建。不加 platform 参数，得到的是 arm64 镜像，放到 x86 服务器上会报 `exec format error`。还有更快的办法：安装和构建阶段用 `FROM --platform=$BUILDPLATFORM` 原生运行，这样 Rosetta 只需要跑很小的运行阶段。
 
 ### 为什么我的 Docker 构建报 "error reading from server: EOF"？
 通常是 Docker 虚拟机内存耗尽，引擎在构建中途被杀掉了。给虚拟机多分配内存，或者降低构建的并行度。对 Next.js 来说，就是调低 `experimental.cpus`。
+
+### 怎么释放 Colima 占用的磁盘空间？
+用 `docker builder prune -af` 和 `docker image prune -af` 删除构建缓存和镜像，然后运行 `colima ssh -- sudo fstrim -a`，让虚拟机把空出来的空间还给 macOS。不做 trim 的话，Mac 上的磁盘文件不会变小。要删除全部内容，`colima delete --data` 会删掉虚拟机和它的数据盘。
 
 ### Coolify 能从 GHCR 拉取私有镜像吗？
 能。以 Coolify 运行 Docker 的用户身份（标准安装下是 root），用有 `read:packages` 权限的令牌让服务器的 Docker 登录 `ghcr.io`，然后用 Docker Image 构建方式，填上你的镜像名和标签。
