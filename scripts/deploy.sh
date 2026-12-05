@@ -73,9 +73,22 @@ start_vm() {
     docker desktop start >/dev/null
     STARTED_VM=desktop
   fi
-  for _ in $(seq 1 60); do docker info >/dev/null 2>&1 && return; sleep 3; done
-  echo "Docker VM did not start" >&2
-  exit 1
+  local ready=""
+  for _ in $(seq 1 60); do docker info >/dev/null 2>&1 && { ready=1; break; }; sleep 3; done
+  if [ -z "$ready" ]; then echo "Docker VM did not start" >&2; exit 1; fi
+  # Right after the VM starts, the first x86 programs run slowly under Rosetta (its translation cache is empty), and
+  # next build then gives up downloading Google Fonts. Warm up with a short x86 Node container that fetches from
+  # Google Fonts until it succeeds (up to about a minute), which also proves containers can reach the internet.
+  if [ -n "$STARTED_VM" ]; then
+    echo "==> warming up the VM (x86 Node, Google Fonts)"
+    for _ in $(seq 1 6); do
+      docker run --rm --platform linux/amd64 node:22-bookworm-slim node -e \
+        "fetch('https://fonts.gstatic.com/',{signal:AbortSignal.timeout(8000)}).then(()=>process.exit(0),()=>process.exit(1))" \
+        >/dev/null 2>&1 && return
+      sleep 5
+    done
+    echo "==> warm-up did not reach Google Fonts; building anyway (the build retries once)"
+  fi
 }
 stop_vm() {
   case "$STARTED_VM" in
