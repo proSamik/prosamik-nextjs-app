@@ -1,19 +1,24 @@
 # syntax=docker/dockerfile:1
-# Production image for prosamik.com. Built by GitHub Actions (.github/workflows/docker-image.yml) and pulled by
-# Coolify, so the app server never runs `next build` itself. Runtime matches the old Railpack setup: `next start`.
-FROM node:22-bookworm-slim AS deps
+# Production image for prosamik.com. Built by scripts/deploy.sh (on the Mac or the home build box), pushed to GHCR and
+# pulled by Coolify, so the app server never runs `next build` itself. Runtime matches the old Railpack setup.
+#
+# Cross-building: the image is linux/amd64 (the VPS), but `deps` and `build` run on the build machine's own CPU
+# ($BUILDPLATFORM). On an Apple Silicon Mac that means native ARM instead of x86 under Rosetta: much faster, and
+# next build's Google Fonts downloads no longer time out. The build output (.next) is plain JS and assets, so it runs
+# on any CPU; only the runtime node_modules (prod-deps) must match the server, and those are installed for amd64.
+FROM --platform=$BUILDPLATFORM node:22-bookworm-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 
-# Production dependencies only, cached until package-lock.json changes. In the final image they are their own layer,
+# Production dependencies only, for the target platform (amd64), cached until package-lock.json changes. In the final image they are their own layer,
 # so a deploy that only changes code or content doesn't upload them again.
 FROM node:22-bookworm-slim AS prod-deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund
 
-FROM node:22-bookworm-slim AS build
+FROM --platform=$BUILDPLATFORM node:22-bookworm-slim AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 # Public values are inlined into the browser bundle at build time, so they are build args, not runtime env.
@@ -33,7 +38,7 @@ COPY . .
 # Server-side build-time env (DB, auth, API keys) comes in as a BuildKit secret mounted as .env.production for this
 # step only, so no secret ends up in an image layer. scripts/deploy.sh sends it from the gitignored .env.build.
 RUN --mount=type=secret,id=buildenv,target=/app/.env.production,required=false \
-    npm run build && npm prune --omit=dev --no-audit --no-fund
+    npm run build
 
 FROM node:22-bookworm-slim AS runtime
 WORKDIR /app
