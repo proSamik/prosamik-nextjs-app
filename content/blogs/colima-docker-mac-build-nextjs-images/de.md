@@ -143,6 +143,9 @@ trap stop_vm EXIT
 | --- | --- | --- | --- |
 | Colima, 12 GB | 3 | 13,4 Min. | etwa 14 Min. |
 | Colima, 16 GB | 4 | 6,6 Min. | 8 Min. 22 Sek. |
+| Colima, 16 GB | 8 | 9,5 Min. | etwa 11 Min. |
+
+Mehr Worker sind nicht schneller: Mit 8 konkurrieren die Worker, der Haupt-Prozess von Next.js und Rosetta um die 8 CPUs der VM, und das Pre-Rendering dauerte 9,5 Minuten statt 6,6. Vier ist auf diesem Mac der Sweet Spot.
 
 Mit 16 GB und 4 Workern dauert ein kompletter Deploy (Build, Upload zu GHCR, Coolify-Austausch) etwa **12 Minuten**. Auf dem Laptop zu Hause waren es etwa 30, und auf dem VPS selbst über 20 Minuten, während die andere App ausfiel. Während des Builds belegt die VM 16 der 24 GB meines Macs; gestoppt braucht sie nichts.
 
@@ -208,7 +211,7 @@ Der Token braucht nur die Berechtigung **deploy**. Ich halte ihn in der gitignor
 | Mac-Build starb mit `error reading from server: EOF` | Docker-VM ohne Speicher (3,8 GB) | Mehr VM-Speicher; Worker begrenzen |
 | Docker-Desktop-Einstellungen ließen sich im Terminal nicht ändern | macOS schützt die Einstellungsdatei | Colima: Einstellungen sind Flags |
 | Ein Test-Build einer größeren App starb bei `Collecting page data using 7 workers` mit `cannot allocate memory` | Next.js startet einen Worker pro CPU minus eins; bei 8 CPUs waren das 7 Kopien eines großen Server-Bundles | `experimental.cpus` begrenzen (2 Worker passten in 12 GB) |
-| Erster Build auf einer ganz neuen Colima-VM: Google Fonts scheiterte mit `issue establishing a connection` | Das Netzwerk der neuen VM hatte sich in der ersten Minute noch nicht gesetzt | Build einmal wiederholen; fertige Schritte kommen aus dem Cache, das ist also billig |
+| Der erste Build nach jedem Colima-Start schlug fehl: Die Google-Fonts-Downloads endeten mit "issue establishing a connection" | Direkt nach dem Start laufen die ersten x86-Programme unter Rosetta langsam (leerer Übersetzungs-Cache), und der Font-Download gibt auf; ein zweiter Versuch klappte immer | Vor dem Build aufwärmen: einen kurzen x86-Node-Container laufen lassen, der von Google Fonts lädt. Der Build wiederholt zur Sicherheit trotzdem einmal |
 | `colima delete` gab fast keinen Speicherplatz frei | Colima behält die Daten-Disk standardmäßig | `colima delete --data` |
 | Nach der Deinstallation von Docker Desktop gingen die Registry-Logins kaputt | `credsStore: desktop` zeigt auf einen Helper, der mit Docker Desktop kommt | `brew install docker-credential-helper`, `"credsStore": "osxkeychain"` setzen, neu anmelden |
 | Der Deploy-Schritt lieferte 405 | Coolifys Deploy-Endpoint ist jetzt POST | `curl -X POST` |
