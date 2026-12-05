@@ -18,7 +18,7 @@
 #   IMAGE          default ghcr.io/prosamik/prosamik-nextjs-app
 #   NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN, NEXT_PUBLIC_POSTHOG_HOST   baked into the browser bundle
 #   NEXT_BUILD_CPUS  prerender workers on the build box, ~1 GB each. Default 3 (4-core, 7 GB box with apps open)
-#   COOLIFY_TOKEN  Coolify API token for the deploy step. Also read from .env (COOLIFY_TOKEN=...)
+#   COOLIFY_TOKEN  Coolify API token (deploy + write: it sets the app's image tag). Also read from .env
 #   COOLIFY_URL    default https://panel.prosamik.com
 #   COOLIFY_APP    default x7z8lp59trw4m5yxq5dve9g7 (prosamik-nextjs-app)
 #
@@ -58,7 +58,8 @@ pick_host() {
   exit 1
 }
 
-# Mac builds run linux/amd64 through Rosetta in a Docker VM that only runs for the build: Colima (no app, no menu
+# Mac builds run in a Docker VM that only runs for the build (the Dockerfile builds natively on ARM and only the
+# runtime stage is linux/amd64, through Rosetta): Colima (no app, no menu
 # bar icon) or else Docker Desktop. The VM is stopped afterwards, unless it was already running before the deploy.
 STARTED_VM=""
 start_vm() {
@@ -66,7 +67,7 @@ start_vm() {
   if command -v colima >/dev/null 2>&1; then
     echo "==> starting Colima"
     # First run creates the VM; later runs reuse its settings.
-    colima start --vm-type vz --vz-rosetta --arch aarch64 --cpu "${COLIMA_CPUS:-8}" --memory "${COLIMA_MEMORY_GB:-16}" --disk 60 >/dev/null 2>&1
+    colima start --vm-type vz --vz-rosetta --arch aarch64 --cpu "${COLIMA_CPUS:-$(sysctl -n hw.ncpu 2>/dev/null || echo 8)}" --memory "${COLIMA_MEMORY_GB:-16}" --disk 60 >/dev/null 2>&1
     STARTED_VM=colima
   else
     echo "==> starting Docker Desktop"
@@ -76,19 +77,14 @@ start_vm() {
   local ready=""
   for _ in $(seq 1 60); do docker info >/dev/null 2>&1 && { ready=1; break; }; sleep 3; done
   if [ -z "$ready" ]; then echo "Docker VM did not start" >&2; exit 1; fi
-  # Right after the VM starts, the first x86 programs run slowly under Rosetta (its translation cache is empty), and
-  # next build then gives up downloading Google Fonts. Warm up with a short x86 Node container that fetches from
-  # Google Fonts until it succeeds (up to about a minute), which also proves containers can reach the internet.
-  if [ -n "$STARTED_VM" ]; then
-    echo "==> warming up the VM (x86 Node, Google Fonts)"
-    for _ in $(seq 1 6); do
-      docker run --rm --platform linux/amd64 node:22-bookworm-slim node -e \
-        "fetch('https://fonts.gstatic.com/',{signal:AbortSignal.timeout(8000)}).then(()=>process.exit(0),()=>process.exit(1))" \
-        >/dev/null 2>&1 && return
-      sleep 5
-    done
-    echo "==> warm-up did not reach Google Fonts; building anyway (the build retries once)"
-  fi
+}
+# After a push the images are on GHCR, so nothing local is needed: delete the build cache and the images, then give
+# the freed blocks back to macOS (the Colima disk only shrinks after fstrim). The next deploy builds without a cache.
+free_disk() {
+  echo "==> freeing disk space (build cache and local images)"
+  docker builder prune -af >/dev/null 2>&1 || true
+  docker image prune -af >/dev/null 2>&1 || true
+  if command -v colima >/dev/null 2>&1; then colima ssh -- sudo fstrim -a >/dev/null 2>&1 || true; fi
 }
 stop_vm() {
   case "$STARTED_VM" in
@@ -105,14 +101,13 @@ build_local() {
   mem_gb=$(( $(docker info --format '{{.MemTotal}}') / 1073741824 ))
   cpus=$(( mem_gb / 3 )); [ "$cpus" -lt 1 ] && cpus=1; [ "$cpus" -gt 4 ] && cpus=4
   [ -f .env.build ] && secret=(--secret id=buildenv,src=.env.build)
-  echo "==> building on this Mac (linux/amd64 via Rosetta, ${mem_gb} GB for the Docker VM, ${NEXT_BUILD_CPUS:-$cpus} workers)"
+  echo "==> building on this Mac (build stages native, runtime image linux/amd64; ${mem_gb} GB for the Docker VM, ${NEXT_BUILD_CPUS:-$cpus} workers)"
   local build=(docker build --platform linux/amd64 "${secret[@]}"
     --build-arg NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN="${NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN:-}"
     --build-arg NEXT_PUBLIC_POSTHOG_HOST="${NEXT_PUBLIC_POSTHOG_HOST:-}"
     --build-arg NEXT_BUILD_CPUS="${NEXT_BUILD_CPUS:-$cpus}"
     -t "$IMAGE:$TAG" -t "$IMAGE:latest" .)
-  # A freshly booted VM can drop connections for its first minute (Google Fonts downloads fail with "issue
-  # establishing a connection"), so retry once. Finished steps come from the cache, so the retry is cheap.
+  # Retry once on a failure (for example a dropped download). Finished steps come from the cache, so it's cheap.
   if ! DOCKER_BUILDKIT=1 "${build[@]}"; then
     echo "==> build failed, retrying once in 20 s"
     sleep 20
@@ -136,7 +131,7 @@ if [ "$HOST" = local ]; then
   if [ "$MODE" = build ]; then echo "==> built $IMAGE:$TAG on this Mac (not pushed)"; exit 0; fi
   echo "==> pushing"
   docker push "$IMAGE:$TAG" && docker push "$IMAGE:latest"
-  docker image prune -f >/dev/null
+  free_disk
   stop_vm
 else
 
@@ -180,7 +175,12 @@ if [ "$MODE" = push ]; then
   exit 0
 fi
 
-echo "==> deploying on Coolify"
+echo "==> deploying $TAG on Coolify"
+# Point the app at this build's own tag, not :latest. Coolify reuses an image it already has under the same tag, so
+# deploying :latest again could silently keep the old build running. A new tag forces the pull, and Coolify shows
+# which build is live (roll back by setting an older tag and redeploying).
+curl --fail-with-body -sS -o /dev/null -X PATCH -H "Authorization: Bearer $COOLIFY_TOKEN" -H "Content-Type: application/json" \
+  -d "{\"docker_registry_image_tag\":\"$TAG\"}" "$COOLIFY_URL/api/v1/applications/$COOLIFY_APP"
 curl --fail-with-body -sS -X POST -H "Authorization: Bearer $COOLIFY_TOKEN" \
   "$COOLIFY_URL/api/v1/deploy?uuid=$COOLIFY_APP&force=false"
 echo
