@@ -4,9 +4,9 @@ seoTitle: "Comment utiliser Colima Docker sur Mac pour Next.js"
 description: "Mes builds Next.js hors de mon VPS Coolify : d'abord un Linux à la maison, puis Docker Desktop et Colima sur mon Mac, avec mes erreurs et les temps de build."
 category: Déploiement
 publishedAt: 2026-12-05T04:30:00+05:30
-updatedAt: 2026-12-05T04:30:00+05:30
+updatedAt: 2026-12-06T02:00:00+05:30
 order: 150
-readTime: 15 min
+readTime: 19 min
 primaryKeyword: colima docker
 keywords: [colima docker, alternative à docker desktop, colima vs docker desktop, ghcr, github container registry, nextjs docker, docker build platform linux/amd64, docker rosetta, lima vm, orbstack vs docker desktop]
 related: [nextjs-memory-limits-vps-coolify, nextjs-heap-out-of-memory-coolify-watchdog, coolify-healthcheck-nextjs-docker-railpack, debug-failed-coolify-deploy-builds-locally]
@@ -14,7 +14,7 @@ subclipBlurb: Subclip est un éditeur vidéo de bureau dont le site tourne sur N
 rankizzBlurb: Rankizz suit si tes pages se classent sur Google et sont citées par la recherche IA, pour qu'un deploy qui coupe ton site se voie dans tes chiffres.
 ---
 
-Je build maintenant mes images Docker Next.js sur mon Mac avec **Colima Docker**, une alternative gratuite à Docker Desktop en ligne de commande, je les pousse sur la GitHub Container Registry (GHCR) et je laisse Coolify se contenter de les tirer et de les lancer. Mon VPS ne lance plus jamais `next build`. J'y suis arrivé en trois étapes : un vieux laptop sous Linux à la maison, puis Docker Desktop sur le Mac, puis Colima. Cet article raconte toute l'histoire, avec les chiffres, les compromis et chaque erreur que j'ai faite en chemin.
+Je build maintenant mes images Docker Next.js sur mon Mac avec **Colima Docker**, une alternative gratuite à Docker Desktop en ligne de commande, je les pousse sur la GitHub Container Registry (GHCR) et je laisse Coolify se contenter de les tirer et de les lancer. Mon VPS ne lance plus jamais `next build`. J'y suis arrivé en quatre étapes : un vieux laptop sous Linux à la maison, puis Docker Desktop sur le Mac, puis Colima, et enfin un changement de Dockerfile qui a arrêté d'émuler le build et l'a ramené à environ 4 minutes. Cet article raconte toute l'histoire, avec les chiffres, les compromis et chaque erreur que j'ai faite en chemin.
 
 Pourquoi s'embêter ? Coolify build ton appli sur le serveur même qui la fait tourner. Mon serveur a 2 vCPU et 8 Go de RAM, et il héberge plus d'une appli. Un build Next.js y prenait environ 3,3 Go de RAM et la quasi-totalité du CPU pendant plus de 20 minutes, et pendant ce temps une autre appli du même serveur manquait de mémoire et servait des 503. La solution est simple à dire : builder ailleurs, et donner au serveur une image toute prête.
 
@@ -24,9 +24,10 @@ Pourquoi s'embêter ? Coolify build ton appli sur le serveur même qui la fait
 
 1. Écris un Dockerfile multi-stage pour ton appli Next.js et build-le avec `docker build --platform linux/amd64`, parce que la plupart des VPS sont en x86_64.
 2. Sur un Mac Apple Silicon, installe Colima et démarre-le avec Rosetta : `colima start --vm-type vz --vz-rosetta --cpu 8 --memory 16`. C'est le même moteur Docker que Docker Desktop, sans appli et sans icône dans la barre des menus.
-3. Pousse l'image sur un registre. GHCR est gratuit et peut être privé ; connecte le serveur avec un token qui n'a que `read:packages`.
-4. Dans Coolify, utilise le build pack **Docker Image**, désactive le deploy au push et déclenche les deploys avec l'API (`POST /api/v1/deploy`).
-5. Plafonne les workers de build Next.js (`experimental.cpus`) à ce que la mémoire de ta VM Docker peut porter, sinon le build meurt avec "cannot allocate memory".
+3. N'émule pas tout le build : utilise `FROM --platform=$BUILDPLATFORM` pour les étapes d'installation et de build, comme ça seule l'étape runtime est en x86. Sur mon Mac, le build est passé d'environ 8 minutes à 4.
+4. Pousse l'image sur un registre. GHCR est gratuit et peut être privé ; connecte le serveur avec un token qui n'a que `read:packages`.
+5. Dans Coolify, utilise le build pack **Docker Image**, désactive le deploy au push et déclenche les deploys avec l'API (`POST /api/v1/deploy`).
+6. Plafonne les workers de build Next.js (`experimental.cpus`) à ce que la mémoire de ta VM Docker peut porter, sinon le build meurt avec "cannot allocate memory".
 
 ## Mon setup
 
@@ -93,7 +94,9 @@ Donc la VM doit exécuter du code x86_64. Il y a deux façons de faire :
 - **L'émulation QEMU** traduit chaque instruction en logiciel. Ça marche partout, mais c'est bien plus lent, et un gros build Next.js peut prendre des heures ou manquer de mémoire.
 - **Rosetta**, le traducteur x86 d'Apple, peut tourner dans une VM Linux via le Virtualization.framework d'Apple. C'est beaucoup plus rapide. Docker Desktop comme Colima savent l'utiliser.
 
-![Schéma des couches sur un Mac Apple Silicon : macOS en arm64 n'a pas de noyau Linux, donc pas de conteneurs natifs. Le Virtualization.framework d'Apple fait tourner une VM Linux arm64 avec le moteur Docker, via Colima (avec Lima) ou Docker Desktop. Rosetta dans la VM traduit rapidement les instructions x86_64 en ARM, donc docker build --platform linux/amd64 exécute node, npm et next build comme du code x86_64. Le résultat est une image linux/amd64 qui tourne telle quelle sur un VPS x86_64 ; une image arm64 y planterait avec exec format error. Sans Rosetta, l'émulation QEMU marche mais est bien plus lente.](https://cdn.prosamik.com/blogs/colima-docker-mac-build-nextjs-images/mac-virtualization-layers-20261205.svg)
+Il existe aussi une troisième option, que j'ai trouvée en dernier : ne presque rien faire tourner en x86 pendant le build. C'est l'étape 5.
+
+![Schéma de la façon dont un Mac Apple Silicon build une image Linux x86 : macOS en arm64 n'a pas de noyau Linux, donc le Virtualization.framework d'Apple fait tourner une VM Linux arm64 avec le moteur Docker, via Colima (avec Lima) ou Docker Desktop. Les étapes de build (npm ci, next build) utilisent FROM --platform=$BUILDPLATFORM et tournent en natif sur arm64, sans émulation. Seule l'étape runtime (node_modules de production, next start) est en linux/amd64 et passe par Rosetta. Avant, tout le build tournait sous Rosetta : le pré-rendu prenait 6,5 minutes et les téléchargements Google Fonts expiraient au hasard. Après : pré-rendu en moins de 2 minutes, build complet en environ 4 minutes, plus aucun timeout de police. Le résultat est une image linux/amd64 qui tourne telle quelle sur un VPS x86, parce que la sortie de .next est du JavaScript pur.](https://cdn.prosamik.com/blogs/colima-docker-mac-build-nextjs-images/mac-virtualization-layers-20261205b.svg)
 
 ## Étape 3 : Docker Desktop
 
@@ -137,7 +140,28 @@ stop_vm() { [ "${STARTED_VM:-}" = 1 ] && colima stop; }
 trap stop_vm EXIT
 ```
 
+### Libérer le disque après chaque deploy
+
+Arrêter la VM rend sa mémoire, pas son disque. Le cache de build de Docker vit dans le fichier disque de la VM, et en une soirée de trois deploys ce fichier est monté à 24 Go et il ne restait plus que 10 Go de libre sur mon Mac. Après le push, les images sont sur GHCR, donc plus rien n'est nécessaire en local. Le script fait maintenant le ménage juste après le push :
+
+```bash
+free_disk() {
+  docker builder prune -af          # the build cache
+  docker image prune -af            # local images, already in GHCR
+  colima ssh -- sudo fstrim -a      # give the freed blocks back to macOS
+}
+docker push "$IMAGE:$TAG" && docker push "$IMAGE:latest"
+free_disk
+stop_vm
+```
+
+La dernière ligne compte. Supprimer des fichiers dans la VM ne réduit pas le fichier disque sur le Mac : la VM doit dire à macOS quels blocs sont libres. Avec `fstrim /`, le fichier est resté à 21 Go, parce que les données de Docker sont sur un autre point de montage dans la VM. `fstrim -a` trimme tous les points de montage, et le fichier est passé de 21 Go à 2,2 Go.
+
+Le compromis : le deploy suivant build sans cache. Sur une appli Next.js plus grosse que je déploie de la même façon, ça fait environ 21 minutes au lieu de 14. J'ai choisi le disque libre. Si tu déploies plusieurs fois par jour, garde plutôt une partie du cache : `docker builder prune -af --keep-storage 10GB`.
+
 ### Temps de build avec Colima
+
+Ces temps sont avec tout le build sous Rosetta. L'étape 5 les divise par deux.
 
 | Setup | Workers | Pré-rendu | Build complet |
 | --- | --- | --- | --- |
@@ -147,14 +171,55 @@ trap stop_vm EXIT
 
 Plus de workers n'est pas plus rapide : avec 8, les workers, le processus principal de Next.js et Rosetta se disputent les 8 CPU de la VM, et le pré-rendu a pris 9,5 minutes au lieu de 6,6. Quatre, c'est le bon réglage sur ce Mac.
 
-Avec 16 Go et 4 workers, un deploy complet (build, envoi sur GHCR, bascule Coolify) prend environ **12 minutes**. Sur le laptop à la maison, c'était environ 30, et sur le VPS lui-même plus de 20 minutes en cassant l'autre appli. Pendant le build, la VM utilise 16 des 24 Go de mon Mac ; quand elle est arrêtée, elle n'utilise rien.
+Avec 16 Go et 4 workers, un deploy complet (build, envoi sur GHCR, bascule Coolify) a pris environ **12 minutes**. Sur le laptop à la maison, c'était environ 30, et sur le VPS lui-même plus de 20 minutes en cassant l'autre appli. Pendant le build, la VM utilise 16 des 24 Go de mon Mac ; quand elle est arrêtée, elle n'utilise rien.
+
+## Étape 5 : arrête d'émuler le build avec $BUILDPLATFORM
+
+Colima marchait, mais tous les quelques builds, un échouait dans la première minute :
+
+```
+There was an issue establishing a connection while requesting https://fonts.gstatic.com/s/...woff2
+Error: Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+```
+
+`next/font/google` télécharge les fichiers de polices pendant le build, et mon site charge cinq polices manuscrites, dont des polices japonaises, chinoises et coréennes que Google découpe en centaines de petits fichiers. J'ai d'abord accusé le réseau de la VM, mais il a passé tous les tests : 300 téléchargements en parallèle de ces mêmes fichiers ont réussi dans un conteneur simple et dans une étape de `docker build`, trois fois de suite. Ce qui était lent, c'était le téléchargeur lui-même. Il tourne dans le binaire natif de Turbopack, et sur le Mac ce binaire était du code x86 exécuté via Rosetta, donc il dépassait parfois le délai.
+
+La vraie solution, c'est de ne pas faire tourner le build en x86 du tout. Un Dockerfile multi-stage peut exécuter certaines étapes sur le CPU de la machine et seulement la dernière sur le CPU cible. Docker passe `$BUILDPLATFORM` (la machine sur laquelle tu builds) à chaque build :
+
+```dockerfile
+# Install and build on the build machine's own CPU: native arm64 on a Mac, amd64 on an x86 box.
+FROM --platform=$BUILDPLATFORM node:22-bookworm-slim AS deps
+# ...npm ci...
+
+FROM --platform=$BUILDPLATFORM node:22-bookworm-slim AS build
+# ...COPY, npm run build...
+
+# Production dependencies and the runtime stay on the target platform (linux/amd64).
+FROM node:22-bookworm-slim AS prod-deps
+# ...npm ci --omit=dev...
+
+FROM node:22-bookworm-slim AS runtime
+COPY --from=prod-deps /app/node_modules ./node_modules
+COPY --from=build --exclude=node_modules --exclude=.next/cache /app ./
+```
+
+C'est sans danger parce que la sortie de `.next` est du JavaScript pur et des fichiers statiques qui tournent sur n'importe quel CPU. La seule partie d'une appli Next.js qui dépend du CPU, c'est `node_modules` (les paquets natifs comme `sharp`), et le runtime les reprend de `prod-deps`, installés pour amd64. Sur la machine de build x86, rien ne change, parce que là `$BUILDPLATFORM` est déjà amd64.
+
+J'ai vérifié le résultat avant de déployer : `docker image inspect` indique `amd64`, `node -p process.arch` dans le conteneur affiche `x64`, et la page d'accueil, le blog et cet article en trois langues ont répondu 200.
+
+| Colima, 16 Go, 4 workers | Pré-rendu | Build complet |
+| --- | --- | --- |
+| Tout le build sous Rosetta | 6,6 min | 8 min 22 s |
+| Étapes de build natives (`$BUILDPLATFORM`) | **moins de 2 min** (116 s) | **4 min 6 s** |
+
+Le code compile en 8 secondes au lieu de 13 à 21, et les erreurs de polices ont disparu. Un deploy complet depuis le Mac prend maintenant environ 7 à 8 minutes, dont l'essentiel sert à envoyer l'image depuis la maison.
 
 ## Colima vs Docker Desktop vs un Linux à la maison
 
 | | Linux à la maison | Docker Desktop | Colima |
 | --- | --- | --- | --- |
-| Build d'images x86 | En natif | Via Rosetta | Via Rosetta |
-| Build complet (ce site) | ~25 min | ~11 min (15 Go) | ~8,5 min (16 Go) |
+| Build d'images x86 | En natif | Rosetta (seulement l'étape runtime avec `$BUILDPLATFORM`) | Comme Docker Desktop |
+| Build complet (ce site) | ~25 min | ~11 min (15 Go, tout le build sous Rosetta) | ~4 min (16 Go, étapes de build natives) |
 | Interface ou icône dans la barre des menus | Aucune | Oui, tant qu'il tourne | Aucune |
 | Réglages depuis un script | Oui | Non (fichier protégé) | Oui (flags) |
 | Doit être allumé et joignable | Oui | Non | Non |
@@ -211,8 +276,9 @@ Le token n'a besoin que de la permission **deploy**. Je le garde dans le `.env` 
 | Le build Mac est mort avec `error reading from server: EOF` | VM Docker à court de mémoire (3,8 Go) | Plus de mémoire pour la VM ; plafonner les workers |
 | Impossible de changer les réglages de Docker Desktop depuis le terminal | macOS protège son fichier de réglages | Colima : les réglages sont des flags |
 | Le build test d'une appli plus grosse est mort à "Collecting page data using 7 workers" avec `cannot allocate memory` | Next.js lance un worker par CPU moins un ; avec 8 CPU, ça faisait 7 copies d'un gros bundle serveur | Plafonner `experimental.cpus` (2 workers tiennent dans 12 Go) |
-| Le premier build après chaque démarrage de Colima échouait : les téléchargements Google Fonts se terminaient par "issue establishing a connection" | Juste après un démarrage, les premiers programmes x86 tournent lentement sous Rosetta (cache de traduction vide) et le téléchargement de la police abandonne ; un second essai marchait toujours | Chauffer avant de builder : lancer un court conteneur Node x86 qui télécharge depuis Google Fonts. Le build retente quand même une fois en secours |
+| Des builds du Mac échouaient au hasard : les téléchargements Google Fonts se terminaient par "issue establishing a connection" | Tout le `next build` tournait en x86 sous Rosetta, et le téléchargeur de polices de Turbopack dépassait le délai. Le réseau de la VM allait bien : 300 téléchargements en parallèle passaient dans un conteneur et dans une étape de build | `FROM --platform=$BUILDPLATFORM` pour les étapes d'installation et de build, comme ça seule l'étape runtime est en x86. Un conteneur de chauffe et une nouvelle tentative n'aidaient que parfois |
 | `colima delete` a libéré presque aucun espace disque | Colima garde le disque de données par défaut | `colima delete --data` |
+| Le disque Colima est resté à 21 Go après la purge du cache de build | Le fichier disque de la VM ne rétrécit que quand la VM le trimme, et `fstrim /` a sauté le point de montage des données de Docker | `colima ssh -- sudo fstrim -a` après le prune : de 21 Go à 2,2 Go |
 | Après la désinstallation de Docker Desktop, les connexions au registre ont cassé | `credsStore: desktop` pointe vers un helper livré avec Docker Desktop | `brew install docker-credential-helper`, mettre `"credsStore": "osxkeychain"`, se reconnecter |
 | L'étape de deploy renvoyait 405 | L'endpoint de deploy de Coolify est en POST maintenant | `curl -X POST` |
 
@@ -220,7 +286,7 @@ Le token n'a besoin que de la permission **deploy**. Je le garde dans le `.env` 
 
 **Pour**
 
-- Rapide : 8,5 minutes pour un build qui en prenait 25 sur le laptop à la maison et plus de 20 sur le VPS.
+- Rapide : environ 4 minutes pour un build qui en prenait 25 sur le laptop à la maison et plus de 20 sur le VPS.
 - Le VPS ne fait que tirer et lancer des images, donc un deploy ne peut pas affamer les autres applis.
 - Pas de minutes GitHub Actions, et pas de machine en plus qui doit rester allumée.
 - Chaque build a un tag de commit, donc revenir en arrière revient à choisir un ancien tag.
@@ -228,7 +294,7 @@ Le token n'a besoin que de la permission **deploy**. Je le garde dans le `.env` 
 **Contre**
 
 - Le Mac est occupé pendant ces minutes : ventilateurs, et 16 Go de RAM.
-- Disque : le disque de la VM et le cache de build prennent de la place. Mon espace libre est passé de 46 Go à 11 Go après le test d'une deuxième appli, plus grosse ; `colima delete --data` me l'a rendu.
+- Disque : le disque de la VM et le cache de build prennent de la place. Mon espace libre est passé de 46 Go à 11 Go après le test d'une deuxième appli, plus grosse. Maintenant, le script supprime le cache et les images après chaque push et trimme la VM, donc il reste autour de 2 Go ; le prix, c'est un build sans cache la fois suivante.
 - Envoyer une couche de 1 Go depuis une connexion domestique prend quelques minutes.
 - Tu es responsable du pipeline : quand Coolify ou GHCR change quelque chose (comme l'endpoint en POST), le script demande un correctif.
 
@@ -245,13 +311,16 @@ Avant de passer une deuxième appli sur ce setup, je l'ai buildée une fois sur 
 Colima fait tourner le même moteur Docker (`dockerd`) dans une VM Linux, donc la commande `docker`, les Dockerfiles, buildx et les connexions au registre fonctionnent pareil, et les images sont identiques. Ce qu'il laisse de côté, c'est l'appli de bureau autour du moteur : le tableau de bord, les extensions et l'icône dans la barre des menus.
 
 ### Colima vs Docker Desktop : lequel choisir ?
-Si tu veux une interface, des extensions ou Kubernetes en un clic, prends Docker Desktop. Si tu utilises Docker depuis le terminal ou des scripts, Colima est plus léger, n'a pas d'icône, et ses réglages sont des flags en ligne de commande. Dans mes builds, Colima avec 16 Go était le plus rapide des setups que j'ai essayés.
+Si tu veux une interface, des extensions ou Kubernetes en un clic, prends Docker Desktop. Si tu utilises Docker depuis le terminal ou des scripts, Colima est plus léger, n'a pas d'icône, et ses réglages sont des flags en ligne de commande. Dans mes builds, Colima avec 16 Go et des étapes de build natives était le plus rapide des setups que j'ai essayés.
 
 ### Comment builder une image linux/amd64 sur un Mac M1, M2 ou M3 ?
-Lance Docker dans une VM avec Rosetta (Colima : `--vz-rosetta` ; Docker Desktop : "Use Rosetta for x86_64/amd64 emulation") et build avec `docker build --platform linux/amd64`. Sans le flag de plateforme, tu obtiens une image arm64 qui plante sur un serveur x86 avec `exec format error`.
+Lance Docker dans une VM avec Rosetta (Colima : `--vz-rosetta` ; Docker Desktop : "Use Rosetta for x86_64/amd64 emulation") et build avec `docker build --platform linux/amd64`. Sans le flag de plateforme, tu obtiens une image arm64 qui plante sur un serveur x86 avec `exec format error`. Encore plus rapide : lance les étapes d'installation et de build en natif avec `FROM --platform=$BUILDPLATFORM`, comme ça Rosetta n'exécute que la petite étape runtime.
 
 ### Pourquoi mon build Docker a-t-il échoué avec "error reading from server: EOF" ?
 En général, la VM Docker a manqué de mémoire et le moteur a été tué en plein build. Donne plus de mémoire à la VM ou réduis le parallélisme du build. Pour Next.js, baisse `experimental.cpus`.
+
+### Comment libérer l'espace disque utilisé par Colima ?
+Supprime le cache de build et les images avec `docker builder prune -af` et `docker image prune -af`, puis lance `colima ssh -- sudo fstrim -a` pour que la VM rende l'espace libéré à macOS. Sans le trim, le fichier disque sur le Mac ne rétrécit pas. Pour tout supprimer, `colima delete --data` efface la VM et son disque de données.
 
 ### Coolify peut-il tirer une image privée depuis GHCR ?
 Oui. Connecte le Docker du serveur à `ghcr.io` avec un token qui a `read:packages`, avec l'utilisateur sous lequel Coolify lance Docker (root sur une installation standard), puis utilise le build pack Docker Image avec le nom et le tag de ton image.
