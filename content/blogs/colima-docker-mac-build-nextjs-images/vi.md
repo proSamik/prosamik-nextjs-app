@@ -143,6 +143,9 @@ trap stop_vm EXIT
 | --- | --- | --- | --- |
 | Colima, 12 GB | 3 | 13,4 phút | khoảng 14 phút |
 | Colima, 16 GB | 4 | 6,6 phút | 8 phút 22 giây |
+| Colima, 16 GB | 8 | 9,5 phút | khoảng 11 phút |
+
+Nhiều worker hơn không có nghĩa là nhanh hơn: với 8, các worker, tiến trình Next.js chính và Rosetta tranh nhau 8 CPU của máy ảo, và pre-rendering mất 9,5 phút thay vì 6,6. Bốn là điểm cân bằng trên chiếc Mac này.
 
 Với 16 GB và 4 worker, một lần deploy đầy đủ (build, upload lên GHCR, Coolify thay container) mất khoảng **12 phút**. Trên laptop ở nhà mất khoảng 30, còn trên chính VPS thì mất 20+ phút và làm app kia sập. Trong lúc build, máy ảo dùng 16 trên 24 GB của Mac; khi tắt thì nó không dùng gì cả.
 
@@ -208,7 +211,7 @@ Token chỉ cần quyền **deploy**. Mình để nó trong `.env` của project
 | Build trên Mac chết với `error reading from server: EOF` | VM Docker hết bộ nhớ (3,8 GB) | Thêm bộ nhớ cho VM; giới hạn worker |
 | Không đổi được cài đặt Docker Desktop từ terminal | macOS bảo vệ file cài đặt của nó | Colima: cài đặt là flag |
 | Build thử một app lớn hơn chết ở "Collecting page data using 7 workers" với `cannot allocate memory` | Next.js khởi động một worker cho mỗi CPU trừ một; 8 CPU nghĩa là 7 bản sao của một server bundle lớn | Giới hạn `experimental.cpus` (2 worker vừa trong 12 GB) |
-| Lần build đầu trên VM Colima mới tinh: Google Fonts lỗi "issue establishing a connection" | Mạng của VM mới chưa ổn định trong phút đầu | Thử build lại một lần; các bước đã xong lấy từ cache nên rất rẻ |
+| Lần build đầu sau mỗi lần khởi động Colima đều lỗi: tải Google Fonts kết thúc bằng "issue establishing a connection" | Ngay sau khi khởi động, các chương trình x86 đầu tiên chạy chậm dưới Rosetta (cache dịch còn trống) và việc tải font bỏ cuộc; thử lần hai luôn chạy được | Làm nóng trước khi build: chạy một container Node x86 ngắn để tải từ Google Fonts. Build vẫn thử lại một lần để dự phòng |
 | `colima delete` gần như không giải phóng ổ đĩa | Colima giữ lại ổ dữ liệu theo mặc định | `colima delete --data` |
 | Sau khi gỡ Docker Desktop, đăng nhập registry hỏng | `credsStore: desktop` trỏ tới một helper đi kèm Docker Desktop | `brew install docker-credential-helper`, đặt `"credsStore": "osxkeychain"`, đăng nhập lại |
 | Bước deploy trả về 405 | Endpoint deploy của Coolify giờ là POST | `curl -X POST` |
