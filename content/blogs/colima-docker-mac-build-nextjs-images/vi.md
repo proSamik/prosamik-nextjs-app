@@ -4,9 +4,9 @@ seoTitle: "Cách dùng Colima Docker trên Mac để build image Next.js"
 description: Cách mình chuyển build Next.js khỏi VPS Coolify sang máy Linux, rồi sang Mac với Docker Desktop và Colima, kèm mọi lỗi đã gặp và thời gian build.
 category: Triển khai
 publishedAt: 2026-12-05T04:30:00+05:30
-updatedAt: 2026-12-05T04:30:00+05:30
+updatedAt: 2026-12-06T02:00:00+05:30
 order: 150
-readTime: 15 min
+readTime: 19 min
 primaryKeyword: colima docker
 keywords: [colima docker, docker desktop alternative, colima vs docker desktop, ghcr, github container registry, nextjs docker, docker build platform linux/amd64, docker rosetta, lima vm, orbstack vs docker desktop]
 related: [nextjs-memory-limits-vps-coolify, nextjs-heap-out-of-memory-coolify-watchdog, coolify-healthcheck-nextjs-docker-railpack, debug-failed-coolify-deploy-builds-locally]
@@ -14,7 +14,7 @@ subclipBlurb: Subclip là trình chỉnh sửa video trên desktop, website ch�
 rankizzBlurb: Rankizz theo dõi trang của bạn có lên top Google và được AI search trích dẫn hay không, nên một lần deploy làm sập site sẽ hiện ngay trong số liệu của bạn.
 ---
 
-Giờ mình build image Docker cho Next.js ngay trên Mac bằng **Colima Docker**, một lựa chọn thay thế Docker Desktop miễn phí chạy bằng dòng lệnh, đẩy image lên GitHub Container Registry (GHCR), và để Coolify chỉ pull rồi chạy. VPS của mình không còn chạy `next build` nữa. Để đến được đây mình đi qua ba bước: một cái laptop cũ chạy Linux ở nhà, rồi Docker Desktop trên Mac, rồi Colima. Bài này kể trọn câu chuyện, kèm số liệu, những đánh đổi và mọi lỗi mình đã mắc trên đường đi.
+Giờ mình build image Docker cho Next.js ngay trên Mac bằng **Colima Docker**, một lựa chọn thay thế Docker Desktop miễn phí chạy bằng dòng lệnh, đẩy image lên GitHub Container Registry (GHCR), và để Coolify chỉ pull rồi chạy. VPS của mình không còn chạy `next build` nữa. Để đến được đây mình đi qua bốn bước: một cái laptop cũ chạy Linux ở nhà, rồi Docker Desktop trên Mac, rồi Colima, và cuối cùng là một thay đổi trong Dockerfile giúp ngừng giả lập build và rút nó xuống còn khoảng 4 phút. Bài này kể trọn câu chuyện, kèm số liệu, những đánh đổi và mọi lỗi mình đã mắc trên đường đi.
 
 Vì sao phải làm vậy? Coolify build app ngay trên server đang chạy app đó. Server của mình có 2 vCPU và 8 GB RAM, chạy nhiều hơn một app. Một lần build Next.js ở đó ngốn khoảng 3,3 GB RAM và gần hết CPU trong hơn 20 phút, và trong lúc đó một app khác trên cùng server hết bộ nhớ và trả 503. Cách sửa nói thì dễ: build ở chỗ khác, rồi đưa cho server một image đã build xong.
 
@@ -24,9 +24,10 @@ Vì sao phải làm vậy? Coolify build app ngay trên server đang chạy app 
 
 1. Viết Dockerfile nhiều stage cho app Next.js và build bằng `docker build --platform linux/amd64`, vì hầu hết VPS là x86_64.
 2. Trên Mac Apple Silicon, cài Colima và khởi động với Rosetta: `colima start --vm-type vz --vz-rosetta --cpu 8 --memory 16`. Nó chạy cùng Docker engine với Docker Desktop, không có app, không có icon trên menu bar.
-3. Đẩy image lên registry. GHCR miễn phí và có thể để riêng tư; đăng nhập trên server bằng token chỉ có quyền `read:packages`.
-4. Trong Coolify, dùng build pack **Docker Image**, tắt deploy khi push, và kích hoạt deploy bằng API (`POST /api/v1/deploy`).
-5. Giới hạn số worker build của Next.js (`experimental.cpus`) vừa với bộ nhớ của VM Docker, nếu không build sẽ chết với lỗi "cannot allocate memory".
+3. Đừng giả lập cả lần build: dùng `FROM --platform=$BUILDPLATFORM` cho các stage cài đặt và build, để chỉ stage runtime là x86. Trên Mac của mình, việc này giảm build từ khoảng 8 phút xuống 4.
+4. Đẩy image lên registry. GHCR miễn phí và có thể để riêng tư; đăng nhập trên server bằng token chỉ có quyền `read:packages`.
+5. Trong Coolify, dùng build pack **Docker Image**, tắt deploy khi push, và kích hoạt deploy bằng API (`POST /api/v1/deploy`).
+6. Giới hạn số worker build của Next.js (`experimental.cpus`) vừa với bộ nhớ của VM Docker, nếu không build sẽ chết với lỗi "cannot allocate memory".
 
 ## Mình đang dùng cấu hình nào
 
@@ -93,7 +94,9 @@ Vậy máy ảo phải chạy được code x86_64. Có hai cách:
 - **Giả lập QEMU** dịch từng lệnh bằng phần mềm. Chạy được ở mọi nơi nhưng chậm hơn nhiều lần, và một lần build Next.js lớn có thể mất hàng giờ hoặc hết bộ nhớ.
 - **Rosetta**, trình dịch x86 của Apple, có thể chạy bên trong máy ảo Linux thông qua Virtualization.framework của Apple. Nhanh hơn nhiều. Cả Docker Desktop và Colima đều dùng được.
 
-![Sơ đồ các lớp trên Mac Apple Silicon: macOS arm64 không có kernel Linux nên không có container native. Virtualization.framework của Apple chạy một máy ảo Linux arm64 với Docker engine, từ Colima (qua Lima) hoặc Docker Desktop. Rosetta bên trong máy ảo dịch nhanh các lệnh x86_64 sang ARM, nên docker build --platform linux/amd64 chạy node, npm và next build như code x86_64. Kết quả là image linux/amd64 chạy thẳng trên VPS x86_64; image arm64 sẽ lỗi exec format error ở đó. Không có Rosetta thì giả lập QEMU vẫn chạy được nhưng chậm hơn nhiều lần.](https://cdn.prosamik.com/blogs/colima-docker-mac-build-nextjs-images/mac-virtualization-layers-20261205.svg)
+Còn một lựa chọn thứ ba mà mình tìm ra sau cùng: đừng chạy phần lớn lần build như x86 nữa. Đó là bước 5.
+
+![Sơ đồ cách một Mac Apple Silicon build image Linux x86: macOS arm64 không có kernel Linux, nên Virtualization.framework của Apple chạy một máy ảo Linux arm64 với Docker engine, từ Colima (qua Lima) hoặc Docker Desktop. Các stage build (npm ci, next build) dùng FROM --platform=$BUILDPLATFORM và chạy native trên arm64, không giả lập. Chỉ stage runtime (node_modules production, next start) là linux/amd64 và chạy qua Rosetta. Trước đây cả lần build chạy dưới Rosetta: pre-rendering mất 6,5 phút và việc tải Google Fonts bị timeout ngẫu nhiên. Sau khi đổi: pre-rendering dưới 2 phút, cả lần build khoảng 4 phút, không còn timeout font. Kết quả là một image linux/amd64 chạy nguyên trạng trên VPS x86, vì output của .next chỉ là JavaScript thuần.](https://cdn.prosamik.com/blogs/colima-docker-mac-build-nextjs-images/mac-virtualization-layers-20261205b.svg)
 
 ## Bước 3: Docker Desktop
 
@@ -137,7 +140,28 @@ stop_vm() { [ "${STARTED_VM:-}" = 1 ] && colima stop; }
 trap stop_vm EXIT
 ```
 
+### Giải phóng ổ đĩa sau mỗi lần deploy
+
+Tắt máy ảo trả lại bộ nhớ, chứ không trả lại ổ đĩa. Build cache của Docker nằm trong file ổ đĩa của máy ảo, và chỉ trong một buổi tối với ba lần deploy, file đó phình lên 24 GB và Mac của mình chỉ còn 10 GB trống. Sau khi push, image đã nằm trên GHCR, nên không cần giữ gì ở máy nữa. Giờ script dọn dẹp ngay sau khi push:
+
+```bash
+free_disk() {
+  docker builder prune -af          # the build cache
+  docker image prune -af            # local images, already in GHCR
+  colima ssh -- sudo fstrim -a      # give the freed blocks back to macOS
+}
+docker push "$IMAGE:$TAG" && docker push "$IMAGE:latest"
+free_disk
+stop_vm
+```
+
+Dòng cuối rất quan trọng. Xóa file bên trong máy ảo không làm file ổ đĩa trên Mac nhỏ lại: máy ảo phải báo cho macOS biết block nào đang trống. Với `fstrim /`, file vẫn ở mức 21 GB, vì dữ liệu của Docker nằm trên một mount khác bên trong máy ảo. `fstrim -a` trim mọi mount, và file giảm từ 21 GB xuống 2,2 GB.
+
+Đánh đổi là lần deploy sau sẽ build không có cache. Với một app Next.js lớn hơn mà mình deploy theo cùng cách, việc đó mất khoảng 21 phút thay vì 14. Mình chọn ổ đĩa trống. Nếu bạn deploy nhiều lần mỗi ngày, hãy giữ lại một phần cache: `docker builder prune -af --keep-storage 10GB`.
+
 ### Thời gian build với Colima
+
+Đây là số liệu khi cả lần build chạy dưới Rosetta. Bước 5 cắt chúng đi một nửa.
 
 | Cấu hình | Worker | Pre-render | Cả lần build |
 | --- | --- | --- | --- |
@@ -149,12 +173,53 @@ Nhiều worker hơn không có nghĩa là nhanh hơn: với 8, các worker, ti�
 
 Với 16 GB và 4 worker, một lần deploy đầy đủ (build, upload lên GHCR, Coolify thay container) mất khoảng **12 phút**. Trên laptop ở nhà mất khoảng 30, còn trên chính VPS thì mất 20+ phút và làm app kia sập. Trong lúc build, máy ảo dùng 16 trên 24 GB của Mac; khi tắt thì nó không dùng gì cả.
 
+## Bước 5: ngừng giả lập build với $BUILDPLATFORM
+
+Colima chạy ổn, nhưng cứ vài lần build lại có một lần chết ngay phút đầu tiên:
+
+```
+There was an issue establishing a connection while requesting https://fonts.gstatic.com/s/...woff2
+Error: Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+```
+
+`next/font/google` tải các file font ngay trong lúc build, và site mình dùng năm font chữ viết tay, gồm cả font tiếng Nhật, Trung và Hàn mà Google chia thành hàng trăm file nhỏ. Lúc đầu mình đổ lỗi cho mạng của máy ảo, nhưng nó vượt qua mọi bài kiểm tra: 300 lượt tải song song đúng các file đó đều thành công trong một container thường và trong một bước `docker build`, ba lần liên tiếp. Thứ chậm là chính trình tải. Nó chạy bên trong binary native của Turbopack, và trên Mac binary đó là code x86 chạy qua Rosetta, nên đôi khi hết thời gian chờ.
+
+Cách sửa đúng là đừng chạy build như x86 nữa. Một Dockerfile nhiều stage có thể chạy một số stage trên CPU của chính máy và chỉ stage cuối trên CPU đích. Docker truyền `$BUILDPLATFORM` (máy bạn đang build) cho mọi lần build:
+
+```dockerfile
+# Install and build on the build machine's own CPU: native arm64 on a Mac, amd64 on an x86 box.
+FROM --platform=$BUILDPLATFORM node:22-bookworm-slim AS deps
+# ...npm ci...
+
+FROM --platform=$BUILDPLATFORM node:22-bookworm-slim AS build
+# ...COPY, npm run build...
+
+# Production dependencies and the runtime stay on the target platform (linux/amd64).
+FROM node:22-bookworm-slim AS prod-deps
+# ...npm ci --omit=dev...
+
+FROM node:22-bookworm-slim AS runtime
+COPY --from=prod-deps /app/node_modules ./node_modules
+COPY --from=build --exclude=node_modules --exclude=.next/cache /app ./
+```
+
+Cách này an toàn vì output của `.next` là JavaScript thuần và file tĩnh, chạy được trên mọi CPU. Phần duy nhất của một app Next.js phụ thuộc vào CPU là `node_modules` (các package native như `sharp`), và runtime lấy chúng từ `prod-deps`, được cài cho amd64. Trên máy build x86 thì không có gì thay đổi, vì ở đó `$BUILDPLATFORM` vốn đã là amd64.
+
+Mình kiểm tra kết quả trước khi deploy: `docker image inspect` báo `amd64`, `node -p process.arch` bên trong container in ra `x64`, còn trang chủ, blog và bài này bằng ba ngôn ngữ đều trả về 200.
+
+| Colima, 16 GB, 4 worker | Pre-render | Cả lần build |
+| --- | --- | --- |
+| Cả lần build dưới Rosetta | 6,6 phút | 8 phút 22 giây |
+| Các stage build native (`$BUILDPLATFORM`) | **dưới 2 phút** (116 giây) | **4 phút 6 giây** |
+
+Code compile trong 8 giây thay vì 13 đến 21, và lỗi font biến mất. Một lần deploy đầy đủ từ Mac giờ mất khoảng 7 đến 8 phút, và phần lớn thời gian đó là upload image từ mạng nhà.
+
 ## Colima vs Docker Desktop vs máy Linux
 
 | | Máy Linux ở nhà | Docker Desktop | Colima |
 | --- | --- | --- | --- |
-| Build image x86 | Native | Qua Rosetta | Qua Rosetta |
-| Cả lần build (site này) | ~25 phút | ~11 phút (15 GB) | ~8,5 phút (16 GB) |
+| Build image x86 | Native | Qua Rosetta (chỉ stage runtime khi dùng `$BUILDPLATFORM`) | Giống Docker Desktop |
+| Cả lần build (site này) | ~25 phút | ~11 phút (15 GB, cả lần build dưới Rosetta) | ~4 phút (16 GB, stage build native) |
 | GUI hoặc icon menu bar | Không | Có, khi đang chạy | Không |
 | Chỉnh cài đặt từ script | Được | Không (file được bảo vệ) | Được (flag) |
 | Phải bật và truy cập được | Có | Không | Không |
@@ -211,8 +276,9 @@ Token chỉ cần quyền **deploy**. Mình để nó trong `.env` của project
 | Build trên Mac chết với `error reading from server: EOF` | VM Docker hết bộ nhớ (3,8 GB) | Thêm bộ nhớ cho VM; giới hạn worker |
 | Không đổi được cài đặt Docker Desktop từ terminal | macOS bảo vệ file cài đặt của nó | Colima: cài đặt là flag |
 | Build thử một app lớn hơn chết ở "Collecting page data using 7 workers" với `cannot allocate memory` | Next.js khởi động một worker cho mỗi CPU trừ một; 8 CPU nghĩa là 7 bản sao của một server bundle lớn | Giới hạn `experimental.cpus` (2 worker vừa trong 12 GB) |
-| Lần build đầu sau mỗi lần khởi động Colima đều lỗi: tải Google Fonts kết thúc bằng "issue establishing a connection" | Ngay sau khi khởi động, các chương trình x86 đầu tiên chạy chậm dưới Rosetta (cache dịch còn trống) và việc tải font bỏ cuộc; thử lần hai luôn chạy được | Làm nóng trước khi build: chạy một container Node x86 ngắn để tải từ Google Fonts. Build vẫn thử lại một lần để dự phòng |
+| Build trên Mac chết ngẫu nhiên: tải Google Fonts kết thúc bằng "issue establishing a connection" | Cả `next build` chạy như x86 dưới Rosetta, và trình tải font của Turbopack hết thời gian chờ. Mạng của VM vẫn ổn: 300 lượt tải song song chạy được trong container và trong một bước build | `FROM --platform=$BUILDPLATFORM` cho các stage cài đặt và build, để chỉ stage runtime là x86. Container làm nóng và thử lại chỉ giúp được đôi khi |
 | `colima delete` gần như không giải phóng ổ đĩa | Colima giữ lại ổ dữ liệu theo mặc định | `colima delete --data` |
+| Ổ đĩa Colima vẫn ở mức 21 GB sau khi prune build cache | File ổ đĩa của VM chỉ nhỏ lại khi VM trim nó, và `fstrim /` bỏ qua mount dữ liệu của Docker | `colima ssh -- sudo fstrim -a` sau khi prune: từ 21 GB xuống 2,2 GB |
 | Sau khi gỡ Docker Desktop, đăng nhập registry hỏng | `credsStore: desktop` trỏ tới một helper đi kèm Docker Desktop | `brew install docker-credential-helper`, đặt `"credsStore": "osxkeychain"`, đăng nhập lại |
 | Bước deploy trả về 405 | Endpoint deploy của Coolify giờ là POST | `curl -X POST` |
 
@@ -220,7 +286,7 @@ Token chỉ cần quyền **deploy**. Mình để nó trong `.env` của project
 
 **Ưu điểm**
 
-- Nhanh: 8,5 phút cho một lần build từng mất 25 phút trên laptop ở nhà và 20+ phút trên VPS.
+- Nhanh: khoảng 4 phút cho một lần build từng mất 25 phút trên laptop ở nhà và 20+ phút trên VPS.
 - VPS chỉ pull và chạy image, nên một lần deploy không thể làm các app khác thiếu tài nguyên.
 - Không tốn phút GitHub Actions, và không cần thêm máy nào phải bật.
 - Mỗi bản build có một tag commit, nên rollback chỉ là chọn tag cũ hơn.
@@ -228,7 +294,7 @@ Token chỉ cần quyền **deploy**. Mình để nó trong `.env` của project
 **Nhược điểm**
 
 - Mac bận trong những phút đó: quạt chạy, và mất 16 GB RAM.
-- Ổ đĩa: ổ của VM và build cache chiếm chỗ. Dung lượng trống của mình tụt từ 46 GB xuống 11 GB sau khi thử app thứ hai lớn hơn; `colima delete --data` trả lại hết.
+- Ổ đĩa: ổ của VM và build cache chiếm chỗ. Dung lượng trống của mình tụt từ 46 GB xuống 11 GB sau khi thử app thứ hai lớn hơn. Giờ script xóa cache và image sau mỗi lần push rồi trim VM, nên ổ của VM chỉ quanh mức 2 GB; cái giá là lần sau build không có cache.
 - Upload một layer 1 GB từ mạng nhà mất vài phút.
 - Pipeline là của bạn: khi Coolify hoặc GHCR đổi gì đó (như endpoint POST), script cần được sửa.
 
@@ -245,13 +311,16 @@ Trước khi chuyển app thứ hai sang setup này, mình build thử nó một
 Colima chạy cùng Docker engine (`dockerd`) bên trong một máy ảo Linux, nên lệnh `docker`, Dockerfile, buildx và đăng nhập registry đều hoạt động y hệt, và image giống hệt nhau. Thứ nó bỏ đi là app desktop bao quanh engine: dashboard, extension và icon trên menu bar.
 
 ### Colima vs Docker Desktop: nên dùng cái nào?
-Nếu bạn muốn GUI, extension hoặc Kubernetes một cú bấm, hãy dùng Docker Desktop. Nếu bạn dùng Docker từ terminal hoặc từ script, Colima nhẹ hơn, không có icon, và cài đặt là flag dòng lệnh. Trong các lần build của mình, Colima với 16 GB là nhanh nhất trong các cấu hình mình đã thử.
+Nếu bạn muốn GUI, extension hoặc Kubernetes một cú bấm, hãy dùng Docker Desktop. Nếu bạn dùng Docker từ terminal hoặc từ script, Colima nhẹ hơn, không có icon, và cài đặt là flag dòng lệnh. Trong các lần build của mình, Colima với 16 GB và các stage build native là nhanh nhất trong các cấu hình mình đã thử.
 
 ### Làm sao build image linux/amd64 trên Mac M1, M2 hoặc M3?
-Chạy Docker trong một máy ảo có Rosetta (Colima: `--vz-rosetta`; Docker Desktop: "Use Rosetta for x86_64/amd64 emulation") và build bằng `docker build --platform linux/amd64`. Không có flag platform thì bạn nhận được image arm64, và nó lỗi `exec format error` trên server x86.
+Chạy Docker trong một máy ảo có Rosetta (Colima: `--vz-rosetta`; Docker Desktop: "Use Rosetta for x86_64/amd64 emulation") và build bằng `docker build --platform linux/amd64`. Không có flag platform thì bạn nhận được image arm64, và nó lỗi `exec format error` trên server x86. Còn nhanh hơn nữa: chạy các stage cài đặt và build native bằng `FROM --platform=$BUILDPLATFORM`, khi đó Rosetta chỉ chạy stage runtime nhỏ.
 
 ### Vì sao Docker build của mình lỗi "error reading from server: EOF"?
 Thường là máy ảo Docker hết bộ nhớ và engine bị kill giữa chừng khi đang build. Hãy cho máy ảo thêm bộ nhớ hoặc giảm độ song song của build. Với Next.js, hạ `experimental.cpus` xuống.
+
+### Làm sao giải phóng dung lượng ổ đĩa mà Colima chiếm?
+Xóa build cache và image bằng `docker builder prune -af` và `docker image prune -af`, rồi chạy `colima ssh -- sudo fstrim -a` để máy ảo trả phần dung lượng đã giải phóng lại cho macOS. Không trim thì file ổ đĩa trên Mac không nhỏ lại. Để xóa sạch mọi thứ, `colima delete --data` xóa máy ảo cùng ổ dữ liệu của nó.
 
 ### Coolify có pull được image riêng tư từ GHCR không?
 Được. Đăng nhập Docker của server vào `ghcr.io` bằng token có `read:packages`, bằng đúng user mà Coolify dùng để chạy Docker (root trong bản cài chuẩn), rồi dùng build pack Docker Image với tên image và tag của bạn.
