@@ -143,6 +143,9 @@ trap stop_vm EXIT
 | --- | --- | --- | --- |
 | Colima, 12 GB | 3 | 13.4분 | 약 14분 |
 | Colima, 16 GB | 4 | 6.6분 | 8분 22초 |
+| Colima, 16 GB | 8 | 9.5분 | 약 11분 |
+
+워커를 늘린다고 빨라지지는 않아요. 8개로 하면 워커, Next.js 메인 프로세스, Rosetta가 VM의 CPU 8개를 두고 경쟁해서, 프리렌더링이 6.6분이 아니라 9.5분 걸렸어요. 이 Mac에서는 4개가 가장 알맞아요.
 
 16 GB에 워커 4개면 전체 배포(빌드, GHCR 업로드, Coolify 교체)에 약 **12분**이 걸려요. 집 노트북에서는 약 30분, VPS에서는 다른 앱을 망가뜨리면서 20분 넘게 걸렸어요. 빌드 중에는 VM이 Mac의 24 GB 중 16 GB를 쓰고, 꺼져 있을 때는 아무것도 안 써요.
 
@@ -208,7 +211,7 @@ curl -X POST -H "Authorization: Bearer $COOLIFY_TOKEN" \
 | Mac 빌드가 `error reading from server: EOF`로 죽음 | Docker VM 메모리 부족(3.8 GB) | VM 메모리 증가, 워커 수 제한 |
 | 터미널에서 Docker Desktop 설정을 못 바꿈 | macOS가 설정 파일을 보호 | Colima: 설정이 플래그 |
 | 더 큰 앱의 테스트 빌드가 "Collecting page data using 7 workers"에서 `cannot allocate memory`로 죽음 | Next.js는 CPU 수 빼기 1만큼 워커를 시작하는데, CPU 8개면 큰 서버 번들 7개가 올라감 | `experimental.cpus` 제한(12 GB에는 워커 2개가 맞음) |
-| 새 Colima VM의 첫 빌드: Google Fonts가 "issue establishing a connection"으로 실패 | 새 VM의 네트워크가 첫 1분 동안 안정되지 않음 | 빌드를 한 번 재시도. 끝난 단계는 캐시에서 오므로 비용이 적음 |
+| Colima를 시작할 때마다 첫 빌드가 실패했어요. Google Fonts 다운로드가 "issue establishing a connection"으로 끝났어요 | 시작 직후에는 첫 x86 프로그램들이 Rosetta에서 느리게 돌고(번역 캐시가 비어 있음), 폰트 다운로드가 포기해요. 두 번째 시도는 항상 성공했어요 | 빌드 전에 워밍업하기: Google Fonts에서 받아오는 짧은 x86 Node 컨테이너를 실행해요. 백업으로 빌드도 한 번은 재시도해요 |
 | `colima delete`로 디스크가 거의 안 비워짐 | Colima는 기본적으로 데이터 디스크를 남김 | `colima delete --data` |
 | Docker Desktop을 지운 뒤 레지스트리 로그인이 깨짐 | `credsStore: desktop`이 Docker Desktop에 포함된 헬퍼를 가리킴 | `brew install docker-credential-helper`, `"credsStore": "osxkeychain"` 설정, 다시 로그인 |
 | 배포 단계가 405를 반환 | Coolify 배포 엔드포인트가 이제 POST | `curl -X POST` |
