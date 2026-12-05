@@ -157,7 +157,7 @@ In Coolify, for the application:
 `npm run deploy` builds on this Mac first, with [Colima](https://github.com/abiosoft/colima): a command-line Linux VM that runs the normal Docker engine, with no app window and no menu bar icon. The Mac is ARM, so the VM builds `linux/amd64` through Rosetta. It is about twice as fast as the build box (about 11 minutes against 25).
 
 - The script starts Colima for the build and stops it afterwards, also when the build fails. If it was already running, it is left running.
-- The first run creates the VM (8 CPUs, 16 GB, 60 GB disk; change with `COLIMA_CPUS` and `COLIMA_MEMORY_GB`). Images and the build cache stay on that disk between builds; `colima delete --data` removes everything.
+- The first run creates the VM (every CPU of the Mac, 16 GB, 60 GB disk; change with `COLIMA_CPUS` and `COLIMA_MEMORY_GB`). Images and the build cache stay on that disk between builds; `colima delete --data` removes everything.
 - Prerender workers follow the VM's memory: about 3 GB each, 1 to 4 workers. `NEXT_BUILD_CPUS` overrides it.
 - Without Colima the script uses Docker Desktop if it is installed, and without either it goes to the build box.
 
