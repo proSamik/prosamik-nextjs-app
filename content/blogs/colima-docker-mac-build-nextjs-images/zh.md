@@ -143,6 +143,9 @@ trap stop_vm EXIT
 | --- | --- | --- | --- |
 | Colima，12 GB | 3 | 13.4 分钟 | 约 14 分钟 |
 | Colima，16 GB | 4 | 6.6 分钟 | 8 分 22 秒 |
+| Colima，16 GB | 8 | 9.5 分钟 | 约 11 分钟 |
+
+worker 多了并不会更快：用 8 个时，worker、Next.js 主进程和 Rosetta 一起抢虚拟机的 8 个 CPU，预渲染花了 9.5 分钟，而不是 6.6 分钟。在这台 Mac 上，4 个是最合适的。
 
 用 16 GB 和 4 个 worker，一次完整部署（构建、上传到 GHCR、Coolify 替换容器）大约要 **12 分钟**。在家里那台笔记本上要 30 分钟左右，在 VPS 上构建则要 20 多分钟，还会把另一个应用搞挂。构建期间虚拟机占用我 Mac 24 GB 内存里的 16 GB；停掉之后什么都不占。
 
@@ -208,7 +211,7 @@ curl -X POST -H "Authorization: Bearer $COOLIFY_TOKEN" \
 | Mac 构建挂了，报 `error reading from server: EOF` | Docker 虚拟机内存不足（3.8 GB） | 给虚拟机加内存，并限制 worker 数 |
 | 没法在终端里改 Docker Desktop 的设置 | macOS 保护了它的设置文件 | 换 Colima：设置就是命令行参数 |
 | 测试构建一个更大的应用时，在 "Collecting page data using 7 workers" 阶段挂了，报 `cannot allocate memory` | Next.js 按 CPU 数减一启动 worker；8 个 CPU 就是 7 份很大的服务端 bundle | 限制 `experimental.cpus`（12 GB 能装下 2 个 worker） |
-| 在全新的 Colima 虚拟机上第一次构建：Google Fonts 失败，提示 "issue establishing a connection" | 新虚拟机的网络在头一分钟还没稳定 | 重试一次构建；已完成的步骤走缓存，成本很低 |
+| 每次启动 Colima 后的第一次构建都失败：Google Fonts 下载以 "issue establishing a connection" 结束 | 刚启动时，第一批 x86 程序在 Rosetta 下跑得很慢（翻译缓存是空的），字体下载就放弃了；再试一次总能成功 | 构建前先预热：运行一个短小的 x86 Node 容器，从 Google Fonts 拉取内容。构建本身仍会重试一次作为兜底 |
 | `colima delete` 几乎没释放磁盘 | Colima 默认保留数据盘 | `colima delete --data` |
 | 卸载 Docker Desktop 之后，镜像仓库登录失效 | `credsStore: desktop` 指向的辅助程序是 Docker Desktop 自带的 | `brew install docker-credential-helper`，设置 `"credsStore": "osxkeychain"`，重新登录 |
 | 部署步骤返回 405 | Coolify 的部署接口现在是 POST | `curl -X POST` |
