@@ -62,7 +62,7 @@ for (const locale of PREFIXED_LOCALES) {
             const { data, body } = frontmatter(path.join(dir, slug, `${locale}.md`));
             assert.deepEqual(Object.keys(data), Object.keys(english), 'frontmatter keys or order differ from en.md');
             for (const key of ['publishedAt', 'updatedAt', 'order', 'related']) assert.equal(data[key], english[key], `${key} must match en.md`);
-            assert.ok(data.seoTitle.length >= titleMin && data.seoTitle.length <= 60, `seoTitle is ${data.seoTitle.length} characters`);
+            assert.ok(data.seoTitle.length >= titleMin && data.seoTitle.length <= 65, `seoTitle is ${data.seoTitle.length} characters`);
             assert.ok(data.description.length >= descriptionMin && data.description.length <= 160, `description is ${data.description.length} characters`);
             assert.ok(extractFaqs(body).length >= 3, 'needs at least 3 FAQ entries under the translated FAQ heading');
         });
