@@ -2,7 +2,7 @@
 title: Monter un serveur MCP de machine virtuelle pour automatiser les tests macOS
 seoTitle: Tests macOS avec un serveur MCP de machine virtuelle
 description: Compare UTM, Tart, Parallels, VMware Fusion et Lume pour les invités macOS, puis monte une image de référence et une boucle de tests pour un agent.
-category: Tests automatisés en VM
+category: Automatisation de tests en VM
 publishedAt: 2026-11-18T01:32:13+05:30
 updatedAt: 2026-11-18T05:24:35+05:30
 order: 8
