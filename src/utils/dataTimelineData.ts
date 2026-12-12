@@ -12,6 +12,8 @@ const projectSlugsInChronologicalOrder = [
   "track-bad-habits",
   "subclip",
   "rankizz",
+  "panda-stream",
+  "mirror-howl",
 ];
 
 const projectTimelineEvents: TimelineEvent[] = projectSlugsInChronologicalOrder.map((slug) => {
