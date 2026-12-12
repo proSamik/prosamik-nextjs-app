@@ -2,7 +2,7 @@
 title: Cách dùng UTM MCP server để tự động test app Windows
 seoTitle: UTM MCP server: tự động test app Windows
 description: Dùng UTM làm môi trường test cho Windows MCP server do agent điều khiển: chọn network mode, tìm IP, reset bằng snapshot và điều khiển UTM từ Mac.
-category: Tự động test bằng VM
+category: Tự động hóa test bằng VM
 publishedAt: 2026-11-18T01:33:11+05:30
 updatedAt: 2026-11-18T05:24:35+05:30
 order: 1
