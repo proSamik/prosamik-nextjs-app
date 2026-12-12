@@ -4,7 +4,7 @@ seoTitle: How to Fix a TestFlight Build Stuck in Processing for Days
 description: A build stuck in Processing for days? Check your app, wait 24 hours, contact Apple, then bisect. Mine was a folder named payload inside the app.
 category: Apple App Store
 publishedAt: 2026-12-11T23:30:00+05:30
-updatedAt: 2026-12-11T23:30:00+05:30
+updatedAt: 2026-12-12T22:30:00+05:30
 order: 151
 readTime: 16 min
 primaryKeyword: testflight build stuck in processing
@@ -17,6 +17,8 @@ rankizzBlurb: Rankizz tracks whether your iOS troubleshooting guides rank in Goo
 For ten days, every TestFlight build I uploaded sat in "Processing" in App Store Connect and never came out. Two apps, one account, dozens of uploads. The upload always said it succeeded. There was no error, no warning and no email. Apple Support, the Developer Forums and Feedback Assistant couldn't tell me why.
 
 The cause was a folder inside my app called `payload`. Renaming it to `bundle-data` fixed both apps.
+
+**Update, December 12: Apple confirmed it.** Apple's App Store team wrote back that processing fails with an internal error when the app bundle has a folder named `payload`, in any capitalization, next to the executable, because their processing mistakes that folder for the archive's own layout. Their fix is the same one I found: rename the folder (they suggested something like `web-assets`), update everything in the app that refers to the old name, and upload a new build. Details in [Apple's answer](#apples-answer).
 
 This post is two things. First, the order I'd follow next time a build is stuck in Processing, so you don't lose ten days like I did. Second, the debugging story: how a minimal app and a bisect found a one-word problem that nobody else could see. IDs and keys are placeholders.
 
@@ -31,7 +33,7 @@ This post is two things. First, the order I'd follow next time a build is stuck 
 5. **File a Feedback Assistant report** for App Store Connect.
 6. **Bisect it yourself.** Upload a minimal one-screen app with the same bundle ID and signing. If it processes, add half of your real app back, upload, and repeat until one build sticks.
 
-Mine: a folder reference named `payload` at the top of the `.app`. Every `.ipa` already has a top-level `Payload/` folder that holds the app. Renaming mine fixed it.
+Mine: a folder reference named `payload` at the top of the `.app`. Every `.ipa` already has a top-level `Payload/` folder that holds the app. Apple has since confirmed that a folder named `payload` (any capitalization) next to the app's executable makes processing fail. Rename it and update the references.
 
 ## What I ran this on
 
@@ -304,7 +306,22 @@ App.ipa
 
 ![An .ipa contains Payload/App.app, so a folder named payload inside the app gets stuck in Processing, while the same files renamed bundle-data process in minutes](https://cdn.prosamik.com/blogs/app-store-connect-build-stuck-processing/ipa-payload-clash-20261211.webp)
 
-My best guess is that something in Apple's processing pipeline trips over `Payload/App.app/payload`. That's an inference from the bisect, not something Apple has confirmed. What I can say for sure: on my account, in December 2026, a top-level folder named `payload` in the app bundle made processing hang with no error, and any other name worked.
+At first this was only my inference from the bisect. Apple has now confirmed it.
+
+### Apple's answer
+
+A few days after the fix, Apple's App Store team emailed about the stuck builds. The technical part, quoted:
+
+> Each app bundle contains a folder of web assets named "payload" next to the executable. Our processing fails on a folder with that name in any capitalization, because it mistakes the folder for an archive layout.
+>
+> Please rename the folder in both apps, e.g. to web-assets. You also need to update anything in the app that refers to the old name. You can then upload new builds.
+
+What that means in practice:
+
+- **The name is the problem, not the contents.** That matches the bisect: one text file in a folder called `payload` stuck, and all 35 files under another name processed.
+- **Any capitalization counts.** `payload`, `Payload` and `PAYLOAD` next to your executable all trigger it, so don't just change the case.
+- **It fails inside Apple's pipeline.** The build stays in Processing; the upload tools report success and you get no error email. That's why nothing on my side showed a problem.
+- **Renaming is the whole fix.** Pick any other name and update the code that looks the folder up by name.
 
 ## The fix
 
@@ -424,11 +441,11 @@ Only if the problem is the app record. If the problem is inside your binary, the
 
 ### Can a folder name really stop App Store Connect processing?
 
-In my case, yes. A top-level folder named `payload` inside the `.app` stuck every build, even with a single text file in it, and the same files under `bundle-data` processed in about 4 minutes. Apple hasn't confirmed why; the clash with the `.ipa`'s own `Payload/` folder is my best guess.
+Yes, and Apple confirmed it. A folder named `payload` in any capitalization next to the app's executable makes processing fail, because Apple's processing mistakes it for the archive layout. In my case it stuck every build even with a single text file in it, and the same files under `bundle-data` processed in about 4 minutes.
 
 ### Will Apple Developer Support find the cause for me?
 
-They may, for account or pipeline problems. For a problem inside your binary that produces no error, they couldn't in my case, and Feedback Assistant closed my report as unable to diagnose. Contact them anyway, and start bisecting in parallel.
+Eventually, maybe. During the ten days, Support couldn't point to the cause and Feedback Assistant closed my report as unable to diagnose. Days after I had fixed it myself, Apple's App Store team emailed with the exact cause. So contact them, but start bisecting in parallel; your own bisect can be faster than the answer.
 
 ## Next steps
 
