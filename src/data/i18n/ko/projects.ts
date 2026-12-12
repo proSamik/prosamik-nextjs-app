@@ -250,4 +250,259 @@ export const projectsKo: Record<string, ProjectTranslation> = {
             "애플리케이션을 더 만들어 갈수록 지식도 늘었고 질문도 좋아졌어요. prosamik.com은 포트폴리오이자, 프롬프트를 쓰는 사람이 시스템을 이해하고 있을 때 AI 보조 개발이 얼마나 더 잘 작동하는지 가르쳐 준 프로젝트가 됐어요.",
         ],
     },
+    "mirror-howl": {
+        type: "Mac, iPhone, iPad 및 Android 앱",
+        description: "Mac에서 iPhone, iPad, Android 폰을 미러링하고 조작하며, 그 카메라를 웹캠으로 쓰고, AI 에이전트가 MCP로 사용할 수 있게 하는 앱",
+        problem: [
+            "대부분의 화면 미러링 도구는 모든 프레임을 Wi-Fi 라우터를 거쳐 보내기 때문에, 프레임마다 공중을 두 번 건너고 라우터의 대기열에서 다른 트래픽 뒤에 줄을 서요. 제 기기로 그 경로를 측정해 보니, 일반적인 지연은 직접 연결보다 약 1.5배 높았고 가장 느린 5%의 프레임은 약 4배 늦게 도착했어요. 그게 스크롤할 때 끊김으로 나타나요.",
+            "화면을 보는 건 절반일 뿐이었어요. 클릭으로 탭하고, 드래그로 스와이프하고, Mac 키보드로 입력도 하고 싶었는데, iPhone과 iPad에서 그렇게 하려면 Apple이 언제든 바꿀 수 있는 iOS 27의 비공개, 비문서화 개발자 서비스를 거쳐야 해요.",
+        ],
+        motivation: [
+            "iPhone, iPad, Android를 하나의 Mac 앱으로 다루고 싶었어요. 기기마다 그 기기 모양의 창이 있어서 그 안에서 클릭하고 입력할 수 있고, 같은 앱에 MCP 서버가 들어 있어서 AI 에이전트가 실제 기기에서 스크린샷을 찍고, 화면의 텍스트를 읽고, 탭하고, 스와이프하고, 입력하고, 앱을 열 수 있는 앱이요. VM MCP Test Lab은 에이전트에게 가상 머신 안의 화면, 마우스, 키보드를 주고, Mirror Howl은 진짜 폰과 태블릿을 줘요.",
+            "로컬에서 열린 상태로 두고 싶기도 했어요. 클라우드 서비스도, 계정도, 분석도 없고, MCP 서버는 Mac 자체에서만 연결을 받아요. 코드는 AGPL-3.0 오픈 소스로 GitHub 저장소에 있고, 최신 릴리스마다 바로 쓸 수 있는 파일이 있으며, iPhone과 iPad 앱은 TestFlight에서 공개 베타 중이에요.",
+        ],
+        mistakes: [
+            "Mirror Howl은 Mac 앱이 그냥 닫혀 있을 때도 로컬 네트워크를 켜라고 안내했어요. 그래서 사람들이 엉뚱한 설정을 찾아가게 됐어요. 이제는 시스템이 실제 정책 오류를 보고할 때만 로컬 네트워크를 원인으로 지목하고, 그 밖의 경우에는 Mac을 찾지 못했다고 알리면서 Mac에서 Mirror Howl을 열거나, Mac을 깨우거나, 같은 Wi-Fi에 연결하라고 제안해요.",
+            "0.4.0 버전에서는 모든 앱을 새 com.prosamik 번들 ID로 옮겨야 했는데, 새 ID는 새 앱으로 설치돼요. 이제 Mac 앱은 처음 실행할 때 이전 앱의 페어링된 기기, MCP 토큰, 설정을 복사해요. 사이드로딩 도구는 iPhone과 iPad 앱을 다른 App Group으로 다시 서명하기 때문에, 이제 앱은 실행 중에 자기 App Group을 찾아내고, 사이드로드한 사본에서도 화면 공유가 계속 작동해요.",
+            "Android에서는 사이드로드한 앱에 대한 제한된 설정이 Play Store 밖에서 설치한 APK의 접근성 서비스를 조용히 막는데, Mac이 폰을 조작하는 방법이 바로 그 접근성 서비스예요. 눈에 띄는 오류는 전혀 없었고, 그냥 조작이 안 됐어요. 이제 Mac 앱의 Android 조작 안내 메시지가 그 경우까지 다뤄요.",
+            "빠른 터치는 Apple의 비공개 인터페이스를 쓰는데, 그걸 쓰는 Mac 앱은 Mac App Store는 물론 Mac TestFlight에도 올릴 수 없어요. 그래서 Mac 앱은 Developer ID로 서명하고 Apple의 공증을 받은 DMG로 배포하고, iPhone과 iPad 앱은 TestFlight로 배포해요.",
+            "macOS 14 이상에서는 NSApp.activate가 무시될 수 있어서, 기기가 Allow를 기다리는 동안 페어링 창이 다른 앱 뒤에 숨어 있을 수 있었어요. 이제는 기기가 기다리는 동안 페어링 창이 다른 창들 위에 떠 있어요.",
+        ],
+        learnings: [
+            "추측보다 측정이 나았어요. 화면에서 화면까지(glass-to-glass) 측정한 숫자를 보니 직접 P2P Wi-Fi 연결(AWDL, AirDrop이 쓰는 연결)은 추가 작업을 할 만한 가치가 있었고, AWDL이 없는 Android가 라우터를 거치면서 정확히 얼마를 손해 보는지도 알 수 있었어요.",
+            "오류 메시지에 담긴 잘못된 힌트는 밋밋한 메시지보다 사람들에게 더 큰 부담을 줘요. 이제는 시스템이 앱에 무엇이 잘못됐는지 알려 줬을 때만 구체적인 해결 방법을 보여 줘요.",
+            "App Store 밖에서 배포하는 데에는 나름의 규칙이 있어요. Mac은 공증, TestFlight는 베타 심사, 사이드로딩은 다른 ID로 다시 서명된 사본, Android는 사이드로드한 앱에 대한 제한이 있어요. 하나하나가 README에 한 줄 적는 걸로 끝나지 않고 앱 자체를 바꿔야 했어요.",
+        ],
+        achievements: [
+            "iPhone과 iPad는 직접 연결로 스트리밍하고, 화면에서 화면까지의 지연은 iPad Pro 11-inch (M4)에서 일반적으로 약 18 ms, 가장 느린 5%의 프레임은 24 ms였고, iPhone 16에서는 약 21 ms와 29 ms였어요. 40초 동안 쉬지 않고 스와이프하면서 측정했어요. 라우터를 거치면 같은 기기에서 24 ms와 98 ms, 34 ms와 110 ms가 나왔어요.",
+            "Android에는 AWDL이 없어서 Android 폰이나 태블릿은 항상 Wi-Fi 라우터를 거쳐 스트리밍해요. Android 15를 쓰는 realme narzo N53은 UDP로 일반적으로 약 16 ms, 가장 느린 5%는 약 60 ms가 나왔어요(5초 구간별로는 11~18 ms와 51~98 ms).",
+            "빠른 터치를 쓰면 Mac에서 보낸 탭이 30~32 ms 만에 iPhone이나 iPad에 닿고, 빠른 터치는 Mac 앱이 시작되고 약 1초 뒤에 준비돼요. Android에서는 에이전트 도구로 홈이 56 ms, 앱 전환기가 121 ms 걸렸어요.",
+            "재연결에는 도움이 필요 없어요. Mac 앱을 강제 종료한 뒤에도 iPhone이나 iPad는 약 9~10초 만에 다시 연결되고 화면 방송도 계속돼요. Android는 Mac 앱이 다시 시작되고 약 5초 뒤에 공유를 다시 시작해요.",
+            "이 프로젝트에는 Swift 테스트가 210개 있어요. 최신 릴리스마다 공증된 Mac DMG, Android APK, 사이드로드용 iPhone 및 iPad 앱이 함께 나와요.",
+        ],
+        storyLinkLabels: [
+            "GitHub 저장소",
+            "TestFlight",
+            "최신 릴리스",
+        ],
+        product: {
+            tagline: "Mac 앱 하나와 iPhone, iPad, Android 기기마다 앱 하나. 여러 기기를 동시에 연결할 수 있어요.",
+            buttonLabels: [
+                "Mac용 다운로드",
+                "TestFlight",
+                "Android APK",
+                "GitHub",
+            ],
+            iconAlt: "Mirror Howl 앱 아이콘: 어두운 배경에서 울부짖는 은색 늑대",
+            screenshots: [
+                {
+                    alt: "계산기를 연 iPad를 Mac에 미러링하고 도구 막대를 표시한 모습: Home, App Switcher, Spotlight, Rotate, Screenshot, Screen or Camera 등",
+                    caption: "도구 막대를 표시한 iPad 미러링",
+                },
+                {
+                    alt: "iPhone 모양의 창으로 Mac에 미러링한 iPhone, Dynamic Island와 얇은 검은 베젤 포함",
+                    caption: "iPhone 미러링",
+                },
+                {
+                    alt: "Mac의 기기 목록: 페어링된 iPhone, iPad, Android 폰 두 대와 각각의 상태, Webcam, Start Sharing 또는 Stop Sharing, Open",
+                    caption: "Mac: 기기 목록",
+                },
+                {
+                    alt: "데모 데이터로 보여 주는 Mac의 Pair New Device: 단계, QR 코드, 6자리 코드",
+                    caption: "Mac: Pair New Device",
+                },
+                {
+                    alt: "iPhone의 Mirror Howl 앱: 페어링된 Mac, Start Sharing, 카메라, 파일",
+                    caption: "iPhone 앱",
+                },
+                {
+                    alt: "Mac과 페어링된 Android 앱: Start Sharing과 Mac에서 조작을 켜는 단계",
+                    caption: "Android 앱",
+                },
+            ],
+            features: [
+                {
+                    title: "실시간 미러링",
+                    text: "기기마다 그 기기 모양의 창이 실제 크기로 열려요. 기기를 돌리면 창도 돌아가요.",
+                },
+                {
+                    title: "Mac에서 조작",
+                    text: "클릭하면 탭, 드래그하면 스와이프, 누르고 있으면 길게 누르기가 되고, Mac 키보드로 입력할 수 있어요. 빠른 터치를 쓰면 탭이 약 30 ms 만에 도착해요.",
+                },
+                {
+                    title: "AI 에이전트",
+                    text: "내장 MCP 서버로 에이전트가 스크린샷을 찍고, 화면의 텍스트를 읽고, 탭하고, 스와이프하고, 입력하고, 앱을 열고, 파일을 보낼 수 있어요. Claude Code, Codex, Claude Desktop, Cursor, VS Code를 클릭 한 번으로 연결해요.",
+                },
+                {
+                    title: "카메라와 웹캠",
+                    text: "전면, 광각, 초광각, 망원 카메라를 수동 조작과 함께 써요. FaceTime, Zoom, OBS, 브라우저에서 Mirror Howl Camera를 고르면 720p 또는 1080p로 쓸 수 있어요.",
+                },
+                {
+                    title: "파일과 클립보드",
+                    text: "기기 창에 파일을 끌어다 놓으면 보내지고, 파일과 사진을 다시 보낼 수도 있으며, 클립보드는 양방향으로 공유돼요. 스크린샷은 Mac의 스크린샷 폴더에 저장돼요.",
+                },
+                {
+                    title: "쉬운 페어링",
+                    text: "Mac에 표시된 QR 코드를 스캔하거나, Bluetooth처럼 두 화면에 같은 숫자가 뜨는지 확인해요. 6자리 코드는 대체 수단이에요.",
+                },
+                {
+                    title: "Android",
+                    text: "Android 10 이상: 미러링, 앱의 접근성 서비스를 통한 조작, 카메라, 파일. 같은 Mac 앱, 같은 프로토콜이에요.",
+                },
+                {
+                    title: "로컬 전용",
+                    text: "클라우드 서비스도, 계정도, 분석도 없어요. 페어링한 기기만 받아들여요.",
+                },
+            ],
+            diagram: {
+                alt: "아키텍처 다이어그램. iPhone이나 iPad에서는 Mirror Howl 앱, 브로드캐스트 확장 프로그램, 공유 확장 프로그램, iOS 27의 CoreDevice 서비스가 실행돼요. Android 폰이나 태블릿에서는 접근성 서비스를 포함한 Android용 Mirror Howl이 Wi-Fi 라우터를 거쳐 실행돼요. Mac에서는 연결 서버, UDP 영상 수신기, 하드웨어 디코딩, 기기별 창, 입력 라우터, 빠른 터치, 화면 읽기, MCP 서버, 카메라 확장 프로그램이 실행돼요. FaceTime, Zoom, OBS, 브라우저는 카메라를 쓰고, AI 에이전트는 MCP 서버를 써요.",
+                caption: "iPhone이나 iPad, Android, Mac에 있는 구성 요소와 그것을 쓰는 다른 Mac 앱.",
+            },
+            install: [
+                "Mac: DMG를 다운로드해 열고, Mirror Howl을 응용 프로그램 폴더로 드래그해요.",
+                "iPhone 또는 iPad: App Store에서 TestFlight를 설치하고, 기기에서 TestFlight 링크를 연 다음 수락, 설치를 차례로 탭해요.",
+                "Android: 폰에서 APK를 열고 설치를 허용한 다음, Mac에서 조작할 수 있도록 설정의 접근성에서 Mirror Howl을 한 번 켜요.",
+                "페어링: Mac에 표시된 QR 코드를 스캔하거나 두 화면에 같은 숫자가 뜨는지 확인한 다음, 공유를 시작해요.",
+            ],
+            requirements: [
+                "macOS 26 이상을 사용하는 Mac.",
+                "iOS 또는 iPadOS 26 이상을 사용하는 iPhone 또는 iPad. 빠른 터치, 입력, 에이전트 도구에는 개발자 모드를 켠 iOS 또는 iPadOS 27이 필요해요.",
+                "Android 10 이상을 사용하는 Android 폰과 태블릿.",
+                "두 기기 모두 Wi-Fi를 켜고 같은 네트워크에 연결.",
+            ],
+            guideLabels: [
+                "설치 가이드",
+                "직접 실행하기",
+                "Android 설정",
+                "에이전트용 MCP 도구",
+                "프로젝트 웹사이트",
+            ],
+        },
+    },
+    "panda-stream": {
+        type: "iPad 및 Mac 앱",
+        description: "Mac은 화면만 보내고, iPad Pro를 라이브 스트리밍 스튜디오로 바꾸는 앱",
+        problem: [
+            "OBS는 MacBook Air에서 무거워요. 같은 기기에서 코딩 에이전트가 작업하고 렌더링하고 빌드하는 동안에는, CPU 코어도 적고 RAM도 작아서 스트림에 남는 여유가 별로 없고, OBS 스트림이 충돌하거나 버벅여요.",
+            "데스크톱 스트리밍 앱은 캡처, 합성, 인코딩, 업로드를 모두 같은 Mac에서 하기 때문에, 스트림이 제가 보여 주려는 바로 그 작업과 경쟁해요.",
+        ],
+        motivation: [
+            "Panda Stream은 믹싱과 인코딩을 iPad로 옮겨서 Mac은 화면만 보내면 돼요. iPad가 지휘 본부가 되는 거예요. Mac 화면 영상을 디코딩하고, USB 웹캠과 마이크를 더하고, Metal 컴포지터로 장면을 만들고, Twitch, YouTube 또는 아무 RTMPS 서버로 라이브를 시작해요.",
+            "Mac이 비밀 정보에 관여하지 않게 하고 싶기도 했어요. 스트림 키는 iPad의 키체인에 저장되고, 두 화면에 같은 6자리 코드를 띄워 iPad를 페어링하기 전까지 Mac은 아무것도 보내지 않으며, 둘 사이의 모든 데이터는 세션마다 새 키로 종단 간 암호화돼요.",
+        ],
+        mistakes: [
+            "1.2.0에서 iPad용 com.prosamik.pandastream과 Mac용 com.prosamik.pandastream.sender로 정하기 전까지 번들 ID를 여러 번 바꿨어요. 바꿀 때마다 새 앱으로 설치되기 때문에, 업그레이드하는 사람은 화면 기록을 다시 허용하고, 다시 페어링하고, 스트림 키를 다시 입력해야 해요.",
+            "카메라가 OBS의 가상 카메라일 때 Mac 송신 앱이 충돌했어요. 프레임 레이트 제한을 지원하지 않는 포맷에 제한을 걸었기 때문이에요. 이제는 포맷이 허용할 때만 프레임 레이트를 제한해요.",
+            "iPad가 빠르게 다시 연결되면 Mac 화면이 사라질 수 있었어요. 캡처 시작과 중지가 서로 겹쳐서 실행됐기 때문이에요. 이제는 한 번에 하나씩 실행돼요.",
+            "첫 iPad 빌드는 네이티브 전체 화면 iPad 앱이 아니었고, 모니터 화면이 깜빡였어요. 네이티브 iPad 앱으로 빌드하고 매 프레임 새 Metal drawable에 렌더링하자 둘 다 해결됐어요.",
+        ],
+        learnings: [
+            "작업을 나누는 것이 진짜 이득이에요. 스트리밍하는 동안 Mac 송신 앱은 CPU 코어 하나의 10~28%와 약 157 MB를 썼어요. 같은 M2에서 모든 걸 처리하면 코어 하나의 약 35~60%와 약 300 MB가 들 거라고 추정해요. 측정이 아니라 추정이지만, Mac의 스트리밍 부담이 대략 절반으로 줄어요.",
+            "Apple의 미디어 엔진이 계산을 바꿔 놓아요. 두 기기 모두 영상 인코딩과 디코딩을 미디어 엔진에서 처리하기 때문에 CPU 사용량에는 거의 나타나지 않고, 두 앱 모두 기기 CPU의 95% 이상을 비워 둬요.",
+            "통신 프로토콜을 공유 Swift 패키지 StudioKit 하나에 두면 Mac 앱과 iPad 앱이 서로 어긋날 수 없어요. 그 루프백 테스트는 하드웨어 인코딩, 암호화된 UDP, 디코딩을 한 프로세스에서 실행하고, 지연 시간 중앙값이 80 ms 미만인지 확인해요.",
+        ],
+        achievements: [
+            "클릭 줌, 클릭 펄스, 다시 그린 커서, 따라가기 줌, 돋보기, 장면 전환을 넣어 4.5분짜리 일부 공개 YouTube 테스트 스트림을 진행했고, 드롭된 프레임 0개로 끝났어요.",
+            "측정한 테스트 스트림에서 Mac은 31~50 fps로 화면을 보냈고, Mac과 iPad 사이 왕복 시간은 9~33 ms였으며, iPad는 30 fps로 합성해 RTMPS로 5.5~6.5 Mbps를 송출했어요.",
+            "Metal 컴포지터 전체가 80줄짜리 셰이더 하나예요. iPad 앱에는 테스트가 66개 있고, 공유 StudioKit 패키지에는 프로토콜, 암호화, 전송, 코덱, 루프백을 위한 테스트가 82개 더 있어요.",
+            "두 앱 모두 무료이고 AGPL-3.0 오픈 소스로 GitHub 저장소에 있어요. 최신 릴리스마다 공증된 Mac DMG와 사이드로드용 iPad 앱이 있고, iPad 앱은 TestFlight에서 공개 베타 중이에요.",
+        ],
+        storyLinkLabels: [
+            "GitHub 저장소",
+            "TestFlight",
+            "최신 릴리스",
+        ],
+        product: {
+            tagline: "앱 두 개. Mac은 캡처해서 보내요. iPad는 모든 입력을 섞고 스트림을 내보내는 지휘 본부예요.",
+            buttonLabels: [
+                "Mac용 다운로드",
+                "TestFlight",
+                "GitHub",
+            ],
+            iconAlt: "Panda Stream 앱 아이콘: 마이크를 들고 iPad 위로 고개를 내민 판다",
+            screenshots: [
+                {
+                    alt: "iPad의 Panda Stream: 왼쪽에 Mac 화면과 카메라, 오른쪽에 카메라 버블이 있는 Stream Preview, 아래에 장면 버튼",
+                    caption: "iPad 스튜디오: 왼쪽은 입력, 오른쪽은 Stream Preview",
+                },
+                {
+                    alt: "Side by Side 장면: Stream Preview에서 Mac 화면과 카메라가 나란히 있는 모습",
+                    caption: "장면: Screen, Screen + Cam, Camera, Side by Side, Be Right Back",
+                },
+                {
+                    alt: "라이브 중: End 버튼 옆의 타이머, 비트레이트, 드롭된 프레임과 빨간색 Stream Preview",
+                    caption: "라이브 중 타이머, 비트레이트, 드롭된 프레임 표시",
+                },
+                {
+                    alt: "라이트 모드의 Mac에서 실행 중인 Panda Stream Sender: iPad로 스트리밍 중, 화면 기록 허용됨, 신뢰하는 iPad 한 대",
+                    caption: "Panda Stream Sender는 Mac에서 실행돼요",
+                },
+                {
+                    alt: "Mac이 iPad가 화면을 봐도 되는지 묻고, iPad와 비교할 6자리 페어링 코드를 보여 주는 모습",
+                    caption: "한 번만 페어링: 두 화면에 같은 코드가 보이면 iPad를 허용해요",
+                },
+                {
+                    alt: "iPad의 설정: 키체인에 저장된 스트림 키, 대상 서버, 연결된 Mac",
+                    caption: "설정: 스트림 대상과 Mac 옵션",
+                },
+            ],
+            features: [
+                {
+                    title: "Mac 화면을 iPad로",
+                    text: "Panda Stream Sender는 디스플레이 하나, 창 하나, 또는 선택한 앱을 숨긴 디스플레이를 Mac의 시스템 오디오와 함께 캡처해요.",
+                },
+                {
+                    title: "카메라와 마이크",
+                    text: "Mac의 카메라와 마이크를 쓸 수 있고, USB 웹캠이나 Continuity Camera로 연결한 iPhone도 쓸 수 있어요. iPad에도 DJI Osmo Pocket 같은 USB 웹캠을 연결할 수 있어요.",
+                },
+                {
+                    title: "장면",
+                    text: "Screen, Screen + Cam, Camera, Side by Side, Be Right Back을 크로스페이드와 함께 써요. 장면 버튼을 탭하면 전환돼요.",
+                },
+                {
+                    title: "자동 줌과 커서",
+                    text: "클릭 줌, 따라가기 줌, 돋보기. 커서는 iPad에서 다시 그려지고, 클릭할 때 펄스가 나타나요.",
+                },
+                {
+                    title: "오디오 믹서",
+                    text: "iPad 마이크, Mac 마이크, Mac 오디오를 립싱크 오프셋과 함께 섞어요.",
+                },
+                {
+                    title: "라이브 시작",
+                    text: "Twitch, YouTube 또는 아무 RTMPS 서버로 스트리밍해요. 스트림 키는 iPad의 키체인에만 머물러요.",
+                },
+                {
+                    title: "라이브 채팅",
+                    text: "Twitch 채팅이나, 내 API 키를 쓴 YouTube 채팅을 나만 보는 패널에서 확인해요.",
+                },
+                {
+                    title: "Mac에 가벼움",
+                    text: "Mac은 합성을 전혀 하지 않아요. 테스트에서 송신 앱은 스트리밍하는 동안 CPU 코어 하나의 10~28%를 썼어요.",
+                },
+            ],
+            diagram: {
+                alt: "아키텍처 다이어그램. MacBook에서는 Panda Stream Sender가 실행돼요. 화면 캡처, 시스템 오디오, Mac 카메라와 마이크, 클릭과 커서가 하드웨어 인코더로 가고 세션마다 암호화돼요. 암호화된 UDP 미디어와 TCP 제어 채널이 iPad로 가요. iPad Pro에서는 Panda Stream이 실행돼요. 복호화와 하드웨어 디코딩, USB 카메라와 마이크, 오디오 믹서, Metal 컴포지터, H.264와 AAC 인코딩, RTMPS 송출기가 있어요. 출력은 Twitch, YouTube 또는 아무 RTMPS 서버로 가고, 라이브 채팅이 돌아와요.",
+                caption: "Mac에서 iPad를 거쳐 라이브 플랫폼까지.",
+            },
+            install: [
+                "Mac: DMG를 다운로드하고 Panda Stream Sender를 응용 프로그램 폴더로 드래그한 다음 열어요. 메뉴 막대에 상주해요.",
+                "macOS가 물어보면 화면 기록을 허용한 다음, 앱을 종료하고 다시 열어요.",
+                "iPad: App Store에서 TestFlight를 설치하고, iPad에서 TestFlight 링크를 연 다음 수락, 설치를 차례로 탭해요.",
+                "페어링: iPad에서 Mac을 탭하고 내 Mac을 고른 다음 코드가 일치하는지 확인하고, 설정에 스트림 키를 붙여 넣은 뒤 Go Live를 탭해요.",
+            ],
+            requirements: [
+                "Apple 실리콘과 macOS 14 이상을 사용하는 Mac.",
+                "iPadOS 17 이상을 사용하는 iPad. 웹캠을 연결할 수 있도록 USB-C가 있는 iPad Pro를 권장해요.",
+                "두 기기 모두 같은 Wi-Fi에 연결.",
+                "Twitch 또는 YouTube의 스트림 키, 또는 아무 RTMPS 서버의 스트림 키.",
+            ],
+            guideLabels: [
+                "다운로드 및 설치",
+                "직접 실행하기",
+                "내 Google 클라이언트로 YouTube 로그인",
+                "보안",
+                "프로젝트 웹사이트",
+            ],
+        },
+    },
 };
