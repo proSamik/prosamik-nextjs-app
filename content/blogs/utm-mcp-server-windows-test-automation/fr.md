@@ -4,7 +4,7 @@ seoTitle: Serveur MCP avec UTM : automatiser les tests Windows
 description: UTM comme banc d'essai pour un serveur MCP Windows piloté par un agent : réseau, IP de l'invité, remise à zéro par snapshots et pilotage d'UTM depuis le Mac.
 category: Automatisation de tests en VM
 publishedAt: 2026-11-18T01:33:11+05:30
-updatedAt: 2026-11-18T05:24:35+05:30
+updatedAt: 2026-12-12T15:24:56+05:30
 order: 1
 readTime: 10 min
 primaryKeyword: serveur mcp utm
@@ -165,6 +165,20 @@ ARM64. Le guide d'UTM lui-même dit que arm64 est pour Apple Silicon, et l'émul
 ### UTM peut-il démarrer la VM automatiquement ?
 
 Je ne l'ai pas configuré. La doc montre `utmctl start`, donc un script de connexion ou un launch agent qui le lance est la piste probable. Il faut aussi que Windows s'ouvre automatiquement pour que la tâche d'ouverture de session du serveur s'exécute.
+
+## À propos de cette série
+
+Je développe sur un Mac, mais les apps que je publie doivent aussi tourner sous Windows et Linux. Tester à la main, c'était démarrer une VM, recliquer le même parcours et espérer n'oublier aucune étape. Un serveur MCP dans une machine virtuelle UTM donne à un agent IA sur le Mac un écran, une souris et un clavier : l'agent peut lancer l'app, suivre un scénario de test et raconter ce qu'il a vu. Cette série montre comment je l'ai monté, avec les commandes exactes et les erreurs rencontrées.
+
+J'ai commencé par Windows, parce que c'était le trou dans mes propres tests, et ça marche de bout en bout : une VM Windows 11 sur mon Mac lance le serveur MCP à l'ouverture de session, et le Mac le joint par le réseau local. Ce n'était pas une seule commande. Le Python par défaut a essayé de compiler des paquets depuis les sources sous Windows ARM, puis un deuxième paquet a échoué faute d'éditeur de liens C++. Fixer Python 3.12 a réglé le problème, après environ une heure de compilations ratées. Quand OpenSSH Server refusait de finir de s'installer, j'ai accusé la commande ; j'aurais dû d'abord vérifier que Windows joignait bien Windows Update.
+
+Deux leçons ont façonné ces guides. Lancer le serveur comme tâche planifiée à l'ouverture de session, c'est ce qui transforme une démo en quelque chose de fiable. Et un agent qui contrôle un bureau est aussi puissant qu'il en a l'air : le serveur n'a aucune authentification, donc garde la VM en Shared Network, prends un snapshot avant chaque exécution, utilise un compte jetable et ne redirige jamais le port. Les guides Linux et macOS reposent sur la documentation officielle, et je n'ai pas encore fait tourner ces configurations.
+
+Lis la série dans l'ordre :
+
+1. Windows : ce guide, après [l'installation du serveur MCP Windows](/blogs/windows-mcp-server-for-mac-utm-vm).
+2. Linux : [Linux sous UTM](/blogs/utm-mcp-server-linux-test-automation), avec [la mise en place du serveur MCP Linux](/blogs/linux-mcp-server-ubuntu-desktop-control).
+3. macOS : [macOS sous UTM](/blogs/utm-mcp-server-macos-test-automation), avec [la mise en place du serveur MCP macOS](/blogs/macos-mcp-server-computer-use).
 
 ## Et ensuite
 
