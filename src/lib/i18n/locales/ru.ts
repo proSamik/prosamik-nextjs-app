@@ -59,7 +59,7 @@ export const site: SiteStrings = {
         filters: { All: 'Все', Apps: 'Приложения', Extensions: 'Расширения' }, filterLabel: 'Фильтр проектов', count: (count) => `${count} ${plural(count, 'проект', 'проекта', 'проектов')}`,
         storySuffix: 'История проекта', notFound: 'Проект не найден', visit: (title) => `Открыть ${title}`, contents: 'Содержание истории', allProjects: '← Все проекты', nextProject: (title) => `Следующий проект: ${title} →`, moreProjects: 'Ещё проекты',
         sections: { problem: 'Проблема', motivation: 'Мотивация', mistakes: 'Ошибки', learnings: 'Уроки', achievements: 'Достижения' },
-        headlines: { subclip: 'Освобождаю место для монтажа.', rankizz: 'Поиск без тумана.', 'track-bad-habits': 'Замечай закономерности.', 'vm-mcp-test-lab': 'Пусть кликает агент.', 'mirror-howl': 'Твой телефон на твоём Mac.', 'panda-stream': 'Пусть стримит iPad.' },
+        headlines: { subclip: 'Освобождаю место для монтажа.', rankizz: 'Поиск без тумана.', 'track-bad-habits': 'Замечай закономерности.', 'mirror-howl': 'Твой телефон на твоём Mac.', 'panda-stream': 'Пусть стримит iPad.' },
         product: { features: 'Что умеет', screenshots: 'Скриншоты', how: 'Как это работает', install: 'Установка', requirements: 'Что понадобится', guides: 'Руководства', fullInstall: 'Все шаги установки в README', openDiagram: 'Открыть схему в полном размере', downloads: 'Загрузки' },
     },
     journey: {
