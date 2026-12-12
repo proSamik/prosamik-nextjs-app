@@ -18,6 +18,12 @@ To get the native hover highlight in a SwiftUI menu bar app, use `.menuBarExtraS
 
 This is the change I made in Panda Stream Sender, the Mac menu-bar half of [Panda Stream](https://github.com/proSamik/panda-stream), my own open-source iPad streaming app (AGPL-3.0). The code below is the real before and after from `StudioSenderApp.swift` and `MenuBarView.swift`. The [Panda Stream project page](/projects/panda-stream) has screenshots, features and every download in one place.
 
+```app-card
+panda-stream
+```
+
+![Panda Stream Sender's window on a Mac in Light appearance: Status Streaming to iPad, This Mac (name blurred), Source Built-in Display, Screen Recording allowed, one trusted iPad with its pairing ID and a Forget button, and the System, Light and Dark appearance switch.](https://cdn.prosamik.com/portfolio/projects/panda-stream/mac-sender.webp)
+
 ![Diagram: MenuBarExtra .window vs .menu. With .menuBarExtraStyle(.window), the content is a SwiftUI view in a popover-like window (VStack, LabeledContent), and its rows are plain SwiftUI views with no native menu highlight unless you draw one. With .menuBarExtraStyle(.menu), Button, Toggle, Text and Divider become native NSMenu items with the system hover highlight, keyboard navigation and shortcuts like Command-Q. Giving the menu the app's Appearance: applicationDidFinishLaunching calls AppAppearance.stored().apply(), which sets NSApp.appearance; NSMenu.didBeginTrackingNotification fires when the menu opens; the handler sets menu.appearance to NSApp.appearance, where nil keeps the menu bar's look.](https://cdn.prosamik.com/blogs/menubarextra-hover-highlight-swiftui/menu-styles-20261212.webp)
 
 ## Quick answer
