@@ -4,7 +4,7 @@ seoTitle: 用 UTM MCP 服务器实现 Windows 测试自动化的方法
 description: 把 UTM 变成供智能体使用的 Windows MCP 服务器测试环境：选网络模式、查虚拟机 IP、用快照重置状态，以及在 Mac 上用脚本控制 UTM。
 category: 虚拟机测试自动化
 publishedAt: 2026-11-18T01:33:11+05:30
-updatedAt: 2026-11-18T05:24:35+05:30
+updatedAt: 2026-12-12T15:24:56+05:30
 order: 1
 readTime: 10 min
 primaryKeyword: utm mcp 服务器
@@ -165,6 +165,20 @@ ARM64。UTM 自己的指南说 arm64 用于 Apple Silicon，而且 x86 模拟默
 ### UTM 能自动启动虚拟机吗？
 
 我还没设置过。文档里有 `utmctl start`，所以用登录脚本或启动代理来运行它应该就行。另外，Windows 也要自动登录，服务器的登录任务才会运行。
+
+## 关于这个系列
+
+我在 Mac 上开发，但我发布的应用也得能在 Windows 和 Linux 上运行。手动测试意味着启动虚拟机，把同一套流程再点一遍，还得祈祷自己没漏掉哪一步。在 UTM 虚拟机里运行一个 MCP 服务器，就能让 Mac 上的 AI 智能体拿到屏幕、鼠标和键盘：智能体可以打开应用，按测试脚本操作，再报告它看到了什么。这个系列记录了我是怎么搭起来的，包括确切的命令和我遇到的错误。
+
+我从 Windows 开始，因为那是我自己测试里的缺口，现在它已经完整跑通：我 Mac 上的 Windows 11 虚拟机在登录时启动 MCP 服务器，Mac 通过局域网就能连上。这可不是一条命令的事。默认的 Python 在 Windows ARM 上试图从源码编译软件包，失败了，接着第二个软件包又因为缺少 C++ 链接器而失败。把 Python 固定在 3.12 解决了问题，但在那之前我花了大约一个小时反复编译失败。OpenSSH Server 一直装不完的时候，我怪的是命令；其实应该先确认 Windows 能不能连上 Windows Update。
+
+这些指南来自两条教训。把服务器做成登录时启动的计划任务，才让它从演示变成可以依赖的东西。还有，能控制桌面的智能体正如听起来那样强大：服务器没有任何认证，所以要把虚拟机放在共享网络里，每次运行前先拍快照，使用一次性账户，永远不要做端口转发。Linux 和 macOS 的指南是根据官方文档整理的，这些环境我还没有亲自跑过。
+
+按顺序阅读这个系列：
+
+1. Windows：就是这篇，先完成 [Windows MCP 服务器的安装](/blogs/windows-mcp-server-for-mac-utm-vm)。
+2. Linux：[UTM 里的 Linux](/blogs/utm-mcp-server-linux-test-automation)，配合 [Linux MCP 服务器的搭建](/blogs/linux-mcp-server-ubuntu-desktop-control)。
+3. macOS：[UTM 里的 macOS](/blogs/utm-mcp-server-macos-test-automation)，配合 [macOS MCP 服务器的搭建](/blogs/macos-mcp-server-computer-use)。
 
 ## 下一步
 
