@@ -4,7 +4,7 @@ seoTitle: UTM MCP server: tự động test app Windows
 description: Dùng UTM làm môi trường test cho Windows MCP server do agent điều khiển: chọn network mode, tìm IP, reset bằng snapshot và điều khiển UTM từ Mac.
 category: Tự động hóa test bằng VM
 publishedAt: 2026-11-18T01:33:11+05:30
-updatedAt: 2026-11-18T05:24:35+05:30
+updatedAt: 2026-12-12T15:24:56+05:30
 order: 1
 readTime: 10 min
 primaryKeyword: utm mcp server
@@ -165,6 +165,20 @@ ARM64. Hướng dẫn của chính UTM nói arm64 dành cho Apple Silicon, còn 
 ### UTM có tự bật VM được không?
 
 Mình chưa cài. Tài liệu có `utmctl start`, nên script đăng nhập hoặc launch agent chạy lệnh đó là hướng khả dĩ. Windows cũng cần tự đăng nhập để task của server chạy.
+
+## Về loạt bài này
+
+Mình code trên Mac, nhưng các app mình phát hành cũng phải chạy được trên Windows và Linux. Test tay nghĩa là bật VM, bấm lại đúng luồng cũ và cầu mong mình nhớ đủ từng bước. Một MCP server chạy bên trong máy ảo UTM cho AI agent trên Mac một màn hình, một con chuột và một bàn phím, nên agent có thể mở app, làm theo kịch bản test và báo lại những gì nó thấy. Loạt bài này kể mình đã dựng hệ thống đó thế nào, kèm đúng các lệnh đã chạy và những lỗi đã gặp.
+
+Mình bắt đầu với Windows vì đó là lỗ hổng trong việc test của chính mình, và nó đã chạy trọn vẹn: một VM Windows 11 trên Mac của mình khởi động MCP server lúc đăng nhập, và Mac kết nối tới nó qua mạng nội bộ. Không phải chỉ một lệnh là xong. Bản Python mặc định cố build package từ mã nguồn trên Windows ARM và thất bại, rồi một package thứ hai lỗi vì thiếu C++ linker. Ghim Python 3.12 thì xong, nhưng trước đó mình mất khoảng một tiếng build lỗi liên tục. Khi OpenSSH Server mãi không cài xong, mình đổ lỗi cho câu lệnh; đáng lẽ phải kiểm tra trước xem Windows có kết nối được Windows Update không.
+
+Hai bài học đã định hình loạt bài này. Chạy server dưới dạng scheduled task khởi động lúc đăng nhập là thứ biến một bản demo thành thứ bạn có thể tin cậy. Và một agent điều khiển được desktop thì mạnh đúng như nghe: server không có xác thực, nên hãy giữ VM ở Shared Network, chụp snapshot trước mỗi lượt chạy, dùng tài khoản dùng một lần và tuyệt đối không port-forward. Bài cho Linux và macOS được viết dựa trên tài liệu chính thức, và mình chưa tự chạy các thiết lập đó.
+
+Đọc loạt bài theo thứ tự:
+
+1. Windows: chính bài này, sau [bài cài Windows MCP server](/blogs/windows-mcp-server-for-mac-utm-vm).
+2. Linux: [Linux trong UTM](/blogs/utm-mcp-server-linux-test-automation), cùng với [bài thiết lập Linux MCP server](/blogs/linux-mcp-server-ubuntu-desktop-control).
+3. macOS: [macOS trong UTM](/blogs/utm-mcp-server-macos-test-automation), cùng với [bài thiết lập macOS MCP server](/blogs/macos-mcp-server-computer-use).
 
 ## Bước tiếp theo
 
