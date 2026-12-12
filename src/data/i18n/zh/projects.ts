@@ -252,7 +252,7 @@ export const projectsZh: Record<string, ProjectTranslation> = {
     },
     "mirror-howl": {
         type: "Mac、iPhone、iPad 和 Android 应用",
-        description: "在 Mac 上镜像并控制 iPhone、iPad 或 Android 手机，把它的摄像头当作网络摄像头，还能让 AI 智能体通过 MCP 使用它",
+        description: "在 Mac 上共享并控制 iPhone、iPad 或 Android 屏幕，可手动操作，也可交给 AI 智能体 (MCP)，像 iPhone 镜像一样，但摄像头照常可用",
         problem: [
             "大多数屏幕镜像工具都把每一帧发给 Wi-Fi 路由器，所以每一帧要在空中传两次，还要在路由器的队列里排在其他流量后面。我在自己的设备上测量了这条路径，典型延迟大约是直连的 1.5 倍，最慢的 5% 的帧晚到大约 4 倍。滚动时这就表现为卡顿。",
             "能看到屏幕只是一半。我还想用点击代替轻点、拖动代替滑动，并用 Mac 键盘打字，而在 iPhone 和 iPad 上，这意味着要通过 iOS 27 私有且没有文档的开发者服务，Apple 随时都可能改动它们。",
@@ -286,7 +286,7 @@ export const projectsZh: Record<string, ProjectTranslation> = {
             "最新版本",
         ],
         product: {
-            tagline: "一个 Mac 应用，每台 iPhone、iPad 或 Android 设备上各装一个应用。可以同时连接多台设备。",
+            tagline: "在 Mac 上共享并控制手机或平板的屏幕，可以手动操作，也可以交给 AI 智能体。用法像 iPhone 镜像，同时支持 iPad 和 Android，摄像头也照常可用。",
             buttonLabels: [
                 "下载 Mac 版",
                 "TestFlight",
@@ -335,7 +335,7 @@ export const projectsZh: Record<string, ProjectTranslation> = {
                 },
                 {
                     title: "摄像头和网络摄像头",
-                    text: "前置、广角、超广角和长焦，支持手动控制。在 FaceTime、Zoom、OBS 或浏览器中选择 Mirror Howl Camera，可用 720p 或 1080p。",
+                    text: "与 iPhone 镜像不同，镜像时摄像头照常可用，并可在 Mac 上控制。前置、广角、超广角和长焦，支持手动控制。在 FaceTime、Zoom、OBS 或浏览器中选择 Mirror Howl Camera，可用 720p 或 1080p。",
                 },
                 {
                     title: "文件和剪贴板",
@@ -347,7 +347,7 @@ export const projectsZh: Record<string, ProjectTranslation> = {
                 },
                 {
                     title: "Android",
-                    text: "Android 10 或更高版本：镜像、通过应用的无障碍服务控制、摄像头和文件。同一个 Mac 应用，同一套协议。",
+                    text: "Android 10 或更高版本：镜像、通过应用的无障碍服务控制、摄像头和文件。同一个 Mac 应用，同一套协议。无需开发者模式、USB 调试或 adb。",
                 },
                 {
                     title: "仅限本地",
@@ -366,7 +366,7 @@ export const projectsZh: Record<string, ProjectTranslation> = {
             ],
             requirements: [
                 "运行 macOS 26 或更高版本的 Mac。",
-                "运行 iOS 或 iPadOS 26 或更高版本的 iPhone 或 iPad。快速触控、打字和智能体工具需要开启开发者模式的 iOS 或 iPadOS 27。",
+                "运行 iOS 或 iPadOS 26 或更高版本的 iPhone 或 iPad。镜像、摄像头、网络摄像头和文件无需开发者模式；从 Mac 控制和智能体工具需要开启开发者模式的 iOS 或 iPadOS 27。",
                 "运行 Android 10 或更高版本的 Android 手机和平板。",
                 "两台设备都打开 Wi-Fi，并连接同一网络。",
             ],
