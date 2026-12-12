@@ -49,30 +49,6 @@ export const projectsZh: Record<string, ProjectTranslation> = {
         ],
         storyLinkLabels: ["YouTube 频道"],
     },
-    "vm-mcp-test-lab": {
-        type: "指南与配置",
-        description: "让我 Mac 上的 AI 智能体操控 Windows、Linux 和 macOS 虚拟机来测试桌面应用",
-        problem: [
-            "我在 Mac 上开发，但我发布的应用也要能在 Windows 和 Linux 上运行。手动测试意味着要启动虚拟机，把同样的流程再点一遍，还得祈祷自己没漏掉哪一步。我希望 Mac 上的 AI 智能体能在虚拟机里替我完成这些点击。",
-        ],
-        motivation: [
-            "MCP 服务器可以给智能体一块屏幕、一个鼠标和一个键盘。如果在 UTM 虚拟机里跑一个 MCP 服务器，再让智能体通过网络连上它，智能体就能启动应用、按测试脚本操作，并汇报它看到了什么。我先从 Windows 开始，因为那是我自己测试中的空缺，然后又研究了 Linux 和 macOS 上对应的方案。",
-            "我也把整个过程写成了一系列指南，附上确切的命令和我遇到的报错，因为我找到的大部分资料都散落在各种 issue 讨论里。Windows MCP 服务器指南是起点，而且每篇指南都有一个 Markdown 版本，方便其他智能体阅读。",
-        ],
-        mistakes: [
-            "我以为安装只需要一条命令。结果默认的 Python 版本在 Windows ARM 上尝试从源码构建包并失败了，接着第二个包又因为缺少 C++ 链接器而失败。固定使用 Python 3.12、跳过其中一个依赖的源码构建就解决了，但我花了大约一个小时、经历了好几次构建失败才弄明白。",
-            "我还试过用 SSH 连进 Windows 虚拟机，结果发现 OpenSSH Server 功能没装，下载进度条又卡了很久。我本该先确认 Windows 能不能连上 Windows Update，而不是去怪那条命令。",
-        ],
-        learnings: [
-            "把 MCP 服务器设成登录时启动的计划任务，才让它从一个演示变成我真正能依赖的东西。在那之前，整个配置都依赖于一个一直开着的 PowerShell 窗口。",
-            "一个能控制桌面的智能体，威力确实和听起来一样大。我跑的那个服务器没有任何身份验证，所以网络是唯一的防护。指南里会提醒读者把虚拟机放在 UTM 的共享网络里、测试前先拍快照、使用一次性账户，并且永远不要做端口转发。",
-        ],
-        achievements: [
-            "Windows 的配置已经端到端跑通了：我 Mac 上的一台 Windows 11 虚拟机在登录时启动 Windows MCP 服务器，Mac 可以通过局域网访问它的 MCP 端点。",
-            "Linux 和 macOS 的指南是根据上游文档研究整理的，我在每篇里都说明了这一点；那些配置我还没有亲自跑过。这些指南涵盖 Windows MCP 服务器、Linux MCP 服务器、macOS MCP 服务器、UTM 与虚拟机测试自动化、SSH、RDP，以及 VNC 与 RDP 的对比。",
-        ],
-        storyLinkLabels: ["Windows MCP 服务器指南", "Linux MCP 服务器", "macOS MCP 服务器"],
-    },
     "track-bad-habits": {
         type: "iOS 应用",
         description: "记录每次破戒，了解自己的触发因素，用连续记录和小组件督促自己",
@@ -258,7 +234,7 @@ export const projectsZh: Record<string, ProjectTranslation> = {
             "能看到屏幕只是一半。我还想用点击代替轻点、拖动代替滑动，并用 Mac 键盘打字，而在 iPhone 和 iPad 上，这意味着要通过 iOS 27 私有且没有文档的开发者服务，Apple 随时都可能改动它们。",
         ],
         motivation: [
-            "我想要一个同时支持 iPhone、iPad 和 Android 的 Mac 应用：每台设备一个窗口，形状和设备一样，可以在里面点击和打字；同一个应用里还内置 MCP 服务器，让 AI 智能体能在真机上截图、读取屏幕上的文字、轻点、滑动、打字和打开应用。VM MCP Test Lab 给智能体的是虚拟机里的屏幕、鼠标和键盘，Mirror Howl 给它的是真正的手机和平板。",
+            "我想要一个同时支持 iPhone、iPad 和 Android 的 Mac 应用：每台设备一个窗口，形状和设备一样，可以在里面点击和打字；同一个应用里还内置 MCP 服务器，让 AI 智能体能在真机上截图、读取屏幕上的文字、轻点、滑动、打字和打开应用。我的虚拟机测试自动化指南给智能体的是虚拟机里的屏幕、鼠标和键盘，Mirror Howl 给它的是真正的手机和平板。",
             "我还希望它保持本地和开放。没有云服务、没有账户、没有数据分析，MCP 服务器只在 Mac 本机上监听。代码以 AGPL-3.0 开源，放在 GitHub 仓库里，每个最新版本都有现成的文件，iPhone 和 iPad 应用正在 TestFlight 上公开测试。",
         ],
         mistakes: [
