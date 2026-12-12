@@ -4,7 +4,7 @@ seoTitle: TestFlight 빌드가 며칠째 '처리 중'에 멈췄을 때 해결하
 description: 빌드가 며칠째 '처리 중'인가요? 내 앱부터 의심하고, 24시간 기다리고, Apple에 문의한 다음 이분 탐색하세요. 제 원인은 앱 안의 payload라는 폴더였어요.
 category: Apple App Store
 publishedAt: 2026-12-11T23:30:00+05:30
-updatedAt: 2026-12-11T23:30:00+05:30
+updatedAt: 2026-12-12T22:30:00+05:30
 order: 151
 readTime: 16 min
 primaryKeyword: testflight 처리 중 멈춤
@@ -17,6 +17,8 @@ rankizzBlurb: Rankizz는 iOS 문제 해결 가이드가 Google에서 상위에 �
 열흘 동안 App Store Connect에 올린 TestFlight 빌드가 전부 "Processing"(한국어 화면에서는 '처리 중')에 멈춘 채 끝내 나오지 않았어요. 앱 두 개, 계정 하나, 업로드 수십 번. 업로드는 매번 성공했다고 나왔어요. 오류도, 경고도, 이메일도 없었어요. Apple Developer Support도, Developer Forums도, Feedback Assistant도 이유를 알려 주지 못했어요.
 
 원인은 앱 안에 있던 `payload`라는 폴더였어요. 이름을 `bundle-data`로 바꾸자 두 앱 모두 해결됐어요.
+
+**12월 12일 업데이트: Apple이 확인해 줬어요.** Apple App Store 팀이 답장을 보냈는데, 앱 번들 안 실행 파일 옆에 `payload`라는 폴더가 있으면 대소문자와 상관없이 처리가 내부 오류로 실패한대요. 처리 과정이 그 폴더를 아카이브 자체의 구조로 착각하기 때문이에요. 해결 방법은 제가 찾은 것과 같아요. 폴더 이름을 바꾸고(`web-assets` 같은 이름을 제안했어요), 앱에서 옛 이름을 참조하는 부분을 모두 고친 다음, 새 빌드를 업로드하면 돼요. 자세한 내용은 [Apple의 답변](#apple의-답변)에 있어요.
 
 이 글은 두 가지를 다뤄요. 첫째, 다음에 빌드가 Processing에 멈추면 제가 따를 순서예요. 저처럼 열흘을 날리지 않도록요. 둘째, 디버깅 이야기예요. 최소 앱과 이분 탐색으로 아무도 못 찾던 단어 하나짜리 문제를 찾아낸 과정이에요. ID와 키는 플레이스홀더로 바꿨어요.
 
@@ -31,7 +33,7 @@ rankizzBlurb: Rankizz는 iOS 문제 해결 가이드가 Google에서 상위에 �
 5. **App Store Connect 항목으로 Feedback Assistant 리포트를 제출하세요.**
 6. **직접 이분 탐색하세요.** 같은 번들 ID와 서명으로 화면 하나짜리 최소 앱을 올려요. 처리되면 실제 앱의 절반을 다시 넣고 올리고, 빌드 하나가 멈출 때까지 반복해요.
 
-제 경우는 `.app` 최상위에 있던 `payload`라는 폴더 참조였어요. 모든 `.ipa`에는 원래 앱을 담는 최상위 `Payload/` 폴더가 있어요. 제 폴더 이름을 바꾸니 해결됐어요.
+제 경우는 `.app` 최상위에 있던 `payload`라는 폴더 참조였어요. 모든 `.ipa`에는 원래 앱을 담는 최상위 `Payload/` 폴더가 있어요. 그 뒤 Apple도 앱 실행 파일 옆에 `payload`라는 폴더(대소문자 무관)가 있으면 처리가 실패한다고 확인해 줬어요. 이름을 바꾸고 참조도 고치세요.
 
 ## 실행 환경
 
@@ -304,7 +306,22 @@ App.ipa
 
 ![.ipa 안에는 Payload/App.app이 있어서, 앱 안에 payload라는 폴더가 있으면 Processing에 멈추고, 같은 파일을 bundle-data로 이름만 바꾸면 몇 분 만에 처리됨](https://cdn.prosamik.com/blogs/app-store-connect-build-stuck-processing/ipa-payload-clash-20261211.webp)
 
-제 추측으로는 Apple 처리 파이프라인의 어딘가가 `Payload/App.app/payload`에서 걸려 넘어져요. 이건 이분 탐색에서 나온 추론이지, Apple이 확인해 준 건 아니에요. 확실히 말할 수 있는 건 이거예요. 2026년 12월 제 계정에서는 앱 번들 최상위에 `payload`라는 폴더가 있으면 오류 없이 처리가 멈췄고, 다른 이름은 다 괜찮았어요.
+처음에는 이분 탐색에서 나온 제 추론일 뿐이었어요. 이제는 Apple이 확인해 줬어요.
+
+### Apple의 답변
+
+수정하고 며칠 뒤, Apple App Store 팀이 멈춘 빌드에 대해 이메일을 보냈어요. 기술적인 부분을 그대로 옮기면 이래요.
+
+> Each app bundle contains a folder of web assets named "payload" next to the executable. Our processing fails on a folder with that name in any capitalization, because it mistakes the folder for an archive layout.
+>
+> Please rename the folder in both apps, e.g. to web-assets. You also need to update anything in the app that refers to the old name. You can then upload new builds.
+
+실제로 의미하는 바는 이래요.
+
+- **문제는 내용이 아니라 이름이에요.** 이분 탐색 결과와 맞아요. `payload`라는 폴더에 텍스트 파일 하나만 넣어도 멈췄고, 다른 이름으로 바꾼 35개 파일은 모두 처리됐어요.
+- **대소문자는 상관없어요.** 실행 파일 옆의 `payload`, `Payload`, `PAYLOAD` 모두 문제를 일으키니, 대소문자만 바꾸는 걸로는 안 돼요.
+- **실패는 Apple 파이프라인 안에서 일어나요.** 빌드는 Processing에 머물고, 업로드 도구는 성공이라고 하고, 오류 이메일도 오지 않아요. 그래서 제 쪽에서는 아무 문제도 안 보였어요.
+- **이름 변경이 수정의 전부예요.** 다른 이름 아무거나 고르고, 폴더를 이름으로 찾는 코드를 고치세요.
 
 ## 해결 방법
 
@@ -424,11 +441,11 @@ My App Store Connect builds are stuck in Processing. In this repo:
 
 ### 폴더 이름 하나가 정말 App Store Connect 처리를 멈출 수 있나요?
 
-제 경우엔 그랬어요. `.app` 최상위의 `payload`라는 폴더는 텍스트 파일 하나만 들어 있어도 모든 빌드를 멈췄고, 같은 파일을 `bundle-data`에 넣으면 약 4분 만에 처리됐어요. Apple은 이유를 확인해 주지 않았어요. `.ipa` 자체의 `Payload/` 폴더와 충돌한다는 게 제 추측이에요.
+네, Apple도 확인해 줬어요. 앱 실행 파일 옆에 `payload`라는 폴더가 있으면 대소문자와 상관없이 처리가 실패해요. Apple의 처리 과정이 그 폴더를 아카이브 구조로 착각하기 때문이에요. 제 경우엔 텍스트 파일 하나만 들어 있어도 모든 빌드가 멈췄고, 같은 파일을 `bundle-data`에 넣으면 약 4분 만에 처리됐어요.
 
 ### Apple Developer Support가 원인을 찾아 줄까요?
 
-계정이나 파이프라인 문제라면 찾아 줄 수도 있어요. 하지만 오류가 나지 않는 바이너리 안의 문제는 제 경우엔 찾지 못했고, Feedback Assistant도 진단할 수 없다며 제 리포트를 종료했어요. 그래도 문의는 하고, 동시에 이분 탐색을 시작하세요.
+결국엔 찾아 줄 수도 있어요. 그 열흘 동안 Support는 원인을 짚지 못했고, Feedback Assistant도 진단할 수 없다며 제 리포트를 종료했어요. 제가 직접 고치고 며칠 지나서야 Apple App Store 팀이 정확한 원인을 이메일로 알려 줬어요. 그러니 문의는 하되, 동시에 이분 탐색을 시작하세요. 직접 하는 이분 탐색이 답변보다 빠를 수 있어요.
 
 ## 다음 단계
 
