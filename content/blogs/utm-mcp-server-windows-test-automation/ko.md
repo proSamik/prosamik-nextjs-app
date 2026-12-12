@@ -4,7 +4,7 @@ seoTitle: UTM MCP 서버로 Windows 테스트 자동화하는 방법
 description: UTM을 에이전트용 Windows MCP 서버 테스트 환경으로 만드는 방법이에요. 네트워크 모드 선택, IP 확인, 스냅샷으로 초기화, Mac에서 UTM 제어까지 정리했어요.
 category: VM 테스트 자동화
 publishedAt: 2026-11-18T01:33:11+05:30
-updatedAt: 2026-11-18T05:24:35+05:30
+updatedAt: 2026-12-12T15:24:56+05:30
 order: 1
 readTime: 10 min
 primaryKeyword: utm mcp 서버
@@ -165,6 +165,20 @@ ARM64예요. UTM 자체 가이드에도 arm64는 Apple Silicon용이라고 나�
 ### UTM이 VM을 자동으로 시작할 수 있나요?
 
 설정해 보지 않았어요. 문서에 `utmctl start`가 나와 있으니 이걸 실행하는 로그인 스크립트나 런치 에이전트가 가장 가능성 높은 방법이에요. 서버의 로그인 작업이 돌려면 Windows도 자동 로그인돼야 해요.
+
+## 이 시리즈에 대해
+
+저는 Mac에서 개발하지만, 제가 내놓는 앱은 Windows와 Linux에서도 돌아가야 해요. 손으로 테스트하려면 VM을 켜고, 같은 흐름을 다시 클릭하고, 모든 단계를 기억하고 있기를 바라는 수밖에 없었어요. UTM 가상 머신 안에서 MCP 서버를 돌리면 Mac의 AI 에이전트에게 화면, 마우스, 키보드를 줄 수 있어요. 그러면 에이전트가 앱을 실행하고, 테스트 스크립트를 따라가고, 본 것을 보고할 수 있죠. 이 시리즈는 제가 이걸 어떻게 구축했는지를 정확한 명령어와 실제로 겪은 오류까지 담아 정리한 거예요.
+
+제 테스트에서 비어 있던 부분이 Windows라서 거기서 시작했고, 처음부터 끝까지 잘 돌아가요. 제 Mac의 Windows 11 VM이 로그인할 때 MCP 서버를 시작하고, Mac은 로컬 네트워크로 거기에 접속해요. 명령어 하나로 끝나진 않았어요. 기본 Python이 Windows ARM에서 패키지를 소스에서 빌드하려다 실패했고, 이어서 두 번째 패키지가 C++ 링커가 없어서 실패했어요. Python 3.12로 고정하니 해결됐지만, 거기까지 한 시간쯤 빌드 실패를 반복했어요. OpenSSH Server 설치가 끝나지 않았을 때는 명령어 탓을 했는데, 먼저 Windows가 Windows Update에 접속할 수 있는지 확인했어야 했어요.
+
+이 가이드들은 두 가지 교훈에서 나왔어요. 서버를 로그인 시 시작되는 예약 작업으로 돌려야 데모가 믿을 수 있는 도구가 돼요. 그리고 데스크톱을 제어하는 에이전트는 들리는 만큼 강력해요. 서버에 인증이 없으니 VM은 공유 네트워크에 두고, 매번 실행 전에 스냅샷을 찍고, 일회용 계정을 쓰고, 포트는 절대 포워딩하지 마세요. Linux와 macOS 가이드는 공식 문서를 바탕으로 조사한 것이고, 그 환경은 아직 직접 돌려 보지 않았어요.
+
+시리즈는 이 순서로 읽어 보세요.
+
+1. Windows: 바로 이 글이에요. 먼저 [Windows MCP 서버 설치](/blogs/windows-mcp-server-for-mac-utm-vm)를 끝내세요.
+2. Linux: [UTM의 Linux](/blogs/utm-mcp-server-linux-test-automation)와 [Linux MCP 서버 설정](/blogs/linux-mcp-server-ubuntu-desktop-control).
+3. macOS: [UTM의 macOS](/blogs/utm-mcp-server-macos-test-automation)와 [macOS MCP 서버 설정](/blogs/macos-mcp-server-computer-use).
 
 ## 다음 단계
 
