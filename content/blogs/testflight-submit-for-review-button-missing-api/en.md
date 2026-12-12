@@ -22,7 +22,7 @@ This happened to me with two apps on the same evening: [Panda Stream](https://gi
 panda-stream
 ```
 
-![Panda Stream on an iPad Pro, ready to go live: Settings, Follow and Chat at the top and a red Go Live button; on the left the Mac screen monitor at 56 fps and 8 ms, a pixelated camera monitor from OBS Virtual Camera at 58 fps, and iPad mic and Mac audio sliders; on the right the Stream Preview in the Screen + Cam scene with a pixelated camera bubble; below it the Screen, Screen + Cam, Camera, Side by Side and Be Right Back scene buttons.](https://cdn.prosamik.com/blogs/testflight-submit-for-review-button-missing-api/panda-stream-ipad-studio-20261212.webp)
+![Panda Stream on an iPad Pro, ready to go live: Settings, Follow and Chat at the top and a red Go Live button; on the left the Mac screen monitor at 56 fps and 8 ms, the camera monitor showing an AI-generated stand-in from OBS Virtual Camera at 58 fps, and iPad mic and Mac audio sliders; on the right the Stream Preview in the Screen + Cam scene with the camera bubble; below it the Screen, Screen + Cam, Camera, Side by Side and Be Right Back scene buttons.](https://cdn.prosamik.com/blogs/testflight-submit-for-review-button-missing-api/panda-stream-ipad-studio-clear-20261212.webp)
 
 ```app-card
 mirror-howl
