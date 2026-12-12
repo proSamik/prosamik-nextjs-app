@@ -49,7 +49,8 @@ export const site: SiteStrings = {
         filters: { All: '全部', Apps: '应用', Extensions: '扩展' }, filterLabel: '筛选项目', count: (count) => `${count} 个项目`,
         storySuffix: '项目故事', notFound: '找不到该项目', visit: (title) => `访问 ${title}`, contents: '故事目录', allProjects: '← 全部项目', nextProject: (title) => `下一个项目：${title} →`, moreProjects: '更多项目',
         sections: { problem: '问题', motivation: '动机', mistakes: '犯过的错', learnings: '收获', achievements: '成果' },
-        headlines: { subclip: '给剪辑腾出空间。', rankizz: '搜索数据，一目了然。', 'track-bad-habits': '看清那些模式。', 'vm-mcp-test-lab': '让智能体替你点。' },
+        headlines: { subclip: '给剪辑腾出空间。', rankizz: '搜索数据，一目了然。', 'track-bad-habits': '看清那些模式。', 'vm-mcp-test-lab': '让智能体替你点。', 'mirror-howl': '你的手机，就在 Mac 上。', 'panda-stream': '让 iPad 来负责直播。' },
+        product: { features: '功能', screenshots: '截图', how: '工作原理', install: '安装', requirements: '你需要', guides: '指南', fullInstall: 'README 中的完整安装步骤', openDiagram: '查看原尺寸图', downloads: '下载' },
     },
     journey: {
         journey: '经历', yearTitle: (range) => `${range} 里程碑`, yearDescription: (start, end) => `Samik 从 ${start} 到 ${end} 的里程碑。`, changeOfDirection: '换了个方向。',
