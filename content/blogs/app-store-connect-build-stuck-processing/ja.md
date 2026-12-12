@@ -4,7 +4,7 @@ seoTitle: TestFlight のビルドが何日も「処理中」のまま終わら�
 description: ビルドが何日も「処理中」のまま?まず自分のアプリを疑い、24 時間待ち、Apple に問い合わせ、最後は二分探索します。私の原因はアプリ内の payload というフォルダでした。
 category: Apple App Store
 publishedAt: 2026-12-11T23:30:00+05:30
-updatedAt: 2026-12-11T23:30:00+05:30
+updatedAt: 2026-12-12T22:30:00+05:30
 order: 151
 readTime: 16 min
 primaryKeyword: testflight 処理中 終わらない
@@ -17,6 +17,8 @@ rankizzBlurb: Rankizz は iOS のトラブルシューティング記事が Goog
 10 日間、App Store Connect にアップロードした TestFlight のビルドはすべて "Processing"(日本語の画面では「処理中」)のまま止まり、二度と出てきませんでした。アプリは 2 つ、アカウントは 1 つ、アップロードは何十回。アップロード自体は毎回成功と表示されます。エラーも警告もメールもありません。Apple Developer Support に聞いても、Developer Forums に書いても、Feedback Assistant に報告しても、理由はわかりませんでした。
 
 原因は、アプリの中にあった `payload` という名前のフォルダでした。これを `bundle-data` に変えたら、2 つのアプリとも直りました。
+
+**12 月 12 日追記:Apple が原因を認めました。** Apple の App Store チームから返信があり、アプリバンドルの実行ファイルと同じ階層に `payload` という名前のフォルダがあると(大文字・小文字は問いません)、処理が内部エラーで失敗するとのことでした。Apple の処理がそのフォルダを、アーカイブ自体の構造と取り違えてしまうためです。対処法は私が見つけたものと同じで、フォルダの名前を変え(`web-assets` などを提案されました)、アプリ内で古い名前を参照している箇所をすべて更新し、新しいビルドをアップロードします。詳しくは [Apple の回答](#apple-の回答) をご覧ください。
 
 この記事の中身は 2 つです。1 つ目は、次にビルドが Processing で止まったときに私がやる順番です。私のように 10 日を無駄にしないためのものです。2 つ目はデバッグの記録で、最小構成のアプリと二分探索で、誰にも見えなかった一単語の問題を見つけるまでの話です。ID とキーはプレースホルダーに置き換えています。
 
@@ -31,7 +33,7 @@ rankizzBlurb: Rankizz は iOS のトラブルシューティング記事が Goog
 5. **App Store Connect について Feedback Assistant で報告します。**
 6. **自分で二分探索します。** 同じバンドル ID と署名で、1 画面だけの最小構成アプリをアップロードします。処理が通ったら、本物のアプリの半分を戻してアップロードし、どこかのビルドが止まるまで繰り返します。
 
-私の場合は、`.app` の直下にある `payload` という名前のフォルダ参照でした。`.ipa` にはもともと、アプリを入れる `Payload/` フォルダがトップレベルにあります。自分のフォルダの名前を変えたら直りました。
+私の場合は、`.app` の直下にある `payload` という名前のフォルダ参照でした。`.ipa` にはもともと、アプリを入れる `Payload/` フォルダがトップレベルにあります。その後 Apple も、アプリの実行ファイルと同じ階層に `payload` という名前のフォルダ(大文字・小文字は問わない)があると処理が失敗することを認めました。名前を変えて、参照箇所も更新してください。
 
 ## 検証環境
 
@@ -304,7 +306,22 @@ App.ipa
 
 ![.ipa の中は Payload/App.app なので、アプリ内に payload という名前のフォルダがあると Processing で止まり、同じファイルでも bundle-data という名前なら数分で処理が通る](https://cdn.prosamik.com/blogs/app-store-connect-build-stuck-processing/ipa-payload-clash-20261211.webp)
 
-私の推測では、Apple の処理パイプラインのどこかが `Payload/App.app/payload` でつまずいています。これは二分探索から導いた推測で、Apple が認めたものではありません。確実に言えるのはここまでです。2026 年 12 月、私のアカウントでは、アプリバンドルの直下に `payload` という名前のフォルダがあると、エラーもなく処理が止まりました。それ以外の名前なら問題ありませんでした。
+最初は二分探索から導いた私の推測にすぎませんでした。今は Apple が認めています。
+
+### Apple の回答
+
+修正から数日後、止まっていたビルドの件で Apple の App Store チームからメールが届きました。技術的な部分をそのまま引用します。
+
+> Each app bundle contains a folder of web assets named "payload" next to the executable. Our processing fails on a folder with that name in any capitalization, because it mistakes the folder for an archive layout.
+>
+> Please rename the folder in both apps, e.g. to web-assets. You also need to update anything in the app that refers to the old name. You can then upload new builds.
+
+実際のところ、これは次のことを意味します。
+
+- **問題は中身ではなく名前です。** 二分探索の結果と一致します。`payload` という名前のフォルダに入れたテキストファイル 1 つは止まり、別の名前にした 35 ファイルはすべて通りました。
+- **大文字・小文字は関係ありません。** 実行ファイルと同じ階層にある `payload`、`Payload`、`PAYLOAD` はどれも原因になります。大文字・小文字を変えるだけでは直りません。
+- **失敗するのは Apple のパイプラインの中です。** ビルドは Processing のまま止まり、アップロードツールは成功と表示し、エラーのメールも届きません。だから私の側では何も問題が見えなかったのです。
+- **名前を変えれば、それで修正は完了です。** ほかの名前なら何でもかまいません。フォルダを名前で探しているコードも更新しましょう。
 
 ## 直し方
 
@@ -424,11 +441,11 @@ My App Store Connect builds are stuck in Processing. In this repo:
 
 ### フォルダ名だけで本当に App Store Connect の処理が止まるのですか?
 
-私の場合はそうでした。`.app` の直下にある `payload` という名前のフォルダは、中身がテキストファイル 1 つでもすべてのビルドを止めました。同じファイルを `bundle-data` に入れると約 4 分で通りました。理由は Apple が認めていません。`.ipa` 自体の `Payload/` フォルダとぶつかっている、というのが私の推測です。
+はい。Apple も認めました。アプリの実行ファイルと同じ階層に `payload` という名前のフォルダ(大文字・小文字は問わない)があると、Apple の処理がアーカイブの構造と取り違えるため、処理が失敗します。私の場合は、中身がテキストファイル 1 つでもすべてのビルドが止まり、同じファイルを `bundle-data` に入れると約 4 分で通りました。
 
 ### Apple Developer Support は原因を見つけてくれますか?
 
-アカウントやパイプラインの問題なら見つけてくれるかもしれません。エラーの出ないバイナリ内の問題は、私の場合は見つけられませんでしたし、Feedback Assistant も診断できないとして報告をクローズしました。それでも問い合わせはして、並行して二分探索を始めましょう。
+いずれは見つけてくれるかもしれません。ただ、あの 10 日間、Support は原因を特定できず、Feedback Assistant も診断できないとして報告をクローズしました。自分で直した数日後になって、Apple の App Store チームから正確な原因を伝えるメールが届きました。問い合わせはしつつ、並行して二分探索を始めましょう。自分で二分探索したほうが、回答より早いこともあります。
 
 ## 次のステップ
 
