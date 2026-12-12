@@ -14,7 +14,7 @@ subclipBlurb: Subclip is an AI video editor with a macOS app that can connect MC
 rankizzBlurb: Rankizz tracks whether your Android and Mac how-to guides rank on Google and get cited by AI search, with a web app, REST API and MCP server.
 ---
 
-To move files between an Android phone and a Mac without a cable, you have three kinds of tools: apps that send directly over your local network (Mirror Howl, LocalSend, KDE Connect), Google's Quick Share, which can now hand files to AirDrop on some phones, and cloud storage such as Google Drive. Local tools are the fastest and keep the file off the internet; cloud tools work across networks and keep a copy.
+To move files between an Android phone and a Mac without a cable, you have three kinds of tools: apps that send directly over your local network (Mirror Howl ([GitHub](https://github.com/proSamik/mirror-howl), [project page](/projects/mirror-howl)), LocalSend, KDE Connect), Google's Quick Share, which can now hand files to AirDrop on some phones, and cloud storage such as Google Drive. Local tools are the fastest and keep the file off the internet; cloud tools work across networks and keep a copy.
 
 This guide compares them, then shows a real transfer: a 200 MB file of random data sent from a Mac to a realme narzo N53 and back with Mirror Howl, timed, with checksums. Mirror Howl is my own open-source app (AGPL-3.0); the other tools' details come from their official pages.
 
