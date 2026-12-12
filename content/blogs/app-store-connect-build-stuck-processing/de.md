@@ -4,7 +4,7 @@ seoTitle: So behebst du einen in Processing hängenden TestFlight-Build
 description: Dein Build hängt seit Tagen in Processing? App prüfen, 24 Stunden warten, Apple kontaktieren, dann bisecten. Bei mir war es ein Ordner namens payload.
 category: Apple App Store
 publishedAt: 2026-12-11T23:30:00+05:30
-updatedAt: 2026-12-11T23:30:00+05:30
+updatedAt: 2026-12-12T22:30:00+05:30
 order: 151
 readTime: 16 min
 primaryKeyword: testflight build hängt in processing
@@ -17,6 +17,8 @@ rankizzBlurb: Rankizz zeigt dir, ob deine iOS-Troubleshooting-Anleitungen in Goo
 Zehn Tage lang blieb jeder TestFlight-Build, den ich hochgeladen habe, in App Store Connect auf "Processing" stehen und kam nie wieder raus. Zwei Apps, ein Account, Dutzende Uploads. Der Upload meldete jedes Mal Erfolg. Kein Fehler, keine Warnung, keine E-Mail. Weder Apple Support noch die Developer Forums noch Feedback Assistant konnten mir sagen, warum.
 
 Die Ursache war ein Ordner in meiner App namens `payload`. Nachdem ich ihn in `bundle-data` umbenannt hatte, liefen beide Apps wieder.
+
+**Update vom 12. Dezember: Apple hat es bestätigt.** Apples App-Store-Team hat mir geschrieben, dass die Verarbeitung mit einem internen Fehler scheitert, wenn das App-Bundle neben der ausführbaren Datei einen Ordner namens `payload` enthält, egal in welcher Schreibweise, weil die Verarbeitung diesen Ordner für die Struktur des Archivs selbst hält. Ihre Lösung ist dieselbe, die ich gefunden hatte: den Ordner umbenennen (vorgeschlagen haben sie etwa `web-assets`), alles in der App anpassen, was den alten Namen verwendet, und einen neuen Build hochladen. Details unter [Apples Antwort](#apples-antwort).
 
 Dieser Post hat zwei Teile. Erstens die Reihenfolge, an die ich mich beim nächsten Mal halten würde, wenn ein Build in Processing hängt, damit du nicht wie ich zehn Tage verlierst. Zweitens die Debugging-Geschichte: wie eine Minimal-App und ein Bisect ein Problem aus einem einzigen Wort gefunden haben, das sonst niemand sehen konnte. IDs und Keys sind Platzhalter.
 
@@ -31,7 +33,7 @@ Dieser Post hat zwei Teile. Erstens die Reihenfolge, an die ich mich beim nächs
 5. **Reich einen Bericht im Feedback Assistant** für App Store Connect ein.
 6. **Bisecte selbst.** Lade eine Minimal-App mit einem Screen hoch, mit derselben Bundle-ID und demselben Signing. Wenn sie verarbeitet wird, füg die Hälfte deiner echten App wieder hinzu, lade hoch und wiederhole das, bis ein Build hängen bleibt.
 
-Bei mir: eine Ordnerreferenz namens `payload` auf oberster Ebene der `.app`. Jede `.ipa` hat bereits einen `Payload/`-Ordner auf oberster Ebene, in dem die App liegt. Meinen umzubenennen hat das Problem gelöst.
+Bei mir: eine Ordnerreferenz namens `payload` auf oberster Ebene der `.app`. Jede `.ipa` hat bereits einen `Payload/`-Ordner auf oberster Ebene, in dem die App liegt. Apple hat inzwischen bestätigt, dass ein Ordner namens `payload` (egal in welcher Schreibweise) neben der ausführbaren Datei der App die Verarbeitung scheitern lässt. Benenn ihn um und pass die Verweise an.
 
 ## Womit ich das getestet habe
 
@@ -304,7 +306,22 @@ App.ipa
 
 ![Eine .ipa enthält Payload/App.app, daher bleibt ein Ordner namens payload in der App in Processing hängen, während dieselben Dateien, umbenannt in bundle-data, in Minuten verarbeitet werden](https://cdn.prosamik.com/blogs/app-store-connect-build-stuck-processing/ipa-payload-clash-20261211.webp)
 
-Meine beste Vermutung ist, dass irgendetwas in Apples Verarbeitungs-Pipeline über `Payload/App.app/payload` stolpert. Das ist eine Schlussfolgerung aus dem Bisect, nichts, was Apple bestätigt hat. Sicher sagen kann ich: In meinem Account hat im Dezember 2026 ein Ordner namens `payload` auf oberster Ebene des App-Bundles die Verarbeitung ohne jeden Fehler hängen lassen, und jeder andere Name hat funktioniert.
+Anfangs war das nur meine Schlussfolgerung aus dem Bisect. Inzwischen hat Apple es bestätigt.
+
+### Apples Antwort
+
+Ein paar Tage nach dem Fix hat mir Apples App-Store-Team wegen der hängenden Builds gemailt. Der technische Teil im Wortlaut:
+
+> Each app bundle contains a folder of web assets named "payload" next to the executable. Our processing fails on a folder with that name in any capitalization, because it mistakes the folder for an archive layout.
+>
+> Please rename the folder in both apps, e.g. to web-assets. You also need to update anything in the app that refers to the old name. You can then upload new builds.
+
+Was das in der Praxis heißt:
+
+- **Das Problem ist der Name, nicht der Inhalt.** Das passt zum Bisect: Eine einzige Textdatei in einem Ordner namens `payload` blieb hängen, und alle 35 Dateien unter einem anderen Namen liefen durch.
+- **Die Schreibweise spielt keine Rolle.** `payload`, `Payload` und `PAYLOAD` neben deiner ausführbaren Datei lösen es alle aus, also reicht es nicht, nur Groß- und Kleinschreibung zu ändern.
+- **Es scheitert in Apples Pipeline.** Der Build bleibt in Processing; die Upload-Tools melden Erfolg, und du bekommst keine Fehler-Mail. Deshalb hat bei mir nichts auf ein Problem hingedeutet.
+- **Umbenennen ist der ganze Fix.** Nimm einen beliebigen anderen Namen und pass den Code an, der den Ordner über seinen Namen sucht.
 
 ## Die Lösung
 
@@ -424,11 +441,11 @@ Nur wenn der App-Eintrag das Problem ist. Steckt das Problem in deinem Binary, b
 
 ### Kann ein Ordnername wirklich die Verarbeitung in App Store Connect blockieren?
 
-In meinem Fall ja. Ein Ordner namens `payload` auf oberster Ebene der `.app` ließ jeden Build hängen, sogar mit nur einer Textdatei darin, und dieselben Dateien unter `bundle-data` waren in etwa 4 Minuten verarbeitet. Apple hat nicht bestätigt, warum; der Konflikt mit dem eigenen `Payload/`-Ordner der `.ipa` ist meine beste Vermutung.
+Ja, und Apple hat es bestätigt. Ein Ordner namens `payload`, egal in welcher Schreibweise, neben der ausführbaren Datei der App lässt die Verarbeitung scheitern, weil Apples Verarbeitung ihn für die Struktur des Archivs hält. Bei mir blieb jeder Build hängen, sogar mit nur einer Textdatei darin, und dieselben Dateien unter `bundle-data` waren in etwa 4 Minuten verarbeitet.
 
 ### Findet der Apple Developer Support die Ursache für mich?
 
-Vielleicht, bei Problemen mit dem Account oder der Pipeline. Bei einem Problem in deinem Binary, das keinen Fehler erzeugt, konnten sie es in meinem Fall nicht, und Feedback Assistant hat meinen Bericht als nicht diagnostizierbar geschlossen. Kontaktier sie trotzdem und fang parallel mit dem Bisect an.
+Irgendwann vielleicht. In den zehn Tagen konnte der Support die Ursache nicht benennen, und Feedback Assistant hat meinen Bericht als nicht diagnostizierbar geschlossen. Ein paar Tage, nachdem ich es selbst behoben hatte, hat mir Apples App-Store-Team die genaue Ursache gemailt. Kontaktier sie also, aber fang parallel mit dem Bisect an; dein eigener Bisect kann schneller sein als die Antwort.
 
 ## Nächste Schritte
 
