@@ -2,7 +2,7 @@
 title: Como configurar um servidor MCP de máquina virtual para automatizar testes no Windows
 seoTitle: Testes no Windows com um servidor MCP de máquina virtual
 description: Um jeito independente de hypervisor para um agente testar apps Windows: arquitetura, casos de teste, imagem golden, o que roda onde e os limites da GUI.
-category: Automação de testes em VM
+category: Automação de testes com VM
 publishedAt: 2026-11-18T01:31:51+05:30
 updatedAt: 2026-11-18T05:24:35+05:30
 order: 7
