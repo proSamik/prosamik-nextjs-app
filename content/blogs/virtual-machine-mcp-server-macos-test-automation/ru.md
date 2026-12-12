@@ -2,7 +2,7 @@
 title: Как настроить MCP-сервер для виртуальной машины и автотестов macOS
 seoTitle: Тесты macOS в виртуалке через MCP-сервер
 description: Сравниваем UTM, Tart, Parallels, VMware Fusion и Lume для гостевой macOS и собираем воспроизводимый golden image и цикл тестов для агента с MCP-сервером.
-category: Автоматизация тестов в VM
+category: Автоматизация тестов в ВМ
 publishedAt: 2026-11-18T01:32:13+05:30
 updatedAt: 2026-11-18T05:24:35+05:30
 order: 8
