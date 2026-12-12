@@ -2,7 +2,7 @@
 title: Comment monter un serveur MCP de machine virtuelle pour automatiser les tests Windows
 seoTitle: Tester Windows avec un serveur MCP de machine virtuelle
 description: Une méthode indépendante de l'hyperviseur pour qu'un agent teste des apps Windows : architecture, cas de test, image golden, qui tourne où et limites.
-category: Automatisation des tests en VM
+category: Automatisation de tests en VM
 publishedAt: 2026-11-18T01:31:51+05:30
 updatedAt: 2026-11-18T05:24:35+05:30
 order: 7
