@@ -252,7 +252,7 @@ export const projectsEs: Record<string, ProjectTranslation> = {
     },
     "mirror-howl": {
         type: "App para Mac, iPhone, iPad y Android",
-        description: "Duplica y controla un iPhone, iPad o teléfono Android desde tu Mac, usa su cámara como webcam y deja que los agentes de IA lo usen a través de MCP",
+        description: "Comparte y controla la pantalla de un iPhone, iPad o Android desde tu Mac, a mano o con agentes de IA (MCP), como Duplicación del iPhone pero con la cámara funcionando",
         problem: [
             "La mayoría de las herramientas para duplicar la pantalla envían cada fotograma a través del router wifi, así que cada fotograma cruza el aire dos veces y espera en la cola del router detrás de otro tráfico. Cuando medí ese camino en mis propios dispositivos, el retraso típico era unas 1,5 veces mayor que con un enlace directo y el peor 5% de los fotogramas llegaba unas 4 veces más tarde. Eso se nota como tirones al hacer scroll.",
             "Ver la pantalla era solo la mitad. También quería hacer clic para tocar, arrastrar para deslizar y escribir con el teclado del Mac, y en iPhone y iPad eso significa pasar por servicios de desarrollador privados y sin documentar de iOS 27 que Apple puede cambiar en cualquier momento.",
@@ -286,7 +286,7 @@ export const projectsEs: Record<string, ProjectTranslation> = {
             "última versión",
         ],
         product: {
-            tagline: "Una app de Mac y una app en cada iPhone, iPad o dispositivo Android. Se pueden conectar varios dispositivos a la vez.",
+            tagline: "Comparte y controla la pantalla de tu teléfono o tablet desde el Mac, a mano o con agentes de IA. Funciona como Duplicación del iPhone, también con iPad y Android, y la cámara sigue funcionando.",
             buttonLabels: [
                 "Descargar para Mac",
                 "TestFlight",
@@ -335,7 +335,7 @@ export const projectsEs: Record<string, ProjectTranslation> = {
                 },
                 {
                     title: "Cámara y webcam",
-                    text: "Frontal, gran angular, ultra gran angular y teleobjetivo con controles manuales. Elige Mirror Howl Camera en FaceTime, Zoom, OBS o un navegador, a 720p o 1080p.",
+                    text: "La cámara sigue funcionando mientras duplicas, a diferencia de Duplicación del iPhone, y la controlas desde el Mac. Frontal, gran angular, ultra gran angular y teleobjetivo con controles manuales. Elige Mirror Howl Camera en FaceTime, Zoom, OBS o un navegador, a 720p o 1080p.",
                 },
                 {
                     title: "Archivos y portapapeles",
@@ -347,7 +347,7 @@ export const projectsEs: Record<string, ProjectTranslation> = {
                 },
                 {
                     title: "Android",
-                    text: "Android 10 o posterior: duplicado, control mediante el servicio de accesibilidad de la app, cámara y archivos. La misma app de Mac, el mismo protocolo.",
+                    text: "Android 10 o posterior: duplicado, control mediante el servicio de accesibilidad de la app, cámara y archivos. La misma app de Mac, el mismo protocolo. Sin modo de desarrollador, depuración USB ni adb.",
                 },
                 {
                     title: "Solo local",
@@ -366,7 +366,7 @@ export const projectsEs: Record<string, ProjectTranslation> = {
             ],
             requirements: [
                 "Un Mac con macOS 26 o posterior.",
-                "iPhone o iPad con iOS o iPadOS 26 o posterior. El toque rápido, la escritura y las herramientas del agente necesitan iOS o iPadOS 27 con el modo de desarrollador.",
+                "iPhone o iPad con iOS o iPadOS 26 o posterior. El duplicado, la cámara, la webcam y los archivos funcionan sin el modo de desarrollador; el control desde el Mac y las herramientas del agente necesitan iOS o iPadOS 27 con el modo de desarrollador.",
                 "Teléfonos y tablets Android con Android 10 o posterior.",
                 "Wifi activado en ambos, en la misma red.",
             ],
