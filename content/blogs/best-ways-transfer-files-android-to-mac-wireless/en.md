@@ -89,7 +89,13 @@ If you mirror the phone with scrcpy, dropping a file on its window pushes it to 
 
 ## Option 6: Mirror Howl (my open-source app)
 
+```app-card
+mirror-howl
+```
+
 [Mirror Howl](https://github.com/proSamik/mirror-howl) is a mirroring and control app first, but files go both ways over the same paired connection, with no account and no cloud. The README's [Files and screenshots](https://github.com/proSamik/mirror-howl#files-and-screenshots) section and [docs/android.md](https://github.com/proSamik/mirror-howl/blob/main/docs/android.md) describe it. Project page: [/projects/mirror-howl](/projects/mirror-howl).
+
+![The Mirror Howl Android app scrolled down: the end of the Control from the Mac steps with Turn On and App Info, the Camera card with an off switch, Use this phone as your Mac's webcam and Front and Back, and the Files card with Send to Mac, Files and Photos buttons and the note that files from the Mac are saved in Downloads, in the Mirror Howl folder.](https://cdn.prosamik.com/blogs/best-ways-transfer-files-android-to-mac-wireless/mirror-howl-android-files-card-20261212.webp)
 
 - **Mac to phone:** drop files on the phone's window on the Mac (or an agent calls `send_file_to_ipad`, which works for Android too). On Android they're saved through MediaStore in `Download/Mirror Howl`, hidden until complete, and never overwritten ("photo 2.png").
 - **Phone to Mac:** in the app, **Files, Send to Mac: Files** or **Photos**, or **Share, Mirror Howl** from any app (Photos, Files, a browser). They land in `~/Downloads/Mirror Howl`, and Settings, Files on the Mac lists the recent ones.
