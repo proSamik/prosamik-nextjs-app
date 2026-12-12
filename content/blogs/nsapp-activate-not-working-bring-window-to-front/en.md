@@ -273,7 +273,7 @@ Rules I'd keep:
 
 - **Always reset the level.** Tie the reset to the same state that raised it, so every exit path (answer, timeout, cancel, device gone) goes back to `.normal`.
 - **Don't use higher levels.** `.modalPanel`, `.statusBar` and `.screenSaver` are for system-like UI and will fight with other apps.
-- **Don't let a default button answer a security prompt.** Since the window isn't key, a Return key press goes to the other app; but if your app is active, a default-action Allow button can be pressed by a stray Return. Mirror Howl's companion app [Panda Stream](https://github.com/proSamik/panda-stream) removed the Return shortcut from Allow on its pairing prompt for that reason.
+- **Don't let a default button answer a security prompt.** Since the window isn't key, a Return key press goes to the other app; but if your app is active, a default-action Allow button can be pressed by a stray Return. Mirror Howl's companion app [Panda Stream](https://github.com/proSamik/panda-stream) ([project page](/projects/panda-stream)) removed the Return shortcut from Allow on its pairing prompt for that reason.
 
 ## Troubleshooting
 
