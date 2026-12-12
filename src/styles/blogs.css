@@ -218,3 +218,22 @@
 .not-found-links small{display:block;margin-top:6px;font-size:14px;color:#888}
 .not-found-links a:hover strong{text-decoration:underline;text-underline-offset:6px}
 @media(max-width:900px){.not-found{grid-template-columns:1fr;padding-block:32px 60px}.not-found-copy>p{font-size:17px}.not-found-links strong{font-size:21px}}
+
+/* ---- App card: ```app-card <slug> in a post (src/lib/blogs/app-card.ts) ---- */
+.blog-app-card{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:1.6em 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#fff,#fafafa);box-shadow:0 1px 2px #0000000a;font-family:Arial,Helvetica,sans-serif}
+.blog-body .blog-app-card-head{display:inline-flex;align-items:center;gap:12px;width:fit-content;color:#111;text-decoration:none}
+.blog-body .blog-app-card-head:hover .blog-app-card-name{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.blog-body img.blog-app-card-icon{display:block;flex:none;width:48px;height:48px;margin:0;border-radius:11px;box-shadow:0 0 0 1px #0000000f;object-fit:cover}
+.blog-app-card-name{font-size:19px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.blog-body .blog-app-card-desc{margin:0;font-size:15px;line-height:1.5;color:#555}
+.blog-body .blog-app-card-links{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0;padding:0;list-style:none}
+.blog-body .blog-app-card-links li{margin:0}
+.blog-body .blog-app-card-link{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border:1px solid #e2e2e2;border-radius:999px;background:#fff;color:#111;font:600 13px Arial,Helvetica,sans-serif;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.blog-body .blog-app-card-link:hover{border-color:#111;background:#111;color:#fff}
+.blog-body .blog-app-card-link:focus-visible{outline:2px solid #111;outline-offset:2px}
+.blog-body .blog-app-card-link[data-kind=github]{background:#111;border-color:#111;color:#fff}
+.blog-body .blog-app-card-link[data-kind=github]:hover{background:#333;border-color:#333}
+.blog-app-card-link svg{flex:none}
+/* Phones: icon-only buttons on one line; the labels stay in aria-label and the tooltip. */
+@media(max-width:560px){.blog-app-card{padding:14px}.blog-body .blog-app-card-links{flex-wrap:nowrap;gap:6px}.blog-body .blog-app-card-link{justify-content:center;width:40px;height:40px;padding:0}.blog-app-card-link span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.blog-body .blog-app-card-link[data-kind=project]{width:auto;padding:0 13px}.blog-body .blog-app-card-link[data-kind=project] span{position:static;width:auto;height:auto;overflow:visible;clip:auto}}
+@media(prefers-reduced-motion:reduce){.blog-body .blog-app-card-link{transition:none}}
