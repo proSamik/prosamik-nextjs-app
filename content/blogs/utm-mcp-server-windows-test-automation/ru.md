@@ -2,7 +2,7 @@
 title: Как использовать UTM MCP server для автотестов Windows-приложений
 seoTitle: UTM MCP server: автотесты Windows через UTM
 description: UTM как тестовый стенд для Windows MCP server с агентом: выбор сетевого режима, поиск IP, откат снапшотом и управление UTM с Mac из командной строки.
-category: Автотесты в ВМ
+category: Автоматизация тестов в ВМ
 publishedAt: 2026-11-18T01:33:11+05:30
 updatedAt: 2026-11-18T05:24:35+05:30
 order: 1
