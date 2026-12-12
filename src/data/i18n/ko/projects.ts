@@ -252,7 +252,7 @@ export const projectsKo: Record<string, ProjectTranslation> = {
     },
     "mirror-howl": {
         type: "Mac, iPhone, iPad 및 Android 앱",
-        description: "Mac에서 iPhone, iPad, Android 폰을 미러링하고 조작하며, 그 카메라를 웹캠으로 쓰고, AI 에이전트가 MCP로 사용할 수 있게 하는 앱",
+        description: "Mac에서 iPhone, iPad, Android 화면을 공유하고 직접 또는 AI 에이전트(MCP)로 조작하는 앱. iPhone 미러링처럼 쓰지만 카메라도 계속 쓸 수 있어요",
         problem: [
             "대부분의 화면 미러링 도구는 모든 프레임을 Wi-Fi 라우터를 거쳐 보내기 때문에, 프레임마다 공중을 두 번 건너고 라우터의 대기열에서 다른 트래픽 뒤에 줄을 서요. 제 기기로 그 경로를 측정해 보니, 일반적인 지연은 직접 연결보다 약 1.5배 높았고 가장 느린 5%의 프레임은 약 4배 늦게 도착했어요. 그게 스크롤할 때 끊김으로 나타나요.",
             "화면을 보는 건 절반일 뿐이었어요. 클릭으로 탭하고, 드래그로 스와이프하고, Mac 키보드로 입력도 하고 싶었는데, iPhone과 iPad에서 그렇게 하려면 Apple이 언제든 바꿀 수 있는 iOS 27의 비공개, 비문서화 개발자 서비스를 거쳐야 해요.",
@@ -286,7 +286,7 @@ export const projectsKo: Record<string, ProjectTranslation> = {
             "최신 릴리스",
         ],
         product: {
-            tagline: "Mac 앱 하나와 iPhone, iPad, Android 기기마다 앱 하나. 여러 기기를 동시에 연결할 수 있어요.",
+            tagline: "휴대폰이나 태블릿 화면을 Mac에서 공유하고 직접 또는 AI 에이전트로 조작해요. iPhone 미러링처럼 쓰면서 iPad와 Android도 지원하고, 카메라도 계속 쓸 수 있어요.",
             buttonLabels: [
                 "Mac용 다운로드",
                 "TestFlight",
@@ -335,7 +335,7 @@ export const projectsKo: Record<string, ProjectTranslation> = {
                 },
                 {
                     title: "카메라와 웹캠",
-                    text: "전면, 광각, 초광각, 망원 카메라를 수동 조작과 함께 써요. FaceTime, Zoom, OBS, 브라우저에서 Mirror Howl Camera를 고르면 720p 또는 1080p로 쓸 수 있어요.",
+                    text: "iPhone 미러링과 달리 미러링 중에도 카메라를 쓸 수 있고 Mac에서 조작해요. 전면, 광각, 초광각, 망원 카메라를 수동 조작과 함께 써요. FaceTime, Zoom, OBS, 브라우저에서 Mirror Howl Camera를 고르면 720p 또는 1080p로 쓸 수 있어요.",
                 },
                 {
                     title: "파일과 클립보드",
@@ -347,7 +347,7 @@ export const projectsKo: Record<string, ProjectTranslation> = {
                 },
                 {
                     title: "Android",
-                    text: "Android 10 이상: 미러링, 앱의 접근성 서비스를 통한 조작, 카메라, 파일. 같은 Mac 앱, 같은 프로토콜이에요.",
+                    text: "Android 10 이상: 미러링, 앱의 접근성 서비스를 통한 조작, 카메라, 파일. 같은 Mac 앱, 같은 프로토콜이에요. 개발자 모드, USB 디버깅, adb가 필요 없어요.",
                 },
                 {
                     title: "로컬 전용",
@@ -366,7 +366,7 @@ export const projectsKo: Record<string, ProjectTranslation> = {
             ],
             requirements: [
                 "macOS 26 이상을 사용하는 Mac.",
-                "iOS 또는 iPadOS 26 이상을 사용하는 iPhone 또는 iPad. 빠른 터치, 입력, 에이전트 도구에는 개발자 모드를 켠 iOS 또는 iPadOS 27이 필요해요.",
+                "iOS 또는 iPadOS 26 이상을 사용하는 iPhone 또는 iPad. 미러링, 카메라, 웹캠, 파일은 개발자 모드 없이 쓸 수 있어요. Mac에서의 조작과 에이전트 도구에는 개발자 모드를 켠 iOS 또는 iPadOS 27이 필요해요.",
                 "Android 10 이상을 사용하는 Android 폰과 태블릿.",
                 "두 기기 모두 Wi-Fi를 켜고 같은 네트워크에 연결.",
             ],
