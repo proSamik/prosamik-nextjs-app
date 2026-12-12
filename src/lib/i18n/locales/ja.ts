@@ -49,7 +49,7 @@ export const site: SiteStrings = {
         filters: { All: 'すべて', Apps: 'アプリ', Extensions: '拡張機能' }, filterLabel: 'プロジェクトを絞り込む', count: (count) => `${count} 件のプロジェクト`,
         storySuffix: 'プロジェクトストーリー', notFound: 'プロジェクトが見つかりません', visit: (title) => `${title} を見る`, contents: 'ストーリーの目次', allProjects: '← すべてのプロジェクト', nextProject: (title) => `次のプロジェクト:${title} →`, moreProjects: 'ほかのプロジェクト',
         sections: { problem: '課題', motivation: '動機', mistakes: '失敗', learnings: '学び', achievements: '成果' },
-        headlines: { subclip: '編集に集中できる場所を。', rankizz: '検索を、もっとわかりやすく。', 'track-bad-habits': 'パターンに気づく。', 'vm-mcp-test-lab': 'クリックはエージェントに任せよう。', 'mirror-howl': 'スマホを、Mac の上に。', 'panda-stream': '配信は iPad に任せよう。' },
+        headlines: { subclip: '編集に集中できる場所を。', rankizz: '検索を、もっとわかりやすく。', 'track-bad-habits': 'パターンに気づく。', 'mirror-howl': 'スマホを、Mac の上に。', 'panda-stream': '配信は iPad に任せよう。' },
         product: { features: 'できること', screenshots: 'スクリーンショット', how: '仕組み', install: 'インストール', requirements: '必要なもの', guides: 'ガイド', fullInstall: 'README の詳しいインストール手順', openDiagram: '図を原寸で開く', downloads: 'ダウンロード' },
     },
     journey: {
