@@ -115,7 +115,7 @@ export const projects: Project[] = [
         slug: "mirror-howl",
         title: "Mirror Howl",
         type: "Mac, iPhone, iPad & Android app",
-        description: "Mirror and control an iPhone, iPad or Android phone from your Mac, use its camera as a webcam, and let AI agents use it through MCP",
+        description: "Share and control an iPhone, iPad or Android screen from your Mac, by hand or through AI agents (MCP), like iPhone Mirroring but with the camera still working",
         problem: [
             "Most screen mirroring tools send every frame through the Wi-Fi router, so each frame crosses the air twice and waits in the router's queue behind other traffic. When I measured that path on my own devices, the typical delay was about 1.5 times higher than a direct link and the worst 5% of frames arrived about 4 times later. That shows up as stutter while scrolling.",
             "Seeing the screen was only half of it. I also wanted to click to tap, drag to swipe and type on the Mac keyboard, and on iPhone and iPad that means going through private, undocumented developer services of iOS 27 that Apple can change at any time.",
@@ -150,7 +150,7 @@ export const projects: Project[] = [
             { label: "latest release", url: "https://github.com/proSamik/mirror-howl/releases/latest" },
         ],
         product: {
-            tagline: "One Mac app and one app on each iPhone, iPad or Android device. Several devices can be connected at once.",
+            tagline: "Share and control your phone or tablet screen from your Mac, by hand or through AI agents. It works like iPhone Mirroring, also for iPad and Android, and the camera keeps working.",
             buttons: [
                 { label: "Download for Mac", url: "https://github.com/proSamik/mirror-howl/releases/download/v0.4.0/Mirror-Howl-0.4.0.dmg", kind: "mac" },
                 { label: "TestFlight", url: "https://testflight.apple.com/join/3zDd4t7f", kind: "testflight" },
@@ -170,10 +170,10 @@ export const projects: Project[] = [
                 { title: "Live mirror", text: "Each device gets its own window, shaped like the device, at real size. The window turns when the device turns." },
                 { title: "Control from the Mac", text: "Click to tap, drag to swipe, hold to long press, and type on the Mac keyboard. With fast touch a tap arrives in about 30 ms." },
                 { title: "AI agents", text: "A built-in MCP server lets agents take screenshots, read the text on screen, tap, swipe, type, open apps and send files. Connect Claude Code, Codex, Claude Desktop, Cursor or VS Code with one click." },
-                { title: "Camera and webcam", text: "Front, wide, ultra wide and telephoto with manual controls. Pick Mirror Howl Camera in FaceTime, Zoom, OBS or a browser, at 720p or 1080p." },
+                { title: "Camera and webcam", text: "The camera keeps working while you mirror, unlike iPhone Mirroring, and you control it from the Mac. Front, wide, ultra wide and telephoto with manual controls. Pick Mirror Howl Camera in FaceTime, Zoom, OBS or a browser, at 720p or 1080p." },
                 { title: "Files and clipboard", text: "Drop files on a device window to send them, send files and photos back, and share the clipboard both ways. Screenshots land in your Mac's screenshot folder." },
                 { title: "Easy pairing", text: "Scan the QR code the Mac shows, or check that both screens show the same number, like Bluetooth. A 6-digit code is the fallback." },
-                { title: "Android", text: "Android 10 or later: mirroring, control through the app's accessibility service, camera and files. Same Mac app, same protocol." },
+                { title: "Android", text: "Android 10 or later: mirroring, control through the app's accessibility service, camera and files. Same Mac app, same protocol. No Developer Mode, USB debugging or adb." },
                 { title: "Local only", text: "No cloud service, no account and no analytics. Only devices you pair are accepted." },
             ],
             diagram: { src: "https://cdn.prosamik.com/portfolio/projects/mirror-howl/architecture.webp", width: 1600, height: 937, alt: "Architecture diagram. The iPhone or iPad runs the Mirror Howl app, a broadcast extension, a share extension and the CoreDevice services of iOS 27. The Android phone or tablet runs Mirror Howl for Android with its accessibility service, over the Wi-Fi router. The Mac runs the connection server, the UDP video receiver, hardware decode, one window per device, the input router, fast touch, screen reading, the MCP server and the camera extension. FaceTime, Zoom, OBS and browsers use the camera; AI agents use the MCP server.", caption: "The parts on the iPhone or iPad, on Android, on the Mac, and the other Mac apps that use them." },
@@ -186,7 +186,7 @@ export const projects: Project[] = [
             installUrl: "https://github.com/proSamik/mirror-howl#install",
             requirements: [
                 "A Mac with macOS 26 or later.",
-                "iPhone or iPad with iOS or iPadOS 26 or later. Fast touch, typing and the agent tools need iOS or iPadOS 27 with Developer Mode.",
+                "iPhone or iPad with iOS or iPadOS 26 or later. Mirroring, the camera, the webcam and files work without Developer Mode; control from the Mac and the agent tools need iOS or iPadOS 27 with Developer Mode.",
                 "Android phones and tablets with Android 10 or later.",
                 "Wi-Fi on for both, on the same network.",
             ],
