@@ -175,11 +175,11 @@ Then click, drag and type in the device window.
 | Account | Same Apple Account with two-factor | Pairing code, any account |
 | Input | Click, scroll, type | Live touch, keys, Home, App Switcher, Spotlight, rotate |
 | Automation | None documented | Built-in MCP server for AI agents |
-| Camera | Not available while mirroring | Separate camera channel |
+| Camera | Not available while mirroring | Separate camera channel, also usable as a Mac webcam |
 | EU | Not available | Available |
 | Support | Apple's | An open-source project using private services |
 
-Apple's option is supported and more polished. Mirror Howl covers what it doesn't: iPads, using the device while mirroring, agents, and the EU.
+Apple's option is supported and more polished. Mirror Howl covers what it doesn't: iPads, using the device while mirroring, agents, and the EU. It also does two things that have nothing to do with control: the device camera works as a webcam called **Mirror Howl Camera** in FaceTime, Zoom or OBS while the screen stays shared, and files go both ways (drop them on the device window on the Mac, or use **Share, Mirror Howl** on the iPhone), even to another paired device. Neither needs Developer Mode; see [Camera](https://github.com/proSamik/mirror-howl#camera) and [File sharing](https://github.com/proSamik/mirror-howl#file-sharing).
 
 ## Troubleshooting
 
