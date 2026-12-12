@@ -16,7 +16,7 @@ rankizzBlurb: Rankizz tracks whether your Apple and remote-access guides rank on
 
 You can't enable the camera in Apple's iPhone Mirroring. Apple's support page says it directly: "Access to the iPhone camera and mic is not available in iPhone Mirroring, including for Face ID or phone calls." The Mac User Guide adds that "some Continuity features, like Continuity Camera and AirPlay, aren't available on your Mac when using iPhone Mirroring." There's no setting to change; it's how the feature is built.
 
-This guide covers what you can do instead: the two Apple workarounds and their trade-offs, and an alternative that mirrors and controls the phone and uses its camera from the same Mac window, with lens choice and camera controls, and as a webcam in any Mac app. That alternative is [Mirror Howl](https://github.com/proSamik/mirror-howl), my own open-source app (AGPL-3.0), so read the comparison with that in mind. It also works with an iPad or an Android phone, which iPhone Mirroring doesn't. The [Mirror Howl project page](/projects/mirror-howl) has screenshots, features and every download in one place.
+This guide covers what you can do instead: the two Apple workarounds and their trade-offs, and an alternative that mirrors and controls the phone and uses its camera from the same Mac window, with lens choice and camera controls, and as a webcam in any Mac app. That alternative is [Mirror Howl](https://github.com/proSamik/mirror-howl), my own open-source app (AGPL-3.0), so read the comparison with that in mind. It also works with an iPad or an Android phone, which iPhone Mirroring doesn't, and you control the device by hand from the Mac or let AI agents do it through its built-in MCP server. On Android it needs no Developer Mode or USB debugging. The [Mirror Howl project page](/projects/mirror-howl) has screenshots, features and every download in one place.
 
 ![Diagram: two ways to reach the iPhone from a Mac. Top, Apple's iPhone Mirroring: the iPhone, locked, nearby and on the same Apple Account, sends its screen, touch and audio to the iPhone Mirroring app, but the camera and mic are not available while mirroring, and Continuity Camera is not available on the Mac during iPhone Mirroring. Bottom, Mirror Howl, open source: an iPhone, iPad or Android device with the Mirror Howl app open sends a screen channel and a camera channel with the front or back lens to Mirror Howl for Mac, whose window switches between Screen and Camera and has camera settings and an MCP server. From there the picture goes to the Mirror Howl Camera webcam for FaceTime, Zoom and OBS, and to AI agents through MCP tools.](https://cdn.prosamik.com/blogs/enable-camera-iphone-mirroring-alternative/camera-paths-20261212.webp)
 
@@ -101,7 +101,13 @@ This is what that looks like: the iPhone's own Camera app in Photo mode, on the 
 
 ## Option 3: Mirror and use the camera at the same time with Mirror Howl
 
+```app-card
+mirror-howl
+```
+
 Mirror Howl is an open-source Mac app with companion apps for iPhone, iPad and Android. It mirrors the device into a Mac window, lets you control it with the mouse and keyboard, streams the device camera as a separate channel, and can expose that camera to every Mac app as a webcam called **Mirror Howl Camera**. A built-in MCP server lets AI agents use the same screen and camera tools. Everything stays on your local network; there's no account and no cloud service.
+
+![Mirror Howl's device list on a Mac: a paired iPhone sharing its screen, an iPad that is connected, and two realme narzo N53 Android phones, one not connected and one sharing its screen and showing, each with a Webcam switch, Start or Stop Sharing and Open, with Pair New Device and the settings gear at the top.](https://cdn.prosamik.com/portfolio/projects/mirror-howl/mac-device-list.webp)
 
 The difference from iPhone Mirroring is the design. iPhone Mirroring shows the phone's screen. Mirror Howl's device app opens the camera itself and sends the camera picture as its own stream, next to the screen broadcast, so the camera isn't blocked by mirroring.
 
