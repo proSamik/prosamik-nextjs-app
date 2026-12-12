@@ -5,6 +5,7 @@ import { siteMetadata } from '@/utils/siteMetadata';
 import { DEFAULT_LOCALE, localizePath, type Locale } from '@/lib/i18n/config';
 import { AUTHOR_DISCLOSURE, PROMO_PRODUCTS, resolvePromoLinks, utmUrl, type PostPromo } from './promo';
 import { getBlogLocales, type BlogPost } from './content';
+import { renderAppCardHtml, replaceAppCardFences, requireAppCard } from './app-card';
 
 export interface TocItem {
     id: string;
@@ -54,6 +55,8 @@ function createRenderer(locale: Locale = DEFAULT_LOCALE): Renderer {
     };
     renderer.code = ({ text, lang }: Tokens.Code) => {
         const language = (lang || 'text').split(/\s+/)[0];
+        // ```app-card + a project slug: the app's icon, name, description and links (src/lib/blogs/app-card.ts).
+        if (language === 'app-card') return renderAppCardHtml(requireAppCard(text, (slug) => localizePath(`/projects/${slug}`, locale)));
         return `<div class="blog-code" data-lang="${escapeHtml(language)}"><pre><code class="language-${escapeHtml(language)}">${escapeHtml(text)}</code></pre></div>\n`;
     };
     renderer.link = function ({ href, title, tokens }: Tokens.Link) {
@@ -143,7 +146,7 @@ export function buildAgentMarkdown(post: BlogPost, related: BlogPost[]): string 
             `- Topic: ${post.primaryKeyword}`,
         ].join('\n'),
         // Agents read this out of context, so internal links must be absolute (and point at the .md twin).
-        resolvePromoLinks(post.body, post.slug).replace(/^::youtube\[([\w-]{11})\][ \t]+(.+)$/gm, '[Video: $2](https://www.youtube.com/watch?v=$1)').replace(/\]\((\/blogs\/[a-z0-9-]+)(#[^)]*)?\)/g, `](${siteMetadata.siteUrl}$1.md$2)`).replace(/\]\((\/[^)\s]*)\)/g, `](${siteMetadata.siteUrl}$1)`),
+        replaceAppCardFences(resolvePromoLinks(post.body, post.slug), siteMetadata.siteUrl, (slug) => localizePath(`/projects/${slug}`, post.locale)).replace(/^::youtube\[([\w-]{11})\][ \t]+(.+)$/gm, '[Video: $2](https://www.youtube.com/watch?v=$1)').replace(/\]\((\/blogs\/[a-z0-9-]+)(#[^)]*)?\)/g, `](${siteMetadata.siteUrl}$1.md$2)`).replace(/\]\((\/[^)\s]*)\)/g, `](${siteMetadata.siteUrl}$1)`),
         '## Related tools',
         `Tools mentioned in this guide, with the situations they fit:\n\n${promos}`,
         relatedLinks ? `## Related guides\n\n${relatedLinks}` : '',
