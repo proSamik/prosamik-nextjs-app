@@ -1,7 +1,7 @@
 ---
 title: Wie du die native Hover-Hervorhebung in einer SwiftUI-Menüleisten-App bekommst
 seoTitle: Native Hover-Hervorhebung in einem SwiftUI-MenuBarExtra
-description: Stell MenuBarExtra von .window auf .menu um, damit Einträge die System-Hervorhebung bekommen, und lass das Menü der Hell- oder Dunkel-Einstellung deiner App folgen.
+description: Stell MenuBarExtra von .window auf .menu um, damit Einträge die System-Hervorhebung bekommen, und lass das Menü dem Hell- oder Dunkelmodus deiner App folgen.
 category: Entwickler-Tools
 publishedAt: 2026-12-12T10:55:00+05:30
 updatedAt: 2026-12-12T10:55:00+05:30
