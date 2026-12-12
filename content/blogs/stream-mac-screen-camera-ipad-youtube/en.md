@@ -49,6 +49,10 @@ Whatever you pick, the encoder has to meet YouTube's ingest settings. From YouTu
 
 ## 1. Panda Stream: Mac sends the screen, iPad is the studio
 
+```app-card
+panda-stream
+```
+
 **What it is.** Two apps. Panda Stream Sender is a Mac menu-bar app that captures a display, a single window, or a display with chosen apps hidden, plus system audio, and on request the Mac's camera and microphone. It encodes in hardware and sends to the iPad over your local network, encrypted after a one-time pairing. Panda Stream on the iPad decodes that, adds a USB-C webcam such as a DJI Osmo Pocket in webcam mode, and composites scenes with a Metal compositor: Screen, Screen + Cam, Camera, Side by Side and Be Right Back, with crossfades, click zoom, follow zoom, a magnifier and a redrawn cursor. It mixes the mic and Mac audio and publishes to YouTube, Twitch or any RTMPS server.
 
 ![Panda Stream on iPad Pro, ready to go live: Settings, Follow and Chat at the top and a red Go Live button; on the left the Mac screen monitor at 56 fps and 8 ms and a pixelated camera monitor at 58 fps with iPad mic and Mac audio sliders; on the right the Stream Preview with a green border showing the Screen + Cam scene with a pixelated camera bubble; scene buttons Screen, Screen + Cam, Camera, Side by Side and Be Right Back below.](https://cdn.prosamik.com/blogs/stream-mac-screen-camera-ipad-youtube/ipad-studio-20261212.webp)
