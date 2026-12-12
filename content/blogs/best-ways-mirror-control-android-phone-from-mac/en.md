@@ -25,7 +25,7 @@ This guide compares the options that actually run on macOS: **scrcpy**, **Vysor*
 - **Free, fast and you don't mind developer options:** use **scrcpy**. It's open source (Apache 2.0), installs nothing on the phone, mirrors and controls over USB or Wi-Fi through `adb`, and its README claims 35 to 70 ms latency. You need USB debugging on.
 - **You want a polished app with a free tier:** **Vysor** mirrors and controls from a Mac app. Wireless, high-quality mirroring and file drag and drop are Pro features.
 - **You only need to show the screen:** **AirDroid Cast** has a macOS app and casts over Wi-Fi with a QR code or a 9-digit code. Its page doesn't document control from a Mac.
-- **No USB debugging, plus camera, files and AI agents:** **Mirror Howl**. Install the Android app, pair with a QR code, and the phone mirrors over your Wi-Fi (about 16 ms typical, 60 ms for the worst 5% on my test phone). Control works through the app's accessibility service. It's free and open source.
+- **No USB debugging, plus camera, files and AI agents:** **Mirror Howl**. Install the Android app, pair with a QR code, and the phone mirrors over your Wi-Fi (about 16 ms typical, 60 ms for the worst 5% on my test phone). Control works through the app's accessibility service, so Developer Mode, USB debugging and adb stay off, and you can control the phone by hand or let AI agents do it through the built-in MCP server. It works like Apple's iPhone Mirroring, a Mac window you click and type into, but for Android, and the camera keeps working while mirrored. It's free and open source.
 
 ```text
 Mirror Howl  Mac app and Android APK: https://github.com/proSamik/mirror-howl/releases/latest
@@ -113,7 +113,13 @@ AirDroid Cast lists macOS 10.11 and higher and casts "Android or iOS screens to 
 
 ## Option 4: Mirror Howl (my open-source app, no USB debugging)
 
+```app-card
+mirror-howl
+```
+
 [Mirror Howl](https://github.com/proSamik/mirror-howl) started as an iPhone and iPad mirroring app and now treats Android the same way: one Mac app, one window per device, the same pairing, files, camera and MCP server. The Android side is documented in the README's [Android section](https://github.com/proSamik/mirror-howl#android) and in [docs/android.md](https://github.com/proSamik/mirror-howl/blob/main/docs/android.md). The project page is at [/projects/mirror-howl](/projects/mirror-howl).
+
+![The Mirror Howl app on an Android phone paired with a Mac named Studio Mac: the Screen card with Start Sharing and the note that Android asks for permission every time sharing starts, and the Control from the Mac card with the two steps to turn on the accessibility service, a Turn On button and App Info.](https://cdn.prosamik.com/portfolio/projects/mirror-howl/android-app.webp)
 
 How it's different from scrcpy and Vysor:
 
