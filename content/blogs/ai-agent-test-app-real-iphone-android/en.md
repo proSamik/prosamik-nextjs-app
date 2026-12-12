@@ -256,7 +256,7 @@ When to use which:
 - **XCUITest** when you own the iOS app and want fast, reliable UI tests in Xcode and CI. Apple's docs describe adding a UI test target whose name ends in "UITests"; tests run with `xcodebuild test`.
 - **Appium** when you need one test suite across iOS and Android, or a language other than Swift. There's also an official [Appium MCP](https://github.com/appium/appium-mcp) server if you want an agent on top of Appium sessions.
 - **Maestro** when you want readable YAML flows and fast setup. Its docs list full iOS simulator support and Android emulators and physical devices; it also ships an MCP server (`maestro mcp`).
-- **An agent with a mobile MCP server** for exploratory testing, smoke checks after a build, reproducing a bug from a description, and tasks that cross apps and system screens. Keep the critical paths in a real test suite as well.
+- **An agent with a mobile MCP server** for exploratory testing, smoke checks after a build, reproducing a bug from a description, and tasks that cross apps and system screens. Keep the critical paths in a real test suite as well. Unlike the test frameworks, Mirror Howl isn't only for testing: the same pairing streams the device camera to the Mac, where it shows up as a webcam called **Mirror Howl Camera** even while the screen is shared, and it sends files both ways between the Mac and the device, which is how I'd push test assets to the phone ([What it does](https://github.com/proSamik/mirror-howl#what-it-does)).
 
 ## Troubleshooting
 
