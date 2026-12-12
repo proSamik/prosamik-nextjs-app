@@ -1,7 +1,7 @@
 ---
 title: O que é um servidor MCP mobile? Deixe agentes de IA usarem um iPhone, iPad e Android de verdade
 seoTitle: O que é um servidor MCP mobile? Agentes de IA no celular
-description: Um servidor MCP mobile dá a agentes de IA ferramentas para ver e tocar num celular de verdade. Veja como funciona, as 29 ferramentas e tempos medidos num iPad e num Android.
+description: Um servidor MCP mobile dá a agentes de IA ferramentas para ver e tocar num celular real. Como funciona, as 29 ferramentas e tempos num iPad e num Android.
 category: Servidores MCP
 publishedAt: 2026-12-12T10:40:00+05:30
 updatedAt: 2026-12-12T10:40:00+05:30
