@@ -4,7 +4,7 @@ seoTitle: Cách sửa build TestFlight bị kẹt Processing nhiều ngày
 description: Build kẹt ở Processing nhiều ngày? Kiểm tra app, chờ 24 giờ, liên hệ Apple, rồi bisect. Lỗi của mình là một thư mục tên payload nằm trong app.
 category: Apple App Store
 publishedAt: 2026-12-11T23:30:00+05:30
-updatedAt: 2026-12-11T23:30:00+05:30
+updatedAt: 2026-12-12T22:30:00+05:30
 order: 151
 readTime: 16 min
 primaryKeyword: build testflight bị kẹt processing
@@ -17,6 +17,8 @@ rankizzBlurb: Rankizz theo dõi xem các bài hướng dẫn xử lý lỗi iOS 
 Suốt mười ngày, mọi build TestFlight mình upload đều nằm ở "Processing" trong App Store Connect và không bao giờ ra khỏi đó. Hai app, một tài khoản, hàng chục lần upload. Lần upload nào cũng báo thành công. Không lỗi, không cảnh báo, không email. Apple Support, Developer Forums và Feedback Assistant đều không nói được vì sao.
 
 Nguyên nhân là một thư mục trong app của mình tên là `payload`. Đổi tên thành `bundle-data` là cả hai app chạy lại bình thường.
+
+**Cập nhật ngày 12/12: Apple đã xác nhận.** Team App Store của Apple trả lời rằng processing sẽ lỗi nội bộ khi app bundle có một thư mục tên `payload`, viết hoa hay viết thường gì cũng vậy, nằm cạnh file thực thi, vì quy trình xử lý của họ nhầm thư mục đó với cấu trúc của chính file nén. Cách sửa của họ cũng giống cách mình tìm ra: đổi tên thư mục (họ gợi ý kiểu như `web-assets`), cập nhật mọi chỗ trong app còn dùng tên cũ, rồi upload build mới. Chi tiết ở phần [Câu trả lời của Apple](#câu-trả-lời-của-apple).
 
 Bài này gồm hai phần. Phần đầu là thứ tự mình sẽ làm vào lần tới khi build bị kẹt ở Processing, để bạn không mất mười ngày như mình. Phần sau là câu chuyện debug: làm sao một app tối giản và một lần bisect tìm ra lỗi chỉ nằm ở một chữ mà không ai khác nhìn thấy. ID và key đều là placeholder.
 
@@ -31,7 +33,7 @@ Bài này gồm hai phần. Phần đầu là thứ tự mình sẽ làm vào l�
 5. **Gửi report qua Feedback Assistant** cho App Store Connect.
 6. **Tự bisect.** Upload một app tối giản một màn hình, cùng bundle ID và cùng signing. Nếu nó được xử lý, thêm lại một nửa app thật, upload, và lặp lại đến khi có một build bị kẹt.
 
-Của mình: một folder reference tên `payload` ở cấp trên cùng của `.app`. File `.ipa` nào cũng đã có sẵn một thư mục cấp trên cùng `Payload/` chứa app. Đổi tên thư mục của mình là xong.
+Của mình: một folder reference tên `payload` ở cấp trên cùng của `.app`. File `.ipa` nào cũng đã có sẵn một thư mục cấp trên cùng `Payload/` chứa app. Sau đó Apple đã xác nhận rằng một thư mục tên `payload` (viết hoa hay thường đều vậy) nằm cạnh file thực thi của app sẽ làm processing lỗi. Đổi tên nó và cập nhật các chỗ tham chiếu.
 
 ## Mình đã chạy thử trên môi trường nào
 
@@ -304,7 +306,22 @@ App.ipa
 
 ![File .ipa chứa Payload/App.app, nên một thư mục tên payload bên trong app bị kẹt ở Processing, còn cùng các file đó đổi tên thành bundle-data thì xử lý xong trong vài phút](https://cdn.prosamik.com/blogs/app-store-connect-build-stuck-processing/ipa-payload-clash-20261211.webp)
 
-Mình đoán là có gì đó trong pipeline processing của Apple bị vấp ở `Payload/App.app/payload`. Đây là suy luận từ kết quả bisect, không phải điều Apple đã xác nhận. Điều mình chắc chắn: trên tài khoản của mình, vào tháng 12 năm 2026, một thư mục cấp trên cùng tên `payload` trong app bundle khiến processing treo mà không báo lỗi gì, còn tên nào khác cũng chạy được.
+Lúc đầu đây chỉ là suy luận của mình từ kết quả bisect. Giờ Apple đã xác nhận.
+
+### Câu trả lời của Apple
+
+Vài ngày sau khi sửa xong, team App Store của Apple gửi email cho mình về mấy build bị kẹt. Phần kỹ thuật, trích nguyên văn:
+
+> Each app bundle contains a folder of web assets named "payload" next to the executable. Our processing fails on a folder with that name in any capitalization, because it mistakes the folder for an archive layout.
+>
+> Please rename the folder in both apps, e.g. to web-assets. You also need to update anything in the app that refers to the old name. You can then upload new builds.
+
+Trên thực tế, điều đó có nghĩa là:
+
+- **Vấn đề nằm ở cái tên, không phải nội dung.** Khớp với kết quả bisect: chỉ một file text trong thư mục tên `payload` cũng kẹt, còn cả 35 file dưới tên khác thì xử lý xong.
+- **Viết hoa hay thường đều tính.** `payload`, `Payload` và `PAYLOAD` nằm cạnh file thực thi đều gây lỗi, nên chỉ đổi chữ hoa chữ thường là không đủ.
+- **Lỗi xảy ra bên trong pipeline của Apple.** Build cứ nằm ở Processing; công cụ upload báo thành công và bạn không nhận được email lỗi nào. Vì vậy phía mình không thấy dấu hiệu gì.
+- **Đổi tên là sửa xong.** Chọn tên nào khác cũng được, rồi cập nhật đoạn code tìm thư mục theo tên.
 
 ## Cách sửa
 
@@ -424,11 +441,11 @@ Chỉ khi lỗi nằm ở app record. Nếu lỗi nằm trong binary, bundle ID 
 
 ### Tên thư mục thật sự có thể làm dừng processing của App Store Connect sao?
 
-Trường hợp của mình thì có. Một thư mục cấp trên cùng tên `payload` bên trong `.app` làm kẹt mọi build, kể cả khi chỉ có một file text bên trong, còn cùng các file đó dưới `bundle-data` thì xử lý xong trong khoảng 4 phút. Apple chưa xác nhận lý do; xung đột với thư mục `Payload/` của chính file `.ipa` là phỏng đoán tốt nhất của mình.
+Có, và Apple đã xác nhận. Một thư mục tên `payload`, viết hoa hay thường đều vậy, nằm cạnh file thực thi của app sẽ làm processing lỗi, vì quy trình của Apple nhầm nó với cấu trúc file nén. Trường hợp của mình, nó làm kẹt mọi build kể cả khi chỉ có một file text bên trong, còn cùng các file đó dưới `bundle-data` thì xử lý xong trong khoảng 4 phút.
 
 ### Apple Developer Support có tìm ra nguyên nhân giúp mình không?
 
-Có thể, với lỗi ở tài khoản hoặc pipeline. Với lỗi nằm trong binary mà không báo lỗi gì, trường hợp của mình thì họ không tìm được, và Feedback Assistant đóng report của mình với lý do không chẩn đoán được. Dù vậy vẫn cứ liên hệ họ, và song song bắt đầu bisect.
+Cuối cùng thì có thể. Trong mười ngày đó, Support không chỉ ra được nguyên nhân và Feedback Assistant đóng report của mình với lý do không chẩn đoán được. Vài ngày sau khi mình tự sửa xong, team App Store của Apple mới email báo đúng nguyên nhân. Nên cứ liên hệ họ, nhưng song song hãy bắt đầu bisect; tự bisect có khi còn nhanh hơn chờ câu trả lời.
 
 ## Bước tiếp theo
 
