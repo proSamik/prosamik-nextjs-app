@@ -1,6 +1,6 @@
 ---
 title: Comment envoyer des fichiers entre un Mac et un iPhone ou un Android avec un agent IA (MCP)
-seoTitle: Comment envoyer des fichiers sur iPhone ou Android via un agent IA
+seoTitle: Comment envoyer des fichiers sur iPhone ou Android via agent IA
 description: Laisse Claude Code, Codex ou Cursor envoyer des fichiers d'un Mac vers un iPhone, un iPad ou un Android et les récupérer via un serveur MCP, chronos inclus.
 category: Serveurs MCP
 publishedAt: 2026-12-12T12:30:00+05:30
