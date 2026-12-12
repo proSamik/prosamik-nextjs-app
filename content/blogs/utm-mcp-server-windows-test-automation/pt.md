@@ -4,7 +4,7 @@ seoTitle: Servidor MCP com UTM para automatizar testes no Windows
 description: Use o UTM como bancada de testes para um servidor MCP do Windows com agentes: escolha a rede, ache o IP, restaure com snapshots e controle o UTM pelo Mac.
 category: Automação de testes com VM
 publishedAt: 2026-11-18T01:33:11+05:30
-updatedAt: 2026-11-18T05:24:35+05:30
+updatedAt: 2026-12-12T15:24:56+05:30
 order: 1
 readTime: 10 min
 primaryKeyword: servidor mcp utm
@@ -165,6 +165,20 @@ ARM64. O próprio guia do UTM diz que arm64 é para Apple Silicon, e a emulaçã
 ### O UTM consegue iniciar a VM automaticamente?
 
 Não configurei isso. A documentação mostra o `utmctl start`, então um script de login ou um launch agent rodando esse comando é o caminho provável. O Windows também precisa de login automático para a tarefa de login do servidor rodar.
+
+## Sobre esta série
+
+Eu desenvolvo em um Mac, mas os apps que publico também precisam funcionar no Windows e no Linux. Testar na mão significava ligar uma VM, clicar de novo no mesmo fluxo e torcer para lembrar de cada passo. Um servidor MCP dentro de uma máquina virtual do UTM dá a um agente de IA no Mac uma tela, um mouse e um teclado, então o agente consegue abrir o app, seguir um roteiro de teste e contar o que viu. Esta série mostra como montei isso, com os comandos exatos e os erros que encontrei.
+
+Comecei pelo Windows porque era a lacuna nos meus próprios testes, e funciona de ponta a ponta: uma VM com Windows 11 no meu Mac inicia o servidor MCP no login, e o Mac chega até ele pela rede local. Não foi um comando só. O Python padrão tentou compilar pacotes a partir do código-fonte no Windows ARM, e depois um segundo pacote falhou por falta do linker de C++. Fixar o Python 3.12 resolveu, depois de cerca de uma hora de builds com falha. Quando o OpenSSH Server não terminava de instalar, culpei o comando; eu deveria ter conferido antes se o Windows conseguia acessar o Windows Update.
+
+Duas lições moldaram estes guias. Iniciar o servidor como tarefa agendada no login é o que transforma uma demo em algo em que você pode confiar. E um agente que controla um desktop é tão poderoso quanto parece: o servidor não tem autenticação, então mantenha a VM na Shared Network, tire um snapshot antes de cada execução, use uma conta descartável e nunca faça port-forward da porta. Os guias de Linux e macOS foram pesquisados na documentação oficial, e eu ainda não rodei essas configurações.
+
+Leia a série nesta ordem:
+
+1. Windows: este guia, depois da [instalação do servidor MCP do Windows](/blogs/windows-mcp-server-for-mac-utm-vm).
+2. Linux: [Linux no UTM](/blogs/utm-mcp-server-linux-test-automation), junto com a [configuração do servidor MCP do Linux](/blogs/linux-mcp-server-ubuntu-desktop-control).
+3. macOS: [macOS no UTM](/blogs/utm-mcp-server-macos-test-automation), junto com a [configuração do servidor MCP do macOS](/blogs/macos-mcp-server-computer-use).
 
 ## Próximos passos
 
