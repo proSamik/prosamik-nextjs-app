@@ -252,7 +252,7 @@ export const projectsDe: Record<string, ProjectTranslation> = {
     },
     "mirror-howl": {
         type: "Mac-, iPhone-, iPad- und Android-App",
-        description: "iPhone, iPad oder Android-Handy vom Mac aus spiegeln und steuern, die Kamera als Webcam nutzen und KI-Agenten per MCP darauf zugreifen lassen",
+        description: "Bildschirm von iPhone, iPad oder Android-Gerät am Mac teilen und steuern, per Hand oder über KI-Agenten (MCP), wie iPhone-Synchronisierung, aber mit Kamera",
         problem: [
             "Die meisten Tools zur Bildschirmspiegelung schicken jedes Bild über den WLAN-Router, also geht jedes Bild zweimal durch die Luft und wartet in der Warteschlange des Routers hinter anderem Verkehr. Als ich diesen Weg auf meinen eigenen Geräten gemessen habe, war die typische Verzögerung etwa 1,5-mal höher als bei einer direkten Verbindung, und die schlechtesten 5% der Bilder kamen etwa 4-mal später an. Das merkt man als Ruckeln beim Scrollen.",
             "Den Bildschirm zu sehen war nur die halbe Sache. Ich wollte auch klicken, um zu tippen, ziehen, um zu wischen, und auf der Mac-Tastatur schreiben, und auf iPhone und iPad heißt das, über private, undokumentierte Entwicklerdienste von iOS 27 zu gehen, die Apple jederzeit ändern kann.",
@@ -286,7 +286,7 @@ export const projectsDe: Record<string, ProjectTranslation> = {
             "neueste Release",
         ],
         product: {
-            tagline: "Eine Mac-App und eine App auf jedem iPhone, iPad oder Android-Gerät. Mehrere Geräte können gleichzeitig verbunden sein.",
+            tagline: "Teile und steuere den Bildschirm deines Handys oder Tablets am Mac, per Hand oder über KI-Agenten. Wie iPhone-Synchronisierung, auch für iPad und Android, und die Kamera funktioniert weiter.",
             buttonLabels: [
                 "Für Mac herunterladen",
                 "TestFlight",
@@ -335,7 +335,7 @@ export const projectsDe: Record<string, ProjectTranslation> = {
                 },
                 {
                     title: "Kamera und Webcam",
-                    text: "Front-, Weitwinkel-, Ultraweitwinkel- und Telekamera mit manuellen Reglern. Wähle Mirror Howl Camera in FaceTime, Zoom, OBS oder einem Browser, in 720p oder 1080p.",
+                    text: "Die Kamera funktioniert beim Spiegeln weiter, anders als bei der iPhone-Synchronisierung, und du steuerst sie vom Mac aus. Front-, Weitwinkel-, Ultraweitwinkel- und Telekamera mit manuellen Reglern. Wähle Mirror Howl Camera in FaceTime, Zoom, OBS oder einem Browser, in 720p oder 1080p.",
                 },
                 {
                     title: "Dateien und Zwischenablage",
@@ -347,7 +347,7 @@ export const projectsDe: Record<string, ProjectTranslation> = {
                 },
                 {
                     title: "Android",
-                    text: "Android 10 oder neuer: Spiegelung, Steuerung über den Bedienungshilfen-Dienst der App, Kamera und Dateien. Dieselbe Mac-App, dasselbe Protokoll.",
+                    text: "Android 10 oder neuer: Spiegelung, Steuerung über den Bedienungshilfen-Dienst der App, Kamera und Dateien. Dieselbe Mac-App, dasselbe Protokoll. Kein Entwicklermodus, kein USB-Debugging und kein adb.",
                 },
                 {
                     title: "Nur lokal",
@@ -366,7 +366,7 @@ export const projectsDe: Record<string, ProjectTranslation> = {
             ],
             requirements: [
                 "Ein Mac mit macOS 26 oder neuer.",
-                "iPhone oder iPad mit iOS oder iPadOS 26 oder neuer. Schnelles Tippen, Texteingabe und die Agent-Tools brauchen iOS oder iPadOS 27 mit Entwicklermodus.",
+                "iPhone oder iPad mit iOS oder iPadOS 26 oder neuer. Spiegeln, Kamera, Webcam und Dateien funktionieren ohne Entwicklermodus; die Steuerung vom Mac und die Agent-Tools brauchen iOS oder iPadOS 27 mit Entwicklermodus.",
                 "Android-Handys und -Tablets mit Android 10 oder neuer.",
                 "WLAN auf beiden an, im selben Netzwerk.",
             ],
