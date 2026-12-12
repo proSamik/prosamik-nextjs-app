@@ -252,7 +252,7 @@ export const projectsFr: Record<string, ProjectTranslation> = {
     },
     "mirror-howl": {
         type: "App Mac, iPhone, iPad et Android",
-        description: "Recopie et contrôle un iPhone, un iPad ou un téléphone Android depuis ton Mac, utilise sa caméra comme webcam et laisse des agents IA s'en servir via MCP",
+        description: "Partage et contrôle l'écran d'un iPhone, d'un iPad ou d'un Android depuis ton Mac, à la main ou via des agents IA (MCP), comme la Recopie de l'iPhone, caméra comprise",
         problem: [
             "La plupart des outils de recopie d'écran font passer chaque image par le routeur Wi-Fi, donc chaque image traverse les airs deux fois et attend dans la file du routeur derrière le reste du trafic. Quand j'ai mesuré ce chemin sur mes propres appareils, le délai typique était environ 1,5 fois plus élevé qu'avec une liaison directe, et les 5% d'images les plus lentes arrivaient environ 4 fois plus tard. Ça se voit sous forme de saccades pendant le défilement.",
             "Voir l'écran, ce n'était que la moitié du travail. Je voulais aussi cliquer pour toucher, glisser pour balayer et taper sur le clavier du Mac, et sur iPhone et iPad, ça veut dire passer par des services développeur privés et non documentés d'iOS 27 qu'Apple peut changer à tout moment.",
@@ -286,7 +286,7 @@ export const projectsFr: Record<string, ProjectTranslation> = {
             "dernière version",
         ],
         product: {
-            tagline: "Une app Mac et une app sur chaque iPhone, iPad ou appareil Android. Plusieurs appareils peuvent être connectés en même temps.",
+            tagline: "Partage et contrôle l'écran de ton téléphone ou de ta tablette depuis le Mac, à la main ou via des agents IA. Comme la Recopie de l'iPhone, aussi pour iPad et Android, et la caméra continue de fonctionner.",
             buttonLabels: [
                 "Télécharger pour Mac",
                 "TestFlight",
@@ -335,7 +335,7 @@ export const projectsFr: Record<string, ProjectTranslation> = {
                 },
                 {
                     title: "Caméra et webcam",
-                    text: "Avant, grand-angle, ultra grand-angle et téléobjectif, avec réglages manuels. Choisis Mirror Howl Camera dans FaceTime, Zoom, OBS ou un navigateur, en 720p ou 1080p.",
+                    text: "La caméra continue de fonctionner pendant la recopie, contrairement à la Recopie de l'iPhone, et tu la contrôles depuis le Mac. Avant, grand-angle, ultra grand-angle et téléobjectif, avec réglages manuels. Choisis Mirror Howl Camera dans FaceTime, Zoom, OBS ou un navigateur, en 720p ou 1080p.",
                 },
                 {
                     title: "Fichiers et presse-papiers",
@@ -347,7 +347,7 @@ export const projectsFr: Record<string, ProjectTranslation> = {
                 },
                 {
                     title: "Android",
-                    text: "Android 10 ou ultérieur : recopie, contrôle via le service d'accessibilité de l'app, caméra et fichiers. Même app Mac, même protocole.",
+                    text: "Android 10 ou ultérieur : recopie, contrôle via le service d'accessibilité de l'app, caméra et fichiers. Même app Mac, même protocole. Ni mode développeur, ni débogage USB, ni adb.",
                 },
                 {
                     title: "Local uniquement",
@@ -366,7 +366,7 @@ export const projectsFr: Record<string, ProjectTranslation> = {
             ],
             requirements: [
                 "Un Mac sous macOS 26 ou ultérieur.",
-                "Un iPhone ou un iPad sous iOS ou iPadOS 26 ou ultérieur. Le toucher rapide, la saisie et les outils d'agent demandent iOS ou iPadOS 27 avec le mode développeur.",
+                "Un iPhone ou un iPad sous iOS ou iPadOS 26 ou ultérieur. La recopie, la caméra, la webcam et les fichiers fonctionnent sans le mode développeur ; le contrôle depuis le Mac et les outils d'agent demandent iOS ou iPadOS 27 avec le mode développeur.",
                 "Des téléphones et tablettes Android sous Android 10 ou ultérieur.",
                 "Le Wi-Fi activé sur les deux, sur le même réseau.",
             ],
