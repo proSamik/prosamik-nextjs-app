@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { withDualmark } from "@dualmark/nextjs";
+import { retiredPageRedirects } from "./src/lib/blogs/retired-pages.ts";
 
 const nextConfig: NextConfig = {
     outputFileTracingRoot: process.cwd(),
@@ -73,6 +74,10 @@ const nextConfig: NextConfig = {
         // build on the shared VPS can't starve the live apps; the home build box sets NEXT_BUILD_CPUS (scripts/deploy.sh).
         cpus: Number(process.env.NEXT_BUILD_CPUS) || 2,
     },
+    // Removed pages keep their links working: 308 to where their story lives now (src/lib/blogs/retired-pages.ts).
+    // Next decodes destination query values and writes them back without encoding, so escape the `%` of an already
+    // encoded tag (e.g. /zh/blogs?tag=%E8%99%9A...) once more; otherwise the Location header holds raw non-ASCII and 500s.
+    redirects: async () => retiredPageRedirects().map((r) => ({ ...r, destination: r.destination.replace(/%/g, '%25') })),
     reactStrictMode: false,
     productionBrowserSourceMaps: true,
 };
