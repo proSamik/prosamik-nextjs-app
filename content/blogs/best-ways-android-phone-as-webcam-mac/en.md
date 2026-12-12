@@ -85,7 +85,7 @@ scrcpy's camera mode needs Android 12 or later: `scrcpy --video-source=camera`, 
 mirror-howl
 ```
 
-[Mirror Howl](https://github.com/proSamik/mirror-howl) mirrors and controls an Android phone (or iPhone or iPad) from a Mac, and streams the device camera as its own channel. The Mac app contains a Core Media IO camera extension, **Mirror Howl Camera**, which every Mac app sees as a normal camera. The project page is at [/projects/mirror-howl](/projects/mirror-howl).
+[Mirror Howl](https://github.com/proSamik/mirror-howl) mirrors and controls an Android phone (or iPhone or iPad) from a Mac, and streams the device camera as its own channel. The Mac app contains a Core Media IO camera extension, **Mirror Howl Camera**, which every Mac app sees as a normal camera. The camera and the screen are separate streams, so you can share the phone's screen and still use it as your webcam, and click or type into the mirrored screen yourself or let an AI agent drive it through the MCP server (tap, type, read the text on screen). It also sends files both ways between the phone and the Mac, plus links and text ([File sharing](https://github.com/proSamik/mirror-howl#file-sharing)). The project page is at [/projects/mirror-howl](/projects/mirror-howl).
 
 ![Mirror Howl's device list on a Mac: a paired iPhone sharing its screen, an iPad that is connected, and two realme narzo N53 Android phones, one not connected and one sharing its screen and showing, each with a Webcam switch, Start or Stop Sharing and Open, with Pair New Device and the settings gear at the top.](https://cdn.prosamik.com/portfolio/projects/mirror-howl/mac-device-list.webp)
 
