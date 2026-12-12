@@ -1,6 +1,6 @@
 ---
 title: Was hält deine Mac-App von TestFlight fern? Sandbox, private APIs und Universal Purchase
-seoTitle: Was eine Mac-App von TestFlight fernhält: Sandbox und private APIs
+seoTitle: Was eine Mac-App von TestFlight fernhält: Sandbox, private APIs
 description: TestFlight für Mac nimmt nur App-Store-Builds. So entscheiden Sandbox, private APIs und Universal Purchase, ob deine Mac-App dort landen kann.
 category: Apple App Store
 publishedAt: 2026-12-12T10:30:00+05:30
