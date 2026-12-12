@@ -2,8 +2,9 @@
 // English is the source; a locale file in src/data/i18n/<locale>/ overrides only the readable text,
 // so slugs and URLs never change between languages.
 
-import { projects as englishProjects, type Project } from '@/data/projects';
+import { projects as englishProjects, type Project, type ProjectProduct } from '@/data/projects';
 import { DATA_TRANSLATIONS } from '@/data/i18n';
+import type { ProductTranslation } from '@/data/i18n/types';
 import { milestoneYears as englishYears } from '@/utils/milestones';
 import { getMilestoneSummary as englishSummary } from '@/utils/milestoneSummaries';
 import { getMilestoneSlug } from '@/utils/slugs';
@@ -31,6 +32,24 @@ function localizeProject(project: Project, locale: Locale): LocalizedProject {
         learnings: t.learnings,
         achievements: t.achievements,
         storyLinks: project.storyLinks?.map((link, index) => ({ ...link, label: t.storyLinkLabels?.[index] ?? link.label })),
+        product: localizeProduct(project.product, t.product),
+    };
+}
+
+/** Product block text in the locale; anything a translation leaves out stays English. */
+function localizeProduct(product: ProjectProduct | undefined, t: ProductTranslation | undefined): ProjectProduct | undefined {
+    if (!product || !t) return product;
+    return {
+        ...product,
+        tagline: t.tagline,
+        buttons: product.buttons.map((button, index) => ({ ...button, label: t.buttonLabels[index] ?? button.label })),
+        icon: { ...product.icon, alt: t.iconAlt },
+        screenshots: product.screenshots.map((shot, index) => ({ ...shot, ...t.screenshots[index] })),
+        features: product.features.map((feature, index) => t.features[index] ?? feature),
+        diagram: product.diagram && { ...product.diagram, ...t.diagram },
+        install: product.install.map((step, index) => t.install[index] ?? step),
+        requirements: product.requirements.map((line, index) => t.requirements[index] ?? line),
+        guides: product.guides.map((guide, index) => ({ ...guide, label: t.guideLabels[index] ?? guide.label })),
     };
 }
 
