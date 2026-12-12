@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { ArrowUpRight, Check, Plus, Globe, Monitor, GitBranch, Database, FileText, Copy, Sparkles, Terminal } from 'lucide-react';
 import { portfolioAsset } from '@/utils/portfolio';
+import type { ProjectImage } from '@/data/projects';
 
 export function Laptop({ eager = false }: { eager?: boolean }) {
     return <Image src={portfolioAsset('laptop-air-subclip.webp')} alt="Subclip AI editor on a MacBook Air" width={1536} height={1024} sizes="(max-width: 700px) 95vw, 65vw" loading="eager" fetchPriority={eager ? "high" : "auto"} className="laptop-asset" />;
@@ -35,7 +36,9 @@ export function Notebook({ eager = false }: { eager?: boolean }) {
 }
 
 const icons = { 'vm-mcp-test-lab': Terminal, freescreenshot: Monitor, githubme: FileText, 'consistency-tracker': GitBranch, 'tweet-copier': Copy, onlinedb: Database, prosamik: Globe };
-export function ProjectVisual({ slug, eager = false }: { slug: string; eager?: boolean }) {
+export function ProjectVisual({ slug, eager = false, icon }: { slug: string; eager?: boolean; icon?: ProjectImage }) {
+    // Products with their own app icon (the product block's `icon`) show it as the card.
+    if (icon) return <div className="project-visual visual-app-icon"><div className="app-icon-card"><Image src={icon.src} alt={icon.alt} width={icon.width} height={icon.height} sizes="(max-width: 700px) 200px, 280px" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} /></div></div>;
     if (slug === 'subclip') return <div className="project-visual visual-laptop"><Laptop eager={eager} /></div>;
     if (slug === 'track-bad-habits') return <div className="project-visual visual-phone"><HabitPhone /></div>;
     if (slug === 'rankizz') return <div className="project-visual visual-inspector"><Inspector /></div>;
