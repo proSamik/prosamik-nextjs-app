@@ -19,7 +19,7 @@ export function projectsMetadata(locale: Locale): Metadata {
 export function ProjectsView({ locale }: { locale: Locale }) {
     const t = getSiteStrings(locale).projects;
     const projects = getProjects(locale);
-    const previews = projects.map(({ slug, title, type, englishType, description }) => ({ slug, title, type, englishType, description }));
+    const previews = projects.map(({ slug, title, type, englishType, description, product }) => ({ slug, title, type, englishType, description, icon: product?.icon }));
     const list = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: `${siteMetadata.siteUrl}${localizePath(`/projects/${p.slug}`, locale)}` })) };
     return <div className="portfolio-page page-width"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(list) }} /><header className="page-heading"><h1>{t.heading[0]}<br />{t.heading[1]}</h1><p>{t.lede[0]}<br />{t.lede[1]}</p></header><ProjectsGallery projects={previews} /></div>;
 }
