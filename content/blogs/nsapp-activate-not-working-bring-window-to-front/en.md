@@ -18,6 +18,12 @@ rankizzBlurb: Rankizz tracks whether your Swift and macOS developer guides rank 
 
 I hit this in [Mirror Howl](https://github.com/proSamik/mirror-howl), my own open-source Mac app that mirrors and controls iPhones, iPads and Android devices. When a device asks to pair, the Mac shows an Allow window. If you were working in another app, that window could open behind it, and the device's request would time out unseen. This post shows the measurements that prove the request is ignored, the fix from commit `d5a4bc9`, a standalone SwiftUI sample you can paste into a new project, and when a floating window is (and isn't) acceptable. The [Mirror Howl project page](/projects/mirror-howl) has screenshots, features and every download in one place.
 
+```app-card
+mirror-howl
+```
+
+![Mirror Howl's device list on a Mac: a paired iPhone sharing its screen, an iPad that is connected, and two realme narzo N53 Android phones, one not connected and one sharing its screen and showing, each with a Webcam switch, Start or Stop Sharing and Open, with Pair New Device and the settings gear at the top.](https://cdn.prosamik.com/portfolio/projects/mirror-howl/mac-device-list.webp)
+
 ![Diagram: why NSApp.activate() is ignored, and the fallback. A background event, a device asking to pair, leads to NSApp.activate(), which is a request on macOS 14 and later. If the front app yielded, your app activates. If there's no yield because the user is busy, the request is ignored and the window stays behind. The fallback while waiting is window.level = .floating, orderFrontRegardless() and makeKey(); once the request is answered with Allow or Don't Allow, the level goes back to .normal. A less pushy alternative is requestUserAttention, which bounces the Dock icon.](https://cdn.prosamik.com/blogs/nsapp-activate-not-working-bring-window-to-front/cooperative-activation-20261212.webp)
 
 ## Quick answer
