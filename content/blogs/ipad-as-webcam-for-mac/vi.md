@@ -1,6 +1,6 @@
 ---
 title: Cách dùng iPad làm webcam cho Mac
-seoTitle: Cách dùng iPad làm webcam cho Mac (Continuity Camera không làm được)
+seoTitle: Dùng iPad làm webcam cho Mac (Continuity Camera không làm được)
 description: Continuity Camera chỉ chạy với iPhone. Đây là cách dùng iPad làm webcam cho Mac với Mirror Howl hoặc Camo, và chuyện gì đã xảy ra với EpocCam.
 category: Truy cập từ xa
 publishedAt: 2026-12-12T11:10:00+05:30
