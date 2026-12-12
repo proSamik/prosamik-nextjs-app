@@ -3,6 +3,8 @@ import { withDualmark } from "@dualmark/nextjs";
 
 const nextConfig: NextConfig = {
     outputFileTracingRoot: process.cwd(),
+    // Dev only: let other devices on the LAN (phone, iPad) load the dev server and its HMR socket.
+    allowedDevOrigins: ['192.168.0.103'],
     // Blog posts are read from content/blogs at build and request time; make sure they ship with the server bundle.
     outputFileTracingIncludes: {
         '/blogs/[slug]': ['./content/blogs/**/*'],
