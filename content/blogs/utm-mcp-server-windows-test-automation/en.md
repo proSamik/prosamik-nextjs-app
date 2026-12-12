@@ -4,7 +4,7 @@ seoTitle: How to Use a UTM MCP Server for Windows Test Automation
 description: Use UTM as the test rig for an agent-driven Windows MCP server: pick the network mode, find the IP, reset with snapshots, script UTM from the Mac.
 category: VM test automation
 publishedAt: 2026-11-18T01:33:11+05:30
-updatedAt: 2026-11-18T05:24:35+05:30
+updatedAt: 2026-12-12T15:24:56+05:30
 order: 1
 readTime: 10 min
 primaryKeyword: utm mcp server
@@ -165,6 +165,20 @@ ARM64. UTM's own guide says arm64 is for Apple Silicon, and x86 emulation defaul
 ### Can UTM start the VM automatically?
 
 I have not set this up. The docs show `utmctl start`, so a login script or launch agent running it is the likely route. Windows also needs automatic sign-in for the server's login task to run.
+
+## About this series
+
+I build on a Mac, but the apps I ship also have to work on Windows and Linux. Testing by hand meant booting a VM, clicking through the same flow again and hoping I remembered every step. An MCP server inside a UTM virtual machine gives an AI agent on the Mac a screen, a mouse and a keyboard, so the agent can launch the app, follow a test script and report what it saw. This series is how I set that up, with the exact commands and the errors I hit.
+
+I started with Windows because that was the gap in my own testing, and it works end to end: a Windows 11 VM on my Mac starts the MCP server at login, and the Mac reaches it over the local network. It was not one command. The default Python tried to build packages from source on Windows ARM, then a second package failed for lack of the C++ linker. Pinning Python 3.12 fixed it, after about an hour of failed builds. When OpenSSH Server would not finish installing, I blamed the command; I should have checked first that Windows could reach Windows Update.
+
+Two lessons shaped these guides. Starting the server as a scheduled task at login is what turns a demo into something you can rely on. And an agent that controls a desktop is as powerful as it sounds: the server has no authentication, so keep the VM on Shared Network, take a snapshot before each run, use a throwaway account and never forward the port. The Linux and macOS guides are researched from upstream documentation, and I have not run those setups yet.
+
+Read the series in order:
+
+1. Windows: this guide, after [the Windows MCP server install](/blogs/windows-mcp-server-for-mac-utm-vm).
+2. Linux: [Linux in UTM](/blogs/utm-mcp-server-linux-test-automation), with [the Linux MCP server setup](/blogs/linux-mcp-server-ubuntu-desktop-control).
+3. macOS: [macOS in UTM](/blogs/utm-mcp-server-macos-test-automation), with [the macOS MCP server setup](/blogs/macos-mcp-server-computer-use).
 
 ## Next steps
 
