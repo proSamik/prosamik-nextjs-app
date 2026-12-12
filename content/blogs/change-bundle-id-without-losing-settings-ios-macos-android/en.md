@@ -18,6 +18,18 @@ To the operating system, a new bundle ID is a new app. On iOS and macOS the new 
 
 This post shows what I did when I moved two of my open-source apps off an old prefix in December 2026: **Mirror Howl** 0.4.0 (Mac, iPhone and iPad, Android) and **Panda Stream** 1.2.0 (iPad and Mac). The Mac app kept every setting, paired device and the token AI tools use. The iPhone and iPad apps learned to find their App Group at run time, which also fixed sideloaded copies. And the Android change shipped with a small bug that's worth knowing about: the difference between `applicationId` and `namespace`. All code is real and comes from the two repos. The [Mirror Howl](/projects/mirror-howl) and [Panda Stream](/projects/panda-stream) project pages have screenshots, features and every download in one place.
 
+```app-card
+mirror-howl
+```
+
+![Mirror Howl's Settings, Devices pane on a Mac: the paired iPhone connected Direct (peer-to-peer), the iPad connected over the Wi-Fi router, and two realme narzo N53 phones, one not connected and one connected over the Wi-Fi router, each with Forget, then Pair New Device, Appearance set to Light and Connection set to Direct (recommended).](https://cdn.prosamik.com/blogs/change-bundle-id-without-losing-settings-ios-macos-android/mirror-howl-mac-paired-devices-20261212.webp)
+
+```app-card
+panda-stream
+```
+
+![Panda Stream Sender's window on a Mac in Light appearance: Status Streaming to iPad, This Mac (name blurred), Source Built-in Display, Screen Recording allowed, one trusted iPad with its pairing ID and a Forget button, and the System, Light and Dark appearance switch.](https://cdn.prosamik.com/portfolio/projects/panda-stream/mac-sender.webp)
+
 ![Diagram: what moved with Mirror Howl 0.4.0's new bundle IDs. Top, the Mac: the old app app.subclip.mirrorhowl.mac with paired devices, the MCP token, the Mac identity and settings goes through LegacyMigration copyOldDefaults, run once before anything reads and keeping keys already set, into the new app com.prosamik.mirrorhowl.mac with the same devices and token; a second step, retireOldCamera, sends a deactivation request for the old camera extension. Bottom, iPhone and iPad find the App Group at run time: first Info.plist's MirrorAppGroup group.prefix.mirrorhowl, then the application-groups in embedded.mobileprovision for re-signed copies, then the first group that has a container, which becomes the UserDefaults suite shared by the app and its extensions.](https://cdn.prosamik.com/blogs/change-bundle-id-without-losing-settings-ios-macos-android/bundle-id-migration-20261212.webp)
 
 ## Quick answer
