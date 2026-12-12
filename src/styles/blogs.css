@@ -74,6 +74,10 @@
 /* break-word, not the body's "anywhere": "anywhere" lets columns shrink until words split mid-word (Cos|t). */
 .blog-table :is(th,td){padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}
 .blog-table tr:last-child td{border-bottom:0}
+/* Long code and error text wraps instead of stretching its column. Three-column tables (Symptom, Cause, Fix and the like) split the width evenly so the first column can't squeeze the others. */
+.blog-table code{white-space:normal;overflow-wrap:anywhere}
+.blog-table table:has(thead th:nth-child(3):last-child){table-layout:fixed}
+.blog-table table:has(thead th:nth-child(3):last-child) :is(th,td):first-child{width:34%}
 
 .blog-promos{margin:56px 0 0;padding-top:28px;border-top:1px solid var(--line)}
 .blog-promos h2{margin:0 0 16px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
