@@ -252,7 +252,7 @@ export const projectsVi: Record<string, ProjectTranslation> = {
     },
     "mirror-howl": {
         type: "Ứng dụng Mac, iPhone, iPad và Android",
-        description: "Phản chiếu và điều khiển iPhone, iPad hoặc điện thoại Android từ Mac, dùng camera của máy làm webcam và để AI agent sử dụng máy qua MCP",
+        description: "Chia sẻ và điều khiển màn hình iPhone, iPad hoặc Android từ Mac, bằng tay hoặc qua AI agent (MCP), giống iPhone Mirroring của Apple nhưng camera vẫn hoạt động",
         problem: [
             "Phần lớn công cụ phản chiếu màn hình gửi mọi khung hình qua router Wi-Fi, nên mỗi khung hình phải đi qua không khí hai lần và chờ trong hàng đợi của router sau các lưu lượng khác. Khi mình đo đường đi đó trên chính các thiết bị của mình, độ trễ thông thường cao hơn khoảng 1,5 lần so với kết nối trực tiếp, còn 5% khung hình tệ nhất đến muộn hơn khoảng 4 lần. Khi cuộn, điều đó hiện ra thành hiện tượng giật.",
             "Nhìn thấy màn hình mới chỉ là một nửa. Mình còn muốn nhấp chuột để chạm, kéo để vuốt và gõ bằng bàn phím Mac, và trên iPhone, iPad thì việc đó nghĩa là phải đi qua các dịch vụ dành cho nhà phát triển riêng tư, không có tài liệu của iOS 27, thứ mà Apple có thể thay đổi bất cứ lúc nào.",
@@ -286,7 +286,7 @@ export const projectsVi: Record<string, ProjectTranslation> = {
             "bản phát hành mới nhất",
         ],
         product: {
-            tagline: "Một app trên Mac và một app trên mỗi iPhone, iPad hoặc thiết bị Android. Có thể kết nối nhiều thiết bị cùng lúc.",
+            tagline: "Chia sẻ và điều khiển màn hình điện thoại hoặc máy tính bảng từ Mac, bằng tay hoặc qua AI agent. Giống iPhone Mirroring của Apple, hỗ trợ cả iPad và Android, và camera vẫn hoạt động.",
             buttonLabels: [
                 "Tải cho Mac",
                 "TestFlight",
@@ -335,7 +335,7 @@ export const projectsVi: Record<string, ProjectTranslation> = {
                 },
                 {
                     title: "Camera và webcam",
-                    text: "Camera trước, góc rộng, góc siêu rộng và tele với điều khiển thủ công. Chọn Mirror Howl Camera trong FaceTime, Zoom, OBS hoặc trình duyệt, ở 720p hoặc 1080p.",
+                    text: "Khác với iPhone Mirroring, camera vẫn hoạt động khi đang phản chiếu và bạn điều khiển nó từ Mac. Camera trước, góc rộng, góc siêu rộng và tele với điều khiển thủ công. Chọn Mirror Howl Camera trong FaceTime, Zoom, OBS hoặc trình duyệt, ở 720p hoặc 1080p.",
                 },
                 {
                     title: "Tệp và clipboard",
@@ -347,7 +347,7 @@ export const projectsVi: Record<string, ProjectTranslation> = {
                 },
                 {
                     title: "Android",
-                    text: "Android 10 trở lên: phản chiếu, điều khiển qua dịch vụ hỗ trợ tiếp cận của app, camera và tệp. Cùng app Mac, cùng giao thức.",
+                    text: "Android 10 trở lên: phản chiếu, điều khiển qua dịch vụ hỗ trợ tiếp cận của app, camera và tệp. Cùng app Mac, cùng giao thức. Không cần Chế độ nhà phát triển, gỡ lỗi USB hay adb.",
                 },
                 {
                     title: "Chỉ chạy cục bộ",
@@ -366,7 +366,7 @@ export const projectsVi: Record<string, ProjectTranslation> = {
             ],
             requirements: [
                 "Một máy Mac chạy macOS 26 trở lên.",
-                "iPhone hoặc iPad chạy iOS hoặc iPadOS 26 trở lên. Chạm nhanh, gõ phím và các công cụ agent cần iOS hoặc iPadOS 27 với Chế độ nhà phát triển.",
+                "iPhone hoặc iPad chạy iOS hoặc iPadOS 26 trở lên. Phản chiếu, camera, webcam và tệp hoạt động mà không cần Chế độ nhà phát triển; điều khiển từ Mac và các công cụ agent cần iOS hoặc iPadOS 27 với Chế độ nhà phát triển.",
                 "Điện thoại và máy tính bảng chạy Android 10 trở lên.",
                 "Bật Wi-Fi trên cả hai và dùng cùng một mạng.",
             ],
