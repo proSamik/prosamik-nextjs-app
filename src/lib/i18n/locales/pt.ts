@@ -49,7 +49,7 @@ export const site: SiteStrings = {
         filters: { All: 'Todos', Apps: 'Apps', Extensions: 'Extensões' }, filterLabel: 'Filtrar projetos', count: (count) => `${count} ${count === 1 ? 'projeto' : 'projetos'}`,
         storySuffix: 'História do projeto', notFound: 'Projeto não encontrado', visit: (title) => `Visitar ${title}`, contents: 'Conteúdo da história', allProjects: '← Todos os projetos', nextProject: (title) => `Próximo projeto: ${title} →`, moreProjects: 'Mais projetos',
         sections: { problem: 'O problema', motivation: 'A motivação', mistakes: 'Erros', learnings: 'Aprendizados', achievements: 'Conquistas' },
-        headlines: { subclip: 'Abrindo espaço para a edição.', rankizz: 'Busca sem mistério.', 'track-bad-habits': 'Perceba os padrões.', 'vm-mcp-test-lab': 'Deixe o agente fazer os cliques.', 'mirror-howl': 'Seu celular, no seu Mac.', 'panda-stream': 'Deixe o iPad cuidar da transmissão.' },
+        headlines: { subclip: 'Abrindo espaço para a edição.', rankizz: 'Busca sem mistério.', 'track-bad-habits': 'Perceba os padrões.', 'mirror-howl': 'Seu celular, no seu Mac.', 'panda-stream': 'Deixe o iPad cuidar da transmissão.' },
         product: { features: 'O que faz', screenshots: 'Capturas de tela', how: 'Como funciona', install: 'Instalação', requirements: 'O que você precisa', guides: 'Guias', fullInstall: 'Passos completos de instalação no README', openDiagram: 'Abrir o diagrama em tamanho real', downloads: 'Downloads' },
     },
     journey: {
