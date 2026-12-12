@@ -2,7 +2,7 @@
 title: Comment utiliser un serveur MCP avec UTM pour automatiser les tests d'apps Windows
 seoTitle: Serveur MCP avec UTM : automatiser les tests Windows
 description: UTM comme banc d'essai pour un serveur MCP Windows piloté par un agent : réseau, IP de l'invité, remise à zéro par snapshots et pilotage d'UTM depuis le Mac.
-category: Tests automatisés en VM
+category: Automatisation de tests en VM
 publishedAt: 2026-11-18T01:33:11+05:30
 updatedAt: 2026-11-18T05:24:35+05:30
 order: 1
