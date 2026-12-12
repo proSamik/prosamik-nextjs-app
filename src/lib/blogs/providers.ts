@@ -37,10 +37,24 @@ export const PROVIDERS: Provider[] = [
     { name: 'figma-linux', url: 'https://github.com/Figma-Linux/figma-linux' },
     { name: 'Figma', url: 'https://www.figma.com' },
     { name: 'Bun', url: 'https://bun.sh' },
+    { name: 'scrcpy', url: 'https://github.com/Genymobile/scrcpy' },
+    { name: 'Vysor', url: 'https://www.vysor.io' },
+    { name: 'AirDroid Cast', url: 'https://www.airdroid.com/cast/' },
+    { name: 'Camo', url: 'https://reincubate.com/camo/' },
+    { name: 'Iriun', url: 'https://iriun.com' },
+    { name: 'DroidCam', url: 'https://www.dev47apps.com' },
+    { name: 'LocalSend', url: 'https://localsend.org' },
+    { name: 'KDE Connect', url: 'https://kdeconnect.kde.org' },
+    { name: 'OBS Studio', url: 'https://obsproject.com' },
+    { name: 'OBS', url: 'https://obsproject.com' },
+    { name: 'Larix Broadcaster', url: 'https://softvelum.com/larix/' },
+    { name: 'Streamlabs', url: 'https://streamlabs.com' },
+    { name: 'MediaMTX', url: 'https://github.com/bluenviron/mediamtx' },
+    { name: 'FFmpeg', url: 'https://ffmpeg.org' },
 ];
 
 const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const SKIP_TAGS = new Set(['a', 'pre', 'code', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'script', 'style', 'th', 'button']);
+const SKIP_TAGS = new Set(['a', 'pre', 'code', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'script', 'style', 'th', 'button', 'aside']);
 
 /**
  * Links the first prose mention of each provider. Works on rendered HTML: text inside links, code,
