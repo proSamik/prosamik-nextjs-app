@@ -18,7 +18,7 @@ For ten days, every TestFlight build I uploaded sat in "Processing" in App Store
 
 The cause was a folder inside my app called `payload`. Renaming it to `bundle-data` fixed both apps.
 
-**Update, December 12: Apple confirmed it.** Apple's App Store team wrote back that processing fails with an internal error when the app bundle has a folder named `payload`, in any capitalization, next to the executable, because their processing mistakes that folder for the archive's own layout. Their fix is the same one I found: rename the folder (they suggested something like `web-assets`), update everything in the app that refers to the old name, and upload a new build. Details in [Apple's answer](#apples-answer).
+**Update, December 12: Apple confirmed it.** Apple's App Store team wrote back that processing fails with an internal error when the app bundle has a folder named `payload`, in any capitalization, next to the executable, because their processing mistakes that folder for the archive's own layout. Their fix is the same one I found: rename the folder (they suggested something like `web-assets`), update everything in the app that refers to the old name, and upload a new build. Details in [What Apple said](#what-apple-said).
 
 This post is two things. First, the order I'd follow next time a build is stuck in Processing, so you don't lose ten days like I did. Second, the debugging story: how a minimal app and a bisect found a one-word problem that nobody else could see. IDs and keys are placeholders.
 
@@ -308,7 +308,7 @@ App.ipa
 
 At first this was only my inference from the bisect. Apple has now confirmed it.
 
-### Apple's answer
+### What Apple said
 
 A few days after the fix, Apple's App Store team emailed about the stuck builds. The technical part, quoted:
 
