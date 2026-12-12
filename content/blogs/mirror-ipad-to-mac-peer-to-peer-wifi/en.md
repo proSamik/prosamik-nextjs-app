@@ -192,6 +192,8 @@ Settings, Devices shows "Direct (peer-to-peer)" or "Wi-Fi router" per device. De
 
 Sidecar is often suggested in search results for this, but it does the opposite: it extends the Mac's screen onto the iPad. If you want the iPad's own screen on the Mac, it's AirPlay to Mac, an app like Mirror Howl, or a cable with QuickTime's movie recording (which shows an iPhone or iPad screen as a camera source).
 
+Mirror Howl also goes past the screen. The iPad's camera is sent as its own stream next to the screen, so while you mirror you can switch the window to Camera or pick **Mirror Howl Camera** as your webcam in FaceTime or Zoom ([Camera](https://github.com/proSamik/mirror-howl#camera)). Files, links and text move both ways over the same pairing, and an iPhone and iPad can even send to each other over peer-to-peer Wi-Fi when the Mac is away ([File sharing](https://github.com/proSamik/mirror-howl#file-sharing)); with Developer Mode on, you or an AI agent can tap, type and read the iPad's screen from the Mac.
+
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
