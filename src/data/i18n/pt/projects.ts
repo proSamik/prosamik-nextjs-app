@@ -252,7 +252,7 @@ export const projectsPt: Record<string, ProjectTranslation> = {
     },
     "mirror-howl": {
         type: "App para Mac, iPhone, iPad e Android",
-        description: "Espelhe e controle um iPhone, iPad ou celular Android pelo Mac, use a câmera dele como webcam e deixe agentes de IA usarem o aparelho via MCP",
+        description: "Compartilhe e controle a tela de um iPhone, iPad ou Android pelo Mac, na mão ou com agentes de IA (MCP), como o Espelhamento do iPhone, mas com a câmera funcionando",
         problem: [
             "A maioria das ferramentas de espelhamento de tela manda cada quadro pelo roteador Wi-Fi, então cada quadro atravessa o ar duas vezes e espera na fila do roteador atrás de outro tráfego. Quando medi esse caminho nos meus próprios aparelhos, o atraso típico era cerca de 1,5 vez maior que em um link direto, e os 5% piores quadros chegavam cerca de 4 vezes mais tarde. Isso aparece como travadas durante a rolagem.",
             "Ver a tela era só metade. Eu também queria clicar para tocar, arrastar para deslizar e digitar no teclado do Mac, e no iPhone e no iPad isso significa passar por serviços de desenvolvedor privados e não documentados do iOS 27, que a Apple pode mudar a qualquer momento.",
@@ -286,7 +286,7 @@ export const projectsPt: Record<string, ProjectTranslation> = {
             "última versão",
         ],
         product: {
-            tagline: "Um app no Mac e um app em cada iPhone, iPad ou aparelho Android. Vários aparelhos podem ficar conectados ao mesmo tempo.",
+            tagline: "Compartilhe e controle a tela do seu celular ou tablet pelo Mac, na mão ou com agentes de IA. Funciona como o Espelhamento do iPhone, também com iPad e Android, e a câmera continua funcionando.",
             buttonLabels: [
                 "Baixar para Mac",
                 "TestFlight",
@@ -335,7 +335,7 @@ export const projectsPt: Record<string, ProjectTranslation> = {
                 },
                 {
                     title: "Câmera e webcam",
-                    text: "Frontal, grande-angular, ultra-angular e teleobjetiva, com controles manuais. Escolha a Mirror Howl Camera no FaceTime, Zoom, OBS ou em um navegador, em 720p ou 1080p.",
+                    text: "A câmera continua funcionando enquanto você espelha, ao contrário do Espelhamento do iPhone, e você a controla pelo Mac. Frontal, grande-angular, ultra-angular e teleobjetiva, com controles manuais. Escolha a Mirror Howl Camera no FaceTime, Zoom, OBS ou em um navegador, em 720p ou 1080p.",
                 },
                 {
                     title: "Arquivos e área de transferência",
@@ -347,7 +347,7 @@ export const projectsPt: Record<string, ProjectTranslation> = {
                 },
                 {
                     title: "Android",
-                    text: "Android 10 ou mais recente: espelhamento, controle pelo serviço de acessibilidade do app, câmera e arquivos. O mesmo app no Mac, o mesmo protocolo.",
+                    text: "Android 10 ou mais recente: espelhamento, controle pelo serviço de acessibilidade do app, câmera e arquivos. O mesmo app no Mac, o mesmo protocolo. Sem Modo de Desenvolvedor, depuração USB ou adb.",
                 },
                 {
                     title: "Só local",
@@ -366,7 +366,7 @@ export const projectsPt: Record<string, ProjectTranslation> = {
             ],
             requirements: [
                 "Um Mac com macOS 26 ou mais recente.",
-                "iPhone ou iPad com iOS ou iPadOS 26 ou mais recente. O toque rápido, a digitação e as ferramentas do agente precisam do iOS ou iPadOS 27 com o Modo de Desenvolvedor.",
+                "iPhone ou iPad com iOS ou iPadOS 26 ou mais recente. O espelhamento, a câmera, a webcam e os arquivos funcionam sem o Modo de Desenvolvedor; o controle pelo Mac e as ferramentas do agente precisam do iOS ou iPadOS 27 com o Modo de Desenvolvedor.",
                 "Celulares e tablets Android com Android 10 ou mais recente.",
                 "Wi-Fi ligado nos dois, na mesma rede.",
             ],
