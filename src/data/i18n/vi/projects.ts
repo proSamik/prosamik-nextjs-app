@@ -49,30 +49,6 @@ export const projectsVi: Record<string, ProjectTranslation> = {
         ],
         storyLinkLabels: ["kênh YouTube"],
     },
-    'vm-mcp-test-lab': {
-        type: "Hướng dẫn và thiết lập",
-        description: "Để một AI agent trên Mac điều khiển máy ảo Windows, Linux và macOS nhằm kiểm thử ứng dụng desktop",
-        problem: [
-            "Mình làm việc trên Mac, nhưng các app mình phát hành cũng phải chạy được trên Windows và Linux. Kiểm thử bằng tay nghĩa là khởi động một VM, nhấp lại đúng luồng đó thêm lần nữa và mong là mình nhớ hết các bước. Mình muốn một AI agent trên Mac làm thay việc nhấp chuột đó bên trong một máy ảo.",
-        ],
-        motivation: [
-            "MCP server có thể cho agent một màn hình, một con chuột và một bàn phím. Nếu một server như vậy chạy trong máy ảo UTM và agent kết nối tới nó qua mạng, agent có thể mở app, làm theo kịch bản kiểm thử và báo lại những gì nó thấy. Mình bắt đầu với Windows vì đó là chỗ còn thiếu trong việc kiểm thử của mình, rồi tìm hiểu các cách tương đương cho Linux và macOS.",
-            "Mình cũng đang ghi lại toàn bộ thành một loạt hướng dẫn, kèm đúng các lệnh và những lỗi mình gặp, vì phần lớn thông tin mình tìm được nằm rải rác trong các thread issue. Hướng dẫn Windows MCP server là điểm khởi đầu, và mỗi hướng dẫn đều có bản Markdown để các agent khác đọc được.",
-        ],
-        mistakes: [
-            "Mình cứ tưởng cài đặt chỉ cần một lệnh. Phiên bản Python mặc định cố build các package từ source trên Windows ARM và thất bại, rồi một package thứ hai lỗi vì thiếu trình liên kết C++. Ghim Python 3.12 và bỏ qua bước build từ source của một dependency đã giải quyết được, nhưng mình mất khoảng một tiếng build lỗi mới tìm ra.",
-            "Mình cũng thử SSH vào VM Windows và phát hiện tính năng OpenSSH Server chưa được cài, còn bản tải về thì đứng ở thanh tiến trình rất lâu. Lẽ ra mình nên kiểm tra xem Windows có kết nối được tới Windows Update không trước khi đổ lỗi cho câu lệnh.",
-        ],
-        learnings: [
-            "Chạy MCP server dưới dạng scheduled task khởi động khi đăng nhập là thứ biến bản demo thành thứ mình có thể tin dùng. Trước đó, cả hệ thống phụ thuộc vào việc một cửa sổ PowerShell phải luôn mở.",
-            "Một agent điều khiển được desktop thì mạnh đúng như tên gọi. Server mình chạy không có xác thực, nên mạng là lớp bảo vệ duy nhất. Các hướng dẫn khuyên người đọc giữ VM trong mạng shared của UTM, chụp snapshot trước mỗi lần chạy kiểm thử, dùng một tài khoản dùng xong bỏ và không bao giờ forward cổng.",
-        ],
-        achievements: [
-            "Bản thiết lập Windows chạy trọn vẹn từ đầu đến cuối: một VM Windows 11 trên Mac của mình chạy Windows MCP server khi đăng nhập, và Mac có thể truy cập endpoint MCP của nó qua mạng nội bộ.",
-            "Hướng dẫn cho Linux và macOS được mình tổng hợp từ tài liệu gốc và mình ghi rõ điều đó trong từng bài; mình chưa tự chạy các bản thiết lập đó. Loạt hướng dẫn gồm Windows MCP server, Linux MCP server, macOS MCP server, UTM và tự động hóa kiểm thử trên máy ảo, SSH, RDP, và VNC so với RDP.",
-        ],
-        storyLinkLabels: ["Hướng dẫn Windows MCP server", "Linux MCP server", "macOS MCP server"],
-    },
     'track-bad-habits': {
         type: "Ứng dụng iOS",
         description: "Ghi lại những lần lỡ tay, hiểu điều gì khiến bạn sa ngã và giữ trách nhiệm với chuỗi ngày và widget",
@@ -258,7 +234,7 @@ export const projectsVi: Record<string, ProjectTranslation> = {
             "Nhìn thấy màn hình mới chỉ là một nửa. Mình còn muốn nhấp chuột để chạm, kéo để vuốt và gõ bằng bàn phím Mac, và trên iPhone, iPad thì việc đó nghĩa là phải đi qua các dịch vụ dành cho nhà phát triển riêng tư, không có tài liệu của iOS 27, thứ mà Apple có thể thay đổi bất cứ lúc nào.",
         ],
         motivation: [
-            "Mình muốn một app Mac duy nhất cho cả iPhone, iPad và Android: mỗi thiết bị một cửa sổ, có hình dáng giống thiết bị, để mình nhấp và gõ vào, cùng một MCP server tích hợp ngay trong app đó để AI agent có thể chụp màn hình, đọc chữ trên màn hình, chạm, vuốt, gõ và mở app trên một thiết bị thật. VM MCP Test Lab cho agent một màn hình, một con chuột và một bàn phím bên trong máy ảo; Mirror Howl cho nó điện thoại và máy tính bảng thật.",
+            "Mình muốn một app Mac duy nhất cho cả iPhone, iPad và Android: mỗi thiết bị một cửa sổ, có hình dáng giống thiết bị, để mình nhấp và gõ vào, cùng một MCP server tích hợp ngay trong app đó để AI agent có thể chụp màn hình, đọc chữ trên màn hình, chạm, vuốt, gõ và mở app trên một thiết bị thật. Các bài hướng dẫn tự động hóa test bằng VM của mình cho agent một màn hình, một con chuột và một bàn phím bên trong máy ảo; Mirror Howl cho nó điện thoại và máy tính bảng thật.",
             "Mình cũng muốn nó giữ được tính cục bộ và mở. Không có dịch vụ đám mây, không có tài khoản, không có analytics, và MCP server chỉ lắng nghe trên chính chiếc Mac. Mã nguồn mở theo giấy phép AGPL-3.0 trong repo GitHub, bản phát hành mới nhất luôn có sẵn các tệp dùng ngay, và app cho iPhone và iPad đang beta công khai trên TestFlight.",
         ],
         mistakes: [
