@@ -168,3 +168,42 @@
 .hero-copy h1.hero-title:is(:lang(ja),:lang(zh),:lang(ko)){line-height:1.12;letter-spacing:0}
 .hero-copy h1.hero-title:lang(zh),.hero-title:lang(zh) .hero-flip-text{font-weight:400}
 .hero-copy h1.hero-title:lang(vi){line-height:1.05;letter-spacing:-.02em}
+
+/* Project stories with a product block (download buttons, features, screenshots, diagram, install). */
+.product-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.portfolio-site .product-buttons .button{min-height:48px;padding:13px 18px;gap:9px}
+.product-website{font-size:14px}
+.visual-app-icon .app-icon-card{width:230px;transform:rotate(-9deg);filter:drop-shadow(8px 20px 20px #0000001f)}
+.visual-app-icon img{display:block;width:100%;height:auto;border-radius:22.5%}
+.story-hero .visual-app-icon .app-icon-card{width:280px}
+.product-block{display:flex;flex-direction:column;gap:80px;padding-top:45px;border-top:1px solid var(--line);margin-bottom:80px}
+.product-section{min-width:0;scroll-margin-top:45px}
+.portfolio-site .product-heading{font-size:34px;font-weight:700;letter-spacing:-1.3px;line-height:1.15;margin:0 0 14px}
+.product-tagline{font-size:19px;line-height:1.7;color:#777;max-width:640px;margin:0 0 34px}
+.product-features{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 36px}
+.product-features li{border-top:1px solid #ddd;padding-top:18px}
+.product-features h3{font-size:16px;font-weight:700;letter-spacing:-.3px;margin:0 0 8px}
+.product-features p{font-size:14px;line-height:1.7;color:#777;margin:0}
+.product-shots{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:24px;scrollbar-width:thin}
+.product-shots figure{display:flex;flex-direction:column;width:min-content;flex:0 0 auto;margin:0;scroll-snap-align:start}
+.product-shot-frame{padding:14px;display:flex;align-items:center;justify-content:center;background:#f6f6f6;border:1px solid var(--line);border-radius:12px}
+.product-shot-frame img{display:block;height:352px;width:auto;max-width:none;border-radius:6px}
+.product-shots figcaption{font-size:13px;line-height:1.5;color:#888;margin-top:10px}
+.product-diagram{margin:24px 0 0}
+.product-diagram>a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.product-diagram img{display:block;width:100%;height:auto}
+.product-diagram figcaption{font-size:13px;line-height:1.6;color:#888;margin-top:12px}
+.product-diagram figcaption a{color:#222;text-decoration:underline;text-decoration-color:#bbb;text-underline-offset:4px}
+.product-install{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:70px}
+.product-steps{list-style:none;counter-reset:step;margin:24px 0 18px;padding:0;display:flex;flex-direction:column;gap:18px}
+.product-steps li{counter-increment:step;display:grid;grid-template-columns:30px 1fr;gap:14px;font-size:16px;line-height:1.75;color:#555}
+.product-steps li:before{content:counter(step);display:flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid #ccc;border-radius:50%;font-size:13px;color:#111}
+.product-aside h3{font-size:16px;font-weight:700;margin:6px 0 14px}
+.product-list{list-style:none;margin:0 0 34px;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.65;color:#777}
+.product-list li{position:relative;padding-left:24px}
+.product-list li:before{content:'';position:absolute;left:0;top:.8em;width:13px;height:1px;background:#bdbdbd}
+.product-guides{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.product-guides a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:48px;border-bottom:1px solid var(--line);font-size:14px;text-decoration:none}
+.product-guides a:hover{color:#707070}
+@media(max-width:999px){.product-features{grid-template-columns:repeat(2,minmax(0,1fr))}.product-install{gap:40px}.story-hero .visual-app-icon .app-icon-card{width:240px}}
+@media(max-width:700px){.portfolio-site .product-buttons .button{min-height:46px;padding:12px 14px;font-size:13px}.visual-app-icon .app-icon-card{width:190px}.story-hero .visual-app-icon .app-icon-card{width:200px}.product-block{gap:55px;padding-top:30px;margin-bottom:50px}.portfolio-site .product-heading{font-size:29px}.product-tagline{font-size:17px;margin-bottom:26px}.product-features{grid-template-columns:1fr;gap:22px}.product-shots{margin-inline:-22px;padding-inline:22px;scroll-padding-inline:22px}.product-shot-frame{padding:10px}.product-shot-frame img{height:auto;max-height:280px;max-width:calc(100vw - 86px)}.product-install{grid-template-columns:1fr;gap:40px}.product-steps li{font-size:15px}}
