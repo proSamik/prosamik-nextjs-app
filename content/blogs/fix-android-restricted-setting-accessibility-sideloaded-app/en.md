@@ -18,6 +18,12 @@ If you install an Android app from an APK file and then try to turn on its acces
 
 This guide shows that fix on a real phone, how to check from a computer with `adb` that the service is really running (not just switched on), and, for developers, how to detect the "switched on but blocked" state in your own app and tell the user what to do. It is written from my work on [Mirror Howl](https://github.com/proSamik/mirror-howl), my own open-source app that mirrors and controls an iPhone, iPad or Android phone from a Mac. On Android it uses an accessibility service to carry out taps, swipes and typing sent from the Mac, so every user who installs the APK from GitHub hits this screen. The [Mirror Howl project page](/projects/mirror-howl) has screenshots, features and every download in one place.
 
+```app-card
+mirror-howl
+```
+
+![The Mirror Howl app on an Android phone paired with a Mac named Studio Mac: the Screen card with Start Sharing and the note that Android asks for permission every time sharing starts, and the Control from the Mac card with the two steps to turn on the accessibility service, a Turn On button and App Info.](https://cdn.prosamik.com/portfolio/projects/mirror-howl/android-app.webp)
+
 ![Diagram: the path to a working accessibility service for a sideloaded app on Android 13 and later. An APK opened from a browser or file manager makes Android mark the app as restricted through the ACCESS_RESTRICTED_SETTINGS app op. When you switch the service on in Accessibility, you get the Restricted setting or App was denied access dialog. Then App info, More, Allow restricted settings (which only appears after one block), a fingerprint or PIN check, switching the service on again and tapping Allow on the full control dialog, after which the service is listed under Bound services. An app installed from an app store skips the restriction and goes straight to the full control dialog.](https://cdn.prosamik.com/blogs/fix-android-restricted-setting-accessibility-sideloaded-app/restricted-setting-flow-20261212.webp)
 
 ## Quick answer
