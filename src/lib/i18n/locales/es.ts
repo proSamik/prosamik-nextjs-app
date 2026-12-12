@@ -49,7 +49,8 @@ export const site: SiteStrings = {
         filters: { All: 'Todos', Apps: 'Apps', Extensions: 'Extensiones' }, filterLabel: 'Filtrar proyectos', count: (count) => `${count} ${count === 1 ? 'proyecto' : 'proyectos'}`,
         storySuffix: 'Historia del proyecto', notFound: 'Proyecto no encontrado', visit: (title) => `Visitar ${title}`, contents: 'Contenido de la historia', allProjects: '← Todos los proyectos', nextProject: (title) => `Siguiente proyecto: ${title} →`, moreProjects: 'Más proyectos',
         sections: { problem: 'El problema', motivation: 'La motivación', mistakes: 'Errores', learnings: 'Aprendizajes', achievements: 'Logros' },
-        headlines: { subclip: 'Haciendo sitio para la edición.', rankizz: 'Tu búsqueda, más clara.', 'track-bad-habits': 'Detecta los patrones.', 'vm-mcp-test-lab': 'Deja que el agente haga los clics.' },
+        headlines: { subclip: 'Haciendo sitio para la edición.', rankizz: 'Tu búsqueda, más clara.', 'track-bad-habits': 'Detecta los patrones.', 'vm-mcp-test-lab': 'Deja que el agente haga los clics.', 'mirror-howl': 'Tu teléfono, en tu Mac.', 'panda-stream': 'Deja que el iPad haga el streaming.' },
+        product: { features: 'Qué hace', screenshots: 'Capturas de pantalla', how: 'Cómo funciona', install: 'Instalación', requirements: 'Qué necesitas', guides: 'Guías', fullInstall: 'Pasos completos de instalación en el README', openDiagram: 'Abrir el diagrama a tamaño completo', downloads: 'Descargas' },
     },
     journey: {
         journey: 'Trayectoria', yearTitle: (range) => `Hitos ${range}`, yearDescription: (start, end) => `Los hitos de Samik de ${start} a ${end}.`, changeOfDirection: 'Un cambio de rumbo.',
