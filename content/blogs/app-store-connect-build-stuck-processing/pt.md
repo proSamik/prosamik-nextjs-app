@@ -4,7 +4,7 @@ seoTitle: Como resolver build do TestFlight travado em Processing
 description: Build travado em Processing há dias? Revise seu app, espere 24 horas, fale com a Apple e faça bisect. O meu era uma pasta chamada payload dentro do app.
 category: Apple App Store
 publishedAt: 2026-12-11T23:30:00+05:30
-updatedAt: 2026-12-11T23:30:00+05:30
+updatedAt: 2026-12-12T22:30:00+05:30
 order: 151
 readTime: 16 min
 primaryKeyword: build testflight travado em processing
@@ -17,6 +17,8 @@ rankizzBlurb: O Rankizz acompanha se seus guias de solução de problemas de iOS
 Durante dez dias, todo build do TestFlight que eu enviava ficava em "Processing" no App Store Connect e nunca saía de lá. Dois apps, uma conta, dezenas de uploads. O upload sempre dizia que tinha dado certo. Nenhum erro, nenhum aviso, nenhum e-mail. Nem o suporte da Apple, nem os Developer Forums, nem o Feedback Assistant souberam me dizer o porquê.
 
 A causa era uma pasta dentro do meu app chamada `payload`. Renomear para `bundle-data` resolveu nos dois apps.
+
+**Atualização de 12 de dezembro: a Apple confirmou.** A equipe da App Store da Apple respondeu que o processing falha com um erro interno quando o bundle do app tem uma pasta chamada `payload`, com qualquer combinação de maiúsculas e minúsculas, ao lado do executável, porque o processing deles confunde essa pasta com a estrutura do próprio arquivo `.ipa`. A solução deles é a mesma que eu encontrei: renomear a pasta (sugeriram algo como `web-assets`), atualizar tudo no app que usa o nome antigo e enviar um build novo. Detalhes em [A resposta da Apple](#a-resposta-da-apple).
 
 Este post tem duas partes. Primeiro, a ordem que eu seguiria da próxima vez que um build travar em Processing, para você não perder dez dias como eu perdi. Depois, a história da depuração: como um app mínimo e um bisect acharam um problema de uma palavra que ninguém mais conseguia ver. IDs e chaves são placeholders.
 
@@ -31,7 +33,7 @@ Este post tem duas partes. Primeiro, a ordem que eu seguiria da próxima vez que
 5. **Abra um report no Feedback Assistant** para o App Store Connect.
 6. **Faça o bisect você mesmo.** Envie um app mínimo de uma tela com o mesmo bundle ID e a mesma assinatura. Se ele processar, coloque metade do seu app de volta, envie e repita até um build travar.
 
-O meu: uma folder reference chamada `payload` na raiz do `.app`. Todo `.ipa` já tem uma pasta `Payload/` no nível de cima, que guarda o app. Renomear a minha resolveu.
+O meu: uma folder reference chamada `payload` na raiz do `.app`. Todo `.ipa` já tem uma pasta `Payload/` no nível de cima, que guarda o app. A Apple já confirmou que uma pasta chamada `payload` (com qualquer combinação de maiúsculas e minúsculas) ao lado do executável do app faz o processing falhar. Renomeie e atualize as referências.
 
 ## Em que eu rodei isso
 
@@ -304,7 +306,22 @@ App.ipa
 
 ![Um .ipa contém Payload/App.app, então uma pasta chamada payload dentro do app trava em Processing, enquanto os mesmos arquivos renomeados para bundle-data são processados em minutos](https://cdn.prosamik.com/blogs/app-store-connect-build-stuck-processing/ipa-payload-clash-20261211.webp)
 
-Meu melhor palpite é que alguma coisa no pipeline de processing da Apple se enrosca em `Payload/App.app/payload`. Isso é uma dedução a partir do bisect, não algo que a Apple confirmou. O que posso afirmar com certeza: na minha conta, em dezembro de 2026, uma pasta chamada `payload` na raiz do bundle do app fazia o processing travar sem nenhum erro, e qualquer outro nome funcionava.
+No começo isso era só uma dedução minha a partir do bisect. Agora a Apple confirmou.
+
+### A resposta da Apple
+
+Alguns dias depois da correção, a equipe da App Store da Apple me mandou um email sobre os builds travados. A parte técnica, como veio:
+
+> Each app bundle contains a folder of web assets named "payload" next to the executable. Our processing fails on a folder with that name in any capitalization, because it mistakes the folder for an archive layout.
+>
+> Please rename the folder in both apps, e.g. to web-assets. You also need to update anything in the app that refers to the old name. You can then upload new builds.
+
+O que isso significa na prática:
+
+- **O problema é o nome, não o conteúdo.** Bate com o bisect: um único arquivo de texto numa pasta chamada `payload` travou, e os 35 arquivos com outro nome foram processados.
+- **Maiúsculas e minúsculas não fazem diferença.** `payload`, `Payload` e `PAYLOAD` ao lado do seu executável causam o problema, então não adianta só mudar entre maiúsculas e minúsculas.
+- **Falha dentro do pipeline da Apple.** O build fica em Processing; as ferramentas de upload dizem que deu certo e você não recebe nenhum email de erro. Por isso nada do meu lado mostrava problema.
+- **Renomear é a correção inteira.** Escolha qualquer outro nome e atualize o código que procura a pasta pelo nome.
 
 ## A correção
 
@@ -424,11 +441,11 @@ Só se o problema for o registro do app. Se o problema está dentro do seu biná
 
 ### Um nome de pasta consegue mesmo travar o processing do App Store Connect?
 
-No meu caso, sim. Uma pasta chamada `payload` na raiz do `.app` travou todo build, mesmo com um único arquivo de texto dentro, e os mesmos arquivos em `bundle-data` foram processados em uns 4 minutos. A Apple não confirmou o motivo; o conflito com a pasta `Payload/` do próprio `.ipa` é o meu melhor palpite.
+Sim, e a Apple confirmou. Uma pasta chamada `payload`, com qualquer combinação de maiúsculas e minúsculas, ao lado do executável do app faz o processing falhar, porque o processing da Apple a confunde com a estrutura do `.ipa`. No meu caso, ela travava todo build mesmo com um único arquivo de texto dentro, e os mesmos arquivos em `bundle-data` foram processados em uns 4 minutos.
 
 ### O Apple Developer Support vai achar a causa por mim?
 
-Pode ser, para problemas de conta ou do pipeline. Para um problema dentro do seu binário que não gera erro nenhum, no meu caso não conseguiram, e o Feedback Assistant fechou meu report como impossível de diagnosticar. Fale com eles mesmo assim e comece o bisect em paralelo.
+Uma hora, talvez. Durante os dez dias, o Support não conseguiu apontar a causa e o Feedback Assistant fechou meu report como impossível de diagnosticar. Dias depois de eu mesmo ter resolvido, a equipe da App Store da Apple mandou um email com a causa exata. Então fale com eles, mas comece o bisect em paralelo; o seu próprio bisect pode chegar antes da resposta.
 
 ## Próximos passos
 
