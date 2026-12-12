@@ -18,6 +18,12 @@ To let users bring their own Google OAuth client to an iOS app, add a Settings f
 
 This is how [Panda Stream](https://github.com/proSamik/panda-stream), my own open-source iPad streaming app (AGPL-3.0), signs in to YouTube to create live events and read chat. The code below is from its `GoogleOAuth.swift` and `YouTubeAccount.swift`, and the user-facing steps are the README's [YouTube sign-in with your own Google client](https://github.com/proSamik/panda-stream#youtube-sign-in-with-your-own-google-client) section. No Google SDK is involved. The [Panda Stream project page](/projects/panda-stream) has screenshots, features and every download in one place.
 
+```app-card
+panda-stream
+```
+
+![Panda Stream on an iPad Pro, ready to go live: Settings, Follow and Chat at the top and a red Go Live button; on the left the Mac screen monitor at 56 fps and 8 ms, a pixelated camera monitor from OBS Virtual Camera at 58 fps, and iPad mic and Mac audio sliders; on the right the Stream Preview in the Screen + Cam scene with a pixelated camera bubble; below it the Screen, Screen + Cam, Camera, Side by Side and Be Right Back scene buttons.](https://cdn.prosamik.com/blogs/google-oauth-ios-pkce-own-client/panda-stream-ipad-studio-20261212.webp)
+
 ![Diagram: bring your own Google OAuth client, sign-in flow on iPad. The user pastes a client ID and optional secret and taps Save Client; they are stored in the Keychain on this device as google-client-id and google-client-secret. Sign in with Google creates a verifier of 32 random bytes, a challenge as S256 of the verifier and a state of 16 random bytes, then opens ASWebAuthenticationSession (ephemeral) on accounts.google.com/o/oauth2/v2/auth. Google redirects to com.googleusercontent.apps.<id>:/oauth2redirect with code and state. The app checks state and POSTs to oauth2.googleapis.com/token with code and code_verifier, plus client_secret if set. The refresh token and granted scope go into the Keychain, the access token stays in memory only, and the YouTube Data API is used to create the live event, check the key and read chat.](https://cdn.prosamik.com/blogs/google-oauth-ios-pkce-own-client/oauth-flow-20261212.webp)
 
 ## Quick answer
