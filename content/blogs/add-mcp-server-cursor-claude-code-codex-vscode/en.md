@@ -18,6 +18,12 @@ To add an MCP server to Cursor, put an entry under `"mcpServers"` in `~/.cursor/
 
 This guide covers each tool's config file and format (checked against their docs), then shows how a Connect button can write them without breaking anything: merge instead of overwrite, back up, refuse files it can't parse, remove cleanly, and test with a real MCP handshake. The code is from [Mirror Howl](https://github.com/proSamik/mirror-howl), my own open-source Mac app (AGPL-3.0), whose Settings, Agent pane does this for its built-in MCP server. The files are `MirrorHowlKit/Sources/MirrorHowlKit/AgentClients.swift`, `ConfigJSON.swift` and `Apps/MirrorHowlMac/AgentClientsView.swift`. The [Mirror Howl project page](/projects/mirror-howl) has screenshots, features and every download in one place.
 
+```app-card
+mirror-howl
+```
+
+![Mirror Howl's device list on a Mac: a paired iPhone sharing its screen, an iPad that is connected, and two realme narzo N53 Android phones, one not connected and one sharing its screen and showing, each with a Webcam switch, Start or Stop Sharing and Open, with Pair New Device and the settings gear at the top.](https://cdn.prosamik.com/portfolio/projects/mirror-howl/mac-device-list.webp)
+
 ![Diagram: one-click Connect. Settings, Agent with Connect, Test, Remove and New Token goes to five tools. Claude Code: runs claude mcp add --transport http --scope user. Codex: ~/.codex/config.toml with a [mcp_servers.mirror-howl] table holding url and http_headers. Cursor: ~/.cursor/mcp.json with mcpServers, url and headers. VS Code: User/mcp.json with servers, type http, url and headers. Claude Desktop: claude_desktop_config.json with an npx mcp-remote bridge over stdio. Every write is safe: other servers and keys are kept, a .mirror-howl-backup is saved, the file is replaced atomically with mode 600, and JSON with comments is never written. Test runs initialize and tools/list with the saved URL and token.](https://cdn.prosamik.com/blogs/add-mcp-server-cursor-claude-code-codex-vscode/one-click-connect-flow-20261212.webp)
 
 ## Quick answer
