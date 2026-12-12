@@ -17,6 +17,16 @@ test('tags: one per category with counts, in first-seen order', () => {
     assert.equal(tagSlug('MCP servers'), 'mcp-servers');
 });
 
+test('translated categories get their own, readable tag', () => {
+    assert.equal(tagSlug('Automatización de pruebas con VM'), 'automatizacion-de-pruebas-con-vm');
+    assert.equal(tagSlug('VM テスト自動化'), 'vm-テスト自動化');
+    assert.equal(tagSlug('デプロイ'), 'デプロイ');
+    assert.equal(tagSlug('VM 테스트 자동화'), 'vm-테스트-자동화');
+    assert.equal(tagSlug('虚拟机测试自动化'), '虚拟机测试自动化');
+    assert.equal(tagSlug('Автоматизация тестов в ВМ'), 'автоматизация-тестов-в-вм');
+    assert.notEqual(tagSlug('部署'), tagSlug('远程访问'));
+});
+
 test('empty search and no tag returns everything', () => assert.equal(filterPosts(items, '  ', null).length, 4));
 
 test('search is case-insensitive and matches title, description and keywords', () => {
