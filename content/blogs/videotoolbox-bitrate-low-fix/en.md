@@ -22,7 +22,7 @@ This post walks through that bug, the measurement that proved it, the fix, and w
 panda-stream
 ```
 
-![Panda Stream on an iPad Pro while live: the timer 0:19, 5,925 kbps and 0 dropped next to the End button, the Mac screen monitor at 48 fps and 20 ms, a pixelated camera monitor at 59 fps, and the red-framed Stream Preview in the Screen + Cam scene with a pixelated camera bubble.](https://cdn.prosamik.com/blogs/videotoolbox-bitrate-low-fix/panda-stream-live-20261212.webp)
+![Panda Stream on an iPad Pro while live: the timer 0:19, 5,925 kbps and 0 dropped next to the End button, the Mac screen monitor at 48 fps and 20 ms, the camera monitor (an AI-generated stand-in, sent through OBS Virtual Camera) at 59 fps, and the red-framed Stream Preview in the Screen + Cam scene with the camera bubble.](https://cdn.prosamik.com/blogs/videotoolbox-bitrate-low-fix/panda-stream-live-clear-20261212.webp)
 
 ![Diagram: two bitrate settings on two different links. Link 1, Mac to iPad over local Wi-Fi: the Mac screen from Panda Stream Sender is encoded as HEVC at the Mac to iPad quality (1440p60 at 15 Mbps by default, 1080p60 at 10, 1080p30 at 6), then the iPad decodes and composites the program. Link 2, iPad to YouTube over your upload: before the fix the Publisher had bitRate 6_000_000 fixed in code; after the fix Settings, Destination has a Video bitrate picker with 6, 10 or 15 Mbps saved per platform, feeding H.264 1080p30 CBR over RTMPS to YouTube. Picking 15 Mbps for link 1 never changed link 2.](https://cdn.prosamik.com/blogs/videotoolbox-bitrate-low-fix/two-bitrates-20261212.webp)
 
