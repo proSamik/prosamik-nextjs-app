@@ -234,7 +234,7 @@ There are several ways to give an agent a phone. These are the main ones, with w
 | Connection | Wi-Fi (iOS: CoreDevice tunnel, Android: your Wi-Fi) | Appium session (USB or network, per driver) | `adb` and USB for real devices | Local devices |
 | Reads the screen | iOS: text recognition on the live frame; Android: accessibility tree | Driver's page source | Accessibility tree, screenshots as fallback | `inspect_screen`, screenshots |
 | On the device | Mirror Howl app | WebDriverAgent on iOS (needs a provisioning profile) | Driver for the platform | Maestro's driver |
-| Also | Live mirror window, camera, files, clipboard | Full Appium test API | Cross-platform tools for agents | Runs Maestro YAML flows |
+| Also | Live mirror window, camera and a Mac webcam (Mirror Howl Camera), files both ways, clipboard | Full Appium test API | Cross-platform tools for agents | Runs Maestro YAML flows |
 | Transport | Streamable HTTP on 127.0.0.1 with a token | stdio (`npx appium-mcp`) | stdio | stdio (`maestro mcp`) |
 
 Fair notes on each:
@@ -242,7 +242,7 @@ Fair notes on each:
 - **Appium MCP** is the most complete if you already write Appium tests, and it works on simulators and real devices on both platforms. On a real iPhone the XCUITest driver installs WebDriverAgent, which "must have a valid provisioning profile in order for it to be installable", and you turn on Developer Mode and Enable UI Automation.
 - **mobile-mcp** reads "the native accessibility tree (no vision model, no image tokens)", which gives agents structured elements on iOS where Mirror Howl only has text recognition. Its README lists simulators, emulators and real devices.
 - **Maestro MCP** ships with the Maestro CLI and runs its YAML flows, which is handy when you already have Maestro tests. Maestro's docs list "full support for simulators" on iOS, and emulators and physical devices on Android.
-- **Mirror Howl** is wireless, controls the whole device (system apps and Settings included, not only your app), and comes with a live mirror window you can watch while the agent works. The trade-offs are the private iOS services, iOS 27 as a minimum for control, and text recognition instead of an accessibility tree on iOS.
+- **Mirror Howl** is wireless, controls the whole device (system apps and Settings included, not only your app), and comes with a live mirror window you can watch while the agent works. The trade-offs are the private iOS services, iOS 27 as a minimum for control, and text recognition instead of an accessibility tree on iOS. Outside agent work, the same app streams the device camera to the Mac and offers it to Zoom, FaceTime or OBS as **Mirror Howl Camera**, which keeps running while the screen is shared, and it moves files, links and text both ways between the Mac and the device ([Camera](https://github.com/proSamik/mirror-howl#camera), [File sharing](https://github.com/proSamik/mirror-howl#file-sharing)).
 
 If you build an iOS app yourself and want it to expose its own state to an agent, a different approach is an MCP server inside your app; I wrote that up in [an MCP server inside a Swift iOS app over Wi-Fi](/blogs/swift-ios-app-mcp-server-wifi).
 
