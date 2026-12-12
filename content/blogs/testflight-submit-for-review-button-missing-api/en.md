@@ -18,6 +18,18 @@ If your TestFlight build shows **Ready to Submit** but its radio button is greye
 
 This happened to me with two apps on the same evening: [Panda Stream](https://github.com/proSamik/panda-stream) 1.2.1 (1) and [Mirror Howl](https://github.com/proSamik/mirror-howl) 0.4.0 (1), both my own open-source projects. A release script had uploaded each build and added it to the "Public Beta" group through the API, but hadn't submitted it for review. This guide shows the exact screen, the four API calls that fixed it, and real (redacted) responses from my account. The [Mirror Howl](/projects/mirror-howl) and [Panda Stream](/projects/panda-stream) project pages have screenshots, features and every download in one place.
 
+```app-card
+panda-stream
+```
+
+![Panda Stream on an iPad Pro, ready to go live: Settings, Follow and Chat at the top and a red Go Live button; on the left the Mac screen monitor at 56 fps and 8 ms, a pixelated camera monitor from OBS Virtual Camera at 58 fps, and iPad mic and Mac audio sliders; on the right the Stream Preview in the Screen + Cam scene with a pixelated camera bubble; below it the Screen, Screen + Cam, Camera, Side by Side and Be Right Back scene buttons.](https://cdn.prosamik.com/blogs/testflight-submit-for-review-button-missing-api/panda-stream-ipad-studio-20261212.webp)
+
+```app-card
+mirror-howl
+```
+
+![The Mirror Howl app on an iPhone: the paired Mac (name pixelated) shown as Paired, connected with a Forget button, Start Sharing under Screen, a Send camera to the Mac switch with Front and Back under Camera, the note The camera streams only while this app is open, and Files.](https://cdn.prosamik.com/portfolio/projects/mirror-howl/iphone-app.webp)
+
 ![App Store Connect's Select a Build to Test dialog for the Public Beta group: the text Select a build, and we'll invite the group Public Beta to start testing, iOS and Version 1.2.1 pop-ups, and one row for build 1 with status Ready to Submit, Expires in 90 days, uploaded Dec 11, 2026 at 4:04 PM, with its radio button greyed out. Behind the dialog the group's list shows Builds (2), 1.2.1 (1) and 1.2.0.](https://cdn.prosamik.com/blogs/testflight-submit-for-review-button-missing-api/select-build-greyed-out-20261212.webp)
 
 ## Quick answer
