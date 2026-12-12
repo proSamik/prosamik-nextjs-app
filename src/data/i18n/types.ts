@@ -12,6 +12,20 @@ export interface ProjectTranslation {
     achievements: string[];
     /** Labels of `storyLinks`, in the same order as the English project. */
     storyLinkLabels?: string[];
+    /** Text of the optional product block, in the same order as the English `product`. Images and URLs stay English. */
+    product?: ProductTranslation;
+}
+
+export interface ProductTranslation {
+    tagline: string;
+    buttonLabels: string[];
+    iconAlt: string;
+    screenshots: Array<{ alt: string; caption: string }>;
+    features: Array<{ title: string; text: string }>;
+    diagram?: { alt: string; caption: string };
+    install: string[];
+    requirements: string[];
+    guideLabels: string[];
 }
 
 export interface TimelineTranslation {
