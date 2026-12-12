@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { ArrowUpRight, Check, Plus, Globe, Monitor, GitBranch, Database, FileText, Copy, Sparkles, Terminal } from 'lucide-react';
+import { ArrowUpRight, Check, Plus, Globe, Monitor, GitBranch, Database, FileText, Copy, Sparkles } from 'lucide-react';
 import { portfolioAsset } from '@/utils/portfolio';
 import type { ProjectImage } from '@/data/projects';
 
@@ -35,7 +35,7 @@ export function Notebook({ eager = false }: { eager?: boolean }) {
     return <div className="notebook-scene"><Image src={portfolioAsset('notebook-v4.webp')} alt="An open notebook with a pen: what I tried and what I learned" loading={eager ? "eager" : "lazy"} width={1290} height={1015} sizes="(max-width: 700px) 100vw, 55vw" /></div>;
 }
 
-const icons = { 'vm-mcp-test-lab': Terminal, freescreenshot: Monitor, githubme: FileText, 'consistency-tracker': GitBranch, 'tweet-copier': Copy, onlinedb: Database, prosamik: Globe };
+const icons = { freescreenshot: Monitor, githubme: FileText, 'consistency-tracker': GitBranch, 'tweet-copier': Copy, onlinedb: Database, prosamik: Globe };
 export function ProjectVisual({ slug, eager = false, icon }: { slug: string; eager?: boolean; icon?: ProjectImage }) {
     // Products with their own app icon (the product block's `icon`) show it as the card.
     if (icon) return <div className="project-visual visual-app-icon"><div className="app-icon-card"><Image src={icon.src} alt={icon.alt} width={icon.width} height={icon.height} sizes="(max-width: 700px) 200px, 280px" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} /></div></div>;
