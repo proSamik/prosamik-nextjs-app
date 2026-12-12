@@ -2,7 +2,7 @@
 title: Cách thiết lập MCP server cho máy ảo để tự động test macOS
 seoTitle: Chạy test macOS bằng MCP server cho máy ảo
 description: So sánh UTM, Tart, Parallels, VMware Fusion và Lume cho macOS guest, rồi dựng golden image và quy trình test lặp lại được cho agent dùng MCP server.
-category: Test tự động trong VM
+category: Tự động hóa test bằng VM
 publishedAt: 2026-11-18T01:32:13+05:30
 updatedAt: 2026-11-18T05:24:35+05:30
 order: 8
