@@ -252,7 +252,7 @@ export const projectsJa: Record<string, ProjectTranslation> = {
     },
     "mirror-howl": {
         type: "Mac、iPhone、iPad、Android アプリ",
-        description: "iPhone、iPad、Android スマホを Mac からミラーリングして操作し、そのカメラを Web カメラとして使い、AI エージェントにも MCP 経由で使わせる",
+        description: "iPhone、iPad、Android の画面を Mac で共有して操作。手動でも AI エージェント (MCP) でも使え、iPhoneミラーリングと違ってカメラも使える",
         problem: [
             "ほとんどの画面ミラーリングツールはすべてのフレームを Wi-Fi ルーター経由で送るので、各フレームは空中を 2 回通り、ルーターの待ち行列でほかの通信のうしろに並びます。自分のデバイスでその経路を測ったところ、一般的な遅延は直接接続の約 1.5 倍で、最も遅い 5% のフレームは約 4 倍遅れて届きました。それがスクロール中のカクつきとして現れます。",
             "画面が見えるのは半分にすぎませんでした。クリックでタップし、ドラッグでスワイプし、Mac のキーボードで入力もしたかったのですが、iPhone と iPad でそれをするには、Apple がいつでも変更できる iOS 27 の非公開で文書化されていない開発者向けサービスを通す必要があります。",
@@ -286,7 +286,7 @@ export const projectsJa: Record<string, ProjectTranslation> = {
             "最新リリース",
         ],
         product: {
-            tagline: "Mac アプリがひとつと、iPhone、iPad、Android の各デバイスにアプリがひとつ。複数のデバイスを同時に接続できます。",
+            tagline: "スマホやタブレットの画面を Mac で共有し、手動でも AI エージェントでも操作できます。iPhoneミラーリングのように使え、iPad と Android にも対応し、カメラも使い続けられます。",
             buttonLabels: [
                 "Mac 版をダウンロード",
                 "TestFlight",
@@ -335,7 +335,7 @@ export const projectsJa: Record<string, ProjectTranslation> = {
                 },
                 {
                     title: "カメラと Web カメラ",
-                    text: "フロント、広角、超広角、望遠を手動コントロール付きで使えます。FaceTime、Zoom、OBS、ブラウザで Mirror Howl Camera を選べば、720p または 1080p で使えます。",
+                    text: "iPhoneミラーリングと違い、ミラーリング中もカメラが使え、Mac から操作できます。フロント、広角、超広角、望遠を手動コントロール付きで使えます。FaceTime、Zoom、OBS、ブラウザで Mirror Howl Camera を選べば、720p または 1080p で使えます。",
                 },
                 {
                     title: "ファイルとクリップボード",
@@ -347,7 +347,7 @@ export const projectsJa: Record<string, ProjectTranslation> = {
                 },
                 {
                     title: "Android",
-                    text: "Android 10 以降：ミラーリング、アプリのユーザー補助サービスを使った操作、カメラ、ファイル。Mac アプリもプロトコルも同じです。",
+                    text: "Android 10 以降：ミラーリング、アプリのユーザー補助サービスを使った操作、カメラ、ファイル。Mac アプリもプロトコルも同じです。デベロッパーオプション、USB デバッグ、adb は不要です。",
                 },
                 {
                     title: "ローカルのみ",
@@ -366,7 +366,7 @@ export const projectsJa: Record<string, ProjectTranslation> = {
             ],
             requirements: [
                 "macOS 26 以降の Mac。",
-                "iOS または iPadOS 26 以降の iPhone または iPad。高速タッチ、入力、エージェントツールには、デベロッパモードをオンにした iOS または iPadOS 27 が必要です。",
+                "iOS または iPadOS 26 以降の iPhone または iPad。ミラーリング、カメラ、Web カメラ、ファイルはデベロッパモードなしで使えます。Mac からの操作とエージェントツールには、デベロッパモードをオンにした iOS または iPadOS 27 が必要です。",
                 "Android 10 以降の Android スマホとタブレット。",
                 "両方で Wi-Fi をオンにし、同じネットワークに接続していること。",
             ],
