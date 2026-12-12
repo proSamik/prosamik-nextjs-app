@@ -18,6 +18,12 @@ An iPad Pro can be a complete live-streaming studio: it can take a Mac's screen 
 
 This post is the architecture of [Panda Stream](https://github.com/proSamik/panda-stream), my own open-source iPad streaming app (AGPL-3.0), with the real shader, the render loop, the encoder settings and the numbers measured on an iPad Pro M4 and a MacBook Air M2. I built it because OBS is heavy on a MacBook Air: when coding agents are building, rendering and running tests on the same few cores and limited RAM, an OBS stream starts to lag or drops out. Panda moves the mixing and encoding to the iPad, so the Mac only sends its screen. The [Panda Stream project page](/projects/panda-stream) has screenshots, features and every download in one place.
 
+```app-card
+panda-stream
+```
+
+![Panda Stream on an iPad Pro, ready to go live: Settings, Follow and Chat at the top and a red Go Live button; on the left the Mac screen monitor at 56 fps and 8 ms, a pixelated camera monitor from OBS Virtual Camera at 58 fps, and iPad mic and Mac audio sliders; on the right the Stream Preview in the Screen + Cam scene with a pixelated camera bubble; below it the Screen, Screen + Cam, Camera, Side by Side and Be Right Back scene buttons.](https://cdn.prosamik.com/blogs/ipad-live-streaming-studio-metal-compositor/panda-stream-ipad-studio-20261212.webp)
+
 ![Diagram: Panda Stream's pipeline. On the Mac, Panda Stream Sender in the menu bar captures the screen and system audio with ScreenCaptureKit (camera and mic on request), encodes HEVC in hardware at the Mac to iPad quality of 6, 10 or 15 Mbps, and sends encrypted UDP to an iPad paired with a 6-digit code. On the iPad Pro, Panda Stream decodes to 420v pixel buffers on the media engine; a USB-C UVC webcam plus the mic and Mac audio are mixed on the iPad; a Metal compositor at 30 fps with one quad pipeline draws kind 0 (420v video, zero copy, BT.709), kind 1 (BGRA layers, cursor, crossfades) and kind 2 (click ring), with crop, rounded corners, border and opacity in the shader, into a 1920 x 1080 BGRA IOSurface pool where the newest frame wins. VideoToolbox H.264 High at CBR 6, 10 or 15 Mbps with a keyframe every 2 seconds feeds HaishinKit RTMPS with AAC 160 kbps and reconnect with backoff, to YouTube, Twitch or any RTMP(S) server.](https://cdn.prosamik.com/blogs/ipad-live-streaming-studio-metal-compositor/pipeline-20261212.webp)
 
 ## Quick answer
