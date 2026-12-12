@@ -31,6 +31,8 @@ export interface SiteStrings {
         storySuffix: string; notFound: string; visit: (title: string) => string; contents: string; allProjects: string; nextProject: (title: string) => string; moreProjects: string;
         sections: Record<'problem' | 'motivation' | 'mistakes' | 'learnings' | 'achievements', string>;
         headlines: Record<string, string>;
+        /** Headings and labels of the optional product block on a project story. */
+        product: Record<'features' | 'screenshots' | 'how' | 'install' | 'requirements' | 'guides' | 'fullInstall' | 'openDiagram' | 'downloads', string>;
     };
     journey: {
         journey: string; yearTitle: (range: string) => string; yearDescription: (start: string, end: string) => string; changeOfDirection: string;
@@ -83,7 +85,8 @@ const en: SiteStrings = {
         filters: { All: 'All', Apps: 'Apps', Extensions: 'Extensions' }, filterLabel: 'Filter projects', count: (count) => `${count} projects`,
         storySuffix: 'Project Story', notFound: 'Project Not Found', visit: (title) => `Visit ${title}`, contents: 'Story contents', allProjects: '← All projects', nextProject: (title) => `Next project: ${title} →`, moreProjects: 'More projects',
         sections: { problem: 'The problem', motivation: 'The motivation', mistakes: 'Mistakes', learnings: 'Learning', achievements: 'Achievements' },
-        headlines: { subclip: 'Making room for the edit.', rankizz: 'Search, made clearer.', 'track-bad-habits': 'Notice the patterns.', 'vm-mcp-test-lab': 'Let the agent do the clicking.' },
+        headlines: { subclip: 'Making room for the edit.', rankizz: 'Search, made clearer.', 'track-bad-habits': 'Notice the patterns.', 'vm-mcp-test-lab': 'Let the agent do the clicking.', 'mirror-howl': 'Your phone, on your Mac.', 'panda-stream': 'Let the iPad do the streaming.' },
+        product: { features: 'What it does', screenshots: 'Screenshots', how: 'How it works', install: 'Install', requirements: 'What you need', guides: 'Guides', fullInstall: 'Full install steps in the README', openDiagram: 'Open the full-size diagram', downloads: 'Downloads' },
     },
     journey: {
         journey: 'Journey', yearTitle: (range) => `${range} Milestones`, yearDescription: (start, end) => `Samik's milestones from ${start} to ${end}.`, changeOfDirection: 'A change of direction.',
