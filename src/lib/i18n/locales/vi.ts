@@ -49,7 +49,7 @@ export const site: SiteStrings = {
         filters: { All: 'Tất cả', Apps: 'Ứng dụng', Extensions: 'Tiện ích' }, filterLabel: 'Lọc dự án', count: (count) => `${count} dự án`,
         storySuffix: 'Câu chuyện dự án', notFound: 'Không tìm thấy dự án', visit: (title) => `Truy cập ${title}`, contents: 'Mục lục câu chuyện', allProjects: '← Tất cả dự án', nextProject: (title) => `Dự án tiếp theo: ${title} →`, moreProjects: 'Thêm dự án',
         sections: { problem: 'Vấn đề', motivation: 'Động lực', mistakes: 'Sai lầm', learnings: 'Bài học', achievements: 'Thành quả' },
-        headlines: { subclip: 'Dành chỗ cho việc biên tập.', rankizz: 'Tìm kiếm, rõ ràng hơn.', 'track-bad-habits': 'Nhận ra các khuôn mẫu.', 'vm-mcp-test-lab': 'Để agent tự nhấp chuột.', 'mirror-howl': 'Điện thoại của bạn, ngay trên Mac.', 'panda-stream': 'Để iPad lo phần phát trực tiếp.' },
+        headlines: { subclip: 'Dành chỗ cho việc biên tập.', rankizz: 'Tìm kiếm, rõ ràng hơn.', 'track-bad-habits': 'Nhận ra các khuôn mẫu.', 'mirror-howl': 'Điện thoại của bạn, ngay trên Mac.', 'panda-stream': 'Để iPad lo phần phát trực tiếp.' },
         product: { features: 'Ứng dụng làm được gì', screenshots: 'Ảnh chụp màn hình', how: 'Cách hoạt động', install: 'Cài đặt', requirements: 'Bạn cần có', guides: 'Hướng dẫn', fullInstall: 'Các bước cài đặt đầy đủ trong README', openDiagram: 'Mở sơ đồ ở kích thước đầy đủ', downloads: 'Tải xuống' },
     },
     journey: {
