@@ -1,6 +1,6 @@
 ---
 title: O que causa um bitrate baixo no VideoToolbox? Corrigindo um stream de 15 Mbps que sai a 6
-seoTitle: Bitrate baixo no VideoToolbox? Corrija um stream de 15 Mbps preso em 6
+seoTitle: Bitrate baixo no VideoToolbox? Stream de 15 Mbps preso em 6
 description: Por que um stream H.264 do VideoToolbox sai a 6 Mbps quando você escolheu 15, como medir com o ffprobe e quais ajustes de bitrate usar em live.
 category: Ferramentas para desenvolvedores
 publishedAt: 2026-12-12T10:35:00+05:30
