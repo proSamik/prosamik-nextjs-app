@@ -4,7 +4,7 @@ seoTitle: TestFlight 构建一直“处理中”好几天？按顺序这样排�
 description: 构建卡在“处理中”好几天？先怀疑自己的 App，再等 24 小时、联系 Apple，最后二分排查。我的原因是 App 里一个叫 payload 的文件夹。
 category: Apple App Store
 publishedAt: 2026-12-11T23:30:00+05:30
-updatedAt: 2026-12-11T23:30:00+05:30
+updatedAt: 2026-12-12T22:30:00+05:30
 order: 151
 readTime: 16 min
 primaryKeyword: testflight 一直处理中
@@ -17,6 +17,8 @@ rankizzBlurb: Rankizz 帮你追踪 iOS 排错文章在 Google 的排名，以及
 整整十天，我上传到 App Store Connect 的每个 TestFlight 构建都停在 "Processing"（中文界面显示为“处理中”），再也没出来。两个 App，一个账号，几十次上传。上传每次都显示成功，没有报错，没有警告，也没有邮件。Apple Developer Support、Developer Forums 和 Feedback Assistant 都说不出原因。
 
 原因是 App 里一个叫 `payload` 的文件夹。把它改名为 `bundle-data` 之后，两个 App 都好了。
+
+**12 月 12 日更新：Apple 确认了。** Apple 的 App Store 团队回信说，如果 App bundle 里和可执行文件同级的位置有一个名为 `payload` 的文件夹（大小写不限），处理就会因内部错误而失败，因为他们的处理流程会把这个文件夹误认为归档本身的结构。他们给的解决办法和我找到的一样：给文件夹改名（他们建议用 `web-assets` 之类的名字），更新 App 里所有引用旧名字的地方，然后上传新构建。详见 [Apple 的回复](#apple-的回复)。
 
 这篇文章讲两件事。第一，下次构建再卡在 Processing，我会按什么顺序处理，免得你像我一样白白浪费十天。第二，排查过程：怎么用一个最小 App 加二分法，找出一个谁都没看出来的单词级问题。文中的 ID 和密钥都是占位符。
 
@@ -31,7 +33,7 @@ rankizzBlurb: Rankizz 帮你追踪 iOS 排错文章在 Google 的排名，以及
 5. **针对 App Store Connect 提交 Feedback Assistant 报告。**
 6. **自己二分排查。** 用同样的 bundle ID 和签名上传一个只有一个页面的最小 App。如果能处理完，就把真实 App 的一半加回去，上传，重复，直到某个构建卡住。
 
-我的情况：`.app` 顶层有一个叫 `payload` 的文件夹引用。而每个 `.ipa` 本来就有一个顶层 `Payload/` 文件夹用来放 App。把我的文件夹改个名就好了。
+我的情况：`.app` 顶层有一个叫 `payload` 的文件夹引用。而每个 `.ipa` 本来就有一个顶层 `Payload/` 文件夹用来放 App。Apple 后来也确认了：App 可执行文件同级有名为 `payload` 的文件夹（大小写不限），处理就会失败。改个名，再把引用它的地方一起改掉。
 
 ## 我的运行环境
 
@@ -304,7 +306,22 @@ App.ipa
 
 ![.ipa 里是 Payload/App.app，所以 App 里有名为 payload 的文件夹时会卡在 Processing，而同样的文件改名为 bundle-data 后几分钟就处理完](https://cdn.prosamik.com/blogs/app-store-connect-build-stuck-processing/ipa-payload-clash-20261211.webp)
 
-我的推测是，Apple 处理流程里的某个环节被 `Payload/App.app/payload` 绊住了。这是我从二分排查推出来的，Apple 并没有确认。我能确定的是：在我的账号上，2026 年 12 月，App bundle 顶层一个名为 `payload` 的文件夹会让处理卡住且不报任何错，换成别的名字都没问题。
+起初这只是我从二分排查得出的推断。现在 Apple 已经确认了。
+
+### Apple 的回复
+
+修好几天后，Apple 的 App Store 团队就卡住的构建发来邮件。技术部分原文如下：
+
+> Each app bundle contains a folder of web assets named "payload" next to the executable. Our processing fails on a folder with that name in any capitalization, because it mistakes the folder for an archive layout.
+>
+> Please rename the folder in both apps, e.g. to web-assets. You also need to update anything in the app that refers to the old name. You can then upload new builds.
+
+实际意味着什么：
+
+- **问题在名字，不在内容。** 这和二分排查的结果一致：一个文本文件放在名为 `payload` 的文件夹里就卡住，35 个文件换个名字就全部处理完。
+- **大小写都一样。** 可执行文件同级的 `payload`、`Payload` 和 `PAYLOAD` 都会触发，所以只改大小写没用。
+- **失败发生在 Apple 的流程内部。** 构建一直停在 Processing；上传工具显示成功，也收不到任何报错邮件。所以我这边看不出任何问题。
+- **改名就是全部的修复。** 随便换个名字，再更新按名字查找这个文件夹的代码。
 
 ## 解决方法
 
@@ -424,11 +441,11 @@ My App Store Connect builds are stuck in Processing. In this repo:
 
 ### 一个文件夹名真的能让 App Store Connect 处理卡住吗？
 
-在我这里是的。`.app` 顶层一个名为 `payload` 的文件夹让每个构建都卡住，哪怕里面只有一个文本文件；同样的文件放在 `bundle-data` 下，约 4 分钟就处理完了。Apple 没有确认原因，和 `.ipa` 自带的 `Payload/` 文件夹冲突是我的推测。
+能，Apple 也确认了。App 可执行文件同级有名为 `payload` 的文件夹（大小写不限），处理就会失败，因为 Apple 的处理流程会把它误认为归档的结构。在我这里，哪怕里面只有一个文本文件，每个构建也都卡住；同样的文件放在 `bundle-data` 下，约 4 分钟就处理完了。
 
 ### Apple Developer Support 会帮我找到原因吗？
 
-如果是账号或处理流程的问题，可能会。但对于二进制里不报错的问题，在我这里他们没找到，Feedback Assistant 也以无法诊断为由关闭了我的报告。还是要联系他们，同时自己开始二分排查。
+最终也许会。那十天里，Support 没能指出原因，Feedback Assistant 也以无法诊断为由关闭了我的报告。在我自己修好几天之后，Apple 的 App Store 团队才发邮件告诉我确切原因。所以还是要联系他们，但同时自己开始二分排查；自己排查可能比等回复更快。
 
 ## 下一步
 
