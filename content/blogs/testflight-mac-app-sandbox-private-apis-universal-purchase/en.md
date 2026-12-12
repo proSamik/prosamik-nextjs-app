@@ -18,6 +18,18 @@ Three things decide whether a Mac app can go to TestFlight: it must use only pub
 
 I hit all three this week with my own two open-source apps. [Mirror Howl](https://github.com/proSamik/mirror-howl) mirrors and controls an iPhone, iPad or Android device from a Mac, and its Mac app talks to Apple's private CoreDevice services, so it can't go to the Mac App Store or Mac TestFlight. [Panda Stream](https://github.com/proSamik/panda-stream) is an iPad live-streaming studio with a sandboxed Mac companion, and I chose two separate listings instead of Universal Purchase. This post explains both decisions with the real signing output, so you can make the same call for your app. The [Mirror Howl](/projects/mirror-howl) and [Panda Stream](/projects/panda-stream) project pages have screenshots, features and every download in one place.
 
+```app-card
+mirror-howl
+```
+
+![An iPad Pro mirrored on a Mac in a Mirror Howl window shaped like the iPad, with a slim black bezel, showing the Calculator app in landscape, and the window toolbar at the top right: Home, App Switcher, Spotlight, Rotate, Screenshot, the Screen and Camera switch and a more menu.](https://cdn.prosamik.com/portfolio/projects/mirror-howl/mac-ipad-window.webp)
+
+```app-card
+panda-stream
+```
+
+![Panda Stream Sender's window on a Mac in Light appearance: Status Streaming to iPad, This Mac (name blurred), Source Built-in Display, Screen Recording allowed, one trusted iPad with its pairing ID and a Forget button, and the System, Light and Dark appearance switch.](https://cdn.prosamik.com/portfolio/projects/panda-stream/mac-sender.webp)
+
 ![Decision diagram: can this Mac app go to TestFlight? Question 1, does it use only public Apple APIs (guideline 2.5.1)? If no, the answer is no Mac App Store and no Mac TestFlight: ship a Developer ID, notarized DMG, as Mirror Howl for Mac does. If yes, question 2, does it run in the App Sandbox (guideline 2.4.5 (i))? If no, the same DMG answer. If yes, question 3, does it use the same bundle ID as the iOS app? If yes, Universal Purchase with one listing and one record. If no, a separate macOS listing with its own TestFlight, as planned for Panda Stream Sender.](https://cdn.prosamik.com/blogs/testflight-mac-app-sandbox-private-apis-universal-purchase/mac-testflight-decision-20261212.webp)
 
 ## Quick answer
