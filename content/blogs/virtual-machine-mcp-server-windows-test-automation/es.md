@@ -2,7 +2,7 @@
 title: Cómo montar un servidor MCP de máquina virtual para automatizar pruebas en Windows
 seoTitle: Pruebas en Windows con un servidor MCP de máquina virtual
 description: Una forma independiente del hipervisor de que un agente pruebe apps de Windows: arquitectura, casos de prueba, imágenes golden, qué corre dónde y los límites.
-category: Automatización de pruebas en VM
+category: Automatización de pruebas con VM
 publishedAt: 2026-11-18T01:31:51+05:30
 updatedAt: 2026-11-18T05:24:35+05:30
 order: 7
