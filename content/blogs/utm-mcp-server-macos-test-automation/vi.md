@@ -2,7 +2,7 @@
 title: Dùng UTM MCP server để tự động test app macOS trong máy ảo
 seoTitle: UTM MCP server: tự động test app macOS trong VM
 description: Chạy macOS guest trong UTM, bật SSH, cài macOS MCP server bên trong, cấp quyền thủ công một lần rồi để agent trên máy host chạy test app cho bạn.
-category: Test tự động trong VM
+category: Tự động hóa test bằng VM
 publishedAt: 2026-11-18T01:32:30+05:30
 updatedAt: 2026-11-18T05:24:35+05:30
 order: 2
