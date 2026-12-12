@@ -25,7 +25,7 @@ The options that support a Mac today are **Camo**, **Iriun**, **DroidCam** (thro
 - **Most polished, broad app support:** **Camo**. Camo Camera runs on Android 9 and later, Camo Studio on macOS 12.3 and later, over USB or wireless. It has a free version and a Pro upgrade.
 - **Simple and free to start:** **Iriun Webcam**. A Mac app for macOS 12.3 or later and a phone app from Google Play.
 - **You stream with OBS:** **DroidCam**. Its site lists Windows and Linux clients; on a Mac you use the DroidCam OBS plugin, so the camera lives in OBS rather than in every app.
-- **You also want to mirror and control the phone, or want it open source:** **Mirror Howl**. The phone's camera shows in the Mac window next to its screen, and "Mirror Howl Camera" appears in every Mac app. Free, no account, local network only.
+- **You also want to mirror and control the phone, or want it open source:** **Mirror Howl**. The phone's camera shows in the Mac window next to its screen, and "Mirror Howl Camera" appears in every Mac app. You can control the phone by hand or through AI agents (a built-in MCP server), with no Developer Mode or USB debugging. Free, no account, local network only.
 - **You only need to see the camera, not use it as a webcam:** `scrcpy --video-source=camera` (Android 12 and later) opens it in a window.
 
 ## What I tested on
@@ -81,7 +81,13 @@ scrcpy's camera mode needs Android 12 or later: `scrcpy --video-source=camera`, 
 
 ## Option 5: Mirror Howl (my open-source app)
 
+```app-card
+mirror-howl
+```
+
 [Mirror Howl](https://github.com/proSamik/mirror-howl) mirrors and controls an Android phone (or iPhone or iPad) from a Mac, and streams the device camera as its own channel. The Mac app contains a Core Media IO camera extension, **Mirror Howl Camera**, which every Mac app sees as a normal camera. The project page is at [/projects/mirror-howl](/projects/mirror-howl).
+
+![Mirror Howl's device list on a Mac: a paired iPhone sharing its screen, an iPad that is connected, and two realme narzo N53 Android phones, one not connected and one sharing its screen and showing, each with a Webcam switch, Start or Stop Sharing and Open, with Pair New Device and the settings gear at the top.](https://cdn.prosamik.com/portfolio/projects/mirror-howl/mac-device-list.webp)
 
 Before you start, this is what a phone camera on a desk sees. I took this with the realme's own Camera app, pointed at the MacBook it would stream to:
 
