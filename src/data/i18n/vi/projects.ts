@@ -250,4 +250,259 @@ export const projectsVi: Record<string, ProjectTranslation> = {
             "Càng xây nhiều phần của ứng dụng, kiến thức của mình càng tốt lên và câu hỏi mình đặt ra cũng vậy. prosamik.com vừa là portfolio vừa là dự án dạy mình rằng phát triển có AI hỗ trợ hiệu quả hơn nhiều khi người viết prompt vẫn hiểu hệ thống.",
         ],
     },
+    "mirror-howl": {
+        type: "Ứng dụng Mac, iPhone, iPad và Android",
+        description: "Phản chiếu và điều khiển iPhone, iPad hoặc điện thoại Android từ Mac, dùng camera của máy làm webcam và để AI agent sử dụng máy qua MCP",
+        problem: [
+            "Phần lớn công cụ phản chiếu màn hình gửi mọi khung hình qua router Wi-Fi, nên mỗi khung hình phải đi qua không khí hai lần và chờ trong hàng đợi của router sau các lưu lượng khác. Khi mình đo đường đi đó trên chính các thiết bị của mình, độ trễ thông thường cao hơn khoảng 1,5 lần so với kết nối trực tiếp, còn 5% khung hình tệ nhất đến muộn hơn khoảng 4 lần. Khi cuộn, điều đó hiện ra thành hiện tượng giật.",
+            "Nhìn thấy màn hình mới chỉ là một nửa. Mình còn muốn nhấp chuột để chạm, kéo để vuốt và gõ bằng bàn phím Mac, và trên iPhone, iPad thì việc đó nghĩa là phải đi qua các dịch vụ dành cho nhà phát triển riêng tư, không có tài liệu của iOS 27, thứ mà Apple có thể thay đổi bất cứ lúc nào.",
+        ],
+        motivation: [
+            "Mình muốn một app Mac duy nhất cho cả iPhone, iPad và Android: mỗi thiết bị một cửa sổ, có hình dáng giống thiết bị, để mình nhấp và gõ vào, cùng một MCP server tích hợp ngay trong app đó để AI agent có thể chụp màn hình, đọc chữ trên màn hình, chạm, vuốt, gõ và mở app trên một thiết bị thật. VM MCP Test Lab cho agent một màn hình, một con chuột và một bàn phím bên trong máy ảo; Mirror Howl cho nó điện thoại và máy tính bảng thật.",
+            "Mình cũng muốn nó giữ được tính cục bộ và mở. Không có dịch vụ đám mây, không có tài khoản, không có analytics, và MCP server chỉ lắng nghe trên chính chiếc Mac. Mã nguồn mở theo giấy phép AGPL-3.0 trong repo GitHub, bản phát hành mới nhất luôn có sẵn các tệp dùng ngay, và app cho iPhone và iPad đang beta công khai trên TestFlight.",
+        ],
+        mistakes: [
+            "Mirror Howl từng bảo mọi người bật Mạng cục bộ trong khi thật ra app trên Mac chỉ đang đóng. Việc đó đưa họ tới sai chỗ cài đặt. Giờ nó chỉ đổ lỗi cho Mạng cục bộ khi hệ thống báo đúng lỗi chính sách; còn lại thì nó báo không tìm thấy Mac và gợi ý mở Mirror Howl trên Mac, đánh thức máy hoặc vào cùng mạng Wi-Fi.",
+            "Ở phiên bản 0.4.0, mình phải chuyển mọi app sang bundle ID com.prosamik mới, và một ID mới sẽ được cài như một app mới. Giờ app Mac sao chép các thiết bị đã ghép đôi, MCP token và cài đặt của app cũ trong lần mở đầu tiên. Các công cụ sideload ký lại app iPhone và iPad với một App Group khác, nên giờ app tự tìm App Group của nó khi chạy và tính năng chia sẻ màn hình vẫn hoạt động trong các bản sideload.",
+            "Trên Android, cài đặt bị hạn chế dành cho app sideload âm thầm chặn dịch vụ hỗ trợ tiếp cận của một APK cài ngoài Play Store, mà dịch vụ hỗ trợ tiếp cận chính là cách Mac điều khiển điện thoại. Không có gì báo lỗi rõ ràng; chỉ là điều khiển không hoạt động. Giờ thông báo về điều khiển Android trong app Mac đã bao gồm trường hợp đó.",
+            "Chạm nhanh dùng các giao diện riêng tư của Apple, và một app Mac dùng chúng thì không thể lên Mac App Store, thậm chí cả TestFlight cho Mac. Vì vậy app Mac được phát hành dưới dạng DMG ký bằng Developer ID và được Apple notarize, còn app iPhone và iPad đi qua TestFlight.",
+            "macOS 14 trở lên có thể bỏ qua NSApp.activate, nên khi một thiết bị đang chờ Cho phép, cửa sổ ghép đôi có thể bị che sau các app khác. Giờ cửa sổ ghép đôi nổi lên trên các cửa sổ khác trong lúc thiết bị chờ.",
+        ],
+        learnings: [
+            "Đo đạc tốt hơn đoán mò. Các con số glass-to-glass cho thấy kết nối Wi-Fi trực tiếp ngang hàng (AWDL, kết nối mà AirDrop dùng) đáng để bỏ thêm công sức, và cho thấy chính xác Android, vốn không có AWDL, phải trả giá bao nhiêu khi đi qua router.",
+            "Một gợi ý sai trong thông báo lỗi khiến người dùng mất công hơn một thông báo đơn giản. Giờ mình chỉ hiện cách sửa cụ thể khi hệ thống đã báo cho app biết điều gì bị sai.",
+            "Phát hành ngoài App Store có luật riêng: notarize cho Mac, duyệt beta cho TestFlight, các bản ký lại với ID khác khi sideload và các giới hạn của Android với app sideload. Mỗi thứ đều cần một thay đổi trong app, chứ không chỉ một dòng trong README.",
+        ],
+        achievements: [
+            "iPhone và iPad stream qua kết nối trực tiếp với độ trễ glass-to-glass khoảng 18 ms thông thường và 24 ms cho 5% khung hình tệ nhất trên iPad Pro 11-inch (M4), và khoảng 21 ms và 29 ms trên iPhone 16, đo trong 40 giây vuốt liên tục. Qua router, cùng các thiết bị đó đo được 24 ms và 98 ms, và 34 ms và 110 ms.",
+            "Android không có AWDL, nên điện thoại hoặc máy tính bảng Android luôn stream qua router Wi-Fi. Một chiếc realme narzo N53 chạy Android 15 đo được khoảng 16 ms thông thường và khoảng 60 ms cho 5% tệ nhất qua UDP (theo từng khoảng 5 giây: 11 đến 18 ms và 51 đến 98 ms).",
+            "Với chạm nhanh, một cú chạm từ Mac đến iPhone hoặc iPad trong 30 đến 32 ms, và chạm nhanh sẵn sàng khoảng 1 giây sau khi app Mac khởi động. Trên Android, công cụ agent cho Home mất 56 ms và App Switcher mất 121 ms.",
+            "Kết nối lại không cần ai giúp. Sau khi app Mac bị buộc thoát, iPhone hoặc iPad kết nối lại trong khoảng 9 đến 10 giây và việc phát màn hình vẫn tiếp tục; Android tiếp tục chia sẻ khoảng 5 giây sau khi app Mac khởi động lại.",
+            "Dự án có 210 bài kiểm thử Swift. Trong bản phát hành mới nhất luôn có một DMG cho Mac đã được notarize, một Android APK và một app iPhone và iPad để sideload.",
+        ],
+        storyLinkLabels: [
+            "repo GitHub",
+            "TestFlight",
+            "bản phát hành mới nhất",
+        ],
+        product: {
+            tagline: "Một app trên Mac và một app trên mỗi iPhone, iPad hoặc thiết bị Android. Có thể kết nối nhiều thiết bị cùng lúc.",
+            buttonLabels: [
+                "Tải cho Mac",
+                "TestFlight",
+                "Android APK",
+                "GitHub",
+            ],
+            iconAlt: "Biểu tượng app Mirror Howl: một con sói bạc đang tru trên nền tối",
+            screenshots: [
+                {
+                    alt: "iPad được phản chiếu trên Mac với app Máy tính đang mở và thanh công cụ hiện ra: Home, App Switcher, Spotlight, Rotate, Screenshot, Screen hoặc Camera, và nhiều nút khác",
+                    caption: "iPad được phản chiếu, hiện thanh công cụ",
+                },
+                {
+                    alt: "iPhone được phản chiếu trên Mac trong một cửa sổ có hình dáng iPhone, với Dynamic Island và viền đen mỏng",
+                    caption: "iPhone được phản chiếu",
+                },
+                {
+                    alt: "Danh sách thiết bị trên Mac: một iPhone, một iPad và hai điện thoại Android đã ghép đôi cùng trạng thái của chúng, Webcam, Start hoặc Stop Sharing, và Open",
+                    caption: "Mac: danh sách thiết bị",
+                },
+                {
+                    alt: "Pair New Device trên Mac với dữ liệu demo: các bước, một mã QR và một mã 6 chữ số",
+                    caption: "Mac: Pair New Device",
+                },
+                {
+                    alt: "App Mirror Howl trên iPhone: Mac đã ghép đôi, Start Sharing, camera và tệp",
+                    caption: "App iPhone",
+                },
+                {
+                    alt: "App Android đã ghép đôi với một Mac: Start Sharing và các bước để bật điều khiển từ Mac",
+                    caption: "App Android",
+                },
+            ],
+            features: [
+                {
+                    title: "Phản chiếu trực tiếp",
+                    text: "Mỗi thiết bị có cửa sổ riêng, có hình dáng giống thiết bị, ở kích thước thật. Cửa sổ xoay khi thiết bị xoay.",
+                },
+                {
+                    title: "Điều khiển từ Mac",
+                    text: "Nhấp để chạm, kéo để vuốt, giữ để nhấn lâu và gõ bằng bàn phím Mac. Với chạm nhanh, một cú chạm đến nơi trong khoảng 30 ms.",
+                },
+                {
+                    title: "AI agent",
+                    text: "MCP server tích hợp sẵn cho phép agent chụp màn hình, đọc chữ trên màn hình, chạm, vuốt, gõ, mở app và gửi tệp. Kết nối Claude Code, Codex, Claude Desktop, Cursor hoặc VS Code chỉ với một cú nhấp.",
+                },
+                {
+                    title: "Camera và webcam",
+                    text: "Camera trước, góc rộng, góc siêu rộng và tele với điều khiển thủ công. Chọn Mirror Howl Camera trong FaceTime, Zoom, OBS hoặc trình duyệt, ở 720p hoặc 1080p.",
+                },
+                {
+                    title: "Tệp và clipboard",
+                    text: "Thả tệp vào cửa sổ thiết bị để gửi, gửi tệp và ảnh ngược lại, và chia sẻ clipboard theo cả hai chiều. Ảnh chụp màn hình được lưu vào thư mục ảnh chụp màn hình trên Mac của bạn.",
+                },
+                {
+                    title: "Ghép đôi dễ dàng",
+                    text: "Quét mã QR mà Mac hiển thị, hoặc kiểm tra xem hai màn hình có hiện cùng một số không, giống Bluetooth. Mã 6 chữ số là phương án dự phòng.",
+                },
+                {
+                    title: "Android",
+                    text: "Android 10 trở lên: phản chiếu, điều khiển qua dịch vụ hỗ trợ tiếp cận của app, camera và tệp. Cùng app Mac, cùng giao thức.",
+                },
+                {
+                    title: "Chỉ chạy cục bộ",
+                    text: "Không có dịch vụ đám mây, không tài khoản và không analytics. Chỉ những thiết bị bạn đã ghép đôi mới được chấp nhận.",
+                },
+            ],
+            diagram: {
+                alt: "Sơ đồ kiến trúc. iPhone hoặc iPad chạy app Mirror Howl, một broadcast extension, một share extension và các dịch vụ CoreDevice của iOS 27. Điện thoại hoặc máy tính bảng Android chạy Mirror Howl cho Android cùng dịch vụ hỗ trợ tiếp cận của nó, qua router Wi-Fi. Mac chạy server kết nối, bộ nhận video UDP, giải mã bằng phần cứng, mỗi thiết bị một cửa sổ, bộ định tuyến đầu vào, chạm nhanh, đọc màn hình, MCP server và camera extension. FaceTime, Zoom, OBS và trình duyệt dùng camera; AI agent dùng MCP server.",
+                caption: "Các thành phần trên iPhone hoặc iPad, trên Android, trên Mac và các app Mac khác dùng chúng.",
+            },
+            install: [
+                "Mac: tải DMG, mở ra và kéo Mirror Howl vào Applications.",
+                "iPhone hoặc iPad: cài TestFlight từ App Store, mở link TestFlight trên thiết bị, chạm Chấp nhận, rồi Cài đặt.",
+                "Android: mở APK trên điện thoại và cho phép cài đặt, sau đó bật Mirror Howl trong Cài đặt, Hỗ trợ tiếp cận một lần để điều khiển máy từ Mac.",
+                "Ghép đôi: quét mã QR mà Mac hiển thị, hoặc kiểm tra xem hai màn hình có hiện cùng một số không, rồi bắt đầu chia sẻ.",
+            ],
+            requirements: [
+                "Một máy Mac chạy macOS 26 trở lên.",
+                "iPhone hoặc iPad chạy iOS hoặc iPadOS 26 trở lên. Chạm nhanh, gõ phím và các công cụ agent cần iOS hoặc iPadOS 27 với Chế độ nhà phát triển.",
+                "Điện thoại và máy tính bảng chạy Android 10 trở lên.",
+                "Bật Wi-Fi trên cả hai và dùng cùng một mạng.",
+            ],
+            guideLabels: [
+                "Hướng dẫn cài đặt",
+                "Tự chạy",
+                "Thiết lập Android",
+                "Công cụ MCP cho agent",
+                "Website dự án",
+            ],
+        },
+    },
+    "panda-stream": {
+        type: "Ứng dụng iPad và Mac",
+        description: "Biến iPad Pro thành studio livestream trong khi Mac chỉ gửi màn hình",
+        problem: [
+            "OBS rất nặng trên MacBook Air. Khi các coding agent đang làm việc, render và build trên cùng một máy, với ít nhân CPU và RAM thấp thì chẳng còn bao nhiêu cho buổi stream, và stream bằng OBS bị crash hoặc giật lag.",
+            "Các app stream trên desktop vừa ghi hình, ghép cảnh, mã hóa vừa tải lên trên cùng một chiếc Mac, nên buổi stream tranh tài nguyên với chính công việc mình đang muốn trình chiếu.",
+        ],
+        motivation: [
+            "Panda Stream chuyển việc trộn và mã hóa sang iPad, nên Mac chỉ cần gửi màn hình. iPad trở thành trung tâm điều khiển: nó giải mã luồng từ Mac, thêm webcam và mic USB, dựng các cảnh trong một compositor Metal và lên sóng trên Twitch, YouTube hoặc bất kỳ server RTMPS nào.",
+            "Mình cũng muốn Mac không dính tới các thông tin bí mật. Stream key nằm trong Chuỗi khóa của iPad, Mac không gửi gì cho tới khi một iPad được ghép đôi với cùng một mã 6 chữ số trên cả hai màn hình, và mọi thứ giữa hai máy được mã hóa đầu cuối với khóa mới cho mỗi phiên.",
+        ],
+        mistakes: [
+            "Mình đã đổi bundle ID hơn một lần trước khi chốt com.prosamik.pandastream cho iPad và com.prosamik.pandastream.sender cho Mac ở bản 1.2.0. Mỗi lần đổi là cài như một app mới, nên ai nâng cấp cũng phải cho phép Ghi màn hình, ghép đôi và nhập stream key lại từ đầu.",
+            "App gửi trên Mac bị crash khi camera là camera ảo của OBS, vì nó giới hạn tốc độ khung hình trên một định dạng không hỗ trợ điều đó. Giờ nó chỉ giới hạn tốc độ khung hình khi định dạng cho phép.",
+            "Một lần iPad kết nối lại nhanh có thể làm mất màn hình Mac, vì việc bắt đầu và dừng ghi hình chạy chồng lên nhau. Giờ chúng chạy lần lượt từng cái một.",
+            "Bản build iPad đầu tiên không phải app iPad native toàn màn hình, và các khung monitor bị nhấp nháy. Build nó thành app iPad native và render vào một drawable Metal mới ở mỗi khung hình đã sửa được cả hai.",
+        ],
+        learnings: [
+            "Chia việc ra mới là cái lợi thật sự. App gửi trên Mac dùng 10 đến 28% của một nhân CPU và khoảng 157 MB khi stream. Mình ước tính nếu làm tất cả trên cùng chiếc M2 thì sẽ tốn khoảng 35 đến 60% của một nhân và khoảng 300 MB. Đó là ước tính, không phải số đo, nhưng nó giảm tải stream trên Mac đi khoảng một nửa.",
+            "Các media engine của Apple làm thay đổi phép tính. Mã hóa và giải mã video chạy trên chúng ở cả hai thiết bị, nên gần như không hiện ra thành tải CPU, và cả hai app đều để trống hơn 95% CPU của thiết bị.",
+            "Giữ giao thức truyền trong một Swift package dùng chung, StudioKit, nghĩa là app Mac và app iPad không thể lệch nhau. Bài kiểm thử loopback của nó chạy mã hóa phần cứng, UDP mã hóa và giải mã trong cùng một tiến trình và kiểm tra độ trễ trung vị luôn dưới 80 ms.",
+        ],
+        achievements: [
+            "Mình đã chạy một buổi stream thử không công khai dài 4,5 phút trên YouTube với zoom khi nhấp, hiệu ứng nhịp khi nhấp, con trỏ vẽ lại, zoom bám theo, kính lúp và chuyển cảnh, và nó kết thúc với 0 khung hình bị rớt.",
+            "Trong các buổi stream thử có đo đạc, Mac gửi màn hình ở 31 đến 50 fps, thời gian khứ hồi Mac tới iPad là 9 đến 33 ms, còn iPad ghép cảnh ở 30 fps và phát 5,5 đến 6,5 Mbps qua RTMPS.",
+            "Toàn bộ compositor Metal chỉ là một shader 80 dòng. App iPad có 66 bài kiểm thử, và package StudioKit dùng chung có thêm 82 bài cho giao thức, mã hóa, truyền tải, codec và loopback.",
+            "Cả hai app đều miễn phí và mã nguồn mở theo giấy phép AGPL-3.0 trong repo GitHub. Trong bản phát hành mới nhất luôn có một DMG cho Mac đã được notarize và một app iPad để sideload, và app iPad đang beta công khai trên TestFlight.",
+        ],
+        storyLinkLabels: [
+            "repo GitHub",
+            "TestFlight",
+            "bản phát hành mới nhất",
+        ],
+        product: {
+            tagline: "Hai app. Mac ghi hình và gửi đi. iPad là trung tâm điều khiển, nơi mọi nguồn được trộn lại và buổi stream được phát đi.",
+            buttonLabels: [
+                "Tải cho Mac",
+                "TestFlight",
+                "GitHub",
+            ],
+            iconAlt: "Biểu tượng app Panda Stream: một chú gấu trúc ló đầu qua chiếc iPad, tay cầm micro",
+            screenshots: [
+                {
+                    alt: "Panda Stream trên iPad: màn hình và camera của Mac ở bên trái, Stream Preview với bong bóng camera ở bên phải, các nút cảnh ở bên dưới",
+                    caption: "Studio trên iPad: nguồn vào bên trái, Stream Preview bên phải",
+                },
+                {
+                    alt: "Cảnh Side by Side: màn hình Mac và camera nằm cạnh nhau trong Stream Preview",
+                    caption: "Các cảnh: Screen, Screen + Cam, Camera, Side by Side, Be Right Back",
+                },
+                {
+                    alt: "Đang live: đồng hồ, bitrate và số khung hình bị rớt cạnh nút End, và một Stream Preview màu đỏ",
+                    caption: "Đang live, với đồng hồ, bitrate và số khung hình bị rớt",
+                },
+                {
+                    alt: "Panda Stream Sender trên Mac ở chế độ Sáng: đang stream tới iPad, đã cho phép Ghi màn hình, một iPad tin cậy",
+                    caption: "Panda Stream Sender chạy trên Mac",
+                },
+                {
+                    alt: "Mac hỏi iPad có được xem màn hình không và hiện một mã ghép đôi sáu chữ số để so với iPad",
+                    caption: "Ghép đôi một lần: cho phép iPad nếu hai bên hiện cùng một mã",
+                },
+                {
+                    alt: "Cài đặt trên iPad: stream key được lưu trong Chuỗi khóa, server đích và Mac đang kết nối",
+                    caption: "Cài đặt: đích stream và tùy chọn Mac",
+                },
+            ],
+            features: [
+                {
+                    title: "Màn hình Mac sang iPad",
+                    text: "Panda Stream Sender ghi lại một màn hình, một cửa sổ, hoặc một màn hình có ẩn các app được chọn, cùng âm thanh hệ thống của Mac.",
+                },
+                {
+                    title: "Camera và micro",
+                    text: "Dùng camera và micro của Mac, kể cả webcam USB hoặc iPhone qua Continuity Camera. iPad cũng nhận được webcam USB như DJI Osmo Pocket.",
+                },
+                {
+                    title: "Các cảnh",
+                    text: "Screen, Screen + Cam, Camera, Side by Side và Be Right Back, có hiệu ứng chuyển mờ. Chạm vào nút cảnh để chuyển.",
+                },
+                {
+                    title: "Tự động zoom và con trỏ",
+                    text: "Zoom khi nhấp, zoom bám theo và kính lúp. Con trỏ được vẽ lại trên iPad, có hiệu ứng nhịp khi nhấp.",
+                },
+                {
+                    title: "Bộ trộn âm thanh",
+                    text: "Trộn mic của iPad, mic của Mac và âm thanh của Mac, có chỉnh lệch để khớp khẩu hình.",
+                },
+                {
+                    title: "Lên sóng",
+                    text: "Stream lên Twitch, YouTube hoặc bất kỳ server RTMPS nào. Stream key của bạn nằm trong Chuỗi khóa của iPad.",
+                },
+                {
+                    title: "Chat trực tiếp",
+                    text: "Xem chat Twitch, hoặc chat YouTube bằng API key của riêng bạn, trong một bảng chỉ bạn nhìn thấy.",
+                },
+                {
+                    title: "Nhẹ cho Mac",
+                    text: "Mac không bao giờ phải ghép cảnh. Trong các bài thử, app gửi dùng 10 đến 28% của một nhân CPU khi stream.",
+                },
+            ],
+            diagram: {
+                alt: "Sơ đồ kiến trúc. MacBook chạy Panda Stream Sender: ghi màn hình, âm thanh hệ thống, camera và micro của Mac, cùng cú nhấp và con trỏ đi vào bộ mã hóa phần cứng và được mã hóa theo từng phiên. Media UDP đã mã hóa và một kênh điều khiển TCP đi tới iPad. iPad Pro chạy Panda Stream: giải mã bảo mật và giải mã phần cứng, camera và micro USB, bộ trộn âm thanh, compositor Metal, mã hóa H.264 và AAC và bộ phát RTMPS. Đầu ra đi tới Twitch, YouTube hoặc bất kỳ server RTMPS nào, và chat trực tiếp quay trở lại.",
+                caption: "Từ Mac, qua iPad, tới các nền tảng livestream.",
+            },
+            install: [
+                "Mac: tải DMG, kéo Panda Stream Sender vào Applications và mở nó. App nằm trên thanh menu.",
+                "Cho phép Ghi màn hình khi macOS hỏi, rồi thoát và mở lại app.",
+                "iPad: cài TestFlight từ App Store, mở link TestFlight trên iPad, chạm Chấp nhận, rồi Cài đặt.",
+                "Ghép đôi: trên iPad chạm Mac và chọn Mac của bạn, kiểm tra mã có khớp không, rồi dán stream key vào Settings và chạm Go Live.",
+            ],
+            requirements: [
+                "Một máy Mac dùng Apple silicon và chạy macOS 14 trở lên.",
+                "Một iPad chạy iPadOS 17 trở lên. Nên dùng iPad Pro có cổng USB-C để cắm được webcam.",
+                "Cả hai dùng cùng một mạng Wi-Fi.",
+                "Một stream key cho Twitch hoặc YouTube, hoặc bất kỳ server RTMPS nào.",
+            ],
+            guideLabels: [
+                "Tải và cài đặt",
+                "Tự chạy",
+                "Đăng nhập YouTube bằng Google client của riêng bạn",
+                "Bảo mật",
+                "Website dự án",
+            ],
+        },
+    },
 };
