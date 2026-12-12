@@ -1,6 +1,6 @@
 import Image from 'next/image';
-import { ArrowUpRight, Plane, Download } from 'lucide-react';
-import { SiAndroid, SiGithub } from 'react-icons/si';
+import { ArrowUpRight, Download } from 'lucide-react';
+import { SiAndroid, SiApple, SiGithub } from 'react-icons/si';
 import type { ProjectProduct } from '@/data/projects';
 import type { SiteStrings } from '@/lib/i18n/site-strings';
 
@@ -9,7 +9,7 @@ import type { SiteStrings } from '@/lib/i18n/site-strings';
 
 type ProductStrings = SiteStrings['projects']['product'];
 
-const buttonIcons = { mac: Download, testflight: Plane, android: SiAndroid, github: SiGithub };
+const buttonIcons = { mac: Download, testflight: SiApple, android: SiAndroid, github: SiGithub };
 
 /** Screenshots sit in a row of equal height; this is that height in CSS pixels (see .product-shot-frame img). */
 const SHOT_HEIGHT = 352;
