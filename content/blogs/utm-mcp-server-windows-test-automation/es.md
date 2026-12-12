@@ -2,7 +2,7 @@
 title: Cómo usar un servidor MCP con UTM para automatizar tests de apps Windows
 seoTitle: Servidor MCP con UTM para automatizar tests en Windows
 description: Usa UTM como banco de pruebas para un servidor MCP de Windows con agentes: elige la red, encuentra la IP, restaura con snapshots y controla UTM desde el Mac.
-category: Automatización de tests con VM
+category: Automatización de pruebas con VM
 publishedAt: 2026-11-18T01:33:11+05:30
 updatedAt: 2026-11-18T05:24:35+05:30
 order: 1
