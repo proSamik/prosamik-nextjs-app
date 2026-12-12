@@ -16,7 +16,7 @@ rankizzBlurb: Rankizz tracks whether your Apple and remote-access guides rank on
 
 You can't use an iPad with Apple's Continuity Camera: Apple's requirements list only iPhone models (iPhone XR or later with iOS 16). To use an iPad as a Mac webcam you need an app that streams the iPad's camera to the Mac and adds a virtual camera there. Two that work today are Mirror Howl, which installs a "Mirror Howl Camera" device on the Mac that any app can pick, and Camo, which sends the iPad camera to Camo Studio on the Mac. EpocCam, once a common answer, has been discontinued by Elgato.
 
-Mirror Howl is my own open-source app (AGPL-3.0), so read the comparison with that in mind. I wrote this with an iPad Pro connected to my Mac through it, and I've kept the claims about Camo and EpocCam to what their own sites and help pages say.
+Mirror Howl is my own open-source app (AGPL-3.0), so read the comparison with that in mind. Besides the webcam, it mirrors the iPad on the Mac so you can control it with the mouse and keyboard or through AI agents, and the camera keeps working while the screen is mirrored, which Apple's iPhone Mirroring doesn't allow on iPhone. I wrote this with an iPad Pro connected to my Mac through it, and I've kept the claims about Camo and EpocCam to what their own sites and help pages say.
 
 ![Diagram: which tools can use an iPad camera as a Mac webcam. From the iPad's front camera: Continuity Camera, no, it's iPhone only; the Mirror Howl app on the iPad to its camera extension on the Mac; Camo Camera on the iPad to Camo Studio on the Mac; and EpocCam, discontinued by Elgato. Mirror Howl and Camo lead to FaceTime, Zoom, Meet and OBS, where you pick Mirror Howl Camera or Camo.](https://cdn.prosamik.com/blogs/ipad-as-webcam-for-mac/ipad-webcam-paths-20261212.webp)
 
@@ -64,7 +64,13 @@ Sidecar doesn't help either: it uses the iPad as a second display for the Mac, n
 
 ## Option 1: Mirror Howl (open source)
 
+```app-card
+mirror-howl
+```
+
 Mirror Howl is a Mac app with companion apps for iPhone, iPad and Android. It mirrors the device to a Mac window, lets you control it, and streams the device camera as its own channel. On the Mac, a Core Media IO camera extension turns that stream into a webcam called **Mirror Howl Camera** that any app can select. Everything stays on your local network: iPhone and iPad connect to the Mac over a direct peer-to-peer Wi-Fi link (the link AirDrop uses), with no account and no cloud.
+
+![An iPad Pro mirrored on a Mac in a Mirror Howl window shaped like the iPad, with a slim black bezel, showing the Calculator app in landscape, and the window toolbar at the top right: Home, App Switcher, Spotlight, Rotate, Screenshot, the Screen and Camera switch and a more menu.](https://cdn.prosamik.com/portfolio/projects/mirror-howl/mac-ipad-window.webp)
 
 Requirements from the README: a Mac with macOS 26 or later, and an iPad with iPadOS 26 or later. Keep the Mac app in /Applications: macOS installs system extensions only from there.
 
