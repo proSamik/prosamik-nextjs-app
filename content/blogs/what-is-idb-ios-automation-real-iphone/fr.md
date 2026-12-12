@@ -1,7 +1,7 @@
 ---
 title: Qu'est-ce que idb ? L'outil d'automatisation iOS de Meta testé sur un vrai iPhone
 seoTitle: Qu'est-ce que idb ? L'outil iOS de Facebook, testé
-description: idb (iOS Development Bridge) est la CLI open source de Meta pour automatiser simulateurs et appareils iOS. Ce qu'elle fait, et ce qui s'est passé sur iPhone et iPad.
+description: idb (iOS Development Bridge) est la CLI open source de Meta pour automatiser simulateurs et appareils iOS. Ce qu'elle fait, testée sur iPhone et iPad.
 category: Outils pour développeurs
 publishedAt: 2026-12-12T13:30:00+05:30
 updatedAt: 2026-12-12T13:30:00+05:30
