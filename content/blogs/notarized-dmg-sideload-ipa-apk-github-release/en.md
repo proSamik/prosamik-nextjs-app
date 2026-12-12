@@ -16,7 +16,7 @@ rankizzBlurb: Rankizz tracks whether your release and deployment guides rank on 
 
 To ship a Mac app outside the App Store, you sign it with a **Developer ID Application** certificate and the hardened runtime, send it to Apple's notary service with `notarytool`, staple the ticket with `stapler`, and check the result with `spctl`, which should say **"source=Notarized Developer ID"**. If the same project also has an iPhone or iPad app and an Android app, one script can build all three installable files, write their checksums and attach everything to a GitHub release.
 
-This post walks through `scripts/release-assets.sh` from two of my open-source projects: **Mirror Howl** (Mac DMG with a camera system extension, iPhone and iPad IPA, Android APK) and **Panda Stream** (Mac DMG, iPad IPA, plus TestFlight). Then it verifies the real v0.4.0 and v1.2.0 release files with `spctl`, `stapler`, `codesign`, `apksigner` and `shasum`, so you can see what correct output looks like. Team IDs are replaced with `<team-id>`.
+This post walks through `scripts/release-assets.sh` from two of my open-source projects: **Mirror Howl** ([GitHub](https://github.com/proSamik/mirror-howl), [project page](/projects/mirror-howl)) (Mac DMG with a camera system extension, iPhone and iPad IPA, Android APK) and **Panda Stream** ([GitHub](https://github.com/proSamik/panda-stream), [project page](/projects/panda-stream)) (Mac DMG, iPad IPA, plus TestFlight). Then it verifies the real v0.4.0 and v1.2.0 release files with `spctl`, `stapler`, `codesign`, `apksigner` and `shasum`, so you can see what correct output looks like. Team IDs are replaced with `<team-id>`.
 
 ```app-card
 mirror-howl
