@@ -49,7 +49,7 @@ export const site: SiteStrings = {
         filters: { All: '전체', Apps: '앱', Extensions: '확장 프로그램' }, filterLabel: '프로젝트 필터', count: (count) => `프로젝트 ${count}개`,
         storySuffix: '프로젝트 이야기', notFound: '프로젝트를 찾을 수 없어요', visit: (title) => `${title} 방문하기`, contents: '이야기 목차', allProjects: '← 모든 프로젝트', nextProject: (title) => `다음 프로젝트: ${title} →`, moreProjects: '더 많은 프로젝트',
         sections: { problem: '문제', motivation: '동기', mistakes: '실수', learnings: '배운 점', achievements: '성과' },
-        headlines: { subclip: '편집할 여유를 만들다.', rankizz: '검색을 더 선명하게.', 'track-bad-habits': '패턴을 알아차리다.', 'vm-mcp-test-lab': '클릭은 에이전트에게.', 'mirror-howl': '내 휴대폰을 Mac에서.', 'panda-stream': '스트리밍은 iPad에게.' },
+        headlines: { subclip: '편집할 여유를 만들다.', rankizz: '검색을 더 선명하게.', 'track-bad-habits': '패턴을 알아차리다.', 'mirror-howl': '내 휴대폰을 Mac에서.', 'panda-stream': '스트리밍은 iPad에게.' },
         product: { features: '주요 기능', screenshots: '스크린샷', how: '작동 방식', install: '설치', requirements: '필요한 것', guides: '가이드', fullInstall: 'README의 전체 설치 단계', openDiagram: '다이어그램 원본 크기로 열기', downloads: '다운로드' },
     },
     journey: {
