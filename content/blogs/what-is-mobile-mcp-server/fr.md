@@ -1,7 +1,7 @@
 ---
 title: Qu'est-ce qu'un serveur MCP mobile ? Des agents IA sur un vrai iPhone, iPad et Android
-seoTitle: Qu'est-ce qu'un serveur MCP mobile ? Agents IA sur vrais téléphones
-description: Un serveur MCP mobile donne aux agents IA des outils pour voir et toucher un vrai téléphone. Comment ça marche, ses 29 outils, et des temps mesurés sur iPad et Android.
+seoTitle: Qu'est-ce qu'un serveur MCP mobile ? Des agents IA sur téléphone
+description: Un serveur MCP mobile permet aux agents IA de voir et toucher un vrai téléphone. Son fonctionnement, ses 29 outils et des temps mesurés sur iPad et Android.
 category: Serveurs MCP
 publishedAt: 2026-12-12T10:40:00+05:30
 updatedAt: 2026-12-12T10:40:00+05:30
