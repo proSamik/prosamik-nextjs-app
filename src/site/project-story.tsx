@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { ProjectVisual } from '@/components/portfolio/Visuals';
+import { ProductButtons, ProjectProductBlock } from '@/components/portfolio/ProjectProduct';
 import { getProject, getProjects, type LocalizedProject } from '@/lib/i18n/site-data';
 import { getSiteStrings } from '@/lib/i18n/site-strings';
 import { localeAlternates, openGraphLocale } from '@/lib/i18n/metadata';
@@ -71,6 +72,11 @@ export function ProjectStoryView({ slug, locale }: { slug: string; locale: Local
         url: project.projectUrl,
         inLanguage: locale,
         author: { '@type': 'Person', name: siteMetadata.creator, url: siteMetadata.siteUrl },
+        ...(project.product && {
+            operatingSystem: project.product.operatingSystem,
+            downloadUrl: project.product.downloadUrl,
+            image: project.product.icon.src.startsWith('http') ? project.product.icon.src : `${siteMetadata.siteUrl}${project.product.icon.src}`,
+        }),
     };
 
     // Section ids stay English in every language, so anchors such as #the-problem keep working.
@@ -87,9 +93,12 @@ export function ProjectStoryView({ slug, locale }: { slug: string; locale: Local
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }} />
             <Breadcrumbs items={[{ label: getSiteStrings(locale).nav.work, href: localizePath('/projects', locale) }, { label: project.title }]} />
             <header className="story-hero">
-                <div><h1>{t.headlines[project.slug] || project.title}</h1><p className="story-type">{project.title} · {project.type}</p><p className="story-description">{project.description}</p><a className="button button-primary" href={project.projectUrl} target="_blank" rel="noopener noreferrer">{t.visit(project.title)} <ArrowUpRight size={18} /></a></div>
-                <ProjectVisual slug={project.slug} eager />
+                <div><h1>{t.headlines[project.slug] || project.title}</h1><p className="story-type">{project.title} · {project.type}</p><p className="story-description">{project.description}</p>{project.product
+                    ? <><ProductButtons product={project.product} label={t.product.downloads} /><a className="text-link product-website" href={project.projectUrl} target="_blank" rel="noopener noreferrer">{t.visit(project.title)} <ArrowUpRight size={16} /></a></>
+                    : <a className="button button-primary" href={project.projectUrl} target="_blank" rel="noopener noreferrer">{t.visit(project.title)} <ArrowUpRight size={18} /></a>}</div>
+                <ProjectVisual slug={project.slug} icon={project.product?.icon} eager />
             </header>
+            {project.product && <ProjectProductBlock product={project.product} t={t.product} />}
             <div className="story-layout">
                 <nav className="story-toc" aria-label={t.contents}>{sections.map(section => <a key={section.id} href={`#${section.id}`}>{section.title}</a>)}</nav>
                 <div className="story-body">{sections.map(section => (
