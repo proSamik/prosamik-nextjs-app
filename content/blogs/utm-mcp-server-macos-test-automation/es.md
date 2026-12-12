@@ -2,7 +2,7 @@
 title: Cómo usar un servidor MCP en UTM para automatizar tests de apps en macOS
 seoTitle: UTM MCP server para automatizar tests en macOS
 description: Ejecuta macOS en UTM, activa SSH, instala dentro un servidor MCP para macOS, da los permisos una vez a mano y lanza tests de apps desde el agente de tu host.
-category: Automatización de tests en VM
+category: Automatización de pruebas con VM
 publishedAt: 2026-11-18T01:32:30+05:30
 updatedAt: 2026-11-18T05:24:35+05:30
 order: 2
