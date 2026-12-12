@@ -27,6 +27,16 @@ for (const locale of PREFIXED_LOCALES) {
                 assert.equal(t[key].length, project[key].length, `${project.slug}.${key}: paragraph count differs`);
             }
             assert.equal(t.storyLinkLabels?.length ?? 0, project.storyLinks?.length ?? 0, `${project.slug}: storyLinkLabels count differs`);
+            if (project.product) {
+                const product = t.product;
+                if (!product) return assert.fail(`${project.slug}: product translation missing`);
+                assert.equal(product.buttonLabels.length, project.product.buttons.length, `${project.slug}.product.buttonLabels: count differs`);
+                assert.equal(product.guideLabels.length, project.product.guides.length, `${project.slug}.product.guideLabels: count differs`);
+                for (const key of ['screenshots', 'features', 'install', 'requirements'] as const) {
+                    assert.equal(product[key].length, project.product[key].length, `${project.slug}.product.${key}: count differs`);
+                }
+                assert.equal(Boolean(product.diagram), Boolean(project.product.diagram), `${project.slug}.product.diagram: presence differs`);
+            }
         }
         assert.deepEqual(Object.keys(data.timeline.periods).sort(), Object.keys(reference.timeline.periods).sort(), 'timeline periods differ');
         assert.deepEqual(Object.keys(data.timeline.events).sort(), Object.keys(reference.timeline.events).sort(), 'timeline events differ');
