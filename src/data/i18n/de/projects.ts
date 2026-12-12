@@ -49,30 +49,6 @@ export const projectsDe: Record<string, ProjectTranslation> = {
         ],
         storyLinkLabels: ["YouTube-Kanal"],
     },
-    "vm-mcp-test-lab": {
-        type: "Guides & Setup",
-        description: "Ein KI-Agent auf meinem Mac steuert virtuelle Windows-, Linux- und macOS-Maschinen, um Desktop-Apps zu testen",
-        problem: [
-            "Ich entwickle auf einem Mac, aber die Apps, die ich veröffentliche, müssen auch unter Windows und Linux laufen. Von Hand testen hieß: VM hochfahren, denselben Ablauf noch einmal durchklicken und hoffen, dass ich mich an jeden Schritt erinnere. Ich wollte, dass ein KI-Agent auf meinem Mac dieses Klicken in einer virtuellen Maschine für mich übernimmt.",
-        ],
-        motivation: [
-            "MCP-Server können einem Agenten einen Bildschirm, eine Maus und eine Tastatur geben. Läuft einer davon in einer UTM-VM und verbindet sich der Agent über das Netzwerk damit, kann der Agent eine App starten, einem Testskript folgen und berichten, was er gesehen hat. Ich habe mit Windows angefangen, weil dort die Lücke in meinen eigenen Tests war, und danach die Entsprechungen für Linux und macOS recherchiert.",
-            "Ich schreibe das Ganze außerdem als Reihe von Guides auf, mit den genauen Befehlen und den Fehlern, auf die ich gestoßen bin, weil das meiste, was ich gefunden habe, über Issue-Threads verstreut war. Der Guide zum Windows-MCP-Server ist der Ausgangspunkt, und jeder Guide hat auch eine Markdown-Version, damit andere Agenten ihn lesen können.",
-        ],
-        mistakes: [
-            "Ich dachte, die Installation wäre ein einziger Befehl. Die Standard-Python-Version versuchte unter Windows ARM, Pakete aus dem Quellcode zu bauen, und scheiterte, dann scheiterte ein zweites Paket, weil der C++-Linker fehlte. Python 3.12 festzulegen und den Source-Build einer Abhängigkeit zu überspringen hat es gelöst, aber bis ich das herausgefunden hatte, vergingen etwa eine Stunde und viele fehlgeschlagene Builds.",
-            "Ich habe auch versucht, mich per SSH mit der Windows-VM zu verbinden, und festgestellt, dass das Feature OpenSSH Server nicht installiert war und sein Download ewig auf einem Fortschrittsbalken hing. Ich hätte prüfen sollen, ob Windows überhaupt Windows Update erreicht, bevor ich dem Befehl die Schuld gebe.",
-        ],
-        learnings: [
-            "Erst dadurch, dass der MCP-Server als geplante Aufgabe beim Login startet, wird aus einer Demo etwas, auf das ich mich verlassen kann. Davor hing das ganze Setup davon ab, dass ein PowerShell-Fenster offen bleibt.",
-            "Ein Agent, der einen Desktop steuert, ist so mächtig, wie es klingt. Der Server, den ich betrieben habe, hat keine Authentifizierung, also ist das Netzwerk der einzige Schutz. Die Guides raten, die VM im Shared Network von UTM zu lassen, vor einem Testlauf einen Snapshot zu machen, ein Wegwerf-Konto zu nutzen und den Port niemals weiterzuleiten.",
-        ],
-        achievements: [
-            "Das Windows-Setup funktioniert von Anfang bis Ende: Eine Windows-11-VM auf meinem Mac startet beim Login einen Windows-MCP-Server, und der Mac erreicht dessen MCP-Endpunkt über das lokale Netzwerk.",
-            "Die Guides für Linux und macOS basieren auf Recherche in der offiziellen Upstream-Dokumentation, und das sage ich in jedem einzelnen; diese Setups habe ich noch nicht selbst betrieben. Die Guides behandeln den Windows-MCP-Server, den Linux-MCP-Server, den macOS-MCP-Server, UTM und Testautomatisierung mit virtuellen Maschinen, SSH, RDP sowie VNC im Vergleich zu RDP.",
-        ],
-        storyLinkLabels: ["Guide zum Windows-MCP-Server", "Linux-MCP-Server", "macOS-MCP-Server"],
-    },
     "track-bad-habits": {
         type: "iOS-App",
         description: "Rückfälle festhalten, Auslöser verstehen und mit Serien und Widgets dranbleiben",
@@ -258,7 +234,7 @@ export const projectsDe: Record<string, ProjectTranslation> = {
             "Den Bildschirm zu sehen war nur die halbe Sache. Ich wollte auch klicken, um zu tippen, ziehen, um zu wischen, und auf der Mac-Tastatur schreiben, und auf iPhone und iPad heißt das, über private, undokumentierte Entwicklerdienste von iOS 27 zu gehen, die Apple jederzeit ändern kann.",
         ],
         motivation: [
-            "Ich wollte eine einzige Mac-App für iPhone, iPad und Android: ein Fenster pro Gerät, geformt wie das Gerät, in das ich klicken und tippen kann, mit einem MCP-Server in derselben App, damit KI-Agenten auf einem echten Gerät Screenshots machen, den Text auf dem Bildschirm lesen, tippen, wischen, schreiben und Apps öffnen können. VM MCP Test Lab gibt einem Agenten einen Bildschirm, eine Maus und eine Tastatur in virtuellen Maschinen; Mirror Howl gibt ihm echte Handys und Tablets.",
+            "Ich wollte eine einzige Mac-App für iPhone, iPad und Android: ein Fenster pro Gerät, geformt wie das Gerät, in das ich klicken und tippen kann, mit einem MCP-Server in derselben App, damit KI-Agenten auf einem echten Gerät Screenshots machen, den Text auf dem Bildschirm lesen, tippen, wischen, schreiben und Apps öffnen können. Meine Anleitungen zur VM-Testautomatisierung geben einem Agenten einen Bildschirm, eine Maus und eine Tastatur in virtuellen Maschinen; Mirror Howl gibt ihm echte Handys und Tablets.",
             "Außerdem sollte alles lokal und offen bleiben. Es gibt keinen Cloud-Dienst, kein Konto und keine Analytics, und der MCP-Server lauscht nur auf dem Mac selbst. Der Code ist Open Source unter AGPL-3.0 im GitHub-Repo, das neueste Release enthält immer fertige Dateien, und die iPhone- und iPad-App ist in der öffentlichen Beta auf TestFlight.",
         ],
         mistakes: [
