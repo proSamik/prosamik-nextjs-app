@@ -2,7 +2,7 @@
 title: Comment configurer un serveur MCP de machine virtuelle pour automatiser tes tests Linux
 seoTitle: Tests Linux avec un serveur MCP de machine virtuelle
 description: Choisis un hyperviseur ou un Ubuntu dédié, donne-lui un bureau et conçois des tests GUI Linux pilotés par un agent : preuves, images golden, tests flaky.
-category: Automatisation de tests sur VM
+category: Automatisation de tests en VM
 publishedAt: 2026-11-18T01:32:22+05:30
 updatedAt: 2026-11-18T05:24:35+05:30
 order: 9
