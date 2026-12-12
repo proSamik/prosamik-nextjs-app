@@ -1,7 +1,7 @@
 ---
 title: Comment laisser les utilisateurs apporter leur propre client Google OAuth dans une appli iOS
 seoTitle: Comment utiliser Google OAuth PKCE sur iOS avec ton propre client
-description: Laisse les utilisateurs coller leur propre client ID Google OAuth dans ton appli iOS, garde-le dans le Trousseau et connecte-toi avec PKCE et ASWebAuthenticationSession.
+description: Laisse tes utilisateurs coller leur propre client ID Google OAuth dans ton appli iOS, garde-le dans le Trousseau et connecte-les avec PKCE.
 category: Outils pour développeurs
 publishedAt: 2026-12-12T10:50:00+05:30
 updatedAt: 2026-12-12T10:50:00+05:30
