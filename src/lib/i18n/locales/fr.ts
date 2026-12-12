@@ -49,7 +49,7 @@ export const site: SiteStrings = {
         filters: { All: 'Tous', Apps: 'Apps', Extensions: 'Extensions' }, filterLabel: 'Filtrer les projets', count: (count) => `${count} ${count === 1 ? 'projet' : 'projets'}`,
         storySuffix: 'Histoire du projet', notFound: 'Projet introuvable', visit: (title) => `Visiter ${title}`, contents: 'Sommaire de l’histoire', allProjects: '← Tous les projets', nextProject: (title) => `Projet suivant\u202f: ${title} →`, moreProjects: 'Plus de projets',
         sections: { problem: 'Le problème', motivation: 'La motivation', mistakes: 'Erreurs', learnings: 'Apprentissages', achievements: 'Réussites' },
-        headlines: { subclip: 'Faire de la place pour le montage.', rankizz: 'Y voir clair dans la recherche.', 'track-bad-habits': 'Repérer les schémas.', 'vm-mcp-test-lab': 'Laisse l’agent cliquer.', 'mirror-howl': 'Ton téléphone, sur ton Mac.', 'panda-stream': 'Laisse l’iPad gérer le direct.' },
+        headlines: { subclip: 'Faire de la place pour le montage.', rankizz: 'Y voir clair dans la recherche.', 'track-bad-habits': 'Repérer les schémas.', 'mirror-howl': 'Ton téléphone, sur ton Mac.', 'panda-stream': 'Laisse l’iPad gérer le direct.' },
         product: { features: 'Ce que ça fait', screenshots: 'Captures d’écran', how: 'Comment ça marche', install: 'Installation', requirements: 'Ce qu’il te faut', guides: 'Guides', fullInstall: 'Toutes les étapes d’installation dans le README', openDiagram: 'Ouvrir le schéma en taille réelle', downloads: 'Téléchargements' },
     },
     journey: {
