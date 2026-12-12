@@ -2,7 +2,7 @@
 title: Dùng UTM MCP server để tự động test app Linux trên máy ảo Ubuntu
 seoTitle: UTM MCP server: tự động test app Linux trên Mac
 description: Chạy Ubuntu ARM64 trong UTM trên Apple Silicon, cài MCP server điều khiển desktop vào máy ảo và để agent trên Mac test một ứng dụng Linux có giao diện.
-category: Tự động test bằng máy ảo
+category: Tự động hóa test bằng VM
 publishedAt: 2026-11-18T01:32:37+05:30
 updatedAt: 2026-11-18T05:24:35+05:30
 order: 3
