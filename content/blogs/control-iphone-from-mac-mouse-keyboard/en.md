@@ -18,6 +18,12 @@ To control an iPhone from your Mac, the built-in option is Apple's iPhone Mirror
 
 This guide explains both, and how the second one works in [Mirror Howl](https://github.com/proSamik/mirror-howl), my own open-source Mac app (AGPL-3.0): the tunnel, the "Indigo" HID events, what I measured, and the part you must know before relying on it. **Those developer services are private and undocumented.** Apple doesn't support using them this way and can change them in any iOS update. They also need iOS or iPadOS 27 with Developer Mode turned on. The [Mirror Howl project page](/projects/mirror-howl) has screenshots, features and every download in one place.
 
+```app-card
+mirror-howl
+```
+
+![An iPhone mirrored on a Mac in a Mirror Howl window shaped like the iPhone, with the Dynamic Island and a slim black bezel, showing the Settings app's General page with About, Software Update, iPhone Storage, AppleCare and Warranty, AirDrop, AirPlay and Continuity, Picture in Picture and Screen Capture.](https://cdn.prosamik.com/portfolio/projects/mirror-howl/mac-iphone-window.webp)
+
 ![Diagram: controlling an iPhone or iPad from a Mac, the fast touch path. You in the device window (click, drag, hold, type, Control-Command-H for Home) and an AI agent using MCP tools (tap, swipe, type_text, press_button) both go to an input router that maps window points to device points, then to 0 to 1 in the panel's portrait orientation. CoreDeviceHID in the Mac app sends Indigo digitizer and button events, one worker per device, through the tunnel macOS already keeps (remoted and remotepairingd): an assertion from remotepairingd, the RSD port from the socket table, RemoteXPC over HTTP/2 with XPC, and the RSD handshake that lists service ports. Over Wi-Fi it reaches the iPhone or iPad with iOS 27 and Developer Mode, where dtuhidd's hid.indigo service delivers the tap in about 31 ms. A red note says these are private, undocumented Apple developer services: no jailbreak, but Apple can change them in any iOS update.](https://cdn.prosamik.com/blogs/control-iphone-from-mac-mouse-keyboard/fast-touch-control-path-20261212.webp)
 
 ## Quick answer
@@ -25,7 +31,8 @@ This guide explains both, and how the second one works in [Mirror Howl](https://
 - **Apple's way:** iPhone Mirroring (macOS 15 or later with Apple silicon or a T2 chip, iOS 18 or later, the same Apple Account with two-factor, iPhone locked and nearby). iPhone only, no automation, not in the EU.
 - **Developer-services way, no jailbreak:** with iOS or iPadOS 27, Developer Mode on and the device paired with the Mac, an app on the Mac can send touches, buttons and key presses through CoreDevice's HID services over Wi-Fi. Mirror Howl does this and calls it "fast touch".
 - **Speed I measured:** 20 taps on an iPhone 16 took 30 to 34 ms each to send (median 31 ms); 20 taps on an iPad Pro took 30 to 34 ms (median 32 ms).
-- **Set up Mirror Howl:** install the Mac app and the device app, pair, turn on Developer Mode, connect the device once by cable and trust the Mac, then check Settings, Control for "Fast touch (CoreDevice)".
+- **Set up Mirror Howl:** install the Mac app and the device app and pair. Connect the device to the Mac once by cable and trust it, turn on Developer Mode (Settings, Privacy & Security), restart, tap Turn On and enter the passcode, then check that Settings, Control in the Mac app shows Ready. Mirroring, the camera and files work without Developer Mode; only control and the agent tools need it.
+- **Beyond iPhone Mirroring:** Mirror Howl works like Apple's iPhone Mirroring (a Mac window you click and type into), but also for iPad and Android, AI agents can use it through a built-in MCP server, and the camera keeps working while mirrored. Android control needs no Developer Mode.
 
 ## What I tested on
 
