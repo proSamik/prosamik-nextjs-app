@@ -13,6 +13,35 @@ export interface Project {
         label: string;
         url: string;
     }>;
+    /** Optional product block (downloads, screenshots, features, diagram, install) shown between the hero and the story. */
+    product?: ProjectProduct;
+}
+
+export interface ProjectImage {
+    /** Image URL on the CDN, e.g. https://cdn.prosamik.com/portfolio/projects/mirror-howl/mac-pair.webp */
+    src: string;
+    width: number;
+    height: number;
+    alt: string;
+}
+
+export interface ProjectProduct {
+    tagline: string;
+    /** Hero buttons; the first is the primary one. `kind` picks the icon. */
+    buttons: Array<{ label: string; url: string; kind: "mac" | "testflight" | "android" | "github" }>;
+    /** The product's own icon, used for the project card. */
+    icon: ProjectImage;
+    screenshots: Array<ProjectImage & { caption: string }>;
+    features: Array<{ title: string; text: string }>;
+    diagram?: ProjectImage & { caption: string };
+    /** Short install steps; `installUrl` points at the full steps in the README. */
+    install: string[];
+    installUrl: string;
+    requirements: string[];
+    guides: Array<{ label: string; url: string }>;
+    /** For SoftwareApplication structured data. */
+    operatingSystem: string;
+    downloadUrl: string;
 }
 
 // This is the single content source for /projects and /projects/[slug].
@@ -81,6 +110,183 @@ export const projects: Project[] = [
                 url: "https://www.youtube.com/@prosamik",
             },
         ],
+    },
+    {
+        slug: "mirror-howl",
+        title: "Mirror Howl",
+        type: "Mac, iPhone, iPad & Android app",
+        description: "Mirror and control an iPhone, iPad or Android phone from your Mac, use its camera as a webcam, and let AI agents use it through MCP",
+        problem: [
+            "Most screen mirroring tools send every frame through the Wi-Fi router, so each frame crosses the air twice and waits in the router's queue behind other traffic. When I measured that path on my own devices, the typical delay was about 1.5 times higher than a direct link and the worst 5% of frames arrived about 4 times later. That shows up as stutter while scrolling.",
+            "Seeing the screen was only half of it. I also wanted to click to tap, drag to swipe and type on the Mac keyboard, and on iPhone and iPad that means going through private, undocumented developer services of iOS 27 that Apple can change at any time.",
+        ],
+        motivation: [
+            "I wanted one Mac app for iPhone, iPad and Android: a window for each device, shaped like the device, that I can click and type into, with an MCP server built into the same app so AI agents can take screenshots, read the text on the screen, tap, swipe, type and open apps on a real device. VM MCP Test Lab gives an agent a screen, a mouse and a keyboard inside virtual machines; Mirror Howl gives it real phones and tablets.",
+            "I also wanted it to stay local and open. There is no cloud service, no account and no analytics, and the MCP server only listens on the Mac itself. The code is open source under AGPL-3.0 in the GitHub repo, every latest release has ready-made files, and the iPhone and iPad app is in public beta on TestFlight.",
+        ],
+        mistakes: [
+            "Mirror Howl told people to turn on Local Network when the Mac app was simply closed. That sent them to the wrong setting. Now it only blames Local Network when the system reports the real policy error; otherwise it says the Mac was not found and suggests opening Mirror Howl on the Mac, waking it or joining the same Wi-Fi.",
+            "For version 0.4.0 I had to move every app to new com.prosamik bundle IDs, and a new ID installs as a new app. The Mac app now copies the old app's paired devices, MCP token and settings at first launch. Sideloading tools re-sign the iPhone and iPad app with a different App Group, so the app now finds its App Group at run time and screen sharing keeps working in sideloaded copies.",
+            "On Android, the restricted setting for sideloaded apps silently blocks the accessibility service of an APK installed outside the Play Store, and the accessibility service is how the Mac controls the phone. Nothing failed loudly; control just did not work. The Mac app's message for Android control now covers that case.",
+            "Fast touch uses private Apple interfaces, and a Mac app that uses them cannot go on the Mac App Store or even Mac TestFlight. So the Mac app ships as a DMG signed with Developer ID and notarized by Apple, while the iPhone and iPad app goes through TestFlight.",
+            "macOS 14 and later may ignore NSApp.activate, so a device waiting for Allow could leave the pairing window hidden behind other apps. The pairing window now floats above other windows while a device waits.",
+        ],
+        learnings: [
+            "Measuring beat guessing. Glass-to-glass numbers showed that the direct peer-to-peer Wi-Fi link (AWDL, the link AirDrop uses) was worth the extra work, and they showed exactly what Android, which has no AWDL, costs by going through the router.",
+            "A wrong hint in an error message costs people more than a plain one. I now only show a specific fix when the system has told the app what went wrong.",
+            "Shipping outside the App Store has its own rules: notarization for the Mac, beta review for TestFlight, re-signed copies with different IDs for sideloading, and Android's limits on sideloaded apps. Each one needed a change in the app, not just a line in the README.",
+        ],
+        achievements: [
+            "iPhone and iPad stream over the direct link with a glass-to-glass delay of about 18 ms typical and 24 ms for the worst 5% of frames on an iPad Pro 11-inch (M4), and about 21 ms and 29 ms on an iPhone 16, measured over 40 seconds of non-stop swiping. Through the router the same devices measured 24 ms and 98 ms, and 34 ms and 110 ms.",
+            "Android has no AWDL, so an Android phone or tablet always streams through the Wi-Fi router. A realme narzo N53 with Android 15 measured about 16 ms typical and about 60 ms worst 5% over UDP (5-second windows: 11 to 18 ms and 51 to 98 ms).",
+            "With fast touch, a tap from the Mac reaches an iPhone or iPad in 30 to 32 ms, and fast touch is ready about 1 second after the Mac app starts. On Android, the agent tools for Home took 56 ms and App Switcher 121 ms.",
+            "Reconnecting needs no help. After the Mac app is killed, an iPhone or iPad connects again in about 9 to 10 seconds and the screen broadcast keeps going; Android resumes sharing about 5 seconds after the Mac app restarts.",
+            "The project has 210 Swift tests. Every latest release ships a notarized Mac DMG, an Android APK and an iPhone and iPad app to sideload.",
+        ],
+        projectUrl: "https://prosamik.github.io/mirror-howl/",
+        storyLinks: [
+            { label: "GitHub repo", url: "https://github.com/proSamik/mirror-howl" },
+            { label: "TestFlight", url: "https://testflight.apple.com/join/3zDd4t7f" },
+            { label: "latest release", url: "https://github.com/proSamik/mirror-howl/releases/latest" },
+        ],
+        product: {
+            tagline: "One Mac app and one app on each iPhone, iPad or Android device. Several devices can be connected at once.",
+            buttons: [
+                { label: "Download for Mac", url: "https://github.com/proSamik/mirror-howl/releases/download/v0.4.0/Mirror-Howl-0.4.0.dmg", kind: "mac" },
+                { label: "TestFlight", url: "https://testflight.apple.com/join/3zDd4t7f", kind: "testflight" },
+                { label: "Android APK", url: "https://github.com/proSamik/mirror-howl/releases/download/v0.4.0/Mirror-Howl-0.4.0.apk", kind: "android" },
+                { label: "GitHub", url: "https://github.com/proSamik/mirror-howl", kind: "github" },
+            ],
+            icon: { src: "https://cdn.prosamik.com/portfolio/projects/mirror-howl/icon.webp", width: 510, height: 512, alt: "Mirror Howl app icon: a silver wolf howling on a dark background" },
+            screenshots: [
+                { src: "https://cdn.prosamik.com/portfolio/projects/mirror-howl/mac-ipad-window.webp", width: 1239, height: 900, alt: "The iPad mirrored on the Mac with Calculator open and the toolbar shown: Home, App Switcher, Spotlight, Rotate, Screenshot, Screen or Camera, and more", caption: "iPad mirrored, toolbar shown" },
+                { src: "https://cdn.prosamik.com/portfolio/projects/mirror-howl/mac-iphone-window.webp", width: 410, height: 900, alt: "The iPhone mirrored on the Mac in a window shaped like the iPhone, with the Dynamic Island and a slim black bezel", caption: "iPhone mirrored" },
+                { src: "https://cdn.prosamik.com/portfolio/projects/mirror-howl/mac-device-list.webp", width: 726, height: 554, alt: "The Mac device list: a paired iPhone, iPad and two Android phones with their state, Webcam, Start or Stop Sharing, and Open", caption: "Mac: the device list" },
+                { src: "https://cdn.prosamik.com/portfolio/projects/mirror-howl/mac-pair.webp", width: 920, height: 900, alt: "Pair New Device on the Mac with demo data: the steps, a QR code and a 6-digit code", caption: "Mac: Pair New Device" },
+                { src: "https://cdn.prosamik.com/portfolio/projects/mirror-howl/iphone-app.webp", width: 415, height: 900, alt: "The Mirror Howl app on iPhone: the paired Mac, Start Sharing, camera and files", caption: "iPhone app" },
+                { src: "https://cdn.prosamik.com/portfolio/projects/mirror-howl/android-app.webp", width: 415, height: 900, alt: "The Android app, paired with a Mac: Start Sharing and the steps to turn on control from the Mac", caption: "Android app" },
+            ],
+            features: [
+                { title: "Live mirror", text: "Each device gets its own window, shaped like the device, at real size. The window turns when the device turns." },
+                { title: "Control from the Mac", text: "Click to tap, drag to swipe, hold to long press, and type on the Mac keyboard. With fast touch a tap arrives in about 30 ms." },
+                { title: "AI agents", text: "A built-in MCP server lets agents take screenshots, read the text on screen, tap, swipe, type, open apps and send files. Connect Claude Code, Codex, Claude Desktop, Cursor or VS Code with one click." },
+                { title: "Camera and webcam", text: "Front, wide, ultra wide and telephoto with manual controls. Pick Mirror Howl Camera in FaceTime, Zoom, OBS or a browser, at 720p or 1080p." },
+                { title: "Files and clipboard", text: "Drop files on a device window to send them, send files and photos back, and share the clipboard both ways. Screenshots land in your Mac's screenshot folder." },
+                { title: "Easy pairing", text: "Scan the QR code the Mac shows, or check that both screens show the same number, like Bluetooth. A 6-digit code is the fallback." },
+                { title: "Android", text: "Android 10 or later: mirroring, control through the app's accessibility service, camera and files. Same Mac app, same protocol." },
+                { title: "Local only", text: "No cloud service, no account and no analytics. Only devices you pair are accepted." },
+            ],
+            diagram: { src: "https://cdn.prosamik.com/portfolio/projects/mirror-howl/architecture.webp", width: 1600, height: 937, alt: "Architecture diagram. The iPhone or iPad runs the Mirror Howl app, a broadcast extension, a share extension and the CoreDevice services of iOS 27. The Android phone or tablet runs Mirror Howl for Android with its accessibility service, over the Wi-Fi router. The Mac runs the connection server, the UDP video receiver, hardware decode, one window per device, the input router, fast touch, screen reading, the MCP server and the camera extension. FaceTime, Zoom, OBS and browsers use the camera; AI agents use the MCP server.", caption: "The parts on the iPhone or iPad, on Android, on the Mac, and the other Mac apps that use them." },
+            install: [
+                "Mac: download the DMG, open it and drag Mirror Howl to Applications.",
+                "iPhone or iPad: install TestFlight from the App Store, open the TestFlight link on the device, tap Accept, then Install.",
+                "Android: open the APK on the phone and allow installing it, then turn on Mirror Howl in Settings, Accessibility once to control it from the Mac.",
+                "Pair: scan the QR code the Mac shows, or check that both screens show the same number, then start sharing.",
+            ],
+            installUrl: "https://github.com/proSamik/mirror-howl#install",
+            requirements: [
+                "A Mac with macOS 26 or later.",
+                "iPhone or iPad with iOS or iPadOS 26 or later. Fast touch, typing and the agent tools need iOS or iPadOS 27 with Developer Mode.",
+                "Android phones and tablets with Android 10 or later.",
+                "Wi-Fi on for both, on the same network.",
+            ],
+            guides: [
+                { label: "Install guide", url: "https://github.com/proSamik/mirror-howl#install" },
+                { label: "Run it yourself", url: "https://github.com/proSamik/mirror-howl#run-it-yourself" },
+                { label: "Android setup", url: "https://github.com/proSamik/mirror-howl/blob/main/Android/README.md" },
+                { label: "MCP tools for agents", url: "https://github.com/proSamik/mirror-howl/blob/main/docs/mcp-tools.md" },
+                { label: "Project website", url: "https://prosamik.github.io/mirror-howl/" },
+            ],
+            operatingSystem: "macOS 26, iOS 26, iPadOS 26, Android 10",
+            downloadUrl: "https://github.com/proSamik/mirror-howl/releases/latest",
+        },
+    },
+    {
+        slug: "panda-stream",
+        title: "Panda Stream",
+        type: "iPad & Mac app",
+        description: "Turn an iPad Pro into a live-streaming studio while the Mac only sends its screen",
+        problem: [
+            "OBS is heavy on a MacBook Air. When coding agents are working, rendering and building on the same machine, with few CPU cores and low RAM there is not much left for the stream, and an OBS stream crashes or lags.",
+            "Desktop streaming apps capture, composite, encode and upload all on the same Mac, so the stream competes with the very work I am trying to show.",
+        ],
+        motivation: [
+            "Panda Stream moves the mixing and encoding to the iPad, so the Mac only sends its screen. The iPad becomes the command center: it decodes the Mac feed, adds a USB webcam and mic, builds the scenes in a Metal compositor and goes live on Twitch, YouTube or any RTMPS server.",
+            "I also wanted the Mac to stay out of the secrets. The stream key lives in the iPad's Keychain, the Mac sends nothing until an iPad is paired with the same 6-digit code on both screens, and everything between them is encrypted end to end with fresh keys for each session.",
+        ],
+        mistakes: [
+            "I changed the bundle IDs more than once before settling on com.prosamik.pandastream for the iPad and com.prosamik.pandastream.sender for the Mac in 1.2.0. Each change installs as a new app, so anyone upgrading has to allow Screen Recording, pair and enter the stream key again.",
+            "The Mac sender crashed when the camera was OBS's virtual camera, because it capped the frame rate on a format that does not support it. It now only caps the frame rate when the format allows it.",
+            "A quick iPad reconnect could lose the Mac screen, because capture start and stop ran over each other. They now run one at a time.",
+            "The first iPad build was not a native full-screen iPad app, and the monitors flickered. Building it as a native iPad app and rendering into a fresh Metal drawable every frame fixed both.",
+        ],
+        learnings: [
+            "Splitting the work is the real win. The Mac sender used 10 to 28% of one CPU core and about 157 MB while streaming. My estimate for doing everything on the same M2 is about 35 to 60% of one core and about 300 MB. That is an estimate, not a measurement, but it roughly halves the Mac's streaming load.",
+            "Apple's media engines change the math. Video encoding and decoding run on them on both devices, so they barely show up as CPU, and both apps leave more than 95% of their device's CPU free.",
+            "Keeping the wire protocol in one shared Swift package, StudioKit, means the Mac and iPad apps cannot drift apart. Its loopback test runs hardware encode, encrypted UDP and decode in one process and checks that median latency stays under 80 ms.",
+        ],
+        achievements: [
+            "I ran a 4.5 minute unlisted YouTube test stream with click zoom, the click pulse, the redrawn cursor, follow zoom, the magnifier and scene changes, and it finished with 0 dropped frames.",
+            "In the measured test streams the Mac sent its screen at 31 to 50 fps, the Mac to iPad round trip was 9 to 33 ms, and the iPad composited at 30 fps and published 5.5 to 6.5 Mbps over RTMPS.",
+            "The whole Metal compositor is one 80-line shader. The iPad app has 66 tests, and the shared StudioKit package has 82 more for the protocol, crypto, transport, codecs and the loopback.",
+            "Both apps are free and open source under AGPL-3.0 in the GitHub repo. Every latest release has a notarized Mac DMG and an iPad app to sideload, and the iPad app is in public beta on TestFlight.",
+        ],
+        projectUrl: "https://prosamik.github.io/panda-stream/",
+        storyLinks: [
+            { label: "GitHub repo", url: "https://github.com/proSamik/panda-stream" },
+            { label: "TestFlight", url: "https://testflight.apple.com/join/Yv1tAyzA" },
+            { label: "latest release", url: "https://github.com/proSamik/panda-stream/releases/latest" },
+        ],
+        product: {
+            tagline: "Two apps. The Mac captures and sends. The iPad is the command center where every input is mixed and the stream goes out.",
+            buttons: [
+                { label: "Download for Mac", url: "https://github.com/proSamik/panda-stream/releases/download/v1.2.0/Panda-Stream-Sender-1.2.0.dmg", kind: "mac" },
+                { label: "TestFlight", url: "https://testflight.apple.com/join/Yv1tAyzA", kind: "testflight" },
+                { label: "GitHub", url: "https://github.com/proSamik/panda-stream", kind: "github" },
+            ],
+            icon: { src: "https://cdn.prosamik.com/portfolio/projects/panda-stream/icon.webp", width: 512, height: 512, alt: "Panda Stream app icon: a panda peeking over an iPad, holding a microphone" },
+            screenshots: [
+                { src: "https://cdn.prosamik.com/portfolio/projects/panda-stream/ipad-studio.webp", width: 1306, height: 900, alt: "Panda Stream on iPad: the Mac screen and camera on the left, the Stream Preview with the camera bubble on the right, scene buttons below", caption: "The iPad studio: inputs on the left, the Stream Preview on the right" },
+                { src: "https://cdn.prosamik.com/portfolio/projects/panda-stream/scenes.webp", width: 1306, height: 900, alt: "The Side by Side scene: the Mac screen and the camera next to each other in the Stream Preview", caption: "Scenes: Screen, Screen + Cam, Camera, Side by Side, Be Right Back" },
+                { src: "https://cdn.prosamik.com/portfolio/projects/panda-stream/live.webp", width: 1306, height: 900, alt: "Live: the timer, bitrate and dropped frames next to the End button, and a red Stream Preview", caption: "Live, with the timer, bitrate and dropped frames" },
+                { src: "https://cdn.prosamik.com/portfolio/projects/panda-stream/mac-sender.webp", width: 460, height: 598, alt: "Panda Stream Sender on the Mac in Light mode: streaming to the iPad, Screen Recording allowed, one trusted iPad", caption: "Panda Stream Sender runs on the Mac" },
+                { src: "https://cdn.prosamik.com/portfolio/projects/panda-stream/pairing.webp", width: 460, height: 583, alt: "The Mac asks whether the iPad may see the screen and shows a six-digit pairing code to compare with the iPad", caption: "Pair once: allow the iPad if both show the same code" },
+                { src: "https://cdn.prosamik.com/portfolio/projects/panda-stream/settings.webp", width: 1306, height: 900, alt: "Settings on the iPad: stream key kept in the Keychain, the destination server and the connected Mac", caption: "Settings: stream destination and Mac options" },
+            ],
+            features: [
+                { title: "Mac screen to iPad", text: "Panda Stream Sender captures a display, one window, or a display with chosen apps hidden, plus the Mac's system audio." },
+                { title: "Cameras and mics", text: "Use the Mac's camera and microphone, including a USB webcam or an iPhone with Continuity Camera. The iPad can also take a USB webcam such as a DJI Osmo Pocket." },
+                { title: "Scenes", text: "Screen, Screen + Cam, Camera, Side by Side and Be Right Back, with crossfades. Tap a scene button to cut." },
+                { title: "Auto zoom and cursor", text: "Click zoom, follow zoom and a magnifier. The cursor is redrawn on the iPad, with a pulse on clicks." },
+                { title: "Audio mixer", text: "Mix the iPad mic, the Mac mic and Mac audio, with a lip-sync offset." },
+                { title: "Go live", text: "Stream to Twitch, YouTube or any RTMPS server. Your stream key stays in the iPad's Keychain." },
+                { title: "Live chat", text: "See your Twitch chat, or your YouTube chat with your own API key, in a panel only you see." },
+                { title: "Light on the Mac", text: "The Mac never composites. In tests the sender used 10 to 28% of one CPU core while streaming." },
+            ],
+            diagram: { src: "https://cdn.prosamik.com/portfolio/projects/panda-stream/architecture.webp", width: 1600, height: 541, alt: "Architecture diagram. The MacBook runs Panda Stream Sender: screen capture, system audio, the Mac camera and microphone, and clicks and cursor go to a hardware encoder and are encrypted per session. Encrypted UDP media and a TCP control channel go to the iPad. The iPad Pro runs Panda Stream: decrypt and hardware decode, USB camera and mic, audio mixer, Metal compositor, H.264 and AAC encode and the RTMPS publisher. The output goes to Twitch, YouTube or any RTMPS server, and live chat comes back.", caption: "From the Mac, through the iPad, to the live platforms." },
+            install: [
+                "Mac: download the DMG, drag Panda Stream Sender to Applications and open it. It lives in the menu bar.",
+                "Allow Screen Recording when macOS asks, then quit and reopen the app.",
+                "iPad: install TestFlight from the App Store, open the TestFlight link on the iPad, tap Accept, then Install.",
+                "Pair: on the iPad tap Mac and choose your Mac, check that the code matches, then paste your stream key in Settings and tap Go Live.",
+            ],
+            installUrl: "https://github.com/proSamik/panda-stream#download",
+            requirements: [
+                "A Mac with Apple silicon and macOS 14 or later.",
+                "An iPad with iPadOS 17 or later. An iPad Pro with USB-C is recommended so you can plug in a webcam.",
+                "Both on the same Wi-Fi.",
+                "A stream key for Twitch or YouTube, or any RTMPS server.",
+            ],
+            guides: [
+                { label: "Download and install", url: "https://github.com/proSamik/panda-stream#download" },
+                { label: "Run it yourself", url: "https://github.com/proSamik/panda-stream#run-it-yourself" },
+                { label: "YouTube sign-in with your own Google client", url: "https://github.com/proSamik/panda-stream#youtube-sign-in-with-your-own-google-client" },
+                { label: "Security", url: "https://github.com/proSamik/panda-stream/blob/main/SECURITY.md" },
+                { label: "Project website", url: "https://prosamik.github.io/panda-stream/" },
+            ],
+            operatingSystem: "macOS 14, iPadOS 17",
+            downloadUrl: "https://github.com/proSamik/panda-stream/releases/latest",
+        },
     },
     {
         slug: "vm-mcp-test-lab",
