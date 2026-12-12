@@ -2,7 +2,7 @@
 title: UTM MCP-сервер для автотестов Linux: проверяем GUI-приложение в Ubuntu-VM
 seoTitle: UTM MCP-сервер: автотесты Linux-приложений на Mac
 description: Запускаем Ubuntu ARM64 в UTM на Apple Silicon, ставим внутрь MCP-сервер для управления рабочим столом и тестируем Linux GUI-приложение агентом с Mac.
-category: Автотесты в виртуальных машинах
+category: Автоматизация тестов в ВМ
 publishedAt: 2026-11-18T01:32:37+05:30
 updatedAt: 2026-11-18T05:24:35+05:30
 order: 3
