@@ -18,6 +18,18 @@ To ship a Mac app outside the App Store, you sign it with a **Developer ID Appli
 
 This post walks through `scripts/release-assets.sh` from two of my open-source projects: **Mirror Howl** (Mac DMG with a camera system extension, iPhone and iPad IPA, Android APK) and **Panda Stream** (Mac DMG, iPad IPA, plus TestFlight). Then it verifies the real v0.4.0 and v1.2.0 release files with `spctl`, `stapler`, `codesign`, `apksigner` and `shasum`, so you can see what correct output looks like. Team IDs are replaced with `<team-id>`.
 
+```app-card
+mirror-howl
+```
+
+![Mirror Howl's device list on a Mac: a paired iPhone sharing its screen, an iPad that is connected, and two realme narzo N53 Android phones, one not connected and one sharing its screen and showing, each with a Webcam switch, Start or Stop Sharing and Open, with Pair New Device and the settings gear at the top.](https://cdn.prosamik.com/portfolio/projects/mirror-howl/mac-device-list.webp)
+
+```app-card
+panda-stream
+```
+
+![Panda Stream Sender's window on a Mac in Light appearance: Status Streaming to iPad, This Mac (name blurred), Source Built-in Display, Screen Recording allowed, one trusted iPad with its pairing ID and a Forget button, and the System, Light and Dark appearance switch.](https://cdn.prosamik.com/portfolio/projects/panda-stream/mac-sender.webp)
+
 ![Diagram: scripts/release-assets.sh turns one tag into three installable files. A clean checkout of tag v0.4.0 with the version from project.yml feeds three rows. Mac: xcodebuild Release unsigned, codesign with Developer ID, the hardened runtime and a timestamp, notarytool submit with wait then stapler staple for the app and then the DMG, and spctl reporting Notarized Developer ID for the .dmg. iPhone and iPad: xcodebuild for iOS unsigned, then ad-hoc signing with the App Group (Mirror Howl) or stripping signatures (Panda Stream) and zipping a Payload folder, giving a -sideload.ipa that AltStore and Sideloadly re-sign. Android: Gradle assembleRelease, signed with APK Signature Scheme v2 with a release key kept outside the repo, giving an .apk. All three go into SHA256SUMS.txt, then gh release upload with clobber.](https://cdn.prosamik.com/blogs/notarized-dmg-sideload-ipa-apk-github-release/release-pipeline-20261212.webp)
 
 ## Quick answer
