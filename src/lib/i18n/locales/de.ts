@@ -49,7 +49,7 @@ export const site: SiteStrings = {
         filters: { All: 'Alle', Apps: 'Apps', Extensions: 'Extensions' }, filterLabel: 'Projekte filtern', count: (count) => `${count} ${count === 1 ? 'Projekt' : 'Projekte'}`,
         storySuffix: 'Projektgeschichte', notFound: 'Projekt nicht gefunden', visit: (title) => `${title} besuchen`, contents: 'Inhalt der Geschichte', allProjects: '← Alle Projekte', nextProject: (title) => `Nächstes Projekt: ${title} →`, moreProjects: 'Weitere Projekte',
         sections: { problem: 'Das Problem', motivation: 'Die Motivation', mistakes: 'Fehler', learnings: 'Erkenntnisse', achievements: 'Erfolge' },
-        headlines: { subclip: 'Platz schaffen für den Schnitt.', rankizz: 'Mehr Durchblick in der Suche.', 'track-bad-habits': 'Erkenne die Muster.', 'vm-mcp-test-lab': 'Lass den Agenten klicken.', 'mirror-howl': 'Dein Handy, auf deinem Mac.', 'panda-stream': 'Lass das iPad streamen.' },
+        headlines: { subclip: 'Platz schaffen für den Schnitt.', rankizz: 'Mehr Durchblick in der Suche.', 'track-bad-habits': 'Erkenne die Muster.', 'mirror-howl': 'Dein Handy, auf deinem Mac.', 'panda-stream': 'Lass das iPad streamen.' },
         product: { features: 'Was es kann', screenshots: 'Screenshots', how: 'So funktioniert es', install: 'Installation', requirements: 'Was du brauchst', guides: 'Anleitungen', fullInstall: 'Alle Installationsschritte im README', openDiagram: 'Diagramm in voller Größe öffnen', downloads: 'Downloads' },
     },
     journey: {
