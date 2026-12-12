@@ -18,6 +18,12 @@ To test a live stream locally, run an RTMP receiver on your own computer and poi
 
 This guide shows three ways to do it with real commands and the output they printed on my Mac, a script that turns packets into a report, and what to check before you switch to the real stream key. I use it to test [Panda Stream](https://github.com/proSamik/panda-stream), my own open-source iPad streaming app (AGPL-3.0); the same steps work for OBS, Larix, Streamlabs or ffmpeg. The [Panda Stream project page](/projects/panda-stream) has screenshots, features and every download in one place.
 
+```app-card
+panda-stream
+```
+
+![Panda Stream on an iPad Pro while live: the timer 0:19, 5,925 kbps and 0 dropped next to the End button, the Mac screen monitor at 48 fps and 20 ms, a pixelated camera monitor at 59 fps, and the red-framed Stream Preview in the Screen + Cam scene with a pixelated camera bubble.](https://cdn.prosamik.com/blogs/test-rtmp-stream-locally-before-youtube/panda-stream-live-20261212.webp)
+
 ![Diagram: testing an RTMP stream locally on a Mac. The encoder under test (Panda Stream on iPad, OBS, or ffmpeg on the Mac) publishes to rtmp://<mac-ip>:1935/live/test with any app name and key. Option A: ffprobe -listen 1 prints every packet with time, size and keyframe flag. Option B: a MediaMTX relay serves many readers such as ffprobe, ffplay, VLC and a recorder. A third path: ffmpeg -listen 1 -c copy records to a file to inspect afterwards. All lead to the checks: video bitrate per second, frames per second, keyframe interval, audio codec, rate and bitrate. Only then point the encoder at YouTube or Twitch.](https://cdn.prosamik.com/blogs/test-rtmp-stream-locally-before-youtube/local-test-20261212.webp)
 
 ## Quick answer
