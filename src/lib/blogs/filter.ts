@@ -31,7 +31,11 @@ export interface TagOption {
     count: number;
 }
 
-export const tagSlug = (category: string) => category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** URL slug for a category. Letters of every script survive (`虚拟机测试自动化`, `vm-테스트-자동화`) so translated
+ *  categories get their own tag too; Latin accents are dropped (`automatizacion-de-pruebas-con-vm`). */
+export const tagSlug = (category: string) => category
+    .toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').normalize('NFC')
+    .replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
 
 const normalize = (value: string) =>
     value.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9.+# ]+/g, ' ').replace(/\s+/g, ' ').trim();
