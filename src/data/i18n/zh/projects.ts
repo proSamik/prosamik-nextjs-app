@@ -250,4 +250,259 @@ export const projectsZh: Record<string, ProjectTranslation> = {
             "随着我把应用做得越来越完整，我的知识增长了，提出的问题也更好了。prosamik.com 既是我的作品集，也是让我明白一件事的项目：当写提示词的人仍然理解整个系统时，AI 辅助开发的效果会好得多。",
         ],
     },
+    "mirror-howl": {
+        type: "Mac、iPhone、iPad 和 Android 应用",
+        description: "在 Mac 上镜像并控制 iPhone、iPad 或 Android 手机，把它的摄像头当作网络摄像头，还能让 AI 智能体通过 MCP 使用它",
+        problem: [
+            "大多数屏幕镜像工具都把每一帧发给 Wi-Fi 路由器，所以每一帧要在空中传两次，还要在路由器的队列里排在其他流量后面。我在自己的设备上测量了这条路径，典型延迟大约是直连的 1.5 倍，最慢的 5% 的帧晚到大约 4 倍。滚动时这就表现为卡顿。",
+            "能看到屏幕只是一半。我还想用点击代替轻点、拖动代替滑动，并用 Mac 键盘打字，而在 iPhone 和 iPad 上，这意味着要通过 iOS 27 私有且没有文档的开发者服务，Apple 随时都可能改动它们。",
+        ],
+        motivation: [
+            "我想要一个同时支持 iPhone、iPad 和 Android 的 Mac 应用：每台设备一个窗口，形状和设备一样，可以在里面点击和打字；同一个应用里还内置 MCP 服务器，让 AI 智能体能在真机上截图、读取屏幕上的文字、轻点、滑动、打字和打开应用。VM MCP Test Lab 给智能体的是虚拟机里的屏幕、鼠标和键盘，Mirror Howl 给它的是真正的手机和平板。",
+            "我还希望它保持本地和开放。没有云服务、没有账户、没有数据分析，MCP 服务器只在 Mac 本机上监听。代码以 AGPL-3.0 开源，放在 GitHub 仓库里，每个最新版本都有现成的文件，iPhone 和 iPad 应用正在 TestFlight 上公开测试。",
+        ],
+        mistakes: [
+            "Mac 应用只是没打开时，Mirror Howl 却提示用户打开本地网络权限，把人引到了错误的设置。现在只有当系统报告真正的策略错误时，它才会归咎于本地网络；否则它会说没找到 Mac，并建议在 Mac 上打开 Mirror Howl、唤醒 Mac 或连接同一个 Wi-Fi。",
+            "在 0.4.0 版本中，我必须把所有应用迁移到新的 com.prosamik bundle ID，而新的 ID 会被当作一个新应用安装。现在 Mac 应用首次启动时会复制旧应用的已配对设备、MCP 令牌和设置。侧载工具会用不同的 App Group 给 iPhone 和 iPad 应用重新签名，所以应用现在会在运行时查找自己的 App Group，侧载的副本也能继续共享屏幕。",
+            "在 Android 上，针对侧载应用的受限设置会悄悄拦截从 Play Store 之外安装的 APK 的无障碍服务，而 Mac 正是通过无障碍服务控制手机的。没有任何明显的报错，控制就是不起作用。现在 Mac 应用里关于 Android 控制的提示也涵盖了这种情况。",
+            "快速触控用的是 Apple 的私有接口，用了它们的 Mac 应用不能上架 Mac App Store，甚至连 Mac 版 TestFlight 都不行。所以 Mac 应用以 Developer ID 签名、经 Apple 公证的 DMG 形式发布，而 iPhone 和 iPad 应用通过 TestFlight 发布。",
+            "macOS 14 及更高版本可能会忽略 NSApp.activate，所以当一台设备在等待 Allow 时，配对窗口可能被挡在其他应用后面。现在设备等待期间，配对窗口会浮在其他窗口之上。",
+        ],
+        learnings: [
+            "测量胜过猜测。端到端（glass-to-glass）的数据表明，直接的点对点 Wi-Fi 连接（AWDL，也就是 AirDrop 用的连接）值得多花这些功夫，也准确显示了没有 AWDL 的 Android 因为要经过路由器而付出的代价。",
+            "错误信息里一个错误的提示，比一句平实的提示让人付出更多。现在只有当系统告诉应用到底出了什么问题时，我才显示具体的解决办法。",
+            "在 App Store 之外发布有它自己的规则：Mac 要公证，TestFlight 要过测试版审核，侧载要面对用不同 ID 重新签名的副本，Android 对侧载应用也有限制。每一项都需要改应用本身，而不只是在 README 里加一行。",
+        ],
+        achievements: [
+            "iPhone 和 iPad 通过直连传输画面，在 iPad Pro 11-inch (M4) 上，端到端延迟典型约为 18 ms，最慢的 5% 的帧为 24 ms；在 iPhone 16 上约为 21 ms 和 29 ms。这是在连续滑动 40 秒的情况下测得的。经过路由器时，同样的设备分别测得 24 ms 和 98 ms，以及 34 ms 和 110 ms。",
+            "Android 没有 AWDL，所以 Android 手机或平板总是经过 Wi-Fi 路由器传输画面。一台运行 Android 15 的 realme narzo N53 通过 UDP 测得典型约 16 ms，最慢的 5% 约 60 ms（以 5 秒为一个区间：11 到 18 ms，以及 51 到 98 ms）。",
+            "使用快速触控时，从 Mac 发出的一次轻点在 30 到 32 ms 内到达 iPhone 或 iPad，而且 Mac 应用启动后大约 1 秒快速触控就能用了。在 Android 上，智能体工具执行主屏幕操作用了 56 ms，应用切换器用了 121 ms。",
+            "重新连接不需要人插手。Mac 应用被强制退出后，iPhone 或 iPad 大约 9 到 10 秒就会重新连上，屏幕广播也会继续；Android 在 Mac 应用重启约 5 秒后恢复共享。",
+            "这个项目有 210 个 Swift 测试。每个最新版本都附带经过公证的 Mac DMG、Android APK，以及可侧载的 iPhone 和 iPad 应用。",
+        ],
+        storyLinkLabels: [
+            "GitHub 仓库",
+            "TestFlight",
+            "最新版本",
+        ],
+        product: {
+            tagline: "一个 Mac 应用，每台 iPhone、iPad 或 Android 设备上各装一个应用。可以同时连接多台设备。",
+            buttonLabels: [
+                "下载 Mac 版",
+                "TestFlight",
+                "Android APK",
+                "GitHub",
+            ],
+            iconAlt: "Mirror Howl 应用图标：深色背景上一只正在嚎叫的银色狼",
+            screenshots: [
+                {
+                    alt: "在 Mac 上镜像的 iPad，打开了计算器并显示工具栏：Home、App Switcher、Spotlight、Rotate、Screenshot、Screen or Camera 等",
+                    caption: "镜像 iPad，显示工具栏",
+                },
+                {
+                    alt: "在 Mac 上以 iPhone 形状的窗口镜像的 iPhone，带有灵动岛和纤薄的黑色边框",
+                    caption: "镜像 iPhone",
+                },
+                {
+                    alt: "Mac 上的设备列表：已配对的 iPhone、iPad 和两台 Android 手机，以及它们的状态、Webcam、Start Sharing 或 Stop Sharing，以及 Open",
+                    caption: "Mac：设备列表",
+                },
+                {
+                    alt: "使用演示数据的 Mac 上的 Pair New Device：步骤、二维码和 6 位数字代码",
+                    caption: "Mac：Pair New Device",
+                },
+                {
+                    alt: "iPhone 上的 Mirror Howl 应用：已配对的 Mac、Start Sharing、摄像头和文件",
+                    caption: "iPhone 应用",
+                },
+                {
+                    alt: "已与 Mac 配对的 Android 应用：Start Sharing 以及开启 Mac 控制的步骤",
+                    caption: "Android 应用",
+                },
+            ],
+            features: [
+                {
+                    title: "实时镜像",
+                    text: "每台设备都有自己的窗口，形状和设备一样，按真实尺寸显示。设备旋转时，窗口也跟着旋转。",
+                },
+                {
+                    title: "从 Mac 控制",
+                    text: "点击即轻点，拖动即滑动，按住即长按，还能用 Mac 键盘打字。使用快速触控时，一次轻点大约 30 ms 就能到达。",
+                },
+                {
+                    title: "AI 智能体",
+                    text: "内置的 MCP 服务器让智能体可以截图、读取屏幕上的文字、轻点、滑动、打字、打开应用和发送文件。一键连接 Claude Code、Codex、Claude Desktop、Cursor 或 VS Code。",
+                },
+                {
+                    title: "摄像头和网络摄像头",
+                    text: "前置、广角、超广角和长焦，支持手动控制。在 FaceTime、Zoom、OBS 或浏览器中选择 Mirror Howl Camera，可用 720p 或 1080p。",
+                },
+                {
+                    title: "文件和剪贴板",
+                    text: "把文件拖到设备窗口上即可发送，也能把文件和照片发回来，剪贴板双向共享。截图会存到 Mac 的截图文件夹里。",
+                },
+                {
+                    title: "轻松配对",
+                    text: "扫描 Mac 上显示的二维码，或像蓝牙那样确认两块屏幕显示同一个数字。6 位数字代码作为备用。",
+                },
+                {
+                    title: "Android",
+                    text: "Android 10 或更高版本：镜像、通过应用的无障碍服务控制、摄像头和文件。同一个 Mac 应用，同一套协议。",
+                },
+                {
+                    title: "仅限本地",
+                    text: "没有云服务、没有账户、没有数据分析。只接受你配对过的设备。",
+                },
+            ],
+            diagram: {
+                alt: "架构图。iPhone 或 iPad 上运行 Mirror Howl 应用、广播扩展、共享扩展和 iOS 27 的 CoreDevice 服务。Android 手机或平板上运行 Android 版 Mirror Howl 及其无障碍服务，经过 Wi-Fi 路由器连接。Mac 上运行连接服务器、UDP 视频接收器、硬件解码、每台设备一个窗口、输入路由、快速触控、屏幕读取、MCP 服务器和摄像头扩展。FaceTime、Zoom、OBS 和浏览器使用摄像头，AI 智能体使用 MCP 服务器。",
+                caption: "iPhone 或 iPad、Android、Mac 上的各个部分，以及使用它们的其他 Mac 应用。",
+            },
+            install: [
+                "Mac：下载 DMG，打开后把 Mirror Howl 拖到“应用程序”文件夹。",
+                "iPhone 或 iPad：从 App Store 安装 TestFlight，在设备上打开 TestFlight 链接，轻点“接受”，然后轻点“安装”。",
+                "Android：在手机上打开 APK 并允许安装，然后在“设置”的“无障碍”中开启 Mirror Howl 一次，以便从 Mac 控制它。",
+                "配对：扫描 Mac 上显示的二维码，或确认两块屏幕显示同一个数字，然后开始共享。",
+            ],
+            requirements: [
+                "运行 macOS 26 或更高版本的 Mac。",
+                "运行 iOS 或 iPadOS 26 或更高版本的 iPhone 或 iPad。快速触控、打字和智能体工具需要开启开发者模式的 iOS 或 iPadOS 27。",
+                "运行 Android 10 或更高版本的 Android 手机和平板。",
+                "两台设备都打开 Wi-Fi，并连接同一网络。",
+            ],
+            guideLabels: [
+                "安装指南",
+                "自己运行",
+                "Android 设置",
+                "面向智能体的 MCP 工具",
+                "项目网站",
+            ],
+        },
+    },
+    "panda-stream": {
+        type: "iPad 和 Mac 应用",
+        description: "把 iPad Pro 变成直播工作室，Mac 只负责发送屏幕",
+        problem: [
+            "OBS 在 MacBook Air 上很吃力。当编程智能体在同一台机器上工作、渲染和构建时，CPU 核心少、内存小，留给直播的资源所剩无几，OBS 直播就会崩溃或卡顿。",
+            "桌面直播应用在同一台 Mac 上完成采集、合成、编码和上传，所以直播会和我想展示的那些工作抢资源。",
+        ],
+        motivation: [
+            "Panda Stream 把混流和编码挪到 iPad 上，Mac 只需发送屏幕。iPad 成为指挥中心：它解码 Mac 的画面，加入 USB 网络摄像头和麦克风，在 Metal 合成器里搭建场景，然后在 Twitch、YouTube 或任意 RTMPS 服务器上开播。",
+            "我还希望 Mac 不接触任何机密。推流密钥保存在 iPad 的钥匙串里；在两块屏幕显示相同的 6 位数字代码、完成 iPad 配对之前，Mac 什么都不发送；两者之间的所有数据都经过端到端加密，每次会话都使用新的密钥。",
+        ],
+        mistakes: [
+            "在 1.2.0 定下 iPad 用 com.prosamik.pandastream、Mac 用 com.prosamik.pandastream.sender 之前，我改过不止一次 bundle ID。每次改动都会被当作新应用安装，所以升级的人都得重新允许屏幕录制、重新配对、重新输入推流密钥。",
+            "当摄像头是 OBS 的虚拟摄像头时，Mac 发送端会崩溃，因为它在一个不支持限制帧率的格式上限制了帧率。现在只有在格式允许时才会限制帧率。",
+            "iPad 快速重连时可能会丢失 Mac 屏幕，因为采集的启动和停止互相重叠了。现在它们一次只运行一个。",
+            "第一个 iPad 版本不是原生的全屏 iPad 应用，监视画面还会闪烁。改为构建原生 iPad 应用，并且每一帧都渲染到一个新的 Metal drawable 上之后，两个问题都解决了。",
+        ],
+        learnings: [
+            "拆分工作才是真正的收获。直播时，Mac 发送端占用单个 CPU 核心的 10 到 28%，内存约 157 MB。我估计在同一台 M2 上包揽所有工作，大约要占单个核心的 35 到 60% 和约 300 MB。这是估算而不是测量，但它大致让 Mac 的直播负载减半。",
+            "Apple 的媒体引擎改变了这笔账。两台设备上的视频编码和解码都在媒体引擎上运行，所以几乎不体现在 CPU 上，两个应用都让各自设备 95% 以上的 CPU 保持空闲。",
+            "把传输协议放在一个共享的 Swift 包 StudioKit 里，意味着 Mac 和 iPad 应用不会各走各的。它的回环测试在一个进程里运行硬件编码、加密 UDP 和解码，并检查延迟中位数保持在 80 ms 以下。",
+        ],
+        achievements: [
+            "我做了一场 4.5 分钟的不公开 YouTube 测试直播，用到了点击缩放、点击脉冲、重绘的光标、跟随缩放、放大镜和场景切换，结束时丢帧数为 0。",
+            "在测量过的测试直播中，Mac 以 31 到 50 fps 发送屏幕，Mac 到 iPad 的往返时间为 9 到 33 ms，iPad 以 30 fps 合成，并通过 RTMPS 推送 5.5 到 6.5 Mbps。",
+            "整个 Metal 合成器就是一个 80 行的着色器。iPad 应用有 66 个测试，共享的 StudioKit 包还有 82 个，覆盖协议、加密、传输、编解码器和回环。",
+            "两个应用都免费，以 AGPL-3.0 开源，放在 GitHub 仓库里。每个最新版本都有经过公证的 Mac DMG 和可侧载的 iPad 应用，iPad 应用正在 TestFlight 上公开测试。",
+        ],
+        storyLinkLabels: [
+            "GitHub 仓库",
+            "TestFlight",
+            "最新版本",
+        ],
+        product: {
+            tagline: "两个应用。Mac 负责采集和发送。iPad 是指挥中心，所有输入在这里混合，直播也从这里推出。",
+            buttonLabels: [
+                "下载 Mac 版",
+                "TestFlight",
+                "GitHub",
+            ],
+            iconAlt: "Panda Stream 应用图标：一只拿着麦克风、从 iPad 上方探出头的熊猫",
+            screenshots: [
+                {
+                    alt: "iPad 上的 Panda Stream：左边是 Mac 屏幕和摄像头，右边是带摄像头气泡的 Stream Preview，下方是场景按钮",
+                    caption: "iPad 工作室：左边是输入，右边是 Stream Preview",
+                },
+                {
+                    alt: "Side by Side 场景：Stream Preview 中 Mac 屏幕和摄像头并排显示",
+                    caption: "场景：Screen、Screen + Cam、Camera、Side by Side、Be Right Back",
+                },
+                {
+                    alt: "直播中：End 按钮旁边是计时器、码率和丢帧数，Stream Preview 显示为红色",
+                    caption: "直播中，显示计时器、码率和丢帧数",
+                },
+                {
+                    alt: "浅色模式下 Mac 上的 Panda Stream Sender：正在向 iPad 推流，已允许屏幕录制，有一台受信任的 iPad",
+                    caption: "Panda Stream Sender 在 Mac 上运行",
+                },
+                {
+                    alt: "Mac 询问是否允许 iPad 查看屏幕，并显示一个 6 位配对代码，用来和 iPad 上的代码比对",
+                    caption: "只需配对一次：两边显示相同代码时允许 iPad",
+                },
+                {
+                    alt: "iPad 上的设置：保存在钥匙串里的推流密钥、目标服务器和已连接的 Mac",
+                    caption: "设置：推流目标和 Mac 选项",
+                },
+            ],
+            features: [
+                {
+                    title: "Mac 屏幕到 iPad",
+                    text: "Panda Stream Sender 可以采集一个显示器、一个窗口，或隐藏了所选应用的显示器，外加 Mac 的系统音频。",
+                },
+                {
+                    title: "摄像头和麦克风",
+                    text: "使用 Mac 的摄像头和麦克风，包括 USB 网络摄像头或通过 Continuity Camera 使用的 iPhone。iPad 也可以接入 USB 网络摄像头，比如 DJI Osmo Pocket。",
+                },
+                {
+                    title: "场景",
+                    text: "Screen、Screen + Cam、Camera、Side by Side 和 Be Right Back，带交叉淡化。轻点场景按钮即可切换。",
+                },
+                {
+                    title: "自动缩放和光标",
+                    text: "点击缩放、跟随缩放和放大镜。光标在 iPad 上重绘，点击时会有脉冲效果。",
+                },
+                {
+                    title: "音频混音器",
+                    text: "混合 iPad 麦克风、Mac 麦克风和 Mac 音频，并可调整音画同步偏移。",
+                },
+                {
+                    title: "开播",
+                    text: "推流到 Twitch、YouTube 或任意 RTMPS 服务器。你的推流密钥一直保存在 iPad 的钥匙串里。",
+                },
+                {
+                    title: "直播聊天",
+                    text: "在一个只有你能看到的面板里查看 Twitch 聊天，或用你自己的 API 密钥查看 YouTube 聊天。",
+                },
+                {
+                    title: "Mac 负担轻",
+                    text: "Mac 从不做合成。测试中，发送端在直播时占用单个 CPU 核心的 10 到 28%。",
+                },
+            ],
+            diagram: {
+                alt: "架构图。MacBook 上运行 Panda Stream Sender：屏幕采集、系统音频、Mac 的摄像头和麦克风，以及点击和光标，送入硬件编码器，并按会话加密。加密的 UDP 媒体和一条 TCP 控制通道传到 iPad。iPad Pro 上运行 Panda Stream：解密和硬件解码、USB 摄像头和麦克风、音频混音器、Metal 合成器、H.264 和 AAC 编码以及 RTMPS 推流器。输出送往 Twitch、YouTube 或任意 RTMPS 服务器，直播聊天再传回来。",
+                caption: "从 Mac 出发，经过 iPad，到达直播平台。",
+            },
+            install: [
+                "Mac：下载 DMG，把 Panda Stream Sender 拖到“应用程序”文件夹并打开。它常驻在菜单栏里。",
+                "macOS 询问时允许屏幕录制，然后退出并重新打开应用。",
+                "iPad：从 App Store 安装 TestFlight，在 iPad 上打开 TestFlight 链接，轻点“接受”，然后轻点“安装”。",
+                "配对：在 iPad 上轻点 Mac 并选择你的 Mac，确认代码一致，然后在设置中粘贴推流密钥，轻点 Go Live。",
+            ],
+            requirements: [
+                "搭载 Apple 芯片并运行 macOS 14 或更高版本的 Mac。",
+                "运行 iPadOS 17 或更高版本的 iPad。推荐使用带 USB-C 的 iPad Pro，方便接入网络摄像头。",
+                "两台设备连接同一个 Wi-Fi。",
+                "Twitch 或 YouTube 的推流密钥，或任意 RTMPS 服务器的推流密钥。",
+            ],
+            guideLabels: [
+                "下载和安装",
+                "自己运行",
+                "用你自己的 Google 客户端登录 YouTube",
+                "安全",
+                "项目网站",
+            ],
+        },
+    },
 };
