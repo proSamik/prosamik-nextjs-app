@@ -1,7 +1,7 @@
 ---
 title: Melhores formas de liberar espaço em disco num Mac usado para desenvolvimento iOS e Electron
 seoTitle: Melhores formas de liberar espaço no Mac para iOS e Electron
-description: Meça com du primeiro e depois limpe os caches do Xcode, SwiftPM, Gradle, npm e Electron com segurança. Números reais de uma limpeza que levou o espaço livre de 28 para 51 GB.
+description: Meça com du primeiro e limpe com segurança os caches do Xcode, SwiftPM, Gradle, npm e Electron. Números reais: o espaço livre foi de 28 para 51 GB.
 category: Ferramentas para desenvolvedores
 publishedAt: 2026-12-12T11:00:00+05:30
 updatedAt: 2026-12-12T11:00:00+05:30
