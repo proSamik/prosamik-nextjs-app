@@ -1,7 +1,7 @@
 ---
 title: How to Send Files Between a Mac and iPhone or Android with an AI Agent (MCP)
 seoTitle: How to Send Files to iPhone or Android with an AI Agent (MCP)
-description: Let Claude Code, Codex or Cursor send files from a Mac to an iPhone, iPad or Android phone and get files back through an MCP server, with real calls and timings.
+description: Let Claude Code, Codex or Cursor send files from a Mac to an iPhone, iPad or Android phone and get them back through an MCP server, with timings.
 category: MCP servers
 publishedAt: 2026-12-12T12:30:00+05:30
 updatedAt: 2026-12-12T12:30:00+05:30
