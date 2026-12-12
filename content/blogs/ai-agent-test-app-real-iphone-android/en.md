@@ -18,6 +18,12 @@ To let an AI agent test your app on a real phone, give the agent an MCP server t
 
 This guide shows a real run on an iPad Pro and a realme Android phone through the MCP server in [Mirror Howl](https://github.com/proSamik/mirror-howl), my own open-source Mac app (AGPL-3.0). You'll see the transcript with the time of every call, the screens the agent saw, what failed along the way, and how this compares with Appium, XCUITest and Maestro, which are still the right tools for many jobs. The [Mirror Howl project page](/projects/mirror-howl) has screenshots, features and every download in one place.
 
+```app-card
+mirror-howl
+```
+
+![An iPad Pro mirrored on a Mac in a Mirror Howl window shaped like the iPad, with a slim black bezel, showing the Calculator app in landscape, and the window toolbar at the top right: Home, App Switcher, Spotlight, Rotate, Screenshot, the Screen and Camera switch and a more menu.](https://cdn.prosamik.com/portfolio/projects/mirror-howl/mac-ipad-window.webp)
+
 ![Diagram: how an AI agent tests an app on a real phone. Your test in plain words, such as open Settings, find About, read the version, goes to step 1, Look: screenshot in about 50 ms and get_ui_tree in about 0.3 s. Step 2, Act: tap_element, tap, swipe, type_text or launch_app, sent to the real device, an iPad through fast touch over CoreDevice or an Android phone through its accessibility service. Step 3, Check: a screenshot again to see whether the screen changed; if not done, look again. Step 4, Report: pass or fail, the text it read and the screenshots.](https://cdn.prosamik.com/blogs/ai-agent-test-app-real-iphone-android/agent-test-loop-20261212.webp)
 
 ## Quick answer
