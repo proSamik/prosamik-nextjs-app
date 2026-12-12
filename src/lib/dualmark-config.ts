@@ -20,6 +20,7 @@ const projectMarkdown = (project: (typeof projects)[number]) =>
         `- Type: ${project.type}`,
         `- Product: ${project.projectUrl}`,
         `- Story: ${siteMetadata.siteUrl}/projects/${project.slug}`,
+        ...(project.product?.buttons.map((button) => `- ${button.label}: ${button.url}`) ?? []),
         ...[
             ['The problem', project.problem],
             ['The motivation', project.motivation],
