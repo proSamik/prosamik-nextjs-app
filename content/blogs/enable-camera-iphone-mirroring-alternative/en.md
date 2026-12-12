@@ -105,7 +105,7 @@ This is what that looks like: the iPhone's own Camera app in Photo mode, on the 
 mirror-howl
 ```
 
-Mirror Howl is an open-source Mac app with companion apps for iPhone, iPad and Android. It mirrors the device into a Mac window, lets you control it with the mouse and keyboard, streams the device camera as a separate channel, and can expose that camera to every Mac app as a webcam called **Mirror Howl Camera**. A built-in MCP server lets AI agents use the same screen and camera tools. Everything stays on your local network; there's no account and no cloud service.
+Mirror Howl is an open-source Mac app with companion apps for iPhone, iPad and Android. It mirrors the device into a Mac window, lets you control it with the mouse and keyboard, streams the device camera as a separate channel, and can expose that camera to every Mac app as a webcam called **Mirror Howl Camera**. A built-in MCP server lets AI agents use the same screen and camera tools: an agent can tap, type and read the text on screen as well as switch lenses. It also sends files, photos, links and text both ways between the phone and the Mac (drop them on the device window, or use **Share, Mirror Howl** on the phone), as the README's [File sharing](https://github.com/proSamik/mirror-howl#file-sharing) section shows. Everything stays on your local network; there's no account and no cloud service.
 
 ![Mirror Howl's device list on a Mac: a paired iPhone sharing its screen, an iPad that is connected, and two realme narzo N53 Android phones, one not connected and one sharing its screen and showing, each with a Webcam switch, Start or Stop Sharing and Open, with Pair New Device and the settings gear at the top.](https://cdn.prosamik.com/portfolio/projects/mirror-howl/mac-device-list.webp)
 
