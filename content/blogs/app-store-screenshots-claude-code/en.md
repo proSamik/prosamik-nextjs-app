@@ -14,7 +14,7 @@ subclipBlurb: Subclip is an AI video editor with a macOS app and MCP tools, so a
 rankizzBlurb: Rankizz tracks App Store keyword rankings and how your app's guides rank and get cited by AI search, a good check after a new listing goes live.
 ---
 
-I gave Claude Code one job: make the whole App Store listing for version 2.0 of my iOS app, Viral Captions. That meant 6 iPhone screenshots, 6 iPad screenshots, the new product page header image and a 5-second search results video, all uploaded to the 2.0 draft. It did all of it from one terminal session, driving Figma through an MCP server, real screens from the app, AI images and a talking avatar, ImageMagick, HyperFrames and the App Store Connect API.
+I gave Claude Code one job: make the whole App Store listing for version 2.0 of my iOS app, Viral Captions by [Subclip](subclip:inline-viral-captions). That meant 6 iPhone screenshots, 6 iPad screenshots, the new product page header image and a 5-second search results video, all uploaded to the 2.0 draft. It did all of it from one terminal session, driving Figma through an MCP server, real screens from the app, AI images and a talking avatar, ImageMagick, HyperFrames and the App Store Connect API.
 
 This post is the whole run, in order, with the parts that broke. It's for indie developers who want an "app store screenshot generator" that uses their real app instead of a template, and who are happy to let an agent do the clicking. You need a Mac, Figma, Claude Code (or another agent with MCP support) and an App Store Connect account.
 
@@ -39,7 +39,7 @@ This post is the whole run, in order, with the parts that broke. It's for indie 
 | Claude Code | The agent. Drove everything below from one terminal session |
 | Talk to Figma MCP | Open-source Figma plugin plus a WebSocket MCP server. Built and edited every slide in Figma |
 | Mirror Howl MCP | My Mac app and MCP server for real iPhone, iPad and Android screens: launch, tap, swipe, screenshot. The recommended way to capture real screens |
-| Subclip MCP | `generate_ai_media` for the hand and tablet images, a creator portrait and the talking avatar video |
+| [Subclip MCP](subclip:inline-tools-table) | `generate_ai_media` for the hand and tablet images, a creator portrait and the talking avatar video |
 | HyperFrames | HTML plus GSAP rendered to MP4, for the search results video |
 | ImageMagick | Status bar clean-up, crops, green-screen keying, flattening to PNG without alpha |
 | App Store Connect API key | A `.p8` key, kept in `~/.appstoreconnect/` outside the repo, signed into short JWTs by a small Node script |
