@@ -160,7 +160,7 @@ Deeper posts: [App Store screenshots with Claude Code](/blogs/app-store-screensh
 
 Automate the new creative assets. The product page header image and the search results image or video don't go into screenshot sets; they go through the App Asset Library, and then a placement attaches each asset to a version localization. This is new in spec 4.6.1, and the web UI path for it is still unfamiliar to most people, so a script you have tested once saves real time.
 
-In our run we uploaded a 3840x1646 header image and a 5-second, 1920x1280 search results video this way. Both placements came back `ACTIVE`, and they go to App Review together with the version.
+In our run for Viral Captions, an iOS app by [Subclip](subclip:inline-viral-captions), we uploaded a 3840x1646 header image and a 5-second, 1920x1280 search results video this way. Both placements came back `ACTIVE`, and they go to App Review together with the version.
 
 ![The Viral Captions product page header asset: the Subclip logo and coloured wordmark, the line "Add viral captions in one tap", a row of seven caption-style cards with the centre card larger, and a 3D pointing-hand emoji tapping the word "tap" with two ripple rings.](https://cdn.prosamik.com/blogs/app-store-connect-api-automation-use-cases/header-asset-20261213.webp)
 
