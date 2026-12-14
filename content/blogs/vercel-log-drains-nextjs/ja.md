@@ -18,6 +18,8 @@ Vercel Log Drain は、デプロイのログを自分で用意した HTTP エン
 
 必要なものは、Pro または Enterprise プランの Vercel チーム、プロジェクト、そしてログを受け取れる公開 HTTPS エンドポイントです。
 
+![図:VercelのデプロイがTeam Settings > Drainsで設定したdrainにログを送ります。drainにはサンプリングルール、フィルター、NDJSON形式を設定します。drainはx-vercel-signatureヘッダー付きのバッチをNext.jsのルート/api/vercel-logsにPOSTし、ルートは生のbodyを読んでMY_DRAIN_SECRETでHMAC SHA-1を検証します。署名が正しければ200を返してレコードを絞り込み保存し、一致しなければ403を返します。](https://cdn.prosamik.com/blogs/vercel-log-drains-nextjs/vercel-log-drain-signed-endpoint-diagram-20261214.webp)
+
 ## 先に結論
 
 Vercel ダッシュボードで **Team Settings > Drains** を開き、**Add Drain** をクリックします。**Logs** を選んで対象プロジェクトを指定し、**Custom Endpoint** に HTTPS の URL を入力してください。フォーマットは NDJSON にします。署名シークレットは外に出さず、エンドポイント側で `x-vercel-signature` ヘッダーを検証して `200 OK` を返せば完了です。ペイロードは最大 1 MB ごとにまとめて送られてきます。量やコストが気になるなら、サンプリングルールを足しましょう。
