@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz は、公開した記事の検索順位と AI 検索での
 
 この記事で扱うのは、特定のツールの導入手順ではなく、テスト環境の設計です。最終的に手元に残るのは、どのハイパーバイザーでも使える構成です。エージェントはホスト側で動かし、Windows VM 内のサーバーと MCP over HTTP で通信します。実行のたびに正常なイメージへ戻し、スクリーンショット付きの合否レポートを出力します。実際にインストールして動かしたのは、Mac 上の UTM に入れた Windows-MCP だけです。その手順は[インストールガイド](/blogs/windows-mcp-server-for-mac-utm-vm)に、UTM 固有の操作は [UTM の記事](/blogs/utm-mcp-server-windows-test-automation)にまとめています。ここでは Parallels、VMware Fusion、Hyper-V、クラウド VM にも通用する話に絞ります。
 
+![図:エージェントホスト（Mac か CI ランナー）には、エージェントとモデルの認証情報、テストプロンプトと期待結果、レポート、ハイパーバイザーの操作が置かれます。ホストは Windows VM 内の Windows-MCP サーバーと HTTP 上の MCP で通信し、サーバーがテスト対象アプリと入力ファイルを操作してスクリーンショットを返します。毎回の実行前にホストがゴールデンイメージを復元します。自動サインイン、ログイン時にサーバー起動、更新は一時停止、秘密情報なしの状態です。](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-windows-test-automation/windows-vm-mcp-host-guest-split-diagram-20261214.webp)
+
 ## 先に結論
 
 1. 起動、停止、スナップショットを CLI で操作でき、ホストから届くネットワークを持つハイパーバイザーを選びます。
