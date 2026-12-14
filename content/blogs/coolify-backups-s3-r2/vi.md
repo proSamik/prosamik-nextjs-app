@@ -18,6 +18,8 @@ Coolify lưu backup database ngay trên cùng server với database, nên mất 
 
 Trên các app của mình, mình dùng Cloudflare R2 cho asset tĩnh công khai chạy sau một tên miền riêng, bài đó nằm ở [Next.js với Cloudflare R2 làm CDN](/blogs/nextjs-cloudflare-r2-cdn-wrangler). Bucket backup trong bài này là một bucket private riêng, còn các bước trên Coolify lấy từ tài liệu chính thức của Coolify và Cloudflare. Mình không nêu chi phí hay dung lượng backup thực tế của mình ở đây.
 
+![Sơ đồ: trên server Coolify, database chạy theo lịch backup, giữ một bản cục bộ ở /data/coolify/backups và upload qua S3 storage lên một bucket R2 riêng tư. Bên dưới là bốn bước: tạo bucket và R2 API token chỉ có quyền trên bucket đó, thêm storage ở Storage > New storage rồi validate, chọn nó trong lịch backup, sau đó chạy một bản backup, liệt kê bucket và khôi phục thử vào một database tạm.](https://cdn.prosamik.com/blogs/coolify-backups-s3-r2/coolify-backups-r2-offsite-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Tạo một bucket R2 private và một R2 API token có quyền Object Read and Write, giới hạn trong đúng bucket đó. Trong Coolify, mở **Storage**, chọn **New storage**, để **Type** là **S3**, điền bucket, các phần của endpoint và key, rồi chọn **Validate Connection & Continue**. Sau đó chọn storage này trong lịch backup của database.
