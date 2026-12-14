@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz следит, как твои опубликованные
 
 Нужны Next.js-приложение, задеплоенное в Coolify, и право обновлять приложение в Coolify: по документации Coolify, просмотр логов контейнера требует именно его.
 
+![Схема: deploy, redeploy или restart запускает сборку, pull образа и выкатку с healthcheck, и этот вывод попадает в Deployment Logs, где видны ошибки сборки. Выкатка запускает новый контейнер. Приложение Next.js пишет console.log и console.error строками JSON в stdout и stderr контейнера, а Runtime Logs показывает их как Time, Type и Message. docker logs по SSH остаётся запасным вариантом, а log drain в Axiom, New Relic, CloudWatch или Fluent Bit даёт поиск и алерты.](https://cdn.prosamik.com/blogs/nextjs-logs-in-coolify/nextjs-coolify-logs-where-diagram-20261214.webp)
+
 ## Если коротко
 
 Вывод сборки и деплоя лежит в **Deployment Logs**. Всё, что работающее приложение пишет в stdout и stderr, — в **Runtime Logs**. В Next.js `console.log` и `console.error` уходят в stdout и stderr, поэтому видны в Runtime Logs. Для поиска, хранения и алертов включи log drain в Coolify (Axiom, New Relic, Amazon CloudWatch Logs или свой конфиг Fluent Bit): по документации Coolify, хранением и алертами занимается внешний провайдер.
