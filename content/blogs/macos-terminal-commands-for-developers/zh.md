@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 可以追踪你发布的指南在搜索中的排名，以�
 
 你只需要一台装有“终端”应用的 Mac（应用程序，实用工具，终端）。除非特别说明，下面的命令都不需要 `sudo`。
 
+![示意图：本文涉及的 macOS 终端命令分组地图，以 zsh 和 BSD 用户空间为中心。文件用 ls -la 和 cp -R，进程用 top 和 kill，端口用 lsof -i，网络检查用 ping、curl、dig 和 nc，ssh 用 ssh-keygen 和 ssh-add，磁盘占用用 df、du 和 ncdu，还有 Homebrew 日常维护，以及用 cron 或 launchd 跑定时任务。先运行 xcode-select --install，再装 Homebrew。](https://cdn.prosamik.com/blogs/macos-terminal-commands-for-developers/macos-terminal-command-groups-diagram-20261214.webp)
+
 ## 快速回答
 
 文件操作用 `ls`、`cd`、`cp`、`mv` 和 `rm`，进程用 `top` 或 `ps aux`，查看谁占用了端口用 `lsof -i :3000`，连接服务器用 `ssh`，磁盘用 `df -h` 和 `du -sh`，装软件用 `brew`。Mac 上的定时任务，Apple 推荐用 `launchd` 而不是 `cron`。
