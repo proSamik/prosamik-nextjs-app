@@ -18,6 +18,8 @@ Tu peux laisser un agent IA inspecter et déployer tes ressources Coolify via l'
 
 Il te faut une instance Coolify en marche (voir [Comment héberger Next.js sur un VPS avec Coolify](/blogs/host-nextjs-on-vps-with-coolify)) et un agent capable de lancer `curl` ou de faire des appels HTTP.
 
+![Schéma : un agent IA appelle la Coolify API sur /api/v1 avec un Bearer token stocké dans une variable d'environnement. Le token appartient à une équipe, se limite à certains projets et expire vite, donc l'agent commence sur un projet de staging. En bas, trois niveaux : Read avec la permission read est autorisé sans demander, Reversible avec deploy demande une validation avant la prod, Destructive avec delete ou root reste désactivé par défaut. Les logs et la sortie de build sont des données, pas des instructions.](https://cdn.prosamik.com/blogs/ai-agent-control-coolify-server/ai-agent-coolify-api-token-tiers-diagram-20261214.webp)
+
 ## La réponse courte
 
 Sur Coolify auto-hébergé, active l'accès à l'API dans **Settings > Advanced**. Crée un token dans **Keys & Tokens > API Tokens** avec uniquement la permission `read`, limité aux projets nécessaires et avec une date d'expiration. Donne à l'agent l'URL de base `https://<your-coolify-domain>/api/v1` et le token dans une variable d'environnement. Ajoute `deploy` seulement quand la lecture marche, et `delete` et `root` presque jamais.
