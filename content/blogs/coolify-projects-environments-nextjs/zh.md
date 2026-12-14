@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 会追踪你发布的文章在搜索中的排名和被 AI 
 
 先说明一个限制：我能查到的 Coolify 文档页面讲了概念和共享变量，但没有覆盖克隆、移动资源的每一个按钮。凡是我没能核实的界面细节，文中都会注明。
 
+![示意图：一台服务器里有项目 my-app，项目下有两个环境。production 里有 Next.js 应用的 web 资源（app.example.com），以及它在运行时通过 MY_DB_URL 连接的 postgres 资源。staging 有自己的 web 资源，从 staging 分支部署到 staging.example.com，还有一个单独的 postgres 数据库。两个 web 资源都引用同一个项目共享变量。](https://cdn.prosamik.com/blogs/coolify-projects-environments-nextjs/coolify-project-environment-resource-diagram-20261214.webp)
+
 ## 先看结论
 
 一个产品用一个项目，项目里用 production、staging 这样的环境。Next.js 应用和 Postgres 数据库放在同一个环境里，作为各自独立的资源。多个资源都要用的值，用共享变量，通过 `{{project.NAME}}` 引用；密钥只在运行时使用。
