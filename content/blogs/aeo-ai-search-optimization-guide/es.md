@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz reúne en un solo espacio la visibilidad en IA, los rankin
 
 La optimización para motores de respuesta (AEO, por sus siglas en inglés) consiste en escribir y estructurar tus páginas para que asistentes de IA como ChatGPT, Perplexity, Claude y los AI Overviews de Google puedan encontrarlas, citarlas y nombrar tu sitio como fuente. Va encima del SEO de siempre: una página que no se puede rastrear, indexar y entender tampoco la van a citar. Esta guía es la checklist corta, con enlaces a la guía más detallada de cada paso.
 
+![Diagrama: el camino hasta una cita en una IA. Un índice de búsqueda encuentra la página, un crawler descarga HTML real, la IA cita un pasaje que responde con claridad y la respuesta nombra tu sitio como fuente. Debajo de cada paso está lo que controlas: enviar el sitemap y ganar menciones, permitir los crawlers de IA y añadir una versión en Markdown y llms.txt, escribir pasajes que respondan primero con un FAQ real y datos estructurados, y revisar las citas cada mes para repetir.](https://cdn.prosamik.com/blogs/aeo-ai-search-optimization-guide/aeo-ai-answer-citation-path-diagram-20261214.webp)
+
 ## La respuesta corta
 
 1. Pon la respuesta directa en la primera o segunda frase de cada encabezado.
