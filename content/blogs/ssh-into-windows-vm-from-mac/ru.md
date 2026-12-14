@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz следит, ранжируются ли твои гай�
 
 Этот гайд проведёт тебя из терминала на Mac в виртуалку с Windows 11 по SSH, с входом по ключу. Так ты сможешь перезапускать MCP-сервер на Windows и читать его логи, не открывая окно виртуалки. Нужна виртуалка с Windows 11, до которой достаёт Mac (у меня это UTM-виртуалка в стандартной Shared Network с адресом `192.168.x.x`), и PowerShell от имени администратора внутри неё. Сразу скажу честно, где я застрял: на моей виртуалке установка OpenSSH Server зависла, и по моим заметкам до конца она так и не дошла. Поэтому в разделе про установку я привожу шаги из документации, а следом идёт раздел про решение именно этой проблемы. Команды взяты из документации Microsoft по OpenSSH.
 
+![Схема: на Mac ключ ed25519 и запись winvm в ~/.ssh/config позволяют ssh winvm подключиться к порту 22. В ВМ Windows 11 правило брандмауэра OpenSSH-Server-In-TCP пропускает соединение к службе sshd, а она открывает PowerShell как оболочку по умолчанию, чтобы перезапустить задачу windows-mcp-server и прочитать server.log. Публичный ключ для администратора кладётся в administrators_authorized_keys, для обычного пользователя в его authorized_keys.](https://cdn.prosamik.com/blogs/ssh-into-windows-vm-from-mac/ssh-windows-vm-openssh-keys-diagram-20261214.webp)
+
 ## Коротко
 
 1. В PowerShell от администратора на Windows: `Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0`
