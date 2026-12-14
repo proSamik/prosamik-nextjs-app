@@ -302,7 +302,7 @@ Mirror Howl と Panda Stream はオープンソースです。試すなら、Mir
 
 ## ステップ 6:ヘッダーと検索結果動画を設計する
 
-プロダクトページのヘッダーと検索結果素材は、静止画でも短い動画でもかまいません。私は 4 本のアプリすべてで動画にしました。3840x1646 で 6 秒のヘッダーと、1920x1280 で 5 秒の検索結果動画で、どちらもループします。Viral Captions は先に静止画のヘッダーと検索動画で出し、残りの 3 本はどちらも動画にしています。
+プロダクトページのヘッダーと検索結果素材は、静止画でも短い動画でもかまいません。私は 4 本のアプリすべてで動画にしました。3840x1646 で 6 秒のヘッダーと、1920x1280 で 5 秒の検索結果動画で、Viral Captions は先に静止画のヘッダーと検索動画で出しましたが、ほかの 3 本にヘッダー動画ができたあと、その静止画のヘッダーも動画に差し替えました。
 
 ### UI ではなく、できあがるものを見せる
 
@@ -327,11 +327,11 @@ Mirror Howl と Panda Stream はオープンソースです。試すなら、Mir
 
 ### 4 本の結果
 
-Viral Captions は以前の静止画のヘッダーをそのまま使い、検索動画はキャプションスタイルの壁です。
+Viral Captions は「tap」をタップすると、キャプションスタイルが次々に現れます。検索動画はキャプションスタイルの壁です。
+
+![Viral Captions のヘッダー動画(アニメーション)。最初は Subclip のロゴと「Add viral captions in one tap」が中央にあり、黄色い 3D の指差しが波紋とともに「tap」をタップする。文字が上へ移動し、クリエイターを映した縦長のキャプションスタイルの動画 7 本が左から右へ 1 本ずつ現れる(「building with Subclip」「If your videos」「feel boring」、大きめの中央のカードに「Dynamic Captions」、「moments people REMEMBER」「right captions can」「that already look good feel native」)。最後にすべてのカードが一斉に光り、少し拡大して元に戻る。](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-header-video-20261213.webp)
 
 ![Viral Captions の検索結果動画(アニメーション)。上部の Subclip のロゴと「Add viral captions in one tap」は固定で、その下で本物のキャプションスタイルのカード 7 列が、列ごとに上と下へ交互にスクロールする。継ぎ目のない 5 秒のループ。](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.webp)
-
-![3840x1646 の Viral Captions のヘッダー画像を縮小したもの。上部中央に Subclip のロゴとワードマーク、その下に「Add viral captions in one tap」、2 つの波紋とともに「tap」をタップする黄色い 3D の指差し、クリエイターのキャプションスタイルのカード 7 枚の列。キャプションは「building with Subclip」、大きめの中央のカードに「Dynamic Captions」、「moments people REMEMBER」など。](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/header-asset-20261213.webp)
 
 AI Video Editor は、プロンプトを入力すると編集済みの動画ができあがる様子を見せます。
 
@@ -351,7 +351,7 @@ Panda Stream は、iPad が生み出すライブ配信を見せます。
 
 ![Panda Stream の検索結果動画(アニメーション)。左に Panda Stream のアイコン、大きな文字の「Your iPad」と「is the streaming studio」。右では赤い LIVE バッジ付きのライブ配信のカード 2 列が、上へ途切れなくスクロールする。隅にカメラが入った Mac の画面、左右に並べたシーン、AI アバターのアップ、Mac の画面に重ねた拡大鏡のレンズ、「Be right back」のカード。](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.webp)
 
-フレームを 1 つずつ確認したい人向けに、それぞれ小さな MP4 も置いています。AI Video Editor の[ヘッダー](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-header-video-20261213.mp4)と[検索](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-search-video-20261213.mp4)、Mirror Howl の[ヘッダー](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-header-video-20261213.mp4)と[検索](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-search-video-20261213.mp4)、Panda Stream の[ヘッダー](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-header-video-20261213.mp4)と[検索](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.mp4)、Viral Captions の[検索](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.mp4)です。
+フレームを 1 つずつ確認したい人向けに、それぞれ小さな MP4 も置いています。AI Video Editor の[ヘッダー](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-header-video-20261213.mp4)と[検索](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-search-video-20261213.mp4)、Mirror Howl の[ヘッダー](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-header-video-20261213.mp4)と[検索](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-search-video-20261213.mp4)、Panda Stream の[ヘッダー](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-header-video-20261213.mp4)と[検索](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.mp4)、Viral Captions の[ヘッダー](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-header-video-20261213.mp4)と[検索](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.mp4)です。
 
 ### 編集できるプロジェクトとして開く
 
@@ -549,6 +549,33 @@ tl.to(["#l2", "#l3", "#l4", "#l5"], { opacity: 0, duration: 0.45 }, 4.9);
 ```
 
 最後に AC を押すのは、見せ場というだけではありません。表示を最初のフレームの状態に戻し、ループをつなげる役目があります。
+
+### パターン 6:タップ、カードが 1 枚ずつ登場、そして光る
+
+Viral Captions のヘッダーは、「in one tap」を小さな物語として見せます。最初の 1 秒はロゴと見出しが中央にあり、手が波紋とともに「tap」という単語をタップします。続いて文字が上へ移動し、7 本のキャプション動画が左から右へ 1 本ずつ現れ、最後にすべてのカードが一斉に光って、少し拡大して元に戻ります。これは継ぎ目のないループではなく物語なので、App Store がもう一度再生すると、タップから始まり直します。
+
+タイムラインを短く削ったスケッチです(実際のレイヤーのソースそのものではありません)。
+
+```js
+const CARDS = ["#c0", "#c1", "#c2", "#c3", "#c4", "#c5", "#c6"]; // left to right
+tl.fromTo("#hand", { scale: 1 }, { scale: 0.9, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, 0.5);
+tl.fromTo("#ripple", { scale: 0.6, opacity: 0.8 }, { scale: 1.6, opacity: 0, duration: 0.5, immediateRender: false }, 0.6);
+tl.to("#hand", { opacity: 0, duration: 0.2 }, 1.0);
+tl.to("#title", { y: -340, duration: 0.6, ease: "power3.inOut" }, 1.0);             // text glides to the top
+CARDS.forEach((c, i) => tl.fromTo(c, { opacity: 0, y: 60, scale: 0.92 },           // cards arrive one by one
+  { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, 1.5 + i * 0.25));
+tl.to(CARDS, { scale: 1.04, duration: 0.3, ease: "sine.out" }, 4.9)                 // shine together
+  .to(CARDS, { scale: 1, duration: 0.4, ease: "sine.inOut" }, 5.2);
+tl.fromTo(CARDS.map((c) => c + " .sheen"), { x: "-120%" }, { x: "220%", duration: 0.7, ease: "power2.inOut", immediateRender: false }, 4.9);
+tl.set({}, {}, 6);
+```
+
+共有している [Viral Captions のプロジェクト](https://www.subclip.app/showcase/o66Hn37)(3840x2160)の中で HyperFrames のレイヤーを編集して作り、4K で書き出してから、真ん中のヘッダーの帯を切り出しました。
+
+```bash
+ffmpeg -i render-4k.mp4 -vf crop=3840:1646:0:257 -an -c:v libx264 -preset slow -crf 16 \
+  -pix_fmt yuv420p -movflags +faststart header-video-3840x1646.mp4
+```
 
 ### フィードバックで作り直す
 
@@ -835,7 +862,7 @@ Stop there and show me the 6 PNGs. Do not upload anything to App Store Connect.
 
 ### App Store のスクリーンショット、ヘッダー、検索動画にはどのサイズが必要ですか?
 
-今回は、iPhone のスクリーンショットが 1290x2796(6.9 インチのセット)、iPad のスクリーンショットが 13 インチのセット向けの 2732x2048、ヘッダーが 3840x1646(Viral Captions は PNG、ほかの 3 本は 6 秒の動画)で重要な中身は x 1097〜2743、y 493〜1154 のセーフボックスに入れ、検索結果動画が 1920x1280(最大 3840x2560)の 3:2 でした。動画は H.264、yuv420p、30 fps で、音声トラックはありません。Apple は一覧を変えることがあるので、書き出す前に App Store Connect で最新の一覧を確認してください。
+今回は、iPhone のスクリーンショットが 1290x2796(6.9 インチのセット)、iPad のスクリーンショットが 13 インチのセット向けの 2732x2048、ヘッダーが 3840x1646(4 本とも 6 秒の動画。Viral Captions は最初は PNG でした)で重要な中身は x 1097〜2743、y 493〜1154 のセーフボックスに入れ、検索結果動画が 1920x1280(最大 3840x2560)の 3:2 でした。動画は H.264、yuv420p、30 fps で、音声トラックはありません。Apple は一覧を変えることがあるので、書き出す前に App Store Connect で最新の一覧を確認してください。
 
 ### App Store のスクリーンショットに AI で生成した人物や手を使ってもいいですか?
 
