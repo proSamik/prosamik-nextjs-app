@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz theo dõi thứ hạng trang app và trang giá của bạ
 
 Apple liên tục thay đổi điều khoản App Store tại Liên minh châu Âu (EU) để tuân thủ Digital Markets Act (DMA), và báo chí tháng 8/2026 đưa tin về một đợt đại tu nữa. Bài này tóm tắt những gì được đưa tin, nhưng quan trọng hơn là chỉ cho bạn những gì nên tự kiểm tra. Điều khoản, mức phí và ngày áp dụng đều thay đổi, và chúng được quyết định trong hợp đồng developer của chính Apple, không phải trong các bài tóm tắt trên blog.
 
+![Sơ đồ: nếu app của bạn không có mặt ở EU, các thay đổi này không áp dụng cho bạn. Nếu có, câu hỏi tiếp theo là bạn phân phối thế nào. Trên App Store là mức phí tiêu chuẩn, mà các nguồn lại đưa số khác nhau, nên cần kiểm tra. Với chợ ứng dụng thay thế hoặc phân phối qua web, có tin về Core Technology Commission 5% từ ngày 1 tháng 10 năm 2026. Link mua hàng hay thanh toán thay thế trong app được xử lý riêng. Trong mọi trường hợp, trước khi quyết định hãy đọc điều khoản EU hiện hành của Apple, tính phí store, phí xử lý thanh toán và thuế, rồi lưu lại ghi chú có ngày tháng.](https://cdn.prosamik.com/blogs/eu-app-store-rules-for-developers/eu-app-store-rules-2026-decision-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Theo các báo cáo, Apple đã thay Core Technology Fee tính trên mỗi lượt cài bằng Core Technology Commission 5% trên giao dịch kỹ thuật số. Khoản này áp dụng cho app phân phối ngoài App Store tại EU, có hiệu lực từ ngày 1 tháng 10 năm 2026. Developer tại EU cũng được chuyển sang một bộ điều khoản duy nhất. Đừng tin con số nào ở đây khi chưa đối chiếu với điều khoản developer hiện hành của Apple. Nếu có tiền bạc liên quan, hãy hỏi thêm một chuyên gia có chuyên môn.
