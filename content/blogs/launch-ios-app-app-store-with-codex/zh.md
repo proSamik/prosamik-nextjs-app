@@ -18,6 +18,8 @@ Codex 能帮你写代码、修 bug、跑构建、整理发布说明，但替代�
 
 我并没有为这篇文章真的用 Codex 上架过一个应用，所以这里没有第一人称的上架故事。Apple 的步骤来自 Apple 官方文档，Codex 的步骤来自 OpenAI 的 CLI 文档。有些参数或界面文案我没能核实，文中会直接说明。
 
+![示意图：Codex 在沙盒里负责代码、测试、构建修复和发布说明。Apple 的步骤由你在 Xcode 和 App Store Connect 里手动完成：AGENTS.md 和 /permissions、Developer Program 和 App 记录、代码就绪后 Product > Archive、用 Distribute App 上传、带内部测试员的 TestFlight（出问题的地方交回 Codex），最后 Submit for review 提交给 App Review。签名密钥、Apple ID、上传和提交都不交给代理。](https://cdn.prosamik.com/blogs/launch-ios-app-app-store-with-codex/ios-app-store-launch-codex-diagram-20261214.webp)
+
 ## 简短回答
 
 先加入 Apple Developer Program，在 App Store Connect 创建应用记录，用 Xcode 创建归档（Product > Archive），通过 Distribute App 上传，在 TestFlight 里测试，最后提交该构建去审核。Codex 负责改代码、修构建问题、列检查清单，但要在一个碰不到签名密钥和账号的沙盒里运行。
