@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz は Web アプリ、REST API、MCP でキーワード順�
 
 先に正直に書いておきます。これは調べて書いたセットアップガイドです。コマンドは上流の README とドキュメントから拾い、2026-11-17 に確認しました。この Linux 構成をそのまま実行したわけではありません。実際に動かしたのは Windows 版(UTM 上の Windows 11 ARM64 ゲストで、`windows-mcp` を HTTP のポート 8000 で公開)です。Linux も形は同じで、Mac 側にエージェント、操作したいマシンの中に MCP サーバーを置きます。上流で確認できなかった部分は、そのつど明記しています。
 
+![図:Mac の Claude Code には、http://127.0.0.1:5200/mcp と bearer トークンを使う linux-vm エントリがあります。ssh -N -L 5200 のトンネルが、Ubuntu on Xorg のデスクトップセッションで起動した computer-use-linux mcp --listen 127.0.0.1:5200 につながります。サーバーは AT-SPI のアクセシビリティツリーを読み、入力とウィンドウ操作に xdotool、wmctrl、xprop を使って、デスクトップアプリのスクリーンショット、クリック、入力を行います。トークンなしのリクエストは 401 になり、トンネルが通っている証拠になります。Wayland は設定が増えるので、まず X11 で始めます。](https://cdn.prosamik.com/blogs/linux-mcp-server-ubuntu-desktop-control/linux-mcp-server-ssh-tunnel-x11-diagram-20261214.webp)
+
 ## 結論
 
 いちばん短いドキュメント通りの手順は、Ubuntu の X11 セッションで `computer-use-linux` を localhost で待ち受けさせ、SSH トンネル経由でつなぐ方法です。
