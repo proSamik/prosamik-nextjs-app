@@ -18,6 +18,8 @@ Un e-mail quotidien de Codex, c'est une tâche planifiée qui fait un travail, �
 
 Je n'ai pas fait tourner d'automatisation d'e-mail sur la durée pour écrire cet article. La planification et le comportement du CLI viennent de la doc d'OpenAI, et les options d'envoi sont des pistes de conception, signalées comme telles.
 
+![Schéma : avec l'option 1, une tâche planifiée dans l'appli tourne chaque jour et dépose son résultat dans Scheduled, éventuellement sous forme de brouillon via un connecteur mail que tu envoies toi-même. Avec l'option 2, cron lance codex exec en sandbox read-only avec --output-last-message, qui écrit latest.txt. Ton propre script d'envoi garde les identifiants mail et envoie le résumé à un seul destinataire codé en dur.](https://cdn.prosamik.com/blogs/codex-daily-email-automation/codex-daily-digest-email-flow-diagram-20261214.webp)
+
 ## Réponse rapide
 
 Crée une tâche planifiée dans l'appli de bureau ChatGPT ou dans Codex, donne-lui un prompt durable et le sandbox le plus strict qui fonctionne, et fais-lui déposer le résumé dans sa boîte de réception. Pour l'e-mail, soit tu laisses la tâche créer un brouillon via un connecteur mail que tu contrôles, soit tu lances `codex exec` depuis cron, tu sauvegardes le dernier message avec `--output-last-message` et tu l'envoies avec un outil d'e-mail classique. Pour les planifications dans l'appli, garde l'ordinateur allumé et l'appli ouverte.
