@@ -18,6 +18,8 @@ PowerShell est la ligne de commande par défaut pour développer sous Windows, m
 
 Si tu gères aussi un serveur, le côté Linux est dans [les commandes de base d'un VPS Linux](/blogs/basic-linux-vps-commands-self-hosting). Cet article en est l'équivalent pour Windows.
 
+![Schéma : une carte des groupes de commandes PowerShell de ce guide, autour de PowerShell 7 ou du 5.1 intégré. Fichiers et dossiers avec Get-ChildItem et Remove-Item -WhatIf, processus avec Get-Process et Stop-Process, ports avec Get-NetTCPConnection, tests réseau avec Test-NetConnection, ssh et scp, espace disque avec Get-PSDrive, paquets avec winget et nettoyage planifié avec Register-ScheduledTask. Pour le travail sur serveur, WSL ou Git Bash te donnent les vraies commandes Linux.](https://cdn.prosamik.com/blogs/windows-powershell-commands-for-developers/powershell-developer-command-groups-diagram-20261214.webp)
+
 ## La réponse courte
 
 Utilise `Get-ChildItem` (alias `ls`) pour les fichiers, `Get-Process` et `Stop-Process` pour les processus, `Test-NetConnection -ComputerName host -Port 443` pour tester un port TCP, `ssh` pour les serveurs, `winget` pour les paquets et `Register-ScheduledTask` pour les tâches planifiées. Si tu préfères bosser à la Linux, passe par WSL.
