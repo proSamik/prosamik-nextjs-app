@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz は検索順位と AI の引用をトラッキングしま
 
 構造化データとは、ページの中身が何なのか(記事なのか、質問と回答のリストなのか、パンくずリストなのか)を機械が読める JSON で書いておくものです。検索エンジンはこれでページを理解しますし、構造がきれいなページは AI にも引用しやすい文章を渡せます。この記事では Next.js での追加方法と、やってはいけないことを紹介します。
 
+![図:フロントマターと表示中の FAQ から、同じデータをもとに 3 つのスキーマを生成します。Article または BlogPosting、BreadcrumbList、そして FAQ が表示されている場合だけ FAQPage です。3 つとも、< をエスケープしたうえでサーバーでレンダリングする application/ld+json の script タグに入れます。FAQ のリッチリザルトは限られていますが、Google はこれでページを理解し、AI のパーサーは明確な質問と回答のペアを受け取れます。Rich Results Test、次に Schema Markup Validator で検証し、読者に見える内容だけをマークアップします。](https://cdn.prosamik.com/blogs/faq-schema-json-ld-nextjs-ai-citations/nextjs-json-ld-faq-schema-diagram-20261214.webp)
+
 ## 結論から
 
 ページのコンポーネントで、`Article`、`BreadcrumbList`、そして画面に FAQ があるページでは `FAQPage` 用の `<script type="application/ld+json">` タグを出力します。データは読者に見える内容と一致させてください。検証には Google のリッチリザルトテストと Schema Markup Validator を使います。
