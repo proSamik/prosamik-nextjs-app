@@ -18,6 +18,8 @@ PowerShell is the default command line for Windows development, but its commands
 
 If you also manage a server, the Linux side is covered in [basic Linux VPS commands](/blogs/basic-linux-vps-commands-self-hosting). This post is the Windows counterpart.
 
+![Diagram: a map of the PowerShell command groups around PowerShell 7 or the built-in 5.1. Files with Get-ChildItem and Remove-Item -WhatIf, processes with Get-Process and Stop-Process, ports with Get-NetTCPConnection, network checks with Test-NetConnection, ssh and scp, disk usage with Get-PSDrive, packages with winget, and cleanup with Register-ScheduledTask. For server work, use WSL or Git Bash.](https://cdn.prosamik.com/blogs/windows-powershell-commands-for-developers/powershell-developer-command-groups-diagram-20261214.webp)
+
 ## Quick answer
 
 Use `Get-ChildItem` (alias `ls`) for files, `Get-Process` and `Stop-Process` for processes, `Test-NetConnection -ComputerName host -Port 443` to test a TCP port, `ssh` for servers, `winget` for packages, and `Register-ScheduledTask` for scheduled jobs. For a Linux-first workflow, use WSL.
