@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz sigue las citas y el posicionamiento en IA, con explorador
 
 Un archivo `llms.txt` es un índice en Markdown, en la raíz de tu sitio, que le dice a las herramientas basadas en modelos de lenguaje qué páginas importan. Un "gemelo Markdown" es una copia limpia de cada página en Markdown, en una URL predecible. Juntos le dan a los agentes el contenido sin menús, anuncios ni scripts. En esta guía te enseño el patrón para un sitio con el App Router de Next.js.
 
+![Diagrama: Tus posts, leídos con el mismo loader que el sitemap, alimentan tres rutas: /llms.txt con título, resumen y enlaces a las páginas .md, el gemelo en Markdown en /blogs/slug.md servido como text/markdown, y la página HTML en /blogs/slug. Los agentes leen primero el índice, piden el .md o envían Accept: text/markdown, y navegadores y buscadores reciben el HTML. El gemelo apunta a la página HTML con una cabecera Link canonical.](https://cdn.prosamik.com/blogs/llms-txt-and-markdown-twins-for-ai-agents/llms-txt-markdown-twin-routes-diagram-20261214.webp)
+
 ## La respuesta corta
 
 - O deja que Dualmark genere todo esto (mira el atajo más abajo).
