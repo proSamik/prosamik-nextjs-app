@@ -18,6 +18,8 @@ PowerShell là command line mặc định để phát triển trên Windows, nh�
 
 Nếu bạn cũng quản lý server, phần Linux nằm ở bài [các lệnh Linux VPS cơ bản](/blogs/basic-linux-vps-commands-self-hosting). Bài này là phiên bản dành cho Windows.
 
+![Sơ đồ: bản đồ các nhóm lệnh PowerShell trong bài, xoay quanh PowerShell 7 hoặc bản 5.1 có sẵn. File và thư mục với Get-ChildItem và Remove-Item -WhatIf, process với Get-Process và Stop-Process, port với Get-NetTCPConnection, kiểm tra mạng với Test-NetConnection, ssh và scp, dung lượng ổ đĩa với Get-PSDrive, gói phần mềm với winget, và dọn dẹp theo lịch với Register-ScheduledTask. Khi làm việc với server, WSL hoặc Git Bash cho bạn lệnh Linux thật.](https://cdn.prosamik.com/blogs/windows-powershell-commands-for-developers/powershell-developer-command-groups-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Dùng `Get-ChildItem` (alias `ls`) cho file, `Get-Process` và `Stop-Process` cho process, `Test-NetConnection -ComputerName host -Port 443` để thử một cổng TCP, `ssh` cho server, `winget` cho package và `Register-ScheduledTask` cho job theo lịch. Nếu bạn quen làm việc kiểu Linux hơn, hãy dùng WSL.
