@@ -4,9 +4,9 @@ seoTitle: Screenshot, header và video App Store bằng Claude Code
 description: Claude Code làm screenshot App Store, video header và video search results cho bốn app bằng Figma và HyperFrames, rồi upload bằng API.
 category: Apple App Store
 publishedAt: 2026-12-13T23:30:00+05:30
-updatedAt: 2026-12-14T13:00:00+05:30
+updatedAt: 2026-12-14T20:00:00+05:30
 order: 177
-readTime: 32 min
+readTime: 36 min
 primaryKeyword: app store screenshot generator
 keywords: [app store screenshot generator, app store header image, app store search results video, app store screenshots claude code, figma mcp app store screenshots, app store connect api screenshots, ai app store screenshots, app store product page header, app store screenshot sizes 2026, tạo screenshot app store, kích thước screenshot app store 2026, làm screenshot app store bằng ai, ảnh header app store, video kết quả tìm kiếm app store]
 related: [app-store-connect-api-screenshots-header-search-assets, how-to-create-app-store-screenshots-figma, design-app-mockups-figma-ai-agent-mcp, ai-agent-test-app-real-iphone-android]
@@ -801,6 +801,89 @@ Mọi placement đều trả về `ACTIVE`, và các video nằm ở `PREPARE_FO
 
 Trong phiên này không có gì được gửi duyệt. Mọi thứ nằm chờ trong bản nháp 2.0 cho đến khi mình tự gửi.
 
+## Những điểm lắt léo khi gửi duyệt
+
+Làm phần hình ảnh mất một ngày. Chuẩn bị bốn app (Viral Captions, AI Video Editor, Mirror Howl và Panda Stream) để gửi App Review vào ngày 14 tháng 12 năm 2026 mất thêm một ngày nữa với nhiều chỗ sửa nhỏ. Dưới đây là từng chỗ, kèm cách đã sửa. Các lệnh gọi API đằng sau, kèm script, nằm trong [hướng dẫn App Store Connect API](/blogs/app-store-connect-api-screenshots-header-search-assets).
+
+### Media Manager cũng cần một bộ iPhone 6.1"
+
+Media Manager mới trong App Store Connect hiện ô "iPhone with Dynamic Island (medium display)" là trống khi bạn chỉ upload bộ 6.7" (`APP_IPHONE_67`). Mình resize chính các slide đó về 1179x2556 và upload dưới dạng `APP_IPHONE_61`:
+
+```bash
+mkdir -p iphone-61
+for f in iphone/*.png; do
+  magick "$f" -resize 1179x2556! -alpha off "iphone-61/$(basename "$f")"
+done
+```
+
+Sau đó asset library hiện các nhóm placement `IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE`, `IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE` và `IPAD_13_PROFILE`. Display type mới chưa có screenshot set nào, nên script thay thế phải tạo set khi nó chưa có thay vì giả định là nó đã tồn tại. App chỉ dành cho iPad (`TARGETED_DEVICE_FAMILY = 2`, như Panda Stream) có thể để trống các tab iPhone.
+
+### TestFlight: build nào cũng cần beta review riêng
+
+- Mỗi build cần được Beta App Review duyệt riêng. Một build cũ đã được duyệt không áp dụng sang build mới, và dù sao build TestFlight cũng hết hạn sau 90 ngày.
+- `POST /v1/betaAppReviewSubmissions` trả về `422 ENTITY_UNPROCESSABLE` kèm "Please try again later" mà không nói lý do. Mình đã kiểm tra các nguyên nhân thường gặp: "What to Test" bị trống ở một build, nên mình đã điền vào; email feedback và thông tin liên hệ đã có; `usesNonExemptEncryption` là false; và các build được làm bằng Xcode bản release. Nó vẫn từ chối.
+- Giao diện web mới không có nút Submit trên trang nhóm TestFlight. Hãy kiểm tra xem có banner thỏa thuận (agreement) nào đang chờ không trước, rồi gửi trong App Store Connect, nơi hiện lý do thật thay vì chỉ một lỗi 422 trơn.
+
+### Support URL, marketing URL và What's New
+
+- **Support URL không được là link `mailto:`.** Lệnh PATCH trả về 409. Hãy đặt một mục Support có email hỗ trợ của bạn trên một trang thật (mình thêm `#support` vào trang GitHub Pages của từng app) và trỏ Support URL vào đó. Marketing URL có thể là một trang khác; của mình là các trang project trên prosamik.com.
+- **Không đặt được What's New cho version đầu tiên 1.0.** `whatsNew` trả về `409 STATE_ERROR`. Để trống cho đến bản cập nhật đầu tiên.
+
+### Các trường cần điền trước khi Add for Review
+
+App Store Connect đòi tất cả những thứ này trước khi Add for Review, và API đặt được từng cái:
+
+- `copyright` trên App Store version.
+- Category chính và category phụ trong app info. Nếu category phụ đang giữ đúng category bạn muốn làm category chính, bạn sẽ gặp "You may not select the same category twice", nên hãy đổi category phụ trước.
+- `contentRightsDeclaration` trên app.
+- Toàn bộ khai báo age rating. Nó có khoảng 26 câu hỏi, và app mới bắt đầu với phần lớn câu hỏi chưa được trả lời.
+- Thông tin liên hệ cho review và ghi chú cho App Review. Mình chép thông tin liên hệ từ phần beta review details của app trên TestFlight.
+
+### App Privacy chỉ làm được trên web UI
+
+Các câu trả lời App Privacy không đặt được bằng API, nên hãy làm trong App Store Connect:
+
+- App không có analytics và không có server: "Data Not Collected".
+- App có PostHog: Email, User ID, Product Interaction và Diagnostics cho mục "Analytics", cộng thêm Coarse Location (từ GeoIP) và Device ID (install ID của analytics). Tất cả đều liên kết với người dùng, không cái nào dùng để tracking.
+- Mỗi loại dữ liệu được publish riêng khi bạn hoàn tất hộp thoại của nó. Không có một lần publish chung ở cuối.
+- Với mình, thêm một mục đích (purpose) vào loại dữ liệu đã lưu làm "Linked to user" bị đổi lại thành No. Cuối cùng hãy mở lại từng loại và kiểm tra.
+
+### Ghi chú review cho app cần app đi kèm
+
+Mirror Howl cần Mirror Howl for Mac, và tính năng điều khiển cần Developer Mode của iOS 27. Reviewer không biết điều đó sẽ từ chối app, nên phần ghi chú App Review nói rõ:
+
+- cách lấy app Mac (link đến GitHub releases);
+- cách test, từng bước;
+- app iOS chỉ dùng public API, và việc điều khiển đến từ các developer device service của macOS, chính là những service mà Xcode dùng;
+- mọi thứ khác đều chạy được mà không cần Developer Mode.
+
+Ghi chú của Panda Stream giải thích nơi tải sender cho Mac và cách ghép đôi (pair), và rằng việc lên live là tùy chọn vì nó cần stream key.
+
+### Checklist rủi ro khi review
+
+Trước khi gửi, mình rà từng app để tìm những thứ hay khiến app bị từ chối:
+
+- **Gói truy cập có thời hạn bán dưới dạng consumable.** Quyền truy cập có hết hạn nên là subscription hoặc non-renewing subscription.
+- **Thương hiệu của đối thủ trong keyword**, ví dụ "tiktok editor". Hãy bỏ chúng đi.
+- **"Beta" hoặc TestFlight trong mô tả App Store.** Trang app trên store mô tả app đã phát hành.
+- **Code GPL hoặc AGPL** trong bản build App Store. Kiểm tra license của chính bạn và của mọi dependency.
+- **Sign in with Apple** khi app có đăng nhập bằng Google.
+- **Xóa tài khoản** ngay trong app khi app có tài khoản.
+- **Restore Purchases** khi app bán bất cứ thứ gì.
+
+### Hai bug của chính mình
+
+**Video HyperFrames bị đứng hình trong bản export của Subclip.** Một video bên trong layer HyperFrames hiện frame đầu tiên suốt cả clip. Renderer chỉ lấy frame video từ địa chỉ HTTPS công khai, trong khi media của project được đưa cho nó dưới dạng địa chỉ `127.0.0.1`. Một đường capture thứ hai, dùng cho export từng đoạn và ảnh tĩnh `view_frame`, thì hoàn toàn không chèn frame video. Bản sửa, nằm trong code AI Editor và sẽ có trong bản build app tiếp theo, link video của project vào thư mục render dưới dạng file local và dùng video frame injector của engine HyperFrames. Bên trong một layer HyperFrames, media của project được tham chiếu như sau:
+
+```html
+<video id="hero-v" class="clip" src="subclip-media://asset/<ASSET_ID>" muted playsinline
+       data-start="0" data-duration="5" data-track-index="1"></video>
+```
+
+Một project Subclip được chia sẻ chỉ phát video trên trang showcase khi nó có một bản export đầy đủ đã hoàn tất của version hiện tại. Sau khi sửa, hãy export lại để trang có video của version hiện tại.
+
+**Editor iOS làm tròn độ dài project lên thành số giây chẵn.** Một clip kết thúc ở 12.03 s cho ra project 13 s. Giờ độ dài luôn bằng điểm kết thúc của item cuối cùng, tăng ngay khi bạn kéo, và trở về đúng chỗ khi bạn thả. Dù video của bạn được làm bằng gì, hãy kiểm tra độ dài thật trước khi upload: dòng `ffprobe` ở Bước 7 in ra con số đó.
+
 ## Xử lý lỗi
 
 | Triệu chứng | Nguyên nhân | Cách sửa |
@@ -821,6 +904,13 @@ Trong phiên này không có gì được gửi duyệt. Mọi thứ nằm chờ
 | Thấy giật khi video lặp lại | Có tween không quay về điểm xuất phát, hoặc đoạn cuộn di chuyển nhiều hơn hay ít hơn một chu kỳ | Kết thúc mọi tween ở chỗ nó bắt đầu, cuộn đúng một chu kỳ với `ease: "none"`, và so ảnh tĩnh ở 0 s với ở cuối |
 | Clip trong thẻ bị giật ở điểm lặp | Clip không ở frame đầu khi kết thúc | Crossfade một bản sao đè lên trong 0.5 s cuối để nó dừng đúng ở frame đầu |
 | Bản đầu tiên của ba video bị loại | Chúng cho thấy UI của app, không phải thứ app làm ra | Cho thấy kết quả: video hoàn chỉnh, livestream, một thiết bị đang được điều khiển |
+| Media Manager hiện ô iPhone 6.1" là trống | Chỉ upload bộ 6.7" (`APP_IPHONE_67`) | Upload bản 1179x2556 dưới dạng `APP_IPHONE_61`, tạo set nếu chưa có |
+| `POST /v1/betaAppReviewSubmissions` trả về 422 "Please try again later" | Không có lý do; trong trường hợp của mình không phải do What to Test trống, thông tin liên hệ hay encryption | Kiểm tra banner thỏa thuận đang chờ, rồi gửi trong App Store Connect để xem lý do thật |
+| Lưu Support URL trả về 409 | Link `mailto:` không được chấp nhận | Trỏ nó vào một trang thật có mục Support |
+| Đặt What's New trả về `409 STATE_ERROR` | Version là bản đầu tiên của app, 1.0 | Bỏ qua What's New cho đến bản cập nhật đầu tiên |
+| "You may not select the same category twice" | Category phụ đang giữ category bạn muốn làm category chính | Đổi category phụ trước, rồi đến category chính |
+| "Linked to user" lại thành No trong App Privacy | Thêm purpose vào loại dữ liệu đã lưu làm nó bị reset | Mở lại từng loại dữ liệu ở cuối và đặt lại |
+| Video trong layer HyperFrames đứng ở frame đầu trong bản export Subclip | Các bản build app cũ đưa media của project cho renderer dưới dạng địa chỉ `127.0.0.1` | Cập nhật app; tham chiếu media bằng `subclip-media://asset/<id>` |
 
 ## Bảo mật
 
@@ -882,7 +972,11 @@ Header là ảnh (hoặc video) rộng ở đầu trang sản phẩm iOS 27, ở
 
 ### Nên upload bao nhiêu screenshot?
 
-Mình dùng 6 cái cho mỗi thiết bị: một slide bìa với lời hứa chính, rồi mỗi slide một tính năng. Apple cho tối đa 10 cái mỗi kích thước màn hình. Upload kích thước iPhone lớn nhất thì Apple sẽ thu nhỏ cho các iPhone nhỏ hơn, đó là lý do mình xóa bộ 6.5 inch cũ.
+Mình dùng 6 cái cho mỗi thiết bị: một slide bìa với lời hứa chính, rồi mỗi slide một tính năng. Apple cho tối đa 10 cái mỗi kích thước màn hình. Upload kích thước iPhone lớn nhất thì Apple sẽ thu nhỏ cho các iPhone nhỏ hơn, đó là lý do mình xóa bộ 6.5 inch cũ. Media Manager mới vẫn hiện ô 6.1 inch "iPhone with Dynamic Island (medium display)" là trống, nên mình upload thêm bản 1179x2556 dưới dạng `APP_IPHONE_61`.
+
+### App Store Connect cần gì trước khi Add for Review hoạt động?
+
+Ngoài screenshot và một build: copyright, một category chính và một category phụ, khai báo content rights, toàn bộ bảng câu hỏi age rating, thông tin liên hệ cho review kèm ghi chú, một Support URL là trang web thật (không phải `mailto:`), và các câu trả lời App Privacy. Tất cả trừ App Privacy đều đặt được bằng App Store Connect API; App Privacy chỉ làm được trên web UI.
 
 ### Có bỏ qua Figma và tạo slide trực tiếp được không?
 
