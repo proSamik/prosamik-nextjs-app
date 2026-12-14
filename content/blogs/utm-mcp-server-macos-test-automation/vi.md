@@ -18,6 +18,8 @@ Bài này hướng dẫn bạn chạy macOS trong UTM trên Mac Apple Silicon, c
 
 Mình chưa chạy đúng setup này. Các chi tiết về UTM, Apple và MCP server lấy từ tài liệu upstream, kiểm tra ngày 2026-11-17. Còn bản Windows của workflow này thì mình đã test (host macOS, UTM, guest Windows 11 ARM64), và cách nối host với guest cũng cùng một ý tưởng. Câu chuyện đó nằm trong bài [UTM MCP server để test tự động trên Windows](/blogs/utm-mcp-server-windows-test-automation).
 
+![Sơ đồ: sáu bước biến máy khách macOS trong UTM thành VM sẵn sàng cho agent. Tạo VM bằng Virtualization cho macOS 12+, thêm một user dùng tạm có bật Remote Login, rồi chạy macos-mcp qua SSH trên localhost. Cấp Accessibility và Screen Recording một lần trong giao diện của máy khách, vì SSH không làm được. Chụp snapshot hoặc clone VM làm bản gốc, rồi tunnel cổng 8000 từ máy chủ và thêm macos-vm vào Claude Code.](https://cdn.prosamik.com/blogs/utm-mcp-server-macos-test-automation/utm-macos-guest-mcp-setup-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Tạo một VM macOS trong UTM (Virtualization, macOS 12+) và để UTM tải IPSW mới nhất.
