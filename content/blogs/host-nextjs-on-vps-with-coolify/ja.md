@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz は公開したページの検索順位や AI 検索での
 
 私は Next.js 16 の小さなサイトを、リポジトリに Dockerfile を置かず Railpack でビルドして動かしています。もう少し大きなアプリは Dockerfile からビルドしています。以下のコマンドと UI の手順は、自分の環境の話だと断っている部分を除いて、Coolify の公式ドキュメントに沿っています。
 
+![図:Deployすると、CoolifyがGitリポジトリを取得し、RailpackかDockerfileでDockerイメージをビルドして、ポート3000のNext.jsコンテナとして起動します。ブラウザからapp.example.comへのリクエストは、AレコードをたどってLinux VPSに届き、プロバイダーのファイアウォールとufwを通り、ポート80と443でHTTPSを処理するCoolifyのプロキシを経てコンテナに届きます。](https://cdn.prosamik.com/blogs/host-nextjs-on-vps-with-coolify/nextjs-vps-coolify-build-request-path-diagram-20261214.webp)
+
 ## 先に結論
 
 CPU 2 コア、RAM 2 GB、空きディスク 10 GB 以上の新しい Linux サーバーを用意します。root で Coolify のインストールスクリプトを実行し、ポート 8000 でダッシュボードを開いて、すぐに管理者アカウントを作ります。そのあとプロジェクトを作り、Git リポジトリをリソースとして追加し、ビルドパックを選び、ポートとドメインを設定してデプロイします。
