@@ -18,6 +18,8 @@ Ce guide montre comment transformer une VM Windows sous UTM en banc d'essai repr
 
 J'ai testé moi-même l'invité Windows 11 ARM, le réseau partagé et la partie serveur MCP. Les parties `utmctl` et AppleScript viennent de la doc d'UTM et je n'ai pas lancé ces commandes telles quelles. Je le précise quand ça compte.
 
+![Schéma : avant chaque test Windows, une boucle de six étapes tourne. utmctl arrête la VM, restaure le snapshot clean-with-mcp et la relance. Ensuite tu trouves l'IP de l'invité avec utmctl ip-address ou arp -a, tu interroges le port 8000 avec curl jusqu'à obtenir 400, puis l'agent exécute le prompt de test. Le snapshot se prend une seule fois, session Windows ouverte, serveur MCP lancé et appli intacte.](https://cdn.prosamik.com/blogs/utm-mcp-server-windows-test-automation/utm-windows-snapshot-test-loop-diagram-20261214.webp)
+
 ## La réponse courte
 
 1. Utilise Shared Network sauf si tu as une raison de ne pas le faire. Le Mac joint l'invité à une adresse du type `192.168.x.x`.
