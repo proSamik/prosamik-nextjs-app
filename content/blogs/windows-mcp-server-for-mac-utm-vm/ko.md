@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz는 웹 앱, REST API, MCP 서버로 내가 올린 가이�
 
 Windows MCP 서버는 Windows 안에서 돌면서 데스크톱 동작을 MCP 도구로 노출하는 프로그램이에요. 에이전트가 Windows를 직접 만지는 건 아니에요. `Screenshot`, `Click`, `Type` 같은 도구를 네트워크로 호출하면 서버가 대신 실행해요. 제가 쓴 서버는 오픈소스 프로젝트인 [Windows-MCP](https://github.com/CursorTouch/Windows-MCP)예요.
 
+![다이어그램: Mac의 Claude Code에 등록한 windows-vm 항목이 포트 8000의 /mcp로 HTTP 요청을 보내요. UTM 위 Windows 11 ARM VM 안에서 요청은 TCP 8000을 허용한 Windows Firewall 규칙을 지나 windows-mcp serve에 닿고, 서버가 Windows 데스크톱을 조작해요. 예약 작업 windows-mcp-server가 로그인할 때 서버를 띄우고, curl에서 400 Missing session ID가 나오면 Mac에서 접속된다는 뜻이에요.](https://cdn.prosamik.com/blogs/windows-mcp-server-for-mac-utm-vm/windows-mcp-server-utm-vm-diagram-20261214.webp)
+
 ## 빠른 답변
 
 Windows VM에서 이 순서대로 하면 돼요.
