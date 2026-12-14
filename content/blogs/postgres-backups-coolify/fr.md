@@ -18,6 +18,8 @@ Une base Postgres sur Coolify n'est pas sauvegardée tant que tu n'as pas progra
 
 Chez moi, c'est un site Next.js sur Coolify, avec Postgres comme ressource Coolify à part. Ce que je dis du comportement de Coolify vient de la documentation officielle des sauvegardes, et les commandes de restauration viennent de la documentation PostgreSQL. Je ne publie aucun chiffre sur la taille ou la durée de mes propres sauvegardes, parce que je n'en ai pas de vérifiés à partager.
 
+![Schéma : avec + Add schedule, la ressource Postgres dans Coolify reçoit une planification (cron, daily, hourly ou weekly) et écrit un dump planifié dans /data/coolify/backups sur le même serveur, où tu règles la rétention. Un upload envoie une copie hors du serveur sur S3, SFTP, FTPS ou WebDAV. pg_restore -O la charge dans restore_test, une base jetable, et tu vérifies les données avec \dt, count(*) et une appli de staging.](https://cdn.prosamik.com/blogs/postgres-backups-coolify/coolify-postgres-backup-restore-diagram-20261214.webp)
+
 ## Réponse rapide
 
 Ouvre la ressource Postgres dans Coolify, va dans **Backups**, clique sur **+ Add**, saisis une expression cron ou une fréquence nommée comme `daily`, puis clique sur **Add schedule**. Règle la rétention, ajoute une destination hors serveur, puis restaure une copie dans une base jetable et vérifie les tables de ton app. Une sauvegarde que tu n'as jamais restaurée n'est qu'un fichier.
