@@ -18,6 +18,8 @@ PostHog なら、Next.js のサーバーログをアナリティクスやエラ�
 
 自分のサイトのアナリティクスには PostHog を使っています。ただ、PostHog Logs を自分のアプリで動かしたことはありません。以下の内容はすべて PostHog のドキュメントに基づいています。使う前に、最新のドキュメントで細部を確認してください。
 
+![図:Node.jsランタイムのNext.jsルートからPostHog Logsへは2つの道があります。A(ネイティブロガー)はposthog-node 5.65以降でposthog.logger.info()を呼ぶだけで、設定が最も少なく済みます。B(OpenTelemetry)は自前のSDKを使い、NEXT_RUNTIMEがnodejsのときinstrumentation.tsが起動します。logger.emit()はOTLPログエクスポーター経由で/i/v1/logsへ送られます。どちらもusかeuのホストとプロジェクトトークンを使います。トークン、Cookie、ヘッダー、個人データは絶対にログに残しません。](https://cdn.prosamik.com/blogs/posthog-server-logs-nextjs/posthog-logs-nextjs-two-paths-diagram-20261214.webp)
+
 ## 結論
 
 `posthog-node` 5.65.0 以降をインストールし、`logs: { serviceName: 'my-app' }` を付けてクライアントを作り、`posthog.logger.info('message', { attributes })` を呼びます。OpenTelemetry を使うなら、OTLP ログエクスポーターをインストールして、`https://us.i.posthog.com/i/v1/logs`(EU ならそのホスト)に `Authorization: Bearer <project token>` を付けて送ります。どちらも `instrumentation.ts` の Node.js ランタイム判定の中で起動してください。使うのはプロジェクトトークンで、パーソナル API キーではありません。
