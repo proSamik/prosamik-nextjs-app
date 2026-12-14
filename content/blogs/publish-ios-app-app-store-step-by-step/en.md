@@ -18,6 +18,8 @@ Publishing an iOS app means joining the Apple Developer Program, creating an app
 
 ::youtube[xAXPj7uLaQA] Submitting My First iOS App (live walkthrough)
 
+![Diagram: The publishing steps in order. 1, join the Apple Developer Program. 2, create the bundle ID and app record in App Store Connect. 3, in Xcode set signing, version and build, then Product, Archive. 4, upload and test in TestFlight. 5, complete the listing with screenshots, privacy, age rating and pricing. 6, submit for review. If approved, release manually or automatically. If rejected, fix the cited issue in Resolution Center and resubmit.](https://cdn.prosamik.com/blogs/publish-ios-app-app-store-step-by-step/ios-app-store-publishing-steps-diagram-20261214.webp)
+
 ## Quick answer
 
 1. Join the Apple Developer Program.
