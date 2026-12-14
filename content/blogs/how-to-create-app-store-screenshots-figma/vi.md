@@ -18,6 +18,8 @@ Screenshot là thứ đầu tiên người ta thấy trên trang App Store của
 
 ::youtube[RDbkDFaxaq4] Cách tạo screenshot App Store nhanh và dễ bằng Figma
 
+![Sơ đồ: kiểm tra kích thước cần có trong App Store Connect, ví dụ 1320 x 2868, chụp màn hình sạch từ simulator hoặc iPhone, rồi đặt vào một component Figma có nền, tiêu đề và màn hình thiết bị. Nhân bản frame cho từng slot: Main benefit, Best features, Real proof và Call to action. Export PNG ở 1x và tải lên đúng thứ tự, vì đó là thứ tự hiển thị.](https://cdn.prosamik.com/blogs/how-to-create-app-store-screenshots-figma/figma-app-store-screenshot-workflow-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Xem App Store Connect yêu cầu những kích thước thiết bị nào.
