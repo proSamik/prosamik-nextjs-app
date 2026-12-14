@@ -20,6 +20,8 @@ VPS — это Linux-сервер, которым ты управляешь по
 
 Я использую всё это на сервере, где крутятся мои приложения на Next.js под управлением Coolify. Детали про файрвол и Docker взяты из документации Ubuntu и Docker и со страницы Coolify про файрвол.
 
+![Схема: команды Linux VPS в том порядке, в каком ты их используешь. 1. Вход через ssh root@<server-ip>. 2. Обновление через apt update и apt upgrade -y. 3. Проверка ресурсов через df -h, free -h и htop. 4. Docker: docker ps, docker logs и docker system df. 5. Файрвол: ufw allow 22 и ufw enable плюс файрвол провайдера, потому что опубликованные порты обходят ufw. 6. Еженедельный cron очистки с image и builder prune, until=168h и flock -n. Красный блок предупреждает: никогда не делай prune томов, в них могут быть данные базы. Серый блок описывает встроенную очистку Coolify: ежедневно, порог диска 80%, тома по умолчанию не трогаются.](https://cdn.prosamik.com/blogs/basic-linux-vps-commands-self-hosting/linux-vps-commands-docker-cleanup-diagram-20261214.webp)
+
 ## Короткий ответ
 
 Заходи через `ssh root@<server-ip>`, выполни `apt update && apt upgrade -y`, проверь место командой `df -h`, память командой `free -h`, следи за процессами через `htop`, смотри контейнеры через `docker ps`, читай логи через `docker logs`. Через `ufw` открывай только нужные порты и помни, что порты, опубликованные Docker, могут обходить ufw. Запланируй через cron `docker image prune` и очистку кэша сборки, а тома (volumes) вслепую никогда не чисти.
