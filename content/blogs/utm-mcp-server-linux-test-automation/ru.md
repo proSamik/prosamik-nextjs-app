@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz отслеживает, ранжируются ли тво
 
 Это изучённый гайд, а не история из боя. Команды взяты из документации UTM и README `computer-use-linux`, проверено 17.11.2026. Эту Linux-схему я пока сам не запускал. Зато запускал Windows-версию: гость Windows 11 ARM64 в UTM с Shared Network (адрес вида `192.168.x.x`) и `windows-mcp` на порту 8000. Linux-схема ниже построена по тому же шаблону.
 
+![Схема: на Mac запись linux-vm в Claude Code с bearer-токеном идёт через туннель ssh -N -L на порту 5200. В UTM, на бэкенде QEMU с Shared Network, она попадает в computer-use-linux, который слушает 127.0.0.1:5200. Этот сервер управляет MyApp в сессии Ubuntu on Xorg, под ней гостевые утилиты и Ubuntu 24.04 ARM64. После каждого прогона utmctl восстанавливает снапшот clean-mcp-ready.](https://cdn.prosamik.com/blogs/utm-mcp-server-linux-test-automation/utm-ubuntu-guest-mcp-stack-diagram-20261214.webp)
+
 ## Коротко
 
 1. Создай в UTM виртуалку Ubuntu 24.04 ARM64 с Shared Network.
