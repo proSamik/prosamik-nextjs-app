@@ -16,6 +16,8 @@ rankizzBlurb: O Rankizz faz checagens de visibilidade em IA e acompanhamento de 
 
 Visibilidade em IA é a frequência com que um assistente de IA menciona sua marca ou cita suas páginas quando alguém pergunta sobre o seu assunto. Diferente das posições no Google, não existe um relatório público único, então você mede fazendo as perguntas você mesmo e olhando o tráfego que chega de produtos de IA. Este guia mostra um método que funciona à mão e onde a automação ajuda.
 
+![Diagrama: Um ciclo de cinco passos. 1, uma lista de 20 a 50 perguntas reais de clientes. 2, rodar nos assistentes sem login e mais de uma vez. 3, registrar cada resposta como menção, link ou outro site citado no seu lugar. 4, ler as fontes citadas e olhar o tráfego de referência vindo de IA. 5, ajustar páginas, repetir num cronograma e comparar sua fatia, e recomeçar todo mês. Embaixo, o Rankizz automatiza as rodadas e o ChatGPT Business Hub mostra menções, cliques e temas, só do ChatGPT.](https://cdn.prosamik.com/blogs/track-ai-citations-and-ai-visibility/ai-citation-tracking-loop-diagram-20261214.webp)
+
 ## Resposta rápida
 
 1. Escreva de 20 a 50 perguntas reais dos seus clientes.
