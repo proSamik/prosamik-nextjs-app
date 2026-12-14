@@ -18,6 +18,8 @@ Coolify에서는 서버 위에 프로젝트가 있고, 프로젝트 안에 환�
 
 한 가지 먼저 말씀드리면, 제가 확인한 Coolify 공식 문서에는 개념과 공유 변수 설명은 있었지만 리소스를 복제하거나 옮기는 버튼까지는 나와 있지 않았어요. UI 세부 사항 중 확인하지 못한 부분은 글에서 그렇다고 밝혀 뒀어요.
 
+![다이어그램: 서버 안에 프로젝트 my-app이 있고 환경이 두 개예요. production에는 app.example.com에서 도는 Next.js 앱 web 리소스와, 런타임에 MY_DB_URL로 연결하는 postgres 리소스가 있어요. staging에는 staging 브랜치로 staging.example.com에 배포되는 별도 web 리소스와 따로 분리된 postgres 데이터베이스가 있어요. 두 web 리소스 모두 프로젝트 공유 변수를 참조해요.](https://cdn.prosamik.com/blogs/coolify-projects-environments-nextjs/coolify-project-environment-resource-diagram-20261214.webp)
+
 ## 먼저 결론부터
 
 제품 하나에 프로젝트 하나를 쓰고, 그 안에 production, staging 같은 환경을 만들어요. Next.js 앱과 Postgres 데이터베이스는 같은 환경 안에 각각 별도의 리소스로 두세요. 여러 리소스가 함께 쓰는 값은 `{{project.NAME}}` 형태로 참조하는 공유 변수로 만들고, 시크릿은 런타임에만 쓰도록 해요.
