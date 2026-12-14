@@ -18,6 +18,8 @@ Al terminar esta guía tendrás un servidor MCP funcionando en un escritorio Ubu
 
 Una aclaración honesta. Esta es una guía de configuración investigada. Los comandos salen de los README y la documentación oficiales, revisados el 2026-11-17. Todavía no he ejecutado esta configuración exacta en Linux. Sí probé la versión de Windows (un invitado Windows 11 ARM64 en UTM, con `windows-mcp` por HTTP en el puerto 8000), y la estructura en Linux es la misma: el agente en el Mac y el servidor MCP dentro de la máquina que quieres controlar. Donde no pude verificar algo en la documentación oficial, lo digo.
 
+![Diagrama: en el Mac, Claude Code tiene una entrada linux-vm para http://127.0.0.1:5200/mcp con un bearer token. Un túnel ssh -N -L 5200 llega a computer-use-linux mcp --listen 127.0.0.1:5200, iniciado en la sesión de escritorio de Ubuntu on Xorg. El servidor lee el árbol de accesibilidad AT-SPI y usa xdotool, wmctrl y xprop para la entrada y las ventanas, y así hace capturas, clics y escribe en apps de escritorio. Una petición sin token recibe 401, lo que demuestra que el túnel funciona. Wayland pide más configuración, así que empieza con X11.](https://cdn.prosamik.com/blogs/linux-mcp-server-ubuntu-desktop-control/linux-mcp-server-ssh-tunnel-x11-diagram-20261214.webp)
+
 ## Respuesta corta
 
 El camino documentado más corto es `computer-use-linux` sobre una sesión X11 de Ubuntu, escuchando en localhost y accesible mediante un túnel SSH.
