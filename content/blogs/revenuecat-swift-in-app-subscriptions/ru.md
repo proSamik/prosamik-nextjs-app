@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz показывает, как страница твоего
 
 ::youtube[8LA1O_ykskA] Как подключить RevenueCat в iOS-приложение (с Supabase)
 
+![Схема: при запуске приложения вызывается Purchases.configure с публичным SDK-ключом. Приложение загружает offerings().current, а пейволл показывает пакеты с localizedPriceString. Когда пользователь выбирает план, вызывается purchase(package:): при userCancelled ничего не происходит, иначе возвращается customerInfo. Приложение проверяет, что entitlement pro в состоянии isActive, и если да, открывает функции Pro. Восстановление покупок через restorePurchases() ведёт к той же проверке.](https://cdn.prosamik.com/blogs/revenuecat-swift-in-app-subscriptions/revenuecat-swiftui-purchase-flow-diagram-20261214.webp)
+
 ## Коротко
 
 Добавь пакет через Swift Package Manager, при запуске вызови `Purchases.configure(withAPIKey:)` с публичным ключом SDK, загрузи `Purchases.shared.offerings()`, купи пакет и открывай функции, когда `customerInfo.entitlements["pro"]?.isActive == true`.
