@@ -4,9 +4,9 @@ seoTitle: App Store Screenshots, Header and Video with Claude Code
 description: How Claude Code made App Store screenshots, header videos and search results videos for four apps with Figma and HyperFrames, then uploaded them by API.
 category: Apple App Store
 publishedAt: 2026-12-13T23:30:00+05:30
-updatedAt: 2026-12-14T13:00:00+05:30
+updatedAt: 2026-12-14T20:00:00+05:30
 order: 177
-readTime: 32 min
+readTime: 36 min
 primaryKeyword: app store screenshot generator
 keywords: [app store screenshot generator, app store header image, app store search results video, app store screenshots claude code, figma mcp app store screenshots, app store connect api screenshots, ai app store screenshots, app store product page header, app store screenshot sizes 2026]
 related: [app-store-connect-api-screenshots-header-search-assets, how-to-create-app-store-screenshots-figma, design-app-mockups-figma-ai-agent-mcp, ai-agent-test-app-real-iphone-android]
@@ -801,6 +801,89 @@ All placements came back `ACTIVE`, and the videos sat at `PREPARE_FOR_SUBMISSION
 
 Nothing was submitted for review in this session. Everything waits in the 2.0 draft until I submit it myself.
 
+## Submission quirks
+
+Making the visuals was one day. Getting the four apps (Viral Captions, AI Video Editor, Mirror Howl and Panda Stream) ready for App Review on 14 December 2026 took another day of small fixes. Here is each one with what fixed it. The API calls behind them, with scripts, are in [the App Store Connect API guide](/blogs/app-store-connect-api-screenshots-header-search-assets).
+
+### The Media Manager wants a 6.1" iPhone set too
+
+The newer Media Manager in App Store Connect shows the "iPhone with Dynamic Island (medium display)" slot as empty when you only uploaded the 6.7" set (`APP_IPHONE_67`). I resized the same slides to 1179x2556 and uploaded them as `APP_IPHONE_61`:
+
+```bash
+mkdir -p iphone-61
+for f in iphone/*.png; do
+  magick "$f" -resize 1179x2556! -alpha off "iphone-61/$(basename "$f")"
+done
+```
+
+After that the asset library shows the placement groups `IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE`, `IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE` and `IPAD_13_PROFILE`. The new display type had no screenshot set yet, so a replace script has to create the set when it's missing instead of assuming it exists. An iPad-only app (`TARGETED_DEVICE_FAMILY = 2`, like Panda Stream) can leave the iPhone tabs empty.
+
+### TestFlight: every build needs its own beta review
+
+- Each build needs its own Beta App Review approval. An approved older build doesn't carry over to the new one, and TestFlight builds expire after 90 days anyway.
+- `POST /v1/betaAppReviewSubmissions` answered `422 ENTITY_UNPROCESSABLE` with "Please try again later" and no reason. We checked the usual causes: "What to Test" was empty for one build, so we filled it; the feedback email and contact were set; `usesNonExemptEncryption` was false; and the builds were made with the release Xcode. It still refused.
+- The newer web layout has no Submit button on the TestFlight group page. Check for a pending agreement banner first, then submit in App Store Connect, which shows the real reason instead of a bare 422.
+
+### Support URL, marketing URL and What's New
+
+- **The Support URL can't be a `mailto:` link.** The PATCH answered 409. Put a Support section with your support email on a real page (we added `#support` to each app's GitHub Pages site) and point the Support URL there. The marketing URL can be a different page; ours are the project pages on prosamik.com.
+- **What's New can't be set on a first version 1.0.** `whatsNew` answered `409 STATE_ERROR`. Leave it empty until the first update.
+
+### Fields to fill before Add for Review
+
+App Store Connect asks for all of these before Add for Review, and the API can set every one:
+
+- `copyright` on the App Store version.
+- The primary and secondary category on the app info. If the secondary already holds the category you want as primary, you get "You may not select the same category twice", so move the secondary first.
+- `contentRightsDeclaration` on the app.
+- The full age rating declaration. It has about 26 questions, and a new app starts with most of them unset.
+- The review contact and the notes for App Review. We copied the contact from the app's TestFlight beta review details.
+
+### App Privacy is web UI only
+
+The App Privacy answers can't be set by API, so do them in App Store Connect:
+
+- An app with no analytics and no server: "Data Not Collected".
+- An app with PostHog: Email, User ID, Product Interaction and Diagnostics for "Analytics", plus Coarse Location (from GeoIP) and Device ID (the analytics install ID). All linked to the user, none used for tracking.
+- Each data type publishes on its own when you finish its dialog. There is no single publish at the end.
+- Adding a purpose to a data type you already saved flipped "Linked to user" back to No for us. Open each type again at the end and check it.
+
+### Review notes for apps that need a companion
+
+Mirror Howl needs Mirror Howl for Mac, and its control feature needs iOS 27 Developer Mode. A reviewer who doesn't know that will reject it, so the App Review notes say:
+
+- how to get the Mac app (a link to the GitHub releases);
+- how to test it, step by step;
+- that the iOS app uses only public APIs, and that control comes from macOS developer device services, the same ones Xcode uses;
+- that everything else works without Developer Mode.
+
+Panda Stream's notes explain where to download the Mac sender and how to pair it, and that going live is optional because it needs a stream key.
+
+### A review-risk checklist
+
+Before submitting I went through each app for the things that commonly get apps rejected:
+
+- **Time-limited passes sold as consumables.** Access that runs out should be a subscription or a non-renewing subscription.
+- **Competitor trademarks in keywords**, for example "tiktok editor". Remove them.
+- **"Beta" or TestFlight in the App Store description.** The store listing describes the released app.
+- **GPL or AGPL code** in an App Store build. Check your own licence and every dependency's.
+- **Sign in with Apple** when the app offers Google sign-in.
+- **Account deletion** inside the app when it has accounts.
+- **Restore Purchases** when it sells anything.
+
+### Two bugs of our own
+
+**HyperFrames video froze in Subclip exports.** A video inside a HyperFrames layer showed its first frame for the whole clip. The renderer only fetched video frames from public HTTPS addresses, and project media was handed to it as a `127.0.0.1` address. A second capture path, used for segment exports and `view_frame` stills, never injected video frames at all. The fix, in the AI Editor code and shipping with the next app build, links project video into the render folder as local files and uses the HyperFrames engine's video frame injector. Inside a HyperFrames layer, project media is referenced like this:
+
+```html
+<video id="hero-v" class="clip" src="subclip-media://asset/<ASSET_ID>" muted playsinline
+       data-start="0" data-duration="5" data-track-index="1"></video>
+```
+
+A shared Subclip project only plays a video on its showcase page when it has a finished full export of its current version. After an edit, export again so the page has a video of the current version.
+
+**The iOS editor rounded the project length up to whole seconds.** A clip ending at 12.03 s gave a 13 s project. Now the length always equals the end of the last item, grows live while you drag, and snaps back when the drag ends. Whatever made your video, check its real length before you upload: the `ffprobe` line in Step 7 prints it.
+
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
@@ -821,6 +904,13 @@ Nothing was submitted for review in this session. Everything waits in the 2.0 dr
 | A visible jump when the video loops | A tween doesn't return to its start, or a scroll moves more or less than one period | End every tween where it started, move scrolls exactly one period with `ease: "none"`, and compare the 0 s and end stills |
 | A clip inside a card jumps at the loop point | The clip isn't on its first frame at the end | Crossfade a second copy over the last 0.5 s so it lands on the first frame |
 | First versions of three videos were rejected | They showed the app's UI, not what it makes | Show outcomes: finished videos, streams, a device being driven |
+| The Media Manager shows the 6.1" iPhone slot as empty | Only the 6.7" set (`APP_IPHONE_67`) was uploaded | Upload 1179x2556 copies as `APP_IPHONE_61`, creating the set if it doesn't exist |
+| `POST /v1/betaAppReviewSubmissions` answers 422 "Please try again later" | No reason given; not the empty What to Test, the contact or encryption in our case | Check for a pending agreement banner, then submit in App Store Connect to see the real reason |
+| Saving the Support URL answers 409 | A `mailto:` link isn't accepted | Point it at a real page with a Support section |
+| Setting What's New answers `409 STATE_ERROR` | The version is the app's first, 1.0 | Skip What's New until the first update |
+| "You may not select the same category twice" | The secondary category already holds the category you want as primary | Change the secondary first, then the primary |
+| "Linked to user" is No again in App Privacy | Adding a purpose to a saved data type reset it | Reopen each data type at the end and set it again |
+| A video in a HyperFrames layer is frozen on its first frame in a Subclip export | Older app builds passed project media to the renderer as a `127.0.0.1` address | Update the app; reference media as `subclip-media://asset/<id>` |
 
 ## Security
 
@@ -882,7 +972,11 @@ Yes. They go through the App Asset Library: create an image or video asset in th
 
 ### How many screenshots should I upload?
 
-I used 6 per device: a cover with the main promise, then one feature per slide. Apple allows up to 10 per display size. Upload the largest iPhone size and Apple scales it down for smaller iPhones, which is why I deleted the old 6.5-inch set.
+I used 6 per device: a cover with the main promise, then one feature per slide. Apple allows up to 10 per display size. Upload the largest iPhone size and Apple scales it down for smaller iPhones, which is why I deleted the old 6.5-inch set. The newer Media Manager still shows the 6.1-inch "iPhone with Dynamic Island (medium display)" slot as empty, so I also uploaded 1179x2556 copies as `APP_IPHONE_61`.
+
+### What does App Store Connect need before Add for Review works?
+
+Besides screenshots and a build: the copyright, a primary and a secondary category, the content rights declaration, the full age rating questionnaire, a review contact with notes, a Support URL that is a real web page (not `mailto:`), and the App Privacy answers. All but App Privacy can be set with the App Store Connect API; App Privacy is web UI only.
 
 ### Can I skip Figma and generate the slides directly?
 
