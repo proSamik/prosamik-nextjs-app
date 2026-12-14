@@ -18,6 +18,8 @@ Postiz はオープンソースのSNS予約投稿ツールです。自分のサ�
 
 この記事のために Postiz をデプロイしてはいません。Postiz に関する内容はすべて公式ドキュメントに基づいていて、ドキュメントに書かれていない部分はその旨を明記しています。
 
+![図:ブラウザから、Coolify上のPostizにアクセスします。Postizはワンクリックサービスか、postiz-docker-composeを使ったDocker Composeでデプロイします。Postizはポート4007のフロントエンドとバックエンドからなり、BACKEND_INTERNAL_URLでつながっています。PostgreSQL、Redis、Temporal(UIはポート8080)を使います。アップロードは永続ボリュームのローカルかCloudflare R2に保存し、自分のアカウントを作ったらDISABLE_REGISTRATION=trueにします。](https://cdn.prosamik.com/blogs/self-host-postiz-coolify/postiz-coolify-services-diagram-20261214.webp)
+
 ## 先に結論
 
 Postiz のドキュメントでは、`postiz-docker-compose` リポジトリを使ってインストールします。クローンして変数を設定し、`docker compose up` を実行すると、フロントエンドがポート4007、Temporal UI がポート8080で開きます。起動時に検証される変数は6つで、`DATABASE_URL`、`REDIS_URL`、`JWT_SECRET`、`FRONTEND_URL`、`NEXT_PUBLIC_BACKEND_URL`、`BACKEND_INTERNAL_URL` です。アカウントを作ったら、`DISABLE_REGISTRATION=true` を設定してください。
