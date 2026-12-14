@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz trackt, ob deine veröffentlichten Guides ranken und von K
 
 Diese Anleitung bringt dich per SSH mit Key-Login vom Mac-Terminal in eine Windows-11-VM. So kannst du den Windows-MCP-Server neu starten und seine Logs lesen, ohne das VM-Fenster zu öffnen. Du brauchst eine Windows-11-VM, die der Mac erreicht (meine ist eine UTM-VM im Standard-Shared-Network mit `192.168.x.x`), und darin eine PowerShell als Administrator. Ich sage gleich offen, wo ich hängen geblieben bin: Bei mir ist die Installation des OpenSSH Servers eingefroren, und meine Notizen zeigen nicht, dass sie je fertig wurde. Deshalb gibt der Installationsteil die dokumentierten Schritte wieder, und danach kommt ein Abschnitt zur Fehlersuche für genau diesen Hänger. Die Befehle stammen aus der OpenSSH-Doku von Microsoft.
 
+![Diagramm: Auf dem Mac sorgen ein ed25519-Key und ein Eintrag winvm in ~/.ssh/config dafür, dass ssh winvm auf Port 22 verbindet. In der Windows-11-VM lässt die Firewall-Regel OpenSSH-Server-In-TCP die Verbindung zum Dienst sshd durch, der PowerShell als Standard-Shell öffnet, um die Aufgabe windows-mcp-server neu zu starten und server.log zu lesen. Der Public Key gehört bei Admin-Konten in administrators_authorized_keys, sonst in die authorized_keys des Benutzers.](https://cdn.prosamik.com/blogs/ssh-into-windows-vm-from-mac/ssh-windows-vm-openssh-keys-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 1. In der Administrator-PowerShell unter Windows: `Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0`
