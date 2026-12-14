@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz 会在每次发布后，跟踪你的应用落地页在搜�
 
 Apple 没有为 App Store Connect 提供官方的 MCP 服务器，但 App Store Connect API 就是一套普通的 REST API，这已经够用了：让 AI 代理写一个简短的 `.mjs` 脚本，负责签发令牌并调用你需要的接口，再把使用说明写进一份 Markdown 文件，之后每次发布都能复用。本文教你怎么安全地搭起来。
 
+![示意图：AI 智能体先读取 docs/app-store-connect.md 里的规则，再运行 scripts/asc.mjs。脚本读取 MY_ASC_* 环境变量和放在仓库之外的 .p8 密钥文件，签发一个有效期 10 分钟的 ES256 JWT，以 Bearer JWT 的形式发给 App Store Connect REST API，API 返回 JSON。只读命令有 apps、builds 和 testflight-groups，写入命令一次只加一个，并带确认标志。](https://cdn.prosamik.com/blogs/launch-ios-app-app-store-connect-api-agent/app-store-connect-api-agent-script-diagram-20261214.webp)
+
 ## 快速回答
 
 在 App Store Connect 里创建团队 API 密钥，私钥文件放在仓库之外。让代理写一个脚本，生成短期有效的 JWT，先只调用只读接口。写操作一次只加一个，并且要带确认参数。
