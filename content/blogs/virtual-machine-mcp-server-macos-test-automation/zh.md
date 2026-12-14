@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 可以追踪这类教程的关键词排名和 AI 搜索引
 
 这套方案我还没有亲自跑过。命令和产品信息都来自上游文档，核对日期是 2026-11-17。资料没提到或者说法有冲突的地方，我都会注明。
 
+![示意图：黄金虚拟机里有 macOS、一个临时用户、远程登录、macos-mcp，辅助功能和录屏权限也已授权过一次。每次运行用 tart clone 复制一份，tart run 启动，tart ip 取 IP，建好到 8000 端口的 SSH 隧道，通过 macos-vm 服务器跑智能体测试，最后用 tart stop 和 tart delete 删掉克隆。黄金虚拟机始终不动。](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-macos-test-automation/macos-vm-golden-clone-loop-diagram-20261214.webp)
+
 ## 先说结论
 
 1. 选一个在 Apple Silicon 上支持 macOS 客户机的虚拟化工具。Tart 最适合写脚本，UTM 的图形界面最容易上手。
