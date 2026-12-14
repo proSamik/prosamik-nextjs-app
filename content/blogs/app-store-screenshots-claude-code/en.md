@@ -1,12 +1,12 @@
 ---
 title: How I Made App Store Screenshots, a Header and a Search Video with Claude Code
 seoTitle: App Store Screenshots, Header and Video with Claude Code
-description: How Claude Code built 12 App Store screenshots, a product page header and a search results video in Figma and HyperFrames, then uploaded them by UI or API.
+description: How Claude Code made App Store screenshots, header videos and search results videos for four apps with Figma and HyperFrames, then uploaded them by API.
 category: Apple App Store
 publishedAt: 2026-12-13T23:30:00+05:30
-updatedAt: 2026-12-13T23:30:00+05:30
+updatedAt: 2026-12-14T13:00:00+05:30
 order: 177
-readTime: 22 min
+readTime: 32 min
 primaryKeyword: app store screenshot generator
 keywords: [app store screenshot generator, app store header image, app store search results video, app store screenshots claude code, figma mcp app store screenshots, app store connect api screenshots, ai app store screenshots, app store product page header, app store screenshot sizes 2026]
 related: [app-store-connect-api-screenshots-header-search-assets, how-to-create-app-store-screenshots-figma, design-app-mockups-figma-ai-agent-mcp, ai-agent-test-app-real-iphone-android]
@@ -14,7 +14,7 @@ subclipBlurb: Subclip is an AI video editor with a macOS app and MCP tools, so a
 rankizzBlurb: Rankizz tracks App Store keyword rankings and how your app's guides rank and get cited by AI search, a good check after a new listing goes live.
 ---
 
-I gave Claude Code one job: make the whole App Store listing for version 2.0 of my iOS app, Viral Captions by [Subclip](subclip:inline-viral-captions). That meant 6 iPhone screenshots, 6 iPad screenshots, the new product page header image and a 5-second search results video, all uploaded to the 2.0 draft. It did all of it from one terminal session, driving Figma through an MCP server, real screens from the app, AI images and a talking avatar, ImageMagick, HyperFrames and the App Store Connect API.
+I gave Claude Code one job: make the whole App Store listing for version 2.0 of my iOS app, Viral Captions by [Subclip](subclip:inline-viral-captions). That meant 6 iPhone screenshots, 6 iPad screenshots, the new product page header image and a 5-second search results video, all uploaded to the 2.0 draft. It did all of it from one terminal session, driving Figma through an MCP server, real screens from the app, AI images and a talking avatar, ImageMagick, HyperFrames and the App Store Connect API. Then I ran the same pipeline for three more apps, AI Video Editor, Mirror Howl and Panda Stream, this time with a header video and a search results video for each.
 
 This post is the whole run, in order, with the parts that broke. It's for indie developers who want an "app store screenshot generator" that uses their real app instead of a template, and who are happy to let an agent do the clicking. You need a Mac, Figma, Claude Code (or another agent with MCP support) and an App Store Connect account.
 
@@ -26,10 +26,10 @@ This post is the whole run, in order, with the parts that broke. It's for indie 
 
 1. Collect 5 to 10 competitor screenshot sets in a Figma file and pick one style to follow.
 2. Connect Claude Code to Figma with the Talk to Figma MCP server and have it build each slide as separate layers: background, screen, device frame, pop-out card, headline.
-3. Get real screens from the app on a real device. I recommend [Mirror Howl](/projects/mirror-howl)'s MCP server for this: the agent opens the app, navigates and takes screenshots itself. Debug-only launch arguments that open a screen directly make it fast.
+3. Get real screens from the app on a real device. I recommend [Mirror Howl](/projects/mirror-howl)'s MCP server for this ([latest release](https://github.com/proSamik/mirror-howl/releases/latest), [TestFlight beta](https://testflight.apple.com/join/3zDd4t7f)): the agent opens the app, navigates and takes screenshots itself. Debug-only launch arguments that open a screen directly make it fast.
 4. Clean every capture: a 9:41 status bar, and no prices, plans or credits.
 5. Generate the people and hands with AI on a pure green screen, then key the green out so your real screen sits inside.
-6. Build the 3840x1646 header image and the 1920x1280 search results video (HyperFrames, 5 s, seamless loop).
+6. Build the header (3840x1646, about 6 s) and the search results video (1920x1280, 5 s) in HyperFrames: show what the app produces, not its UI, keep key text in the safe box, and make every motion loop seamlessly.
 7. Upload in App Store Connect by dragging files in, or with the App Store Connect API: screenshot sets for screenshots, the App Asset Library for the header and search video.
 
 ## The setup
@@ -37,10 +37,10 @@ This post is the whole run, in order, with the parts that broke. It's for indie 
 | Tool | What it did in this run |
 |---|---|
 | Claude Code | The agent. Drove everything below from one terminal session |
-| Talk to Figma MCP | Open-source Figma plugin plus a WebSocket MCP server. Built and edited every slide in Figma |
+| [Talk to Figma MCP](https://github.com/proSamik/claude-code-figma-free-mcp-server-plugin/releases/latest) | Open-source Figma plugin plus a WebSocket MCP server. Built and edited every slide in Figma |
 | Mirror Howl MCP | My Mac app and MCP server for real iPhone, iPad and Android screens: launch, tap, swipe, screenshot. The recommended way to capture real screens |
 | [Subclip MCP](subclip:inline-tools-table) | `generate_ai_media` for the hand and tablet images, a creator portrait and the talking avatar video |
-| HyperFrames | HTML plus GSAP rendered to MP4, for the search results video |
+| HyperFrames | HTML plus GSAP rendered frame by frame to MP4, for the header and search results videos |
 | ImageMagick | Status bar clean-up, crops, green-screen keying, flattening to PNG without alpha |
 | App Store Connect API key | A `.p8` key, kept in `~/.appstoreconnect/` outside the repo, signed into short JWTs by a small Node script |
 
@@ -62,9 +62,9 @@ Writing rules like these is the cheapest quality control you'll get. Every later
 
 ## Step 2: Design in Figma with the Talk to Figma MCP
 
-The Talk to Figma MCP lets Claude Code create and edit real Figma layers: frames, rectangles, text, image fills from a local file, clones, parenting, moves, resizes, fills, strokes, corner radius, renames, deletes and exports. Claude joined the plugin's channel, read the document, and built 6 iPhone slides at 1290x2796 and 6 iPad slides at 2732x2048 (landscape) on a page called My Apps. I covered the setup in [designing app mockups in Figma with an AI agent](/blogs/design-app-mockups-figma-ai-agent-mcp), and how to run it without a desktop in [running the Figma MCP server on a headless Linux VPS](/blogs/figma-mcp-server-linux-vps-headless).
+The Talk to Figma MCP lets Claude Code create and edit real Figma layers: frames, rectangles, text, image fills from a local file, clones, parenting, moves, resizes, fills, strokes, corner radius, renames, deletes and exports. Claude joined the plugin's channel, read the document, and built 6 iPhone slides at 1290x2796 and 6 iPad slides at 2732x2048 (landscape) on a page called My Apps, then the same rows for the other three apps. I covered the setup in [designing app mockups in Figma with an AI agent](/blogs/design-app-mockups-figma-ai-agent-mcp), and how to run it without a desktop in [running the Figma MCP server on a headless Linux VPS](/blogs/figma-mcp-server-linux-vps-headless).
 
-![The Figma My Apps page as Claude Code left it: the six iPhone slides in a row at the top, the header image and an older still of the search results design in the middle, and the six iPad slides in two rows below, each with its headline and a device showing a real Viral Captions screen.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/figma-my-apps-board-20261213.webp)
+![The Figma My Apps page with all four apps, one block per app. Viral Captions at the top: six iPhone slides, the header and an older search results design, and six iPad slides. Then AI Video Editor ("Edit videos with AI, just say what you want", Edit on a timeline, Animated captions, Style captions, Motion graphics, Motion templates), Mirror Howl ("Your iPhone on your Mac's screen", Share your screen, Your camera, Control it, Send files, Stays on your local network) and Panda Stream (iPad only: "Your iPad is the streaming studio", Five scenes, Auto-zoom clicks, Magnify any detail, Any camera, Light on your Mac). On the right of each block, the header and search results video posters with a link to the editable project.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/figma-my-apps-four-apps-20261213.webp)
 
 ### Keep every element an editable layer
 
@@ -106,7 +106,7 @@ A pop-out card is a crop of the real screenshot, scaled up and placed over the s
 
 ### Limits we hit
 
-The MCP had a few edges while I built these. All of them are fixed now in my fork of the Talk to Figma MCP, so here's what each one was and what to use instead:
+The MCP had a few edges while I built these. All of them are fixed now in my fork of the Talk to Figma MCP, and the new tools ship in its [latest GitHub release](https://github.com/proSamik/claude-code-figma-free-mcp-server-plugin/releases/latest): `set_rotation`, `set_text_style`, `set_text_range_fill`, `set_hyperlink`, absolute coordinates, cloning into a parent, `pageId`, and image downscaling. Here's what each limit was and what to use instead:
 
 - **No rotation tool.** Now `set_rotation` with `nodeId` and `degrees` turns a node around its own centre, so a tilted card stays where you placed it.
 - **`create_text` was Inter only.** Now `create_text` takes `fontFamily` and `fontStyle` (for example "Montserrat" and "Bold"), and `fontWeight` still works. `set_text_style` changes the font, size, `lineHeight`, `letterSpacing` and `textAlign` of a text that already exists. If a font isn't available, it falls back to the closest style or to Inter and says so in the result.
@@ -115,8 +115,9 @@ The MCP had a few edges while I built these. All of them are fixed now in my for
 - **`clone_node` kept the clone in the original's parent**, which inside a template group meant it vanished into the group. Now `clone_node` takes `parentId` (a frame, or a page ID) plus x and y, so the clone lands straight where you want it.
 - **`create_text` without a `parentId` landed on whatever page was open.** `create_text`, `create_rectangle` and `create_frame` now take a `pageId`, and the result always names the page the node landed on.
 - **No per-range text colour.** The two-colour wordmark ("Sub" in navy #153591, "clip" in teal #26C9D5) was two text layers in one group. Now it's one text layer and one `set_text_range_fill` call with a `ranges` list.
+- **No links on text.** `set_hyperlink` now puts a URL on a text layer (or a range of it). That's how each app's block on the board links to its editable video project.
 
-These changes need the updated MCP server and Figma plugin, so restart the server and re-run the plugin after you update.
+These changes need the updated MCP server and Figma plugin from the [latest release](https://github.com/proSamik/claude-code-figma-free-mcp-server-plugin/releases/latest), so restart the server and re-run the plugin after you update.
 
 ## Step 3: Get real screens from the app
 
@@ -157,7 +158,7 @@ On a fresh iPad build the app asked me to sign in before transcribing. Signing i
 
 ### Capture with Mirror Howl's MCP server
 
-To take the screenshots themselves, I recommend [Mirror Howl](https://github.com/proSamik/mirror-howl), my open-source Mac app that shares and controls a real iPhone, iPad or Android phone and exposes it to agents over MCP. With it connected, the agent can do the whole capture loop by itself:
+To take the screenshots themselves, I recommend [Mirror Howl](https://github.com/proSamik/mirror-howl), my open-source Mac app that shares and controls a real iPhone, iPad or Android phone and exposes it to agents over MCP. Get the Mac app from the [latest GitHub release](https://github.com/proSamik/mirror-howl/releases/latest) and the iPhone and iPad app from the [TestFlight public beta](https://testflight.apple.com/join/3zDd4t7f). With it connected, the agent can do the whole capture loop by itself:
 
 1. `list_devices` to pick the iPhone or iPad.
 2. `launch_app` to open your app. Launch arguments only apply to the launch that passes them (for example from Xcode's scheme), so start the debug build that way when you need a specific panel, then let the agent take over.
@@ -277,74 +278,340 @@ One catch: the iPad screenshot ratio (1.4515) didn't match the generated tablet 
 
 The AI media for the whole listing cost about 45 Subclip credits: 2.36 + 3.53 + 3.53 for images and 35.65 for the avatar.
 
-## Step 6: The product page header image
+### Three more apps, same pipeline
 
-The header is the wide image at the top of the iOS 27 product page. Mine is 3840x1646, a PNG without alpha (PNG only for a universal app), with the important content inside the safe area App Store Connect describes: 1646x661 at x 1097, y 493. Anything outside it may be cropped on some devices, so keep text and the logo in the middle.
+After Viral Captions I ran the same steps for three more of my apps: the same Figma layer pattern, real captures, the 9:41 clean-up, and the AI hands on the covers. Each app got its own colour theme and headlines, and only what the app really does.
 
-What's on it:
+| App | Devices | Headlines (line 1 / line 2) |
+|---|---|---|
+| AI Video Editor | iPhone, iPad | Edit videos with AI / just say what you want; Edit on a timeline / trim, layer and arrange; Animated captions / pick a style, see it live; Style captions / fonts, colors and size; Motion graphics / add them to any video; Motion templates / product demos, titles and more |
+| Mirror Howl | iPhone, iPad | Your iPhone / on your Mac's screen; Share your screen / live on your Mac; Your camera / as your Mac's webcam; Control it / from your Mac; Send files / to and from your Mac; Stays on your / local network |
+| Panda Stream | iPad only | Your iPad / is the streaming studio; Five scenes / one tap to switch; Auto-zoom clicks / or follow the cursor; Magnify any detail / with a lens on the cursor; Any camera / Mac, iPhone, webcam or iPad; Light on your Mac / the iPad mixes the show |
 
-- The Subclip logo and the two-colour wordmark.
-- The headline "Add viral captions in one tap".
-- A row of 7 real caption-style cards, the centre one 560 px wide.
-- A 3D pointing-hand emoji (Microsoft's Fluent Emoji, MIT licence) tapping the word "tap", with two ripple rings.
+![The six AI Video Editor iPhone App Store screenshots in a row on a white-to-blue gradient: the cover with a hand holding an iPhone and "Edit videos with AI, just say what you want"; "Edit on a timeline, trim, layer and arrange" with the timeline popping out; "Animated captions, pick a style, see it live" with caption style cards; "Style captions, fonts, colors and size" with the font list; "Motion graphics, add them to any video" with the motion graphics panel; and "Motion templates, product demos, titles and more" with the template gallery.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-iphone-set-20261213.webp)
 
-![The 3840x1646 header image, downscaled: the Subclip logo and wordmark centred at the top, "Add viral captions in one tap" below it, a yellow 3D pointing hand tapping the word "tap" with two ripple rings, and a row of seven caption-style cards of creators with captions such as "building with Subclip", "If your videos", "feel boring", "Dynamic Captions" in the larger centre card, "moments people REMEMBER", "right captions can" and "that already look good feel native".](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/header-asset-20261213.webp)
+![The six AI Video Editor iPad App Store screenshots in two rows of three: the cover with two hands holding an iPad that shows the editor with the AI avatar, then the timeline, animated captions, caption styles, motion graphics and motion templates slides, each with its two-line headline above a real iPad screen.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-ipad-set-20261213.webp)
 
-## Step 7: The search results video
+![The six Mirror Howl iPhone App Store screenshots in a row on a light grey gradient: the cover with a hand holding an iPhone and "Your iPhone on your Mac's screen"; "Share your screen live on your Mac"; "Your camera as your Mac's webcam"; "Control it from your Mac"; "Send files to and from your Mac"; and "Stays on your local network", each with a real Mirror Howl screen and a card popping out.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-iphone-set-20261213.webp)
 
-The search results asset is a short 3:2 video that plays, muted, in App Store search. The limits: minimum 1920x1280, maximum 3840x2560, 5 to 30 seconds, 30 or 60 fps, with a safe area of 2168x1030 at x 836, y 765 at the maximum size. Mine is 1920x1280, 30 fps, exactly 5.0 seconds, with no audio track.
+![The six Mirror Howl iPad App Store screenshots in two rows of three, in dark mode on a light grey gradient: the cover with two hands holding an iPad and "Your iPad on your Mac's screen", then share your screen with the mirrored Calculator popping out, your camera, control it, send files and stays on your local network.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-ipad-set-20261213.webp)
 
-It shows the logo and headline at the top and a wall of 7 columns of real caption-style cards scrolling vertically, alternate columns up and down. The wall fades in under the text with a CSS mask. It took three rounds to get there: a hero card on the right, then a horizontal carousel, then the vertical scroll; then "move the text up" and "use the coloured wordmark".
+![The six Panda Stream iPad App Store screenshots in two rows of three on a light grey gradient: the cover with two hands holding an iPad and "Your iPad is the streaming studio", then "Five scenes, one tap to switch", "Auto-zoom clicks or follow the cursor", "Magnify any detail with a lens on the cursor", "Any camera, Mac, iPhone, webcam or iPad" and "Light on your Mac, the iPad mixes the show", each showing the Panda Stream studio with a Mac screen and the AI avatar as the camera.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-ipad-set-20261213.webp)
 
-![Three frames of the search results video at 0 s, 1.25 s and 2.5 s: the Subclip logo and "Add viral captions in one tap" stay fixed at the top while seven columns of caption-style cards below have moved, alternate columns up and down.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/search-video-frames-20261213.webp)
+Mirror Howl and Panda Stream are open source. To try them: Mirror Howl from its [GitHub releases](https://github.com/proSamik/mirror-howl/releases/latest) and [TestFlight beta](https://testflight.apple.com/join/3zDd4t7f), Panda Stream from its [GitHub releases](https://github.com/proSamik/panda-stream/releases/latest) and [TestFlight beta](https://testflight.apple.com/join/Yv1tAyzA).
 
-![One full frame of the 1920x1280 search results video: the Subclip logo and coloured wordmark, "Add viral captions in one tap" in large black text, and below it a wall of seven columns of rounded creator cards with captions such as "moments people REMEMBER", "Dynamic Captions", "building with Subclip", "right captions can", "normal talking video", "Ive been thinking" and "should", fading in under the headline.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/search-video-frame-20261213.webp)
+## Step 6: Plan the header and search results videos
 
-### Why the loop is seamless
+The product page header and the search results asset can be a still image or a short video. I made videos for all four apps: a 6-second header at 3840x1646 and a 5-second search results video at 1920x1280, both looping. Viral Captions shipped first with a still header and a search video; the three other apps got both as videos.
 
-The loop is seamless because each column moves by exactly one repeat of its content in exactly the length of the video. Each column repeats a pair of styles. One card plus its gap is 440 px, so a pair is 880 px. Over 5 s, with a linear ease, every column moves 880 px, so frame 5.0 s shows the same cards in the same places as frame 0. When the App Store loops it, there's no jump.
+### Show the outcome, not the UI
+
+The rule that made these work: **show what the app produces, not the app's screens.** My first versions for AI Video Editor, Mirror Howl and Panda Stream were "UI cards", framed screenshots of the app floating on a gradient. I rejected all three. Screenshots already show the UI two scrolls further down; the header and the search tile are where someone decides whether they want the result. So each video now shows finished outcomes: captioned clips and motion graphics for AI Video Editor, a Mac desktop where an agent drives a phone for Mirror Howl, live stream frames for Panda Stream, and caption styles for Viral Captions.
+
+### Sizes and format
+
+| | Header video | Search results video |
+|---|---|---|
+| Size | 3840x1646 | 1920x1280 (3:2; up to 3840x2560) |
+| Length | about 6 s | 5 s (5 to 30 s allowed) |
+| Frame rate | 30 fps | 30 fps |
+| Codec | H.264, yuv420p | H.264, yuv420p |
+| Audio | No audio track (`ffmpeg -an`) | No audio track (`ffmpeg -an`) |
+| Must stay visible | The safe box: x 1097 to 2743, y 493 to 1154 | Safe area 2168x1030 at x 836, y 765 at 3840x2560 |
+
+The header gets cropped on narrow screens, so the app name, the headline and the one thing you want seen go inside the safe box (1646x661 in the middle). Everything outside it is decoration that can disappear. Both videos play muted, so I dropped the audio track entirely instead of shipping silence.
+
+### Real content only
+
+Every pixel in these videos comes from something real: captures of the real apps, real template previews and real exports from AI Video Editor, the real scene layouts of Panda Stream, and the same AI avatar from Step 5 as the only person. No stock people, no AI-generated app UI, no features the app doesn't have, and no prices.
+
+### The four results
+
+Viral Captions keeps the still header from before, and its search video is the wall of caption styles:
+
+![The Viral Captions search results video, animated: the Subclip logo and "Add viral captions in one tap" stay fixed at the top while seven columns of real caption-style cards scroll below, alternate columns up and down, in a seamless 5-second loop.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.webp)
+
+![The 3840x1646 Viral Captions header image, downscaled: the Subclip logo and wordmark centred at the top, "Add viral captions in one tap" below it, a yellow 3D pointing hand tapping the word "tap" with two ripple rings, and a row of seven caption-style cards of creators with captions such as "building with Subclip", "Dynamic Captions" in the larger centre card and "moments people REMEMBER".](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/header-asset-20261213.webp)
+
+AI Video Editor shows a prompt being typed and the edited video it produces:
+
+![The AI Video Editor header video, animated: the app icon, "AI Video Editor" and the tagline "Edit videos with AI, just say what you want" at the top, a row of seven vertical cards below (a pie chart, the AI avatar woman in a mustard sweater with captions, a growth chart, motion graphics such as "4 HOOK MISTAKES" with a hook drawing and a numbered roadmap). A prompt bar types "Add captions and a punchy title", and the centre card gets a "my little SECRET" title and word-by-word captions.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-header-video-20261213.webp)
+
+![The AI Video Editor search results video, animated: the app icon and "Edit videos with AI, just say what you want" on the left; on the right a large card of the AI avatar between a chart card and a "4 HOOK MISTAKES" card. Under it, a prompt bar types "Add captions and a punchy title", the send button turns into a check, and the avatar card zooms in slightly as the "my little SECRET" title and the captions "I add captions" and "in one tap" appear.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-search-video-20261213.webp)
+
+Mirror Howl shows an agent on a Mac driving a real device:
+
+![The Mirror Howl header video, animated: an iPhone on the left showing the AI avatar, the Mirror Howl icon with "Your iPhone and iPad live on your Mac's screen" in the middle, and a Mac desktop on the right with a webcam window, an agent panel whose log lines type out, and the mirrored iPad Calculator. The agent taps 9, times, 8 and equals so the display shows 72, then the mouse cursor taps AC, and a photo flies from the iPhone into the Mirror Howl folder on the Mac.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-header-video-20261213.webp)
+
+![The Mirror Howl search results video, animated: the iPhone with the AI avatar on the left, the Mirror Howl brand and "Your iPhone and iPad live on your Mac's screen", and a Mac desktop where a cursor clicks 9, times, 8 and equals on the mirrored Calculator to show 72, then AC, while a photo flies from the iPhone into the Mac's Mirror Howl folder.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-search-video-20261213.webp)
+
+Panda Stream shows the live streams the iPad produces:
+
+![The Panda Stream header video, animated: the Panda Stream icon and "Your iPad is the streaming studio" at the top, and a row of five live stream frames below: a camera shot of the AI avatar, a side-by-side scene with the Mac screen and the camera, a large centre stream that switches between picture-in-picture, full screen, camera and "Be right back" scenes with an auto-zoom on clicks and a magnifier lens, and a "Be right back" card at the far right.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-header-video-20261213.webp)
+
+![The Panda Stream search results video, animated: the Panda Stream icon, "Your iPad" in large type and "is the streaming studio" on the left; on the right two columns of live stream cards with red LIVE badges scroll up endlessly: Mac screens with the camera in a corner, side-by-side scenes, close-ups of the AI avatar, a magnifier lens over a Mac screen and "Be right back" cards.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.webp)
+
+Each one is also a small MP4 if you want to step through the frames: AI Video Editor [header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-header-video-20261213.mp4) and [search](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-search-video-20261213.mp4), Mirror Howl [header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-header-video-20261213.mp4) and [search](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-search-video-20261213.mp4), Panda Stream [header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-header-video-20261213.mp4) and [search](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.mp4), and Viral Captions [search](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.mp4).
+
+### Open them as editable projects
+
+Each app's header and search results videos are also an editable [Subclip](subclip:inline-showcase-projects) project, with every HyperFrames composition as its own layer, so you can open one, change the headline or swap a card, and export your own:
+
+- [Viral Captions](https://www.subclip.app/showcase/o66Hn37)
+- [AI Video Editor](https://www.subclip.app/showcase/1QjBf6T)
+- [Mirror Howl](https://www.subclip.app/showcase/A1PvV3N)
+- [Panda Stream](https://www.subclip.app/showcase/EhfTAfV)
+
+## Step 7: Build the videos in HyperFrames
+
+HyperFrames turns an HTML page with a paused GSAP timeline into video: it seeks the timeline to each frame, takes a screenshot, and encodes the frames. Because every frame is computed from the time, a render is deterministic, and the same file opens in a browser for a quick look.
+
+### Start a project
+
+```bash
+npx hyperframes init search --example blank --non-interactive
+cd search
+# put your real captures, clips and icon in assets/, then edit index.html
+npx hyperframes preview        # optional: scrub it in the studio
+```
+
+### The composition skeleton
+
+This is a trimmed but working `index.html` for a 1920x1280, 5-second search results video: one composition root with its timing attributes, a video clip with its own timing, and a paused GSAP timeline registered on `window.__timelines`. Every tween returns to its start by the end, so it loops. For the header, change the size to 3840x1646 and the duration to 6.
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1280" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1280px; overflow: hidden; background: #fdfeff; }
+      #root { position: relative; width: 1920px; height: 1280px; overflow: hidden; font-family: "Inter", system-ui, sans-serif; }
+      #brand { position: absolute; left: 130px; top: 452px; font-size: 50px; font-weight: 600; color: #0b0b0d; }
+      #line1 { position: absolute; left: 130px; top: 590px; font-size: 74px; color: #0b0b0d; white-space: nowrap; }
+      .card { position: absolute; width: 330px; height: 587px; border-radius: 28px; overflow: hidden;
+        border: 3px solid rgba(255, 255, 255, 0.92); box-shadow: 0 28px 60px rgba(42, 63, 102, 0.26); }
+      .card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1280">
+      <div id="brand">My App</div>
+      <div id="line1">The result, in one line</div>
+      <div id="hero" class="card" style="left: 1150px; top: 300px">
+        <video class="clip" src="assets/result.mp4" muted playsinline
+               data-start="0" data-duration="5" data-track-index="1"></video>
+      </div>
+    </div>
+    <script>
+      const D = 5;
+      const tl = gsap.timeline({ paused: true });
+      // drift down and back up: at t = D the card is exactly where it was at t = 0
+      tl.fromTo("#hero", { y: 0 }, { y: 14, duration: D / 2, ease: "sine.inOut", immediateRender: false }, 0)
+        .to("#hero", { y: 0, duration: D / 2, ease: "sine.inOut" }, D / 2);
+      tl.set({}, {}, D); // pin the timeline length to the composition length
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
+```
+
+The parts HyperFrames relies on: `data-composition-id`, `data-start`, `data-duration`, `data-width` and `data-height` on the root; `data-start`, `data-duration` (and optionally `data-media-start`) on each `<video>` clip, which HyperFrames seeks frame by frame itself; and a timeline that is created `paused` and registered under the composition's ID. Don't call `tl.play()` and don't use `setTimeout` or CSS animations: anything not driven by the timeline won't be in the render.
+
+### Make it loop seamlessly
+
+The App Store loops these videos, so the last frame has to flow into the first. Three rules cover it:
+
+1. **Every tween returns to its start by the end.** A card that drifts down drifts back; a zoom that pushes in eases out; text that appears is gone again (or back in its t = 0 state) before `D`.
+2. **Scrolls move exactly one period.** A column that repeats its content every `P` pixels moves exactly `P` in `D` seconds with `ease: "none"`, so the frame at `D` equals the frame at 0. The diagram below is the Viral Captions wall: a 2-card set of 880 px per 5 s.
+3. **Videos inside a card crossfade into their own first frame.** A clip doesn't loop at 5 s on its own, so I lay a second copy of it on top for the last 0.5 s, starting 0.5 s earlier in the source, and fade it in. At `D` the copy shows the exact frame the main clip showed at 0.
 
 ![Diagram: why the 5 s search video loops seamlessly. At t = 0 s a column is at y = 0. At t = 2.5 s it has moved 440 px, one card, linearly. At t = 5.0 s it has moved 880 px, one 2-card set. So frame 5.0 s looks exactly like frame 0 s, and the loop restarts at 0 s. Seven columns each repeat 2 caption styles; card pitch 440 px, set 880 px; even columns move up, odd columns move down, ease "none", duration 5 s.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/seamless-loop-timing-20261213.webp)
 
-This is the part of the HyperFrames composition that does it:
+The crossfade trick for a clip in a 6-second header:
 
 ```html
+<div id="c0" class="card">
+  <video class="clip" src="assets/avatar.mp4" muted playsinline
+         data-start="0" data-duration="6" data-media-start="0.9"></video>
+  <!-- the same clip, 0.5 s earlier in the source, on top for the last 0.5 s -->
+  <div id="c0-xw" style="position: absolute; inset: 0; opacity: 0">
+    <video class="clip" src="assets/avatar.mp4" muted playsinline
+           data-start="5.5" data-duration="0.5" data-media-start="0.4"></video>
+  </div>
+</div>
 <script>
-  // 7 columns, alternating up/down. Each column repeats a pair of styles;
-  // in 5 s it moves exactly one pair (SET px), so 5 s matches 0 s.
-  const PITCH = 440, SET = 2 * PITCH, COLW = 250, COLGAP = 34, CX = 960;
-  const offsets = [120, 300, 40, 220, 360, 80, 260];
-  const tl = gsap.timeline({ paused: true });
-  for (let i = 0; i < 7; i++) {
-    const col = document.getElementById("col" + i);
-    const a = col.dataset.a, b = col.dataset.b;
-    let html = "";
-    for (let k = 0; k < 7; k++) html += `<div class="card"><img src="assets/${k % 2 ? b : a}.jpg" alt="" /></div>`;
-    col.innerHTML = html;
-    const up = i % 2 === 0;
-    gsap.set(col, { left: CX - COLW / 2 + (i - 3) * (COLW + COLGAP), top: 400 - offsets[i] - (up ? 0 : SET) });
-    tl.fromTo(col, { y: 0 }, { y: up ? -SET : SET, duration: 5, ease: "none" }, 0);
-  }
-  window.__timelines = window.__timelines || {};
-  window.__timelines["main"] = tl;
+  // at t = 6 the copy shows source time 0.4 + 0.5 = 0.9 s, the frame the main clip shows at t = 0
+  tl.fromTo("#c0-xw", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none", immediateRender: false }, 5.5);
 </script>
 ```
 
-Two details make it work: `ease: "none"` (any easing would slow the cards at the ends and show the seam), and seven cards per column so the column is always taller than the visible area, even after moving a full set. Columns that move down start one set higher (`- SET`) for the same reason.
+### Pattern 1: the prompt types, then the edited result appears
 
-Check, look at frames, render:
+AI Video Editor's whole pitch is "say what you want", so the search video shows exactly that: a prompt bar types "Add captions and a punchy title", the send button presses, and the card above it becomes the edited video, with a title and word-by-word captions. Each character is its own span, revealed on the timeline; the result follows the send.
 
-```bash
-npx hyperframes check --json
-npx hyperframes snapshot --at 0,2.5,4.97
-npx hyperframes render -q delivery -f 30 -o search-results-video-1920x1280.mp4
+```js
+// <div id="pp-typed"></div> sits inside the prompt bar
+const PROMPT = "Add captions and a punchy title";
+document.getElementById("pp-typed").innerHTML = [...PROMPT]
+  .map((c, i) => `<span id="pp-c${i}" style="opacity:0">${c === " " ? "&#160;" : c}</span>`).join("");
+
+const T0 = 0.25, T1 = 1.27, SEND = 1.42, BACK = 4.35;
+[...PROMPT].forEach((_, i) => tl.fromTo("#pp-c" + i, { opacity: 0 },
+  { opacity: 1, duration: 0.01, immediateRender: false }, T0 + (T1 - T0) * i / PROMPT.length));
+
+tl.fromTo("#pp-send", { scale: 1 }, { scale: 0.84, duration: 0.09, ease: "power2.in", immediateRender: false }, SEND)
+  .to("#pp-send", { scale: 1, duration: 0.25, ease: "back.out(3)" }, SEND + 0.09);
+
+// the result: the card pushes in a little and the title lands
+tl.fromTo("#hero-zoom", { scale: 1 }, { scale: 1.1, duration: 0.6, ease: "power3.out", immediateRender: false }, SEND + 0.13);
+tl.fromTo("#hero-title", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power3.out", immediateRender: false }, SEND + 0.33);
+
+// back to the empty prompt and the plain card before the loop ends
+tl.to("#hero-zoom", { scale: 1, duration: 0.6, ease: "power2.inOut" }, BACK);
+tl.to(["#pp-typed", "#hero-title"], { opacity: 0, duration: 0.25 }, BACK);
 ```
 
-The check flagged the teal "clip" in the wordmark for contrast (about 2:1 on white). I kept it on purpose because it's the brand colour, and the word is large. Decide that kind of warning yourself; don't let the agent silently "fix" your brand.
+The header uses the same beat across a row of seven cards, each a real template preview or a real export: charts, "4 HOOK MISTAKES", a roadmap and the avatar.
+
+### Pattern 2: captions and pills never cover a face
+
+Captions are the product here, so they have to look like the app's own output, and a caption over someone's mouth looks broken. I checked where the face sits in each source clip and placed text around it: captions in the lower third, under the chin; the title tag above the head; the prompt pill under the card, not over it.
+
+```css
+.cap   { position: absolute; left: 6%; right: 6%; top: 67%; text-align: center; } /* under the chin */
+.title { position: absolute; left: 7%; top: 4%; }                                   /* above the head */
+#pill  { position: absolute; left: 50%; top: calc(100% + 24px); transform: translateX(-50%); } /* under the card */
+```
+
+If a face moves within a clip, check a few frames with `npx hyperframes snapshot` and move the text for that clip, rather than picking one position for the whole video.
+
+### Pattern 3: hard cuts between caption lines
+
+Caption lines switch with a hard cut: the outgoing line disappears on the same frame the next one starts, the way captions behave in a real export. Crossfading two caption lines makes both unreadable for a few frames. Words inside a line still pop in on their spoken times, which come from the transcript of the avatar clip.
+
+```js
+const pages = [
+  { id: "#p0", start: 2.0, end: 3.45, words: [2.0, 2.0, 2.04, 2.76, 2.82, 3.0] }, // "I add captions to every video"
+  { id: "#p1", start: 3.45, end: 5.3, words: [3.45, 3.57, 3.81] },               // "in one tap"
+];
+pages.forEach((p, k) => {
+  tl.fromTo(p.id, { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, p.start);
+  p.words.forEach((t, j) => tl.fromTo(`${p.id}-w${j}`, { opacity: 0, y: 10 },
+    { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, t));
+  if (k < pages.length - 1) tl.set(p.id, { opacity: 0 }, p.end); // hard cut to the next line
+  else tl.to(p.id, { opacity: 0, duration: 0.25 }, p.end);       // the last line clears before the loop
+});
+```
+
+### Pattern 4: an endless vertical scroll of outcome cards
+
+Panda Stream's search video is two columns of live stream frames scrolling up forever. Each column holds 9 cards of 3 kinds (picture in picture with a follow zoom, side by side, "Be right back" in one column; magnifier lens, camera, screen with click zooms in the other), so the content repeats every 3 cards. Each stream frame is rebuilt from the app's real scene geometry with the real Mac capture and the avatar as the camera, including the app's own zoom spring and 300 ms crossfade. The composition is built at 3840x2560 and scaled to 1920x1280 at the end, which keeps the small text in the frames sharp.
+
+```js
+// one card is 630 px tall plus a 56 px gap; the content repeats every 3 cards
+const CH = 630, GAP = 56, PITCH = CH + GAP, PERIOD = 3 * PITCH; // 2058 px
+const D = 5, yA = -120, yB = yA - PERIOD / 2;                    // column B runs half a period ahead
+tl.fromTo("#colA", { y: yA }, { y: yA - PERIOD, duration: D, ease: "none" }, 0);
+tl.fromTo("#colB", { y: yB }, { y: yB - PERIOD, duration: D, ease: "none" }, 0);
+```
+
+Give each column more cards than the visible height needs, even after it has moved one full period (here 9 cards for 3 kinds), or a gap opens at the bottom near the end of the loop. A CSS mask that fades the columns at the top and bottom hides where the cards enter and leave.
+
+### Pattern 5: a desktop scene where an agent drives the device
+
+Mirror Howl's pitch is "your iPhone and iPad live on your Mac's screen", and the strongest outcome is an agent using that. The header shows an iPhone, and a Mac desktop with the mirrored iPad Calculator: an agent panel types its steps while the matching keys flash and the display goes 9, then 72; then the mouse takes over and taps AC; and a photo flies from the iPhone into the Mac's Mirror Howl folder. All of it is built from real captures of the app windows; only the timing is composed.
+
+```js
+function press(flash, t, show, hide) {   // a key flashes; the display swaps digits
+  tl.fromTo(flash, { opacity: 0 }, { opacity: 0.38, duration: 0.06, immediateRender: false }, t)
+    .to(flash, { opacity: 0, duration: 0.3, ease: "power1.out" }, t + 0.1);
+  if (show) tl.set(show, { opacity: 1 }, t + 0.05);
+  if (hide) tl.set(hide, { opacity: 0 }, t + 0.05);
+}
+const line = (id, t) => tl.fromTo(id, { opacity: 0, x: -6 }, { opacity: 1, x: 0, duration: 0.25, immediateRender: false }, t);
+
+// the agent drives the iPad: 9 x 8 =
+line("#l2", 1.0); press("#f9", 1.08, "#d9", "#d0");
+line("#l3", 1.4); press("#fx", 1.48);
+line("#l4", 1.8); press("#f8", 1.88, "#d8", "#d9");
+line("#l5", 2.2); press("#feq", 2.28, "#d72", "#d8");
+
+// then you take over with the mouse: AC puts the display back to 0, the t = 0 state
+tl.to("#cursor", { x: 3041, y: 910, duration: 0.55, ease: "power2.inOut" }, 3.85);
+press("#fac", 4.45, "#d0", "#d72");
+tl.to("#cursor", { x: 3220, y: 1203, duration: 0.7, ease: "power2.inOut" }, 4.65);
+tl.to(["#l2", "#l3", "#l4", "#l5"], { opacity: 0, duration: 0.45 }, 4.9);
+```
+
+Pressing AC at the end isn't only a nice beat: it's what resets the display to its first-frame state, so the loop joins.
+
+### Iterate with feedback
+
+None of these was right the first time. The feedback rounds, all one line each:
+
+- "UI cards": rejected, outcomes only (above).
+- Bigger cards.
+- A tagline in the header, not only the app name: "Edit videos with AI, just say what you want", "Your iPhone and iPad live on your Mac's screen", "Your iPad is the streaming studio".
+- No empty whitespace on the left. Layouts that left a blank band were rebalanced so the content fills the frame.
+- For Viral Captions: a hero card on the right, then a horizontal carousel, then the vertical scroll; then "move the text up" and "use the coloured wordmark".
+
+Look at frames after every round (`npx hyperframes snapshot --at 0,1,2.5,4`) instead of rendering the whole thing.
+
+### Check, render and encode
+
+```bash
+npx hyperframes check --json                     # lint, runtime and layout checks in one gate
+npx hyperframes snapshot --at 0,1.5,3,4.5        # look at stills before rendering
+npx hyperframes render -q delivery -f 30 -o render.mp4
+
+# App Store file: H.264, yuv420p, no audio track
+ffmpeg -i render.mp4 -an -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p \
+  -movflags +faststart search-results-video-1920x1280.mp4
+
+# Built at 2x (Panda Stream's 3840x2560 search composition)? Scale it on the way
+ffmpeg -i render.mp4 -vf scale=1920:1280:flags=lanczos -an -c:v libx264 -preset slow -crf 16 \
+  -pix_fmt yuv420p -movflags +faststart search-results-video-1920x1280.mp4
+
+# Confirm what you ship
+ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt:format=duration \
+  -of compact search-results-video-1920x1280.mp4
+```
+
+The `ffprobe` line should print one video stream (h264, your size, 30/1, yuv420p), no audio stream, and a duration of exactly 5.000000 (or 6.000000 for the header).
+
+The check flagged the teal "clip" in the Subclip wordmark for contrast (about 2:1 on white). I kept it on purpose because it's the brand colour, and the word is large. Decide that kind of warning yourself; don't let the agent silently "fix" your brand.
+
+### Check the loop with numbers
+
+Look at the first and last frames side by side, and measure them. First, the composition itself: the frame at 0 and the frame at `D` should be the same picture.
+
+```bash
+npx hyperframes snapshot --at 0,5 --no-end -o loopchk
+ffmpeg -i loopchk/frame-00-at-0s.png -i loopchk/frame-01-at-5s.png \
+  -lavfi "[0]split[a][b];[1]split[c][d];[a][c]ssim;[b][d]psnr" -f null - 2>&1 | grep -E "SSIM|PSNR"
+```
+
+Then the rendered file, first frame against last frame:
+
+```bash
+F=search-results-video-1920x1280.mp4
+N=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 "$F")
+ffmpeg -v error -y -i "$F" -vf "select=eq(n\,0)" -frames:v 1 first.png
+ffmpeg -v error -y -i "$F" -vf "select=eq(n\,$((N-1)))" -frames:v 1 last.png
+ffmpeg -i first.png -i last.png \
+  -lavfi "[0]split[a][b];[1]split[c][d];[a][c]ssim;[b][d]psnr" -f null - 2>&1 | grep -E "SSIM|PSNR"
+```
+
+What I got: Panda Stream's 0 s and 5 s stills scored SSIM 0.987 and PSNR 38 dB (the only differences were the avatar clips playing inside the camera tiles). For the rendered files, first against last frame: Mirror Howl's header 0.997 and 44 dB, its search video 0.991 and 39 dB. The last frame is one frame before the loop point, so it's never identical, and a fast scroll scores lower on this second test even when the loop is perfect; there, trust the snapshot test and look at the pair. A broken loop, like a card that ends 40 px off or text that never clears, shows up as a clear drop and is obvious when you look.
 
 ## Step 8: Upload by UI or by API
 
-You can upload all of this by dragging files into App Store Connect, or with the App Store Connect API. I used the API so the agent could do it, but here are both. The full scripts, with every request, are in [the App Store Connect API guide for screenshots, header and search assets](/blogs/app-store-connect-api-screenshots-header-search-assets).
+You can upload all of this by dragging files into App Store Connect, or with the App Store Connect API. I used the API so the agent could do it for all four apps, but here are both. The full scripts, with every request, are in [the App Store Connect API guide for screenshots, header and search assets](/blogs/app-store-connect-api-screenshots-header-search-assets).
 
 ![Diagram: two ways to upload. Final files, 6 plus 6 PNG screenshots, a header PNG and a search MP4. By hand, through the web UI: Previews and Screenshots, drag per display size, then the header and search results in the creative assets section, save; attached to the version. By script, through the API with a JWT signed with ES256: screenshot set, reserve, PUT parts, PATCH uploaded, then an Asset Library asset and a placement on the localization, which comes back ACTIVE. Both end in the 2.0 version draft, reviewed with the version.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/upload-paths-ui-vs-api-20261213.webp)
 
@@ -382,34 +649,128 @@ await api("PATCH", `/v1/appScreenshots/${sc.id}`, { data: { type: "appScreenshot
 
 I also deleted the old 6.5" set (4 screenshots from version 1.x) from the 2.0 draft, so Apple scales the new 6.9" set down to every iPhone, and replaced the 4 old iPad screenshots. All 12 came back `COMPLETE`.
 
+The other three apps went the same way. When I redid slides later, the script deleted the screenshots in that display type's set first, then uploaded the folder's PNGs in name order, so the file names (`01-cover.png`, `02-...`) set the order on the store.
+
 ### Header and search results video in the web UI
 
 On the same version page in iOS 27-era App Store Connect there's a creative assets section, and an Asset Library in the app's sidebar. Upload the header image (or video) and the search results image or video there, then save. They're reviewed together with the version.
 
-### Header and search results video with the API
+### Header and search results videos with the API
 
-These go through the **App Asset Library**, not screenshot sets. I found the endpoints in the App Store Connect OpenAPI spec (version 4.6.1), because the documentation pages are rendered with JavaScript and returned only titles to the agent. The flow:
+These go through the **App Asset Library**, not screenshot sets. I found the endpoints in the App Store Connect OpenAPI spec (version 4.6.1), because the documentation pages are rendered with JavaScript and returned only titles to the agent. The flow for one file:
 
-1. `GET /v1/apps/{id}/assetLibrary` to get the library.
-2. `POST /v1/appAssetLibraryImages` (or `/v1/appAssetLibraryVideos`) with `category: "CREATIVE_ASSETS"`, the file name and size.
-3. `PUT` the bytes to each `uploadOperations` URL, then `PATCH` with `uploaded: true`.
-4. Poll until the state leaves `AWAITING_UPLOAD` and `UPLOAD_COMPLETE` (mine became `PREPARE_FOR_SUBMISSION`).
-5. `POST /v1/appAssetLibraryPlacements` to place it on the version's localization.
+1. `GET /v1/apps/{id}/assetLibrary` to get the app's library.
+2. `POST /v1/appAssetLibraryVideos` (or `/v1/appAssetLibraryImages` for a still) with `category: "CREATIVE_ASSETS"`, the file name, the size and a `referenceName`.
+3. `PUT` each part to its `uploadOperations` URL, then `PATCH` the asset with `uploaded: true`.
+4. Poll until the state leaves `AWAITING_UPLOAD` and `UPLOAD_COMPLETE`. Mine became `PREPARE_FOR_SUBMISSION`; `FAILED` comes with `stateDetails`.
+5. `POST /v1/appAssetLibraryPlacements` with `placementType` `PRODUCT_PAGE_HEADER_ASSET` or `APP_STORE_SEARCH_RESULTS_ASSET` on the version's en-US `appStoreVersionLocalization`.
 
-The placement call is the part that's new:
+**Replacing** a header or search video you placed before takes one more step. A localization holds one placement per type, so list its placements first and delete the old one of the same type: `GET /v1/appStoreVersionLocalizations/{id}/placements`, then `DELETE /v1/appAssetLibraryPlacements/{id}`. The old asset stays in the library; only its placement goes.
+
+**One gotcha:** a `referenceName` can't be reused. My second upload with the same name as the first was rejected, so give every upload a new name, for example with the version and a date or a "v2" in it.
+
+This is the script I ran for all four apps, generalised. It finds the app's draft iOS version, replaces any existing placement of the same type on the en-US localization, uploads the file and places it:
 
 ```js
-await api("POST", "/v1/appAssetLibraryPlacements", { data: {
-  type: "appAssetLibraryPlacements",
-  attributes: { placementType: "PRODUCT_PAGE_HEADER_ASSET" },   // or "APP_STORE_SEARCH_RESULTS_ASSET"
-  relationships: {
-    image: { data: { type: "appAssetLibraryImages", id: asset.id } },   // "video" for the MP4
-    appStoreVersionLocalization: { data: { type: "appStoreVersionLocalizations", id: "MY_LOCALIZATION_ID" } }
+// asc-asset.cjs: upload a header or search results video (or image) and place it on the draft version
+// usage: node asc-asset.cjs <bundleId> <file.mp4|png> <PRODUCT_PAGE_HEADER_ASSET|APP_STORE_SEARCH_RESULTS_ASSET> "<new reference name>"
+// env: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH (path to the AuthKey .p8, kept outside the repo)
+const crypto = require("crypto"), fs = require("fs"), path = require("path");
+
+function jwt() {
+  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  const now = Math.floor(Date.now() / 1000);
+  const head = b64({ alg: "ES256", kid: process.env.ASC_KEY_ID, typ: "JWT" });
+  const body = b64({ iss: process.env.ASC_ISSUER_ID, iat: now, exp: now + 1100, aud: "appstoreconnect-v1" });
+  const sig = crypto.sign("sha256", Buffer.from(head + "." + body),
+    { key: fs.readFileSync(process.env.ASC_KEY_PATH), dsaEncoding: "ieee-p1363" });
+  return `${head}.${body}.${sig.toString("base64url")}`;
+}
+const TOKEN = jwt();
+async function api(method, url, body) {
+  const res = await fetch("https://api.appstoreconnect.apple.com" + url, {
+    method, headers: { Authorization: "Bearer " + TOKEN, "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`${method} ${url} ${res.status} ${text.slice(0, 500)}`);
+  return text ? JSON.parse(text) : {};
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const [bundleId, file, placementType, referenceName] = process.argv.slice(2);
+
+(async () => {
+  // the draft iOS version and its en-US localization
+  const app = (await api("GET", `/v1/apps?filter[bundleId]=${bundleId}`)).data[0];
+  const version = (await api("GET", `/v1/apps/${app.id}/appStoreVersions?limit=10`)).data
+    .find((v) => v.attributes.platform === "IOS" && v.attributes.appStoreState === "PREPARE_FOR_SUBMISSION");
+  const loc = (await api("GET", `/v1/appStoreVersions/${version.id}/appStoreVersionLocalizations`)).data
+    .find((l) => l.attributes.locale === "en-US");
+  const lib = (await api("GET", `/v1/apps/${app.id}/assetLibrary`)).data;
+
+  // replace: remove this localization's existing placement of the same type
+  const old = (await api("GET", `/v1/appStoreVersionLocalizations/${loc.id}/placements?limit=50`)).data
+    .filter((p) => p.attributes.placementType === placementType);
+  for (const p of old) {
+    await api("DELETE", `/v1/appAssetLibraryPlacements/${p.id}`);
+    console.log("removed old placement", p.id);
   }
-}});
+
+  // create the asset (video or image) with a new reference name
+  const isVideo = /\.(mp4|mov)$/i.test(file);
+  const T = isVideo ? "appAssetLibraryVideos" : "appAssetLibraryImages";
+  const buf = fs.readFileSync(file);
+  const asset = (await api("POST", `/v1/${T}`, { data: {
+    type: T,
+    attributes: { category: "CREATIVE_ASSETS", fileName: path.basename(file), fileSize: buf.length, referenceName },
+    relationships: { assetLibrary: { data: { type: "appAssetLibraries", id: lib.id } } },
+  } })).data;
+
+  // upload the parts, then commit
+  for (const op of asset.attributes.uploadOperations || []) {
+    const res = await fetch(op.url, {
+      method: op.method,
+      headers: Object.fromEntries((op.requestHeaders || []).map((h) => [h.name, h.value])),
+      body: buf.subarray(op.offset, op.offset + op.length),
+    });
+    if (!res.ok) throw new Error("part " + res.status);
+  }
+  await api("PATCH", `/v1/${T}/${asset.id}`, { data: { type: T, id: asset.id, attributes: { uploaded: true } } });
+
+  // poll until Apple has processed it (up to 6 minutes)
+  let a;
+  for (let i = 0; i < 60; i++) {
+    await sleep(6000);
+    a = (await api("GET", `/v1/${T}/${asset.id}`)).data;
+    if (!["AWAITING_UPLOAD", "UPLOAD_COMPLETE"].includes(a.attributes.state)) break;
+  }
+  console.log(path.basename(file), "asset", a.attributes.state, JSON.stringify(a.attributes.stateDetails || []));
+  if (a.attributes.state === "FAILED") process.exit(2);
+
+  // place it on the localization
+  const p = (await api("POST", "/v1/appAssetLibraryPlacements", { data: {
+    type: "appAssetLibraryPlacements",
+    attributes: { placementType },
+    relationships: {
+      [isVideo ? "video" : "image"]: { data: { type: T, id: asset.id } },
+      appStoreVersionLocalization: { data: { type: "appStoreVersionLocalizations", id: loc.id } },
+    },
+  } })).data;
+  console.log("placement", p.attributes.placementType, p.attributes.state);
+})().catch((e) => { console.error(e.message); process.exit(1); });
 ```
 
-Both placements came back `ACTIVE`. Other placement types in the spec include `APP_SCREENSHOT`, `APP_PREVIEW`, `SEARCH_RESULTS_ADS_ASSET`, `TODAY_TAB_ADS_ASSET` and the in-app event assets. For submitting a whole version through the API, see [launching an iOS app with the App Store Connect API and an agent](/blogs/launch-ios-app-app-store-connect-api-agent).
+Run it once per file:
+
+```bash
+export ASC_KEY_ID=MY_KEY_ID ASC_ISSUER_ID=MY_ISSUER_ID
+export ASC_KEY_PATH=~/.appstoreconnect/private_keys/AuthKey_MY_KEY_ID.p8
+node asc-asset.cjs com.example.myapp header-video-3840x1646.mp4 PRODUCT_PAGE_HEADER_ASSET "My App 1.0 header v2"
+node asc-asset.cjs com.example.myapp search-results-video-1920x1280.mp4 APP_STORE_SEARCH_RESULTS_ASSET "My App 1.0 search results v2"
+```
+
+All placements came back `ACTIVE`, and the videos sat at `PREPARE_FOR_SUBMISSION` until the version goes to review. Other placement types in the spec include `APP_SCREENSHOT`, `APP_PREVIEW`, `SEARCH_RESULTS_ADS_ASSET`, `TODAY_TAB_ADS_ASSET` and the in-app event assets. The sister guide, [the App Store Connect API guide for screenshots, header and search assets](/blogs/app-store-connect-api-screenshots-header-search-assets), goes deeper: the states you'll see, the rest of the library, and how to read the spec. For submitting a whole version through the API, see [launching an iOS app with the App Store Connect API and an agent](/blogs/launch-ios-app-app-store-connect-api-agent).
 
 Nothing was submitted for review in this session. Everything waits in the 2.0 draft until I submit it myself.
 
@@ -428,6 +789,11 @@ Nothing was submitted for review in this session. Everything waits in the 2.0 dr
 | Subclip API status calls timed out | The server was slow (8 s responses) | Retry after a short wait; the job itself kept running |
 | Opening the language panel by launch argument failed once | The app wasn't launched yet, a race | Relaunch and terminate the existing instance first |
 | App Store Connect docs pages return only titles to the agent | The docs are rendered with JavaScript | Download the OpenAPI spec zip and search it |
+| A second header or search upload with the same `referenceName` was rejected | Reference names can't be reused in the asset library | Give every upload a new `referenceName` (add "v2" or a date) |
+| A new header or search video has to replace one that's already placed | The localization already has a placement of that type | `GET /v1/appStoreVersionLocalizations/{id}/placements`, `DELETE /v1/appAssetLibraryPlacements/{id}` for the same type, then place the new asset |
+| A visible jump when the video loops | A tween doesn't return to its start, or a scroll moves more or less than one period | End every tween where it started, move scrolls exactly one period with `ease: "none"`, and compare the 0 s and end stills |
+| A clip inside a card jumps at the loop point | The clip isn't on its first frame at the end | Crossfade a second copy over the last 0.5 s so it lands on the first frame |
+| First versions of three videos were rejected | They showed the app's UI, not what it makes | Show outcomes: finished videos, streams, a device being driven |
 
 ## Security
 
@@ -469,7 +835,7 @@ Stop there and show me the 6 PNGs. Do not upload anything to App Store Connect.
 
 ### What sizes do App Store screenshots, the header and the search video need?
 
-In this run: iPhone screenshots at 1290x2796 (the 6.9-inch set), iPad screenshots at 2732x2048 for the 13-inch set, a 3840x1646 PNG header with a central safe area, and a 3:2 search results video between 1920x1280 and 3840x2560. Confirm the current list in App Store Connect before you export, because Apple changes it.
+In this run: iPhone screenshots at 1290x2796 (the 6.9-inch set), iPad screenshots at 2732x2048 for the 13-inch set, a 3840x1646 header (a PNG for Viral Captions, a 6-second video for the other three apps) with key content inside the safe box at x 1097 to 2743, y 493 to 1154, and a 3:2 search results video at 1920x1280 (up to 3840x2560). The videos are H.264, yuv420p, 30 fps, with no audio track. Confirm the current list in App Store Connect before you export, because Apple changes it.
 
 ### Are AI-generated people and hands allowed in App Store screenshots?
 
@@ -481,11 +847,11 @@ The header is the wide image (or video) at the top of the iOS 27 product page, 3
 
 ### How long can the search results video be, and does it need sound?
 
-5 to 30 seconds, at 30 or 60 fps. It plays muted in search, so mine has no audio track at all and is exactly 5 seconds, built to loop without a jump.
+5 to 30 seconds, at 30 or 60 fps. It plays muted, so mine have no audio track at all (`ffmpeg -an`). Each search results video is exactly 5 seconds and each header video about 6 seconds, at 30 fps, built to loop without a jump.
 
 ### Can the App Store Connect API upload the header and search results video?
 
-Yes. They go through the App Asset Library: create an image or video asset in the library, upload the bytes, then create a placement of type `PRODUCT_PAGE_HEADER_ASSET` or `APP_STORE_SEARCH_RESULTS_ASSET` on the version's localization. Mine came back `ACTIVE`.
+Yes. They go through the App Asset Library: create an image or video asset in the library with a new `referenceName`, upload the bytes, then create a placement of type `PRODUCT_PAGE_HEADER_ASSET` or `APP_STORE_SEARCH_RESULTS_ASSET` on the version's localization. To replace one, delete the old placement of the same type first. Mine came back `ACTIVE`.
 
 ### How many screenshots should I upload?
 
@@ -497,4 +863,4 @@ You can, but keeping Figma in the loop means every slide stays editable by hand.
 
 ## Next steps
 
-If you want the screenshots without an agent, start with [creating App Store screenshots in Figma by hand](/blogs/how-to-create-app-store-screenshots-figma). For the agent route, set up Figma with [the Figma MCP mockup guide](/blogs/design-app-mockups-figma-ai-agent-mcp), install [Mirror Howl](/projects/mirror-howl) for real screens, and use [the App Store Connect API guide](/blogs/app-store-connect-api-screenshots-header-search-assets) for the upload scripts. When you're ready to submit, [launching an iOS app with the App Store Connect API](/blogs/launch-ios-app-app-store-connect-api-agent) covers the rest of the release.
+If you want the screenshots without an agent, start with [creating App Store screenshots in Figma by hand](/blogs/how-to-create-app-store-screenshots-figma). For the agent route, set up Figma with [the Figma MCP mockup guide](/blogs/design-app-mockups-figma-ai-agent-mcp), install [Mirror Howl](/projects/mirror-howl) for real screens ([latest release](https://github.com/proSamik/mirror-howl/releases/latest), [TestFlight](https://testflight.apple.com/join/3zDd4t7f)), build the videos in HyperFrames or start from one of the [editable showcase projects](https://www.subclip.app/showcase/1QjBf6T), and use [the App Store Connect API guide](/blogs/app-store-connect-api-screenshots-header-search-assets) for the upload scripts. When you're ready to submit, [launching an iOS app with the App Store Connect API](/blogs/launch-ios-app-app-store-connect-api-agent) covers the rest of the release.
