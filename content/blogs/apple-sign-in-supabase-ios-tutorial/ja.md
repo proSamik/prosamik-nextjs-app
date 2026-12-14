@@ -18,6 +18,8 @@ Apple でサインインを使うと、パスワードなしでワンタップ�
 
 ::youtube[E1j70_Up6aU] Supabase で Apple でサインイン:iOS チュートリアル
 
+![図:アプリは生のnonceを作って保持し、AppleのシートにはそのSHA-256ハッシュを渡します。Appleはidentity tokenを返し、名前は初回のサインインのときだけ届きます。アプリはトークンと生のnonceでsignInWithIdTokenを呼び、SupabaseのAppleプロバイダーがバンドルIDとnonceのハッシュ一致を確認してセッションを作ります。credential.fullNameはすぐに保存します。](https://cdn.prosamik.com/blogs/apple-sign-in-supabase-ios-tutorial/apple-sign-in-supabase-nonce-flow-diagram-20261214.webp)
+
 ## 結論から
 
 1. App ID と Xcode の両方で **Sign in with Apple** Capability を有効にします。
