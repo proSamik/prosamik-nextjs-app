@@ -18,6 +18,8 @@ Tailscale은 내 기기끼리만 쓰는 프라이빗 네트워크를 만들어 �
 
 Tailscale 계정(ID 공급자로 로그인), 기기 두 대 이상, 서버 부분을 따라 하려면 VPS가 필요해요.
 
+![다이어그램: 노트북, 휴대폰, 서버 세 대가 하나의 tailnet에 있고, 각각 100.x.y.z 주소와 MagicDNS 이름을 가져요. 노트북은 ssh user@app-eu를 실행하고, app-eu는 db-eu에 접속해요. db-eu의 데이터베이스 포트는 tailnet 안에서만 열려 있어요. 휴대폰은 모든 트래픽을 exit node로 보내서, 인터넷에는 exit node의 IP가 보여요. 인터넷의 봇은 공개 SSH 포트를 찾지 못해요.](https://cdn.prosamik.com/blogs/tailscale-guide/tailscale-tailnet-mesh-vpn-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 기기마다 Tailscale을 설치하고 같은 계정으로 로그인하면, 모든 기기에 `100.x.y.z` 프라이빗 주소와 바로 쓸 수 있는 이름(MagicDNS)이 생겨요. Linux 서버에서는 이렇게 해요.
