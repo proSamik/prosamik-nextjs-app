@@ -48,6 +48,10 @@ iOS 27 では、App Store でのアプリの見せ方に 2 つのクリエイテ
 
 ![Viral Captions の 3840x1646 の App Store プロダクトページ用ヘッダーを縮小したもの。上に Subclip のロゴと青とティールのワードマーク、見出し「Add viral captions in one tap」、その下に話すクリエイターを映した縦長のキャプションスタイルのカードが 7 枚並ぶ。中央のカードは「Dynamic Captions」で、ほかに「moments people REMEMBER」「right captions can」「If your videos」「building with Subclip」「that already look good feel native」がある。黄色い 3D の指差しが「tap」という単語をタップしている](https://cdn.prosamik.com/blogs/app-store-connect-api-screenshots-header-search-assets/header-asset-20261213.webp)
 
+この静止画のヘッダーは最初の版でした。翌日、6 秒のヘッダー動画に差し替えました。手が「tap」をタップするあいだ、ロゴと見出しは中央にあり、続いて文字が上へ移動し、7 本のキャプション動画が 1 本ずつ現れ、最後にすべてのカードが一斉に光ります。アップロードは同じ App Asset Library の流れで、古いヘッダーの配置を削除してから、新しい `referenceName` の `appAssetLibraryVideos` 素材として上げました(下の「配置済みのヘッダーや検索素材を差し替える」を参照)。
+
+![Viral Captions のヘッダー動画(アニメーション)。中央に Subclip のロゴと「Add viral captions in one tap」があり、黄色い 3D の指差しが波紋とともに「tap」をタップする。続いて文字が上へ移動し、クリエイターを映した縦長のキャプションスタイルの動画 7 本が左から右へ 1 本ずつ現れ、最後にすべてのカードが一斉に光る。](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-header-video-20261213.webp)
+
 検索結果素材は、1920x1280、30 fps、ちょうど 5.0 秒で音声トラックなしの動画にしました。上にロゴと見出しを置き、その下に 7 列のキャプションカードの壁が縦にスクロールします。列ごとに上と下へ交互に動きます。各列は 5 秒でちょうど 1 周期分動くので、最後のフレームが最初のフレームと一致し、ループがつながって見えます。
 
 ![1920x1280 の検索結果動画の 0 秒、1.25 秒、2.5 秒の 3 フレーム。どのフレームも上部の白地に Subclip のロゴと見出し「Add viral captions in one tap」があり、その下でクリエイターを映したキャプションスタイルのカードが 7 列、フレームごとに上下に動いている](https://cdn.prosamik.com/blogs/app-store-connect-api-screenshots-header-search-assets/search-video-frames-20261213.webp)
