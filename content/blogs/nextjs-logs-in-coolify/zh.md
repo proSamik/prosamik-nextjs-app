@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 能追踪你已发布页面在搜索中的排名和被 AI 
 
 你需要一个已经部署在 Coolify 上的 Next.js 应用，以及在 Coolify 中更新该应用的权限，因为 Coolify 文档说明，查看容器日志需要这个权限。
 
+![示意图：deploy、redeploy 或 restart 会执行构建、拉取镜像和带健康检查的发布，这些输出进入 Deployment Logs，构建失败就在这里看。发布会启动一个新容器。Next.js 应用把 console.log 和 console.error 以单行 JSON 写到容器的 stdout 和 stderr，Runtime Logs 按 Time、Type、Message 展示。通过 SSH 运行 docker logs 是备用方案，把 log drain 接到 Axiom、New Relic、CloudWatch 或 Fluent Bit 可以搜索和告警。](https://cdn.prosamik.com/blogs/nextjs-logs-in-coolify/nextjs-coolify-logs-where-diagram-20261214.webp)
+
 ## 快速回答
 
 构建和部署的输出在 **Deployment Logs**。正在运行的应用打印到 stdout 和 stderr 的内容在 **Runtime Logs**。Next.js 里的 `console.log` 和 `console.error` 分别输出到 stdout 和 stderr，所以会出现在 Runtime Logs 里。需要搜索、保留期和告警时，启用 Coolify 的日志转发（Axiom、New Relic、Amazon CloudWatch Logs，或自定义 Fluent Bit 配置）。Coolify 文档提到，保留和告警由外部服务商负责。
