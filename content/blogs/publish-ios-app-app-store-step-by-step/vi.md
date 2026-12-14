@@ -18,6 +18,8 @@ Publish một app iOS nghĩa là tham gia Apple Developer Program, tạo bản g
 
 ::youtube[xAXPj7uLaQA] Mình submit app iOS đầu tiên (xem trực tiếp từng bước)
 
+![Sơ đồ: Các bước phát hành theo thứ tự. 1, tham gia Apple Developer Program. 2, tạo bundle ID và bản ghi app trong App Store Connect. 3, trong Xcode đặt signing, version và build, rồi Product, Archive. 4, upload và test bằng TestFlight. 5, hoàn thiện trang app với ảnh chụp màn hình, quyền riêng tư, độ tuổi và giá. 6, gửi xét duyệt. Được duyệt thì phát hành thủ công hoặc tự động. Bị từ chối thì sửa lỗi được nêu trong Resolution Center rồi gửi lại.](https://cdn.prosamik.com/blogs/publish-ios-app-app-store-step-by-step/ios-app-store-publishing-steps-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Tham gia Apple Developer Program.
