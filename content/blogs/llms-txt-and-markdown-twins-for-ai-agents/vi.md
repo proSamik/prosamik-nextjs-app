@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz theo dõi trích dẫn AI và thứ hạng, có sitemap ex
 
 `llms.txt` là một file chỉ mục Markdown đơn giản ở gốc website, cho các công cụ dùng mô hình ngôn ngữ biết trang nào quan trọng. "Markdown twin" là bản sao Markdown sạch của từng trang, đặt ở một URL dễ đoán. Cả hai cùng giúp agent lấy được nội dung mà không dính menu, quảng cáo hay script. Bài này chỉ cách làm cho một site Next.js dùng App Router.
 
+![Sơ đồ: Các bài viết, đọc bằng cùng loader với sitemap, tạo ra ba route: /llms.txt có tiêu đề, tóm tắt và link tới các trang .md, bản Markdown twin ở /blogs/slug.md trả về dạng text/markdown, và trang HTML ở /blogs/slug. Agent đọc index trước, lấy file .md hoặc gửi Accept: text/markdown, còn trình duyệt và công cụ tìm kiếm nhận HTML. Bản twin trỏ về trang HTML bằng header Link canonical.](https://cdn.prosamik.com/blogs/llms-txt-and-markdown-twins-for-ai-agents/llms-txt-markdown-twin-routes-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 - Hoặc để Dualmark tạo hết giúp bạn (xem lối tắt bên dưới).
