@@ -18,6 +18,8 @@ Sign in with Apple cho phép người dùng tạo tài khoản chỉ với một
 
 ::youtube[E1j70_Up6aU] Apple Sign-In với Supabase: hướng dẫn cho iOS
 
+![Sơ đồ: app tạo một nonce gốc và giữ lại, còn sheet của Apple nhận hash SHA-256 của nó. Apple trả về identity token, tên người dùng chỉ có ở lần đăng nhập đầu. App gọi signInWithIdToken với token và nonce gốc, Apple provider của Supabase kiểm tra bundle ID và hash nonce có khớp không, rồi tạo session. Hãy lưu credential.fullName ngay.](https://cdn.prosamik.com/blogs/apple-sign-in-supabase-ios-tutorial/apple-sign-in-supabase-nonce-flow-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Bật capability **Sign in with Apple** cho App ID của bạn và trong Xcode.
