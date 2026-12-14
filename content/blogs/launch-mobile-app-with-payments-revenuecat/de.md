@@ -18,6 +18,8 @@ Für kostenpflichtige digitale Features in einer iOS-App nutzt du Apples In-App-
 
 ::youtube[dKrKa27ECQg] RevenueCat mit App Store Connect verbinden - komplette Anleitung
 
+![Diagramm: In App Store Connect akzeptierst du das Paid Apps Agreement mit Bank- und Steuerdaten, legst eine Abo-Gruppe mit Produkten wie pro_monthly an und erstellst einen In-App-Purchase-Key. In RevenueCat lädst du die .p8-Datei in ein Projekt mit der App-Store-App hoch, hängst die Produkte an das Entitlement pro und baust ein Offering mit Monats- und Jahrespaket. Die App lädt es mit dem öffentlichen SDK-Key, danach folgt ein Sandbox-Test. Geheime API-Keys bleiben auf dem Server.](https://cdn.prosamik.com/blogs/launch-mobile-app-with-payments-revenuecat/revenuecat-app-store-connect-setup-order-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 1. Akzeptiere in App Store Connect die Paid Apps Agreement und hinterlege Bank- und Steuerdaten.
