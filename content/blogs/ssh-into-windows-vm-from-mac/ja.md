@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz は、公開した記事の検索順位と AI 検索での
 
 この記事では、Mac のターミナルから Windows 11 VM に SSH で入り、鍵認証でログインするところまで進めます。VM のウィンドウを開かなくても、Windows の MCP サーバーを再起動したりログを読んだりできるようになります。必要なものは、Mac から届く Windows 11 VM(私の環境は UTM の VM で、デフォルトの共有ネットワークの `192.168.x.x` です)と、VM 内の管理者権限の PowerShell です。先に正直に書いておくと、私の VM では OpenSSH Server のインストールが固まってしまい、メモを見返しても完了したとは書いていません。そのため、インストールの章では公式ドキュメントの手順を載せ、そのあとに、まさにその固まる現象のトラブルシューティングをまとめました。コマンドは Microsoft の OpenSSH ドキュメントに沿っています。
 
+![図:Mac では ed25519 の鍵と ~/.ssh/config の winvm エントリを用意し、ssh winvm でポート 22 に接続します。Windows 11 VM では OpenSSH-Server-In-TCP のファイアウォールルールを通って sshd サービスに届き、既定のシェルの PowerShell で windows-mcp-server タスクを再起動したり server.log を読んだりします。公開鍵は、管理者アカウントなら administrators_authorized_keys、それ以外はユーザーの authorized_keys に置きます。](https://cdn.prosamik.com/blogs/ssh-into-windows-vm-from-mac/ssh-windows-vm-openssh-keys-diagram-20261214.webp)
+
 ## 結論
 
 1. Windows の管理者 PowerShell で `Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0` を実行します。
