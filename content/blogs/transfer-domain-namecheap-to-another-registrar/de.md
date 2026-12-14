@@ -18,6 +18,8 @@ Um eine Domain von Namecheap wegzuziehen, prüfst du zuerst, dass sie älter als
 
 Die Schritte und Menübezeichnungen stammen aus der Dokumentation von Namecheap und Cloudflare. Registrare ändern ihre Oberflächen, also schau auf der aktuellen Seite nach, bevor du loslegst.
 
+![Diagramm: sieben Schritte nacheinander. Berechtigung prüfen (älter als 60 Tage, kein kürzlicher Transfer und keine Änderung am Registranten), alle DNS-Einträge sichern, DNS beim Ziel vorbereiten, die Domain im Bereich Transfer Out bei Namecheap entsperren und den Auth Code holen, den Code beim neuen Registrar eingeben, freigeben und bis zu 5 Tage warten, dann prüfen. Die DNS-Einträge bleiben die ganze Zeit gleich, also bleibt die Seite online.](https://cdn.prosamik.com/blogs/transfer-domain-namecheap-to-another-registrar/namecheap-domain-transfer-out-steps-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 Geh bei Namecheap auf Domain List, klick auf Manage, öffne den Tab Sharing & Transfer und entsperre unter Transfer Out die Domain. Dort bekommst du auch den Auth-Code. Der Code geht an die Registrant-E-Mail, und die kann von der E-Mail deines Accounts abweichen. Starte den Transfer beim neuen Registrar, füge den Code ein und bestätige eine eventuelle Freigabe-Mail. DNS muss die ganze Zeit weiter funktionieren.
