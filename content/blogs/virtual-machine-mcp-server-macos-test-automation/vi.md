@@ -18,6 +18,8 @@ Bài này hướng dẫn bạn dựng một môi trường test macOS lặp lạ
 
 Mình chưa tự chạy thử cách dựng này. Lệnh và thông tin sản phẩm lấy từ tài liệu gốc, kiểm tra ngày 2026-11-17. Chỗ nào nguồn không nói hoặc mâu thuẫn nhau, mình sẽ ghi rõ.
 
+![Sơ đồ: VM gốc có macOS, một user dùng tạm, Remote Login, macos-mcp, và quyền Accessibility với Screen Recording đã cấp một lần. Mỗi lần chạy sẽ sao chép nó bằng tart clone, khởi động bằng tart run, lấy IP bằng tart ip, mở SSH tunnel tới cổng 8000, chạy test của agent qua server macos-vm, rồi xoá bản clone bằng tart stop và tart delete. VM gốc giữ nguyên.](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-macos-test-automation/macos-vm-golden-clone-loop-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Chọn hypervisor hỗ trợ macOS guest trên Apple Silicon. Tart dễ viết script nhất, UTM là GUI dễ dùng nhất.
