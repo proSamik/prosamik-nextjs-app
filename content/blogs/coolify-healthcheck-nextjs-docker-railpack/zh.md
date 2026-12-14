@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 可以追踪你部署的页面有没有被收录、有没�
 
 本文同时讲 Dockerfile 构建和 Railpack 构建，用的是我在 Coolify 上跑的两个应用的配置：一个用 Railpack 的小站，和一个用 Dockerfile 的大一些的应用。
 
+![示意图：滚动更新时新容器启动，先等过 start period（开始计算失败前的宽限期），然后在容器内部用 curl 或 wget 请求 GET localhost:3000/api/health。返回 200 时新容器接管流量，旧容器被移除；重试后仍不健康时移除新容器，旧版本继续服务。红色提示：检查失败但网站正常，说明镜像里没有 curl 或 wget，用 RAILPACK_DEPLOY_APT_PACKAGES=curl 解决；出现 connection refused 时设置 HOSTNAME=0.0.0.0。灰色提示：启用控制台健康检查后，Dockerfile 里的 HEALTHCHECK 会被忽略。](https://cdn.prosamik.com/blogs/coolify-healthcheck-nextjs-docker-railpack/coolify-healthcheck-rolling-update-diagram-20261214.webp)
+
 ## 简短回答
 
 加一个返回 `200 {"status":"ok"}` 的路由，然后在 Coolify 里启用健康检查：方法选 GET，主机填 `localhost`，端口填应用端口，路径填 `/api/health`。检查是在容器内部执行的，所以要确保镜像里有 `curl` 或 `wget`。如果两个都装不了，就在 Dockerfile 里写一个基于 Node 的 `HEALTHCHECK`，并保持 Coolify 面板里的检查处于关闭状态。
