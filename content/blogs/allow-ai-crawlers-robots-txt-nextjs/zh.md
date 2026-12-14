@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz 可以追踪排名和 AI 引用，它的浏览器扩展还
 
 各家 AI 公司都有自己的爬虫和专属 User-Agent，而哪些爬虫能抓取你的页面，由 `robots.txt` 说了算。很多网站是无意中把它们拦住的，原因要么是照搬了某个模板，要么是 CDN 的“机器人防护”开关。这篇文章教你自己做决定，在 Next.js 里写好文件，并验证结果。
 
+![示意图：GPTBot、ClaudeBot、PerplexityBot 等 AI 爬虫的请求先经过 CDN 和防火墙，机器人防护、WAF 规则或限流都可能返回 403 或验证页。接着是由 app/robots.ts 生成的 robots.txt，若具名分组里写了 disallow，爬虫就进不来。放行之后，爬虫拿到服务端渲染的真实 HTML 和 200 状态码，可以用 curl -A PerplexityBot 验证。](https://cdn.prosamik.com/blogs/allow-ai-crawlers-robots-txt-nextjs/ai-crawler-robots-txt-request-path-diagram-20261214.webp)
+
 ## 先说结论
 
 把想放行或屏蔽的爬虫逐个写进 `app/robots.ts`，保持搜索类爬虫可以访问，再指向你的站点地图。最后用带上对应 User-Agent 的 `curl` 测一下，确认拿到的是真实 HTML，而不是拦截页面。
