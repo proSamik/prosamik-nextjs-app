@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz te muestra cómo posicionan tu app y tus páginas de preci
 
 Apple lleva tiempo cambiando los términos de la App Store en la Unión Europea para cumplir con la Ley de Mercados Digitales (DMA), y en agosto de 2026 la prensa habló de una nueva revisión a fondo. Este post resume lo que se publicó y, sobre todo, te dice qué debes comprobar tú mismo. Los términos, las comisiones y las fechas cambian, y se deciden en los acuerdos de desarrollador de Apple, no en resúmenes de blogs.
 
+![Diagrama: si tu app no está disponible en la UE, estos cambios no te afectan. Si lo está, la siguiente pregunta es cómo la distribuyes. En la App Store rigen las tarifas estándar, en las que las fuentes no coinciden, así que verifícalas. Para marketplaces alternativos o distribución web se reporta una Core Technology Commission del 5% desde el 1 de octubre de 2026. Un enlace de compra o un pago alternativo dentro de la app se trata aparte. En todos los casos, antes de decidir, lee los términos actuales de Apple para la UE, calcula comisión de la tienda, procesamiento de pagos e impuestos, y guarda un registro con fecha.](https://cdn.prosamik.com/blogs/eu-app-store-rules-for-developers/eu-app-store-rules-2026-decision-diagram-20261214.webp)
+
 ## Respuesta rápida
 
 Según las noticias, Apple sustituyó la Core Technology Fee por instalación por una Core Technology Commission del 5% sobre las transacciones digitales de las apps distribuidas fuera de la App Store en la UE, desde el 1 de octubre de 2026, y pasó a los desarrolladores de la UE a un único conjunto de términos. No te fíes de ninguna cifra de aquí sin confirmarla en los términos actuales de Apple, y consulta con un asesor cualificado si te juegas dinero.
