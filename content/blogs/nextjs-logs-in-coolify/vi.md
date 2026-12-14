@@ -18,6 +18,8 @@ Trên Vercel, bạn mở một deployment rồi đọc function log. Với Cooli
 
 Bạn cần một app Next.js đã deploy trên Coolify và quyền cập nhật application trong Coolify, vì tài liệu Coolify nói việc xem log container đòi hỏi quyền này.
 
+![Sơ đồ: deploy, redeploy hoặc restart sẽ chạy build, pull image và rollout có healthcheck, output đó vào Deployment Logs, nơi hiện lỗi build. Rollout khởi động một container mới. App Next.js ghi console.log và console.error thành từng dòng JSON ra stdout và stderr của container, và Runtime Logs hiển thị chúng theo Time, Type, Message. docker logs qua SSH là phương án dự phòng, còn log drain tới Axiom, New Relic, CloudWatch hoặc Fluent Bit cho bạn tìm kiếm và cảnh báo.](https://cdn.prosamik.com/blogs/nextjs-logs-in-coolify/nextjs-coolify-logs-where-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Output của build và deploy nằm trong **Deployment Logs**. Những gì app đang chạy in ra stdout và stderr nằm trong **Runtime Logs**. Trong Next.js, `console.log` và `console.error` đi ra stdout và stderr, nên chúng hiện trong Runtime Logs. Muốn tìm kiếm, lưu trữ và cảnh báo, hãy bật log drain của Coolify (Axiom, New Relic, Amazon CloudWatch Logs hoặc config Fluent Bit tự viết), vì theo tài liệu Coolify, việc lưu trữ và cảnh báo do nhà cung cấp bên ngoài lo.
