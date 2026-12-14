@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz trackt KI-Zitate und Rankings, mit Sitemap-Explorer, REST-
 
 Eine `llms.txt` ist ein einfacher Markdown-Index im Root deiner Seite. Sie sagt Sprachmodell-Tools, welche Seiten wichtig sind. Ein "Markdown-Twin" ist eine saubere Markdown-Kopie jeder Seite unter einer vorhersagbaren URL. Zusammen liefern sie Agenten den Inhalt ohne Navigation, Werbung und Skripte. Diese Anleitung zeigt das Muster für eine Next.js-Seite mit App Router.
 
+![Diagramm: Deine Posts, geladen mit demselben Loader wie die Sitemap, speisen drei Routen: /llms.txt mit Titel, Zusammenfassung und Links auf die .md-Seiten, den Markdown-Zwilling unter /blogs/slug.md als text/markdown und die HTML-Seite unter /blogs/slug. Agents lesen zuerst den Index, holen die .md-Datei oder senden Accept: text/markdown, Browser und Suchmaschinen bekommen das HTML. Der Zwilling verweist per canonical Link-Header auf die HTML-Seite.](https://cdn.prosamik.com/blogs/llms-txt-and-markdown-twins-for-ai-agents/llms-txt-markdown-twin-routes-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 - Oder lass Dualmark das alles generieren (siehe Abkürzung unten).
