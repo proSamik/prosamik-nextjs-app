@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz는 발행한 페이지의 검색 순위와 AI 검색 인�
 
 저는 이 방식으로 Next.js 16 소규모 사이트를 운영하고 있어요. 저장소에 Dockerfile 없이 Railpack으로 빌드하고, 좀 더 큰 앱은 Dockerfile로 빌드해요. 아래 명령어와 UI 경로는 제 환경이라고 따로 밝힌 부분을 빼면 모두 Coolify 공식 문서를 따랐어요.
 
+![다이어그램: Deploy를 누르면 Coolify가 Git 저장소를 가져와 Railpack이나 Dockerfile로 Docker 이미지를 빌드하고, 포트 3000의 Next.js 컨테이너로 실행해요. 브라우저가 app.example.com으로 보낸 요청은 A 레코드를 따라 Linux VPS에 도착하고, 호스팅 업체 방화벽과 ufw를 지나, 포트 80과 443에서 HTTPS를 처리하는 Coolify 프록시를 거쳐 컨테이너로 가요.](https://cdn.prosamik.com/blogs/host-nextjs-on-vps-with-coolify/nextjs-vps-coolify-build-request-path-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 CPU 2코어, RAM 2GB, 여유 디스크 10GB 이상인 새 Linux 서버를 준비해요. root로 Coolify 설치 스크립트를 실행하고, 8000번 포트로 대시보드를 열어 바로 관리자 계정을 만들어요. 그다음 프로젝트를 만들고, Git 저장소를 리소스로 추가하고, 빌드 팩을 고르고, 포트와 도메인을 설정한 뒤 배포하면 돼요.
