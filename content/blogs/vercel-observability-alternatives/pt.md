@@ -18,6 +18,8 @@ Num app Next.js você tem quatro trabalhos a cobrir: ler logs, seguir uma requis
 
 A comparação se limita ao que a documentação oficial diz. Eu não fiz benchmark dessas ferramentas e não cito preços de terceiros, porque não verifiquei. Confira cada página de preços, considerando novembro de 2026.
 
+![Diagrama: a escolha começa por onde o seu app Next.js roda. Na Vercel, escolha Vercel Observability se os dashboards respondem às suas perguntas, ou Vercel Drains se você precisa de retenção ou alertas em outra ferramenta. No Coolify, use só Runtime Logs para um app pequeno, ou um log drain do Coolify para busca, retenção e alertas. Nos dois hosts, OpenTelemetry cobre os traces e o PostHog cobre analytics, erros e logs.](https://cdn.prosamik.com/blogs/vercel-observability-alternatives/nextjs-observability-tool-choice-diagram-20261214.webp)
+
 ## Resposta rápida
 
 Se você continua na Vercel, comece pelo Observability embutido e adicione o Vercel Drains só quando precisar dos dados em outra ferramenta. Se você faz self-hosting no Coolify, use o Runtime Logs no dia a dia, adicione um log drain do Coolify para guardar o histórico, use OpenTelemetry via `instrumentation.ts` para traces e o PostHog para analytics de produto e, se quiser, logs do servidor. Escolha um lugar para cada trabalho em vez de mandar tudo para todo lado.
