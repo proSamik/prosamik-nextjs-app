@@ -18,6 +18,8 @@ Tailscale 会在你自己的设备之间建一个私有网络。笔记本、手�
 
 你需要一个 Tailscale 账号（用身份提供商登录）、至少两台设备，想试服务器部分的话还要一台 VPS。
 
+![示意图：笔记本、手机和三台服务器在同一个 tailnet 里，每台设备都有 100.x.y.z 地址和 MagicDNS 名称。笔记本执行 ssh user@app-eu，app-eu 访问 db-eu，而 db-eu 的数据库端口只在 tailnet 内开放。手机把全部流量经由 exit node 发出，所以互联网看到的是 exit node 的 IP。互联网上的机器人找不到任何公开的 SSH 端口。](https://cdn.prosamik.com/blogs/tailscale-guide/tailscale-tailnet-mesh-vpn-diagram-20261214.webp)
+
 ## 先说结论
 
 在每台设备上安装 Tailscale，用同一个账号登录，每台设备都会得到一个私有的 `100.x.y.z` 地址和一个能直接使用的名字（MagicDNS）。在 Linux 服务器上这样做：
