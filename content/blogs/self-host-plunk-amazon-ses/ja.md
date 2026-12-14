@@ -18,6 +18,8 @@ Plunk は、トランザクションメール、コンタクト、セグメン�
 
 私は Plunk のツールを使っていて、Coolify のサーバーも持っています。ただ、セルフホストした Plunk を本番運用している、とまでは言えません。以下の内容はすべて、2026年11月に確認した Plunk 公式のセルフホスト用ドキュメントと AWS SES のドキュメントに基づいています。Plunk は活発に開発されているので、ファイル名やデフォルト値は最新のドキュメントで確かめ直してください。
 
+![図:app、api、docs、wwwのサブドメインはTLSを終端するリバースプロキシに向き、プロキシがポート80をDocker Compose内のplunkサービスへ渡します。隣のPostgres 16、Redis 7、Minio、ntfyは内部だけで動きます。plunkはIAMキーでAmazon SESからメールを送り、SESはconfiguration setsを通してイベントをSNSトピックへ流し、SNSが/webhooks/snsを呼び返します。DNSにはPlunkが表示するDKIMレコードを置き、SESがドメインを検証します。](https://cdn.prosamik.com/blogs/self-host-plunk-amazon-ses/plunk-amazon-ses-architecture-diagram-20261214.webp)
+
 ## クイックアンサー
 
 Plunk リポジトリの `next` ブランチから `docker-compose.yml` をダウンロードし、ドキュメントにある環境変数を設定して `docker compose up -d` を実行します。そのうえで、各サービス(ダッシュボード、API、ドキュメント、ランディング)にサブドメインを割り当てます。SES 用の IAM ユーザー、`/webhooks/sns` への HTTPS サブスクリプションを持つ SNS トピック、設定セットを2つ作ります。Plunk のダッシュボードで送信元ドメインを追加し、表示された DNS レコードを公開します。サンドボックスを抜けるには、SES の本番アクセスをリクエストします。
