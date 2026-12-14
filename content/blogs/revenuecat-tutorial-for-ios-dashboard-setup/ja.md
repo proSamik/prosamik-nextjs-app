@@ -18,6 +18,8 @@ RevenueCat のダッシュボードには、互いに依存するオブジェク
 
 ::youtube[X6xesg7YrU0] iOS 向け RevenueCat チュートリアル:ダッシュボード設定の完全ガイド(2026)
 
+![図:RevenueCat のオブジェクトはこの順番で作ります。1. プロジェクト。2. App Store Connect とつないだ iOS アプリ。3. ストア ID で追加するプロダクト。monthly_pro、annual、任意の lifetime で、すべて 4. エンタイトルメント pro に紐付けます。5. 現在のオファリング default には $rc_monthly、$rc_annual、$rc_lifetime のパッケージが入り、各パッケージは 1 つのプロダクトを指します。6. アプリは公開 SDK キーを使い、pro エンタイトルメントを確認し、現在のオファリングを読み込みます。](https://cdn.prosamik.com/blogs/revenuecat-tutorial-for-ios-dashboard-setup/revenuecat-ios-dashboard-object-model-diagram-20261214.webp)
+
 ## 結論から
 
 1. プロジェクトを作成して iOS アプリを追加します([App Store Connect との連携](/blogs/how-to-connect-revenuecat-to-app-store-connect)を参照)。
