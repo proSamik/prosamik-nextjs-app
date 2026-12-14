@@ -16,6 +16,8 @@ rankizzBlurb: 网站统计工具看不到的 SEO 和 AI 搜索可见度数据，
 
 统计工具没有“最好”的，只有适不适合。关键看你想知道什么：有多少人来访，用户在产品里干了什么，在哪一步流失了，或者页面在搜索里表现如何。这篇文章给你一条选型思路和一张简单的对比表，帮你快速选定，以后想换也不麻烦。
 
+![示意图：六个问题，各自指向能回答它的工具。访问量和来源：Plausible 或 Umami，也可以用 Google Analytics。用户用哪些功能、注册在哪一步流失、用户实际做了什么：PostHog 的事件、漏斗和会话回放。哪些搜索词带来流量：Google Search Console。哪些 AI 回答引用了我：AI 可见度追踪工具。](https://cdn.prosamik.com/blogs/best-analytics-tool-for-developers-self-hosted/analytics-tool-decision-by-question-diagram-20261214.webp)
+
 ## 先说结论
 
 简单的博客，选 Plausible 或 Umami 这种轻量、注重隐私的工具就够了。有注册流程、功能也多的产品，选 PostHog，埋点、漏斗和会话回放都有。只有离不开 Google Analytics 的广告和 Search 集成时，才有必要继续用它。不管选哪个，都可以再配上 Google Search Console 看搜索数据。
