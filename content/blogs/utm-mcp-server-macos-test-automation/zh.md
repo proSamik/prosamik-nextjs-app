@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 帮你追踪技术指南在“utm macos vm”这类关键�
 
 这套方案我还没有完整跑过。UTM、Apple 和 MCP 服务器的细节来自上游文档，核对于 2026-11-17。不过我实际测试过 Windows 版的流程（macOS 主机、UTM、Windows 11 ARM64 客户机），主机和虚拟机之间的连接思路是一样的。详见 [UTM MCP server for Windows test automation](/blogs/utm-mcp-server-windows-test-automation)。
 
+![示意图：六步把 UTM 里的 macOS 客户机变成智能体可用的虚拟机。用 Virtualization 创建 macOS 12+ 虚拟机，加一个临时用户并打开远程登录（Remote Login），再通过 SSH 在 localhost 上启动 macos-mcp。辅助功能（Accessibility）和录屏（Screen Recording）没法通过 SSH 授权，要在客户机图形界面里手动授权一次。把虚拟机拍快照或克隆成黄金副本，然后从主机建隧道到 8000 端口，在 Claude Code 里添加 macos-vm。](https://cdn.prosamik.com/blogs/utm-mcp-server-macos-test-automation/utm-macos-guest-mcp-setup-diagram-20261214.webp)
+
 ## 快速回答
 
 1. 在 UTM 里创建 macOS 虚拟机（Virtualization，macOS 12+），让它自动下载最新的 IPSW。
