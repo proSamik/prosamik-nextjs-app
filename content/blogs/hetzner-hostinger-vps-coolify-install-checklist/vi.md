@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz theo dõi thứ hạng các bài hướng dẫn bạn đã
 
 Mình không lặp lại toàn bộ hướng dẫn ở đây. Để deploy một app Next.js sau bước này, đọc [host Next.js trên VPS với Coolify](/blogs/host-nextjs-on-vps-with-coolify). Muốn so sánh các nhà cung cấp, đọc [Hostinger vs Hetzner cho self-hosting](/blogs/hostinger-vs-hetzner-vps-self-hosting).
 
+![Sơ đồ: checklist 14 bước thành một lộ trình. Chọn Hetzner hoặc Hostinger, tạo SSH key, tạo server Ubuntu LTS, đăng nhập, cập nhật hệ thống, thêm user không phải root, dựng hai lớp firewall, đặt Cloudflare Tunnel, cài Coolify bằng root, tạo ngay tài khoản admin, rồi tới DNS, HTTPS, một app nhỏ đầu tiên và backup ra ngoài server. Về sau, Coolify thêm server mới qua SSH.](https://cdn.prosamik.com/blogs/hetzner-hostinger-vps-coolify-install-checklist/vps-coolify-install-checklist-steps-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Tạo VPS Ubuntu kèm SSH key của bạn, cập nhật hệ thống, tạo user không phải root, bật firewall trên dashboard của nhà cung cấp cộng thêm `ufw`, đặt Cloudflare Tunnel phía trước, rồi chạy script cài đặt chính thức của Coolify bằng root. Mở dashboard ở cổng 8000, tạo tài khoản admin ngay, gắn domain bằng bản ghi A, bật HTTPS, deploy một app và thiết lập backup. Lệnh cài đặt chính thức trong tài liệu Coolify là:
