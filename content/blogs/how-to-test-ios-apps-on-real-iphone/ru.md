@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz показывает, как лендинг приложе
 
 ::youtube[uhiy6nbmLgU] Как тестировать iOS-приложения на реальном iPhone (полная настройка для новичков)
 
+![Схема: шесть шагов по порядку. Добавь Apple ID в Xcode Accounts и выбери команду, подключи кабель и нажми Trust This Computer, включи Developer Mode и перезагрузи iPhone, выбери его как цель и нажми Run, при необходимости доверься профилю в VPN and Device Management и, если хочешь, включи Connect via network. У бесплатного Apple ID есть ограничения, а делиться билдами лучше через TestFlight.](https://cdn.prosamik.com/blogs/how-to-test-ios-apps-on-real-iphone/xcode-real-iphone-setup-steps-diagram-20261214.webp)
+
 ## Короткий ответ
 
 1. Добавь Apple ID в Xcode и выбери его как команду для подписи.
