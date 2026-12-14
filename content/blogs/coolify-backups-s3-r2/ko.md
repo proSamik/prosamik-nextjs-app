@@ -18,6 +18,8 @@ Coolify는 데이터베이스 백업을 데이터베이스와 같은 서버에 �
 
 저는 제 앱에서 Cloudflare R2를 공개 정적 에셋 용도로 쓰고, 커스텀 도메인을 붙여 두었어요. 자세한 내용은 [Next.js와 Cloudflare R2로 CDN 만들기](/blogs/nextjs-cloudflare-r2-cdn-wrangler)에 정리해 두었어요. 이 글의 백업 버킷은 그것과 별개로 만드는 프라이빗 버킷이에요. Coolify 단계는 Coolify와 Cloudflare 공식 문서를 따랐어요. 제 백업 비용이나 용량은 따로 밝히지 않을게요.
 
+![다이어그램: Coolify 서버에서 데이터베이스가 백업 스케줄로 이어지고, 스케줄은 /data/coolify/backups에 로컬 사본을 남기면서 S3 스토리지를 통해 비공개 R2 버킷으로 올려요. 아래에는 네 단계가 있어요. 버킷과 그 버킷으로 범위를 제한한 R2 API 토큰 만들기, Storage > New storage에서 스토리지를 추가하고 검증하기, 백업 스케줄에서 선택하기, 그리고 백업을 실행하고 버킷을 확인한 뒤 테스트 데이터베이스에 하나 복원하기예요.](https://cdn.prosamik.com/blogs/coolify-backups-s3-r2/coolify-backups-r2-offsite-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 프라이빗 R2 버킷을 만들고, 그 버킷 하나로만 범위를 제한한 Object Read and Write 권한의 R2 API 토큰을 발급해요. Coolify에서 **Storage**를 열고 **New storage**를 선택한 다음, **Type**은 **S3**로 그대로 두고 버킷, 엔드포인트 항목, 키를 채운 뒤 **Validate Connection & Continue**를 눌러요. 그다음 데이터베이스 백업 스케줄에서 그 스토리지를 선택하면 끝이에요.
