@@ -18,6 +18,8 @@ Vercel 크론은 Coolify에서 동작하지 않아요. 대신 Scheduled Task를 
 
 필요한 건 세 가지예요. Coolify에 배포된 Next.js 앱, 주기적으로 실행할 라우트, 그리고 그 라우트를 보호할 시크릿이에요.
 
+![다이어그램: 주기 0 */4 * * *, 타임아웃 300초인 Coolify Scheduled Task가 docker exec 없이 Next.js 앱 컨테이너 안에서 실행돼요. 거기서 255자 미만의 node -e "fetch(...)" 명령이 bearer 토큰을 붙여 127.0.0.1:PORT의 /api/cron/<job>을 호출하고, 라우트는 timingSafeEqual로 토큰을 확인해요. exit 0은 성공, exit 1은 실패한 실행이에요. 토큰 없이 인터넷에서 호출하면 401을 받아요. 메모: vercel.json의 crons는 Coolify에서 절대 실행되지 않고, PostgreSQL이 아니라 앱 컨테이너를 골라야 해요.](https://cdn.prosamik.com/blogs/coolify-cron-jobs-nextjs-scheduled-tasks/coolify-scheduled-task-nextjs-cron-diagram-20261214.webp)
+
 ## 핵심 요약
 
 Coolify에서 애플리케이션을 열고 Scheduled Tasks로 가서 태스크를 만들어요. 주기는 크론 표현식으로 적고, 컨테이너는 애플리케이션 컨테이너(데이터베이스 아니에요)를 골라요. 명령어는 Coolify의 255자 제한에 들어갈 만큼 짧게 써요. 명령어는 `127.0.0.1`에서 Bearer 토큰을 실어 라우트를 호출하고, 실패하면 0이 아닌 값으로 종료해요.
