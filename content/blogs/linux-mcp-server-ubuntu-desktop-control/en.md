@@ -18,6 +18,8 @@ By the end of this guide you will have an MCP server running on an Ubuntu deskto
 
 One note on honesty. This is a researched setup guide. The commands come from upstream READMEs and docs, checked on 2026-11-17. I have not run this exact Linux setup yet. I did run the Windows version (a Windows 11 ARM64 guest in UTM, `windows-mcp` over HTTP on port 8000), and the Linux shape is the same: agent on the Mac, MCP server inside the machine you want to control. Where I could not verify something upstream, I say so.
 
+![Diagram: On the Mac, Claude Code has a linux-vm entry for http://127.0.0.1:5200/mcp with a bearer token. An ssh -N -L 5200 tunnel reaches computer-use-linux mcp --listen 127.0.0.1:5200, started in the desktop session of Ubuntu on Xorg. The server reads the AT-SPI accessibility tree and uses xdotool, wmctrl and xprop for input and windows to screenshot, click and type in desktop apps. A request without a token gets 401, which proves the tunnel works. Wayland needs more setup, so start on X11.](https://cdn.prosamik.com/blogs/linux-mcp-server-ubuntu-desktop-control/linux-mcp-server-ssh-tunnel-x11-diagram-20261214.webp)
+
 ## Quick answer
 
 The shortest documented path is `computer-use-linux` on an Ubuntu X11 session, listening on localhost and reached through an SSH tunnel.
