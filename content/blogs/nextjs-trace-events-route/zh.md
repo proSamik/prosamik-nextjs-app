@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 追踪你发布的文章在搜索中的排名和被 AI 搜
 
 你需要一个 Next.js 应用（App Router），以及一个能通过 HTTP 接收事件的目标服务。
 
+![示意图：浏览器用 sendBeacon 把事件发到 POST /api/events。在 app/api/events/route.ts 里依次经过五项检查：Origin 是否等于 MY_PUBLIC_APP_URL（否则 403）、是否在限流之内（429）、body 是否小于 2,000 字节（413）、JSON 是否有效（400）、事件名和路径是否在允许列表里（422）。通过后，干净的事件由服务端带 Bearer MY_INGEST_TOKEN 转发到你的后端。只需代理 PostHog 的话，用 rewrites。](https://cdn.prosamik.com/blogs/nextjs-trace-events-route/nextjs-events-route-checks-diagram-20261214.webp)
+
 ## 先说结论
 
 新建 `app/api/events/route.ts`，只接受 POST，限制请求体大小，对照事件名和字段的白名单校验 JSON，按客户端限流，再用服务端密钥把清洗后的事件转发给后端，最后返回不带响应体的 `204`。原始请求头、Cookie 和自由文本一律不要转发。如果目标是 PostHog，而且只需要一个代理，就不用写代码，直接在 `next.config` 里配置 `rewrites`，并设置 `skipTrailingSlashRedirect: true`。
