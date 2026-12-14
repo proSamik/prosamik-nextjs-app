@@ -18,6 +18,8 @@ Nach dieser Anleitung kannst du auf einem Apple-Silicon-Mac einen Ubuntu-Gast in
 
 Das hier ist eine recherchierte Anleitung, keine Erfahrungsgeschichte. Die Befehle stammen aus der UTM-Doku und dem README von `computer-use-linux`, geprüft am 17.11.2026. Das Linux-Setup habe ich noch nicht selbst durchlaufen. Die Windows-Variante dagegen schon: ein Windows-11-ARM64-Gast in UTM mit Shared Network (eine `192.168.x.x`-Adresse) und `windows-mcp` auf Port 8000. Der Linux-Ablauf unten folgt demselben Muster.
 
+![Diagramm: Auf dem Mac geht der Eintrag linux-vm in Claude Code mit Bearer-Token durch einen ssh -N -L Tunnel auf Port 5200. In UTM, mit QEMU-Backend und Shared Network, landet er bei computer-use-linux, das auf 127.0.0.1:5200 lauscht. Der Server steuert MyApp in der Sitzung Ubuntu on Xorg, darunter die Gast-Tools und Ubuntu 24.04 ARM64. Nach jedem Lauf stellt utmctl den Snapshot clean-mcp-ready wieder her.](https://cdn.prosamik.com/blogs/utm-mcp-server-linux-test-automation/utm-ubuntu-guest-mcp-stack-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 1. Erstelle in UTM eine Ubuntu-24.04-ARM64-VM mit Shared Network.
