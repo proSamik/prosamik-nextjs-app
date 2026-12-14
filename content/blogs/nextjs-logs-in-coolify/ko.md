@@ -18,6 +18,8 @@ Vercel에서는 배포를 열고 함수 로그를 읽으면 돼요. Coolify에�
 
 Coolify에 배포된 Next.js 앱과, Coolify에서 애플리케이션을 업데이트할 수 있는 권한이 필요해요. Coolify 문서에 따르면 컨테이너 로그를 보려면 그 권한이 있어야 해요.
 
+![다이어그램: deploy, redeploy, restart를 하면 빌드, 이미지 pull, healthcheck 롤아웃이 돌고, 그 출력은 빌드 실패가 보이는 Deployment Logs로 가요. 롤아웃은 새 컨테이너를 띄워요. Next.js 앱은 console.log와 console.error를 JSON 한 줄씩 컨테이너의 stdout, stderr에 쓰고, Runtime Logs가 이를 Time, Type, Message로 보여 줘요. SSH로 쓰는 docker logs는 대안이고, Axiom, New Relic, CloudWatch, Fluent Bit로 보내는 log drain이 검색과 알림을 더해요.](https://cdn.prosamik.com/blogs/nextjs-logs-in-coolify/nextjs-coolify-logs-where-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 빌드와 배포 출력은 **Deployment Logs**에 있어요. 실행 중인 앱이 stdout과 stderr로 찍는 내용은 **Runtime Logs**에서 볼 수 있어요. Next.js의 `console.log`와 `console.error`는 각각 stdout과 stderr로 나가니까 Runtime Logs에 보여요. 검색, 보관 기간, 알림이 필요하면 Coolify 로그 드레인(Axiom, New Relic, Amazon CloudWatch Logs, 또는 직접 만든 Fluent Bit 설정)을 켜세요. Coolify 문서에서는 보관과 알림을 외부 제공업체가 맡는다고 설명해요.
