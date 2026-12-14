@@ -18,6 +18,8 @@ Publier une appli iOS, c'est rejoindre l'Apple Developer Program, créer une fic
 
 ::youtube[xAXPj7uLaQA] Je soumets ma première appli iOS (démo en direct)
 
+![Schéma : les étapes de publication dans l’ordre. 1, rejoindre l’Apple Developer Program. 2, créer le bundle ID et la fiche de l’appli dans App Store Connect. 3, dans Xcode, régler la signature, la version et le build, puis Product, Archive. 4, envoyer le build et tester dans TestFlight. 5, compléter la fiche : captures, confidentialité, classification par âge, prix. 6, soumettre à la review. Si c’est validé, publier à la main ou automatiquement. Si c’est refusé, corriger le point signalé dans Resolution Center et resoumettre.](https://cdn.prosamik.com/blogs/publish-ios-app-app-store-step-by-step/ios-app-store-publishing-steps-diagram-20261214.webp)
+
 ## Réponse rapide
 
 1. Rejoins l'Apple Developer Program.
