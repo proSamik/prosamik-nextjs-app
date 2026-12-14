@@ -106,15 +106,17 @@ A pop-out card is a crop of the real screenshot, scaled up and placed over the s
 
 ### Limits we hit
 
-The MCP is powerful, but it has edges. Knowing them up front saves a lot of retries:
+The MCP had a few edges while I built these. All of them are fixed now in my fork of the Talk to Figma MCP, so here's what each one was and what to use instead:
 
-- **No rotation tool.** Anything tilted has to be rotated before it's imported.
-- **`create_text` is Inter only.** Weights work, other fonts don't.
-- **Image fills cap at 4096 px.** Downscale bigger images first.
-- **`move_node` and `set_parent` coordinates are relative to the parent**, not the page.
-- **`clone_node` keeps the clone in the original's parent**, which inside a template group means it vanishes into the group. Move each clone out with `set_parent` straight away.
-- **`create_text` without a `parentId` lands on whatever page is open.**
-- **No per-range text colour.** The two-colour wordmark ("Sub" in navy #153591, "clip" in teal #26C9D5) is two text layers in one group.
+- **No rotation tool.** Now `set_rotation` with `nodeId` and `degrees` turns a node around its own centre, so a tilted card stays where you placed it.
+- **`create_text` was Inter only.** Now `create_text` takes `fontFamily` and `fontStyle` (for example "Montserrat" and "Bold"), and `fontWeight` still works. `set_text_style` changes the font, size, `lineHeight`, `letterSpacing` and `textAlign` of a text that already exists. If a font isn't available, it falls back to the closest style or to Inter and says so in the result.
+- **Image fills cap at 4096 px.** Figma still has that cap, but `set_image_fill` now downscales bigger PNG and JPEG files on the server first, keeps the aspect ratio, and reports the original and sent sizes. GIF and WEBP over 4096 px still need resizing first.
+- **`move_node` and `set_parent` coordinates were relative to the parent.** Add `absolute: true` and x and y are page coordinates, even inside nested frames.
+- **`clone_node` kept the clone in the original's parent**, which inside a template group meant it vanished into the group. Now `clone_node` takes `parentId` (a frame, or a page ID) plus x and y, so the clone lands straight where you want it.
+- **`create_text` without a `parentId` landed on whatever page was open.** `create_text`, `create_rectangle` and `create_frame` now take a `pageId`, and the result always names the page the node landed on.
+- **No per-range text colour.** The two-colour wordmark ("Sub" in navy #153591, "clip" in teal #26C9D5) was two text layers in one group. Now it's one text layer and one `set_text_range_fill` call with a `ranges` list.
+
+These changes need the updated MCP server and Figma plugin, so restart the server and re-run the plugin after you update.
 
 ## Step 3: Get real screens from the app
 
