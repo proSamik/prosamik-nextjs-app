@@ -4,9 +4,9 @@ seoTitle: Sube la cabecera y las capturas del App Store con la API
 description: Sube capturas de iPhone y iPad, la cabecera de iOS 27 y el vídeo de resultados de búsqueda con la API de App Store Connect, con scripts de Node reales.
 category: Apple App Store
 publishedAt: 2026-12-13T23:35:00+05:30
-updatedAt: 2026-12-14T13:00:00+05:30
+updatedAt: 2026-12-14T20:00:00+05:30
 order: 178
-readTime: 17 min
+readTime: 21 min
 primaryKeyword: app store header image
 keywords: [app store header image, app store connect api screenshots, upload screenshots app store connect api, app store search results asset, appAssetLibraryPlacements, product page header asset, app store connect asset library api, appScreenshotSets api, ios 27 product page header, app store search results video, APP_IPHONE_67 display type, app store connect openapi spec, imagen de cabecera app store, subir capturas app store connect api, capturas de pantalla app store api, asset de resultados de búsqueda app store, cabecera de página de producto ios 27, vídeo de resultados de búsqueda app store]
 related: [app-store-screenshots-claude-code, launch-ios-app-app-store-connect-api-agent, app-store-connect-api-automation-use-cases, how-to-create-app-store-screenshots-figma]
@@ -147,6 +147,7 @@ El tipo de pantalla decide qué tamaño en píxeles acepta Apple. Estos dos cubr
 | Dispositivo | Tipo de pantalla | Tamaño que subimos |
 | --- | --- | --- |
 | iPhone de 6.9 pulgadas | `APP_IPHONE_67` | 1290x2796 en vertical |
+| iPhone de 6.1 pulgadas | `APP_IPHONE_61` | 1179x2556 en vertical (mira Detalles del envío) |
 | iPad de 13 pulgadas | `APP_IPAD_PRO_3GEN_129` | 2732x2048 en horizontal |
 
 Si solo das el set de iPhone de 6.9 pulgadas, App Store Connect lo reduce para los iPhone más pequeños. Eso solo pasa cuando no existe un set más pequeño, así que borramos el set antiguo de 6.5 pulgadas (Paso 4) para que las nuevas capturas de 6.9 pulgadas se vean en todos los iPhone.
@@ -447,6 +448,127 @@ Así encontramos `/v1/apps/{id}/assetLibrary`, la categoría `CREATIVE_ASSETS` y
 
 Las capturas tienen que mostrar la app real, así que captura y revisa las pantallas en un iPhone o iPad de verdad antes de diseñar a su alrededor. [Mirror Howl](/projects/mirror-howl) (código abierto en https://github.com/proSamik/mirror-howl) es nuestra app para Mac y servidor MCP que muestra en el Mac la pantalla de un iPhone o iPad real y deja que un agente abra la app, navegue con toques, deslizamientos y texto, lea el texto en pantalla y haga capturas. Es el camino que recomendamos para conseguir capturas limpias y actuales y para pillar bugs de interfaz antes de que acaben en una ficha: nuestra pantalla de exportación en iPad seguía diciendo "On this iPhone", y eso se arregla en el código, no en la imagen.
 
+## Detalles del envío
+
+El 14 de diciembre de 2026 dejamos cuatro apps listas para App Review (Viral Captions, AI Video Editor, Mirror Howl y Panda Stream) y nos topamos con algunas cosas que los pasos de arriba no cubren. Estas son las del lado de la API. Las notas de revisión y la checklist de riesgos de revisión que pasamos están en [cómo hice las capturas, la cabecera y el vídeo de búsqueda del App Store con Claude Code](/blogs/app-store-screenshots-claude-code).
+
+### Añade un set de iPhone de 6.1 pulgadas y crea el set cuando falte
+
+El Media Manager nuevo de App Store Connect muestra vacío el hueco "iPhone with Dynamic Island (medium display)" cuando solo `APP_IPHONE_67` tiene capturas. Sube copias de 1179x2556 como `APP_IPHONE_61` (`magick in.png -resize 1179x2556! -alpha off out.png` te hace una). Después de eso, la asset library lista los grupos de placement `IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE`, `IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE` e `IPAD_13_PROFILE`.
+
+Un tipo de pantalla nuevo aún no tiene set de capturas, así que un script de reemplazo tiene que crear el set en vez de dar por hecho que existe:
+
+```js
+const TYPE = 'APP_IPHONE_61';               // 1179x2556
+const sets = await api('GET', `/v1/appStoreVersionLocalizations/${LOC}/appScreenshotSets?include=appScreenshots`);
+let set = sets.data.find((s) => s.attributes.screenshotDisplayType === TYPE);
+if (!set) {
+  set = (await api('POST', '/v1/appScreenshotSets', { data: {
+    type: 'appScreenshotSets',
+    attributes: { screenshotDisplayType: TYPE },
+    relationships: { appStoreVersionLocalization: { data: { type: 'appStoreVersionLocalizations', id: LOC } } },
+  } })).data;
+  console.log('created set', set.id);
+} else {
+  for (const r of set.relationships.appScreenshots.data || []) await api('DELETE', `/v1/appScreenshots/${r.id}`);
+}
+// then reserve, PUT and commit each PNG exactly as in shots.cjs
+```
+
+Una app solo para iPad (`TARGETED_DEVICE_FAMILY = 2`) puede dejar vacíos los sets de iPhone.
+
+### Rellena los campos que pide Add for Review
+
+Una app nueva empieza con varios campos obligatorios sin rellenar. Todos se pueden poner con la API:
+
+```js
+// review-fields.cjs: copyright, content rights, categories
+const { api } = require('./asc.cjs');
+const APP = 'MY_APP_ID', VERSION = 'MY_VERSION_ID';
+
+(async () => {
+  await api('PATCH', `/v1/appStoreVersions/${VERSION}`, { data: { type: 'appStoreVersions', id: VERSION,
+    attributes: { copyright: '2026 My Name' } } });
+
+  await api('PATCH', `/v1/apps/${APP}`, { data: { type: 'apps', id: APP,
+    attributes: { contentRightsDeclaration: 'DOES_NOT_USE_THIRD_PARTY_CONTENT' } } });
+
+  // the app info that is still editable, not the live one
+  const info = (await api('GET', `/v1/apps/${APP}/appInfos`)).data
+    .find((i) => i.attributes.state !== 'READY_FOR_DISTRIBUTION');
+  await api('PATCH', `/v1/appInfos/${info.id}`, { data: { type: 'appInfos', id: info.id, relationships: {
+    primaryCategory: { data: { type: 'appCategories', id: 'PHOTO_AND_VIDEO' } },
+    secondaryCategory: { data: { type: 'appCategories', id: 'PRODUCTIVITY' } },
+  } } });
+})().catch((e) => { console.error(e.message); process.exit(1); });
+```
+
+Si la categoría secundaria ya tiene la que quieres como principal, el PATCH falla con "You may not select the same category twice" (no puedes elegir la misma categoría dos veces). Pon antes otra categoría en la secundaria y luego la principal.
+
+La declaración de clasificación por edades tiene unas 26 preguntas, y una app nueva empieza con la mayoría sin responder. Sácala de la app info y responde todas en un solo PATCH. Estas son las respuestas para una app de vídeo sin contenido para adultos; lee la lista completa en la especificación y responde con sinceridad para la tuya:
+
+```js
+const decl = (await api('GET', `/v1/appInfos/${info.id}/ageRatingDeclaration`)).data;
+await api('PATCH', `/v1/ageRatingDeclarations/${decl.id}`, { data: { type: 'ageRatingDeclarations', id: decl.id,
+  attributes: {
+    alcoholTobaccoOrDrugUseOrReferences: 'NONE', contests: 'NONE', gamblingSimulated: 'NONE',
+    gunsOrOtherWeapons: 'NONE', medicalOrTreatmentInformation: 'NONE', profanityOrCrudeHumor: 'NONE',
+    sexualContentGraphicAndNudity: 'NONE', sexualContentOrNudity: 'NONE', horrorOrFearThemes: 'NONE',
+    matureOrSuggestiveThemes: 'NONE', violenceCartoonOrFantasy: 'NONE', violenceRealistic: 'NONE',
+    violenceRealisticProlongedGraphicOrSadistic: 'NONE',
+    advertising: false, ageAssurance: false, datingAndRelationships: false, gambling: false,
+    healthOrWellnessTopics: false, lootBox: false, messagingAndChat: false, parentalControls: false,
+    sharedLocation: false, socialMedia: false, unrestrictedWebAccess: false, userGeneratedContent: false,
+  } } });
+```
+
+### Contacto y notas de revisión
+
+El contacto de revisión y las notas para App Review viven en `appStoreReviewDetails`. Copiamos el contacto de los datos de revisión beta de TestFlight de la app, así que los dos dicen lo mismo:
+
+```js
+const beta = (await api('GET', `/v1/apps/${APP}/betaAppReviewDetail`)).data.attributes;
+const contact = {
+  contactFirstName: beta.contactFirstName, contactLastName: beta.contactLastName,
+  contactPhone: beta.contactPhone, contactEmail: beta.contactEmail,
+  demoAccountRequired: false,
+  notes: 'How to test, step by step. Companion apps and where to download them.',
+};
+const existing = (await api('GET', `/v1/appStoreVersions/${VERSION}/appStoreReviewDetail`)).data;
+if (existing) {
+  await api('PATCH', `/v1/appStoreReviewDetails/${existing.id}`, { data: {
+    type: 'appStoreReviewDetails', id: existing.id, attributes: contact } });
+} else {
+  await api('POST', '/v1/appStoreReviewDetails', { data: { type: 'appStoreReviewDetails', attributes: contact,
+    relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: VERSION } } } } });
+}
+```
+
+### Support URL y What's New responden 409
+
+- **`supportUrl` no puede ser un enlace `mailto:`.** El PATCH sobre la localización de la versión responde 409. Añade una sección de soporte con tu email de soporte a una página real (nosotros añadimos `#support` a la web de GitHub Pages de cada app) y usa esa URL. `marketingUrl` puede apuntar a otro sitio; las nuestras son páginas de proyecto en nuestra propia web.
+- **`whatsNew` no se puede poner en una primera versión 1.0.** Responde `409 STATE_ERROR`. Déjalo fuera del PATCH hasta la primera actualización.
+
+### Revisión beta de TestFlight por API
+
+Cada build necesita su propia aprobación de Beta App Review; una build anterior aprobada no le pasa la aprobación a la nueva, y las builds caducan a los 90 días. Antes de enviar una build, rellena su texto "What to Test", que es `whatsNew` en `betaBuildLocalizations`:
+
+```js
+const BUILD = 'MY_BUILD_ID';
+const l10n = (await api('GET', `/v1/builds/${BUILD}/betaBuildLocalizations`)).data[0];
+await api('PATCH', `/v1/betaBuildLocalizations/${l10n.id}`, { data: { type: 'betaBuildLocalizations', id: l10n.id,
+  attributes: { whatsNew: 'Test the new caption styles and the export screen.' } } });
+
+await api('POST', '/v1/betaAppReviewSubmissions', { data: { type: 'betaAppReviewSubmissions',
+  relationships: { build: { data: { type: 'builds', id: BUILD } } } } });
+```
+
+En dos de nuestras builds el POST respondió `422 ENTITY_UNPROCESSABLE` con "Please try again later" y sin motivo. What to Test estaba relleno, el email de feedback y el contacto estaban puestos, `usesNonExemptEncryption` era false en la build, y las builds salían del Xcode de release. Aun así lo rechazó. Mira primero si hay un banner de acuerdo pendiente en App Store Connect y luego envía desde ahí: el diseño nuevo no tiene botón de Submit en la página del grupo, pero la web muestra el motivo real cuando la API no lo hace.
+
+### App Privacy solo se hace en la web
+
+Las respuestas de App Privacy no tienen API, así que hazlas en App Store Connect. "Data Not Collected" encaja con una app sin analítica y sin servidor. Con PostHog declaramos Email, User ID, Product Interaction y Diagnostics para "Analytics", más Coarse Location (GeoIP) y Device ID (el ID de instalación de la analítica), todo vinculado al usuario y nada usado para tracking. En la interfaz actual cada tipo de dato se publica por su cuenta al terminar su diálogo, y al añadir una finalidad a un tipo ya guardado "Linked to user" volvió a No, así que revisa otra vez cada tipo al final.
+
 ## Solución de problemas
 
 | Síntoma | Causa | Solución |
@@ -459,6 +581,11 @@ Las capturas tienen que mostrar la app real, así que captura y revisa las panta
 | El asset sigue en AWAITING_UPLOAD o UPLOAD_COMPLETE justo después de confirmar | El procesado ocurre en el lado de Apple y tarda un poco | Consulta con espera (nosotros usamos pasos de 6 s y hasta 40 intentos) en vez de mirar una sola vez; el trabajo sigue en marcha |
 | Una segunda subida con el mismo `referenceName` se rechaza | Los nombres de referencia no se pueden reutilizar en la asset library | Usa un `referenceName` nuevo en cada subida, por ejemplo con una fecha o "v2" |
 | Una cabecera o un asset de búsqueda nuevo tiene que reemplazar a uno ya colocado | La localización ya tiene un placement de ese tipo | `GET /v1/appStoreVersionLocalizations/{id}/placements`, luego `DELETE /v1/appAssetLibraryPlacements/{id}` del mismo tipo, y luego coloca el asset nuevo |
+| El Media Manager muestra vacío el hueco de iPhone de 6.1 pulgadas | Solo `APP_IPHONE_67` tiene capturas | Sube PNG de 1179x2556 a `APP_IPHONE_61`; crea el set con `POST /v1/appScreenshotSets` si no existe |
+| `POST /v1/betaAppReviewSubmissions` responde 422 "Please try again later" | La respuesta no da motivo | Rellena What to Test, revisa el contacto y `usesNonExemptEncryption`, busca un acuerdo pendiente y luego envía desde App Store Connect para ver el motivo |
+| El PATCH de `supportUrl` responde 409 | Un enlace `mailto:` | Usa una página web real con una sección de soporte |
+| El PATCH de `whatsNew` responde `409 STATE_ERROR` | Primera versión 1.0 | Deja `whatsNew` fuera hasta la primera actualización |
+| "You may not select the same category twice" | La categoría secundaria ya tiene la que quieres como principal | Haz antes un PATCH de la secundaria a otra categoría |
 
 ## Seguridad
 
@@ -520,6 +647,10 @@ Es una imagen o un vídeo 3:2 que aparece para tu app en la búsqueda del App St
 ### ¿Qué tipo de pantalla uso para capturas de 1290x2796?
 
 `APP_IPHONE_67`, el set de iPhone de 6.9 pulgadas. Para capturas de iPad de 2732x2048 usa `APP_IPAD_PRO_3GEN_129`. Si quitas los sets de iPhone más pequeños, App Store Connect reduce el set de 6.9 pulgadas para los iPhone más pequeños.
+
+### ¿Por qué App Store Connect muestra que faltan las capturas de iPhone de 6.1 pulgadas?
+
+El Media Manager nuevo tiene un hueco aparte para "iPhone with Dynamic Island (medium display)". Si solo subiste `APP_IPHONE_67`, sale vacío. Sube copias de 1179x2556 como `APP_IPHONE_61`, y crea antes ese set de capturas con `POST /v1/appScreenshotSets` si no existe.
 
 ### ¿La cabecera y el asset de resultados de búsqueda necesitan una revisión aparte?
 
