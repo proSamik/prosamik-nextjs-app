@@ -18,6 +18,8 @@ PowerShell은 Windows 개발에서 기본으로 쓰는 명령줄이지만, VPS�
 
 서버도 관리한다면 Linux 쪽은 [Linux VPS 기본 명령어](/blogs/basic-linux-vps-commands-self-hosting)에서 다뤘어요. 이 글은 그 Windows 버전이에요.
 
+![다이어그램: 이 가이드에서 다루는 PowerShell 명령 그룹을 PowerShell 7 또는 기본 내장 5.1을 중심으로 정리한 지도예요. 파일과 폴더는 Get-ChildItem과 Remove-Item -WhatIf, 프로세스는 Get-Process와 Stop-Process, 포트는 Get-NetTCPConnection, 네트워크 점검은 Test-NetConnection, 그리고 ssh와 scp, 디스크 사용량은 Get-PSDrive, 패키지는 winget, 예약 정리는 Register-ScheduledTask예요. 서버 작업에는 WSL이나 Git Bash로 진짜 Linux 명령을 쓸 수 있어요.](https://cdn.prosamik.com/blogs/windows-powershell-commands-for-developers/powershell-developer-command-groups-diagram-20261214.webp)
+
 ## 핵심만 먼저
 
 파일은 `Get-ChildItem`(별칭 `ls`), 프로세스는 `Get-Process`와 `Stop-Process`, TCP 포트 확인은 `Test-NetConnection -ComputerName host -Port 443`, 서버 접속은 `ssh`, 패키지는 `winget`, 예약 작업은 `Register-ScheduledTask`를 쓰면 돼요. Linux 중심으로 작업하고 싶다면 WSL을 쓰세요.
