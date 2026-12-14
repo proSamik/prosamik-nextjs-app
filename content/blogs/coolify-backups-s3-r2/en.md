@@ -18,6 +18,8 @@ Coolify keeps database backups on the same server as the database, so a lost ser
 
 I use Cloudflare R2 on my own apps for public static assets behind a custom domain, covered in [Next.js with Cloudflare R2 as a CDN](/blogs/nextjs-cloudflare-r2-cdn-wrangler). The backup bucket in this guide is a separate private bucket idea, and the Coolify steps come from the official Coolify and Cloudflare documentation. I am not stating my own backup costs or volumes.
 
+![Diagram: on the Coolify server, the database feeds a backup schedule that keeps a local copy in /data/coolify/backups and uploads through S3 storage to a private R2 bucket. Below are four steps: create the bucket and a scoped R2 API token, add the storage under Storage > New storage and validate it, select it on the backup schedule, then run a backup, list the bucket and restore one to a scratch database.](https://cdn.prosamik.com/blogs/coolify-backups-s3-r2/coolify-backups-r2-offsite-diagram-20261214.webp)
+
 ## Quick answer
 
 Create a private R2 bucket and an R2 API token with Object Read and Write permission, scoped to that bucket. In Coolify open **Storage**, select **New storage**, keep **Type** as **S3**, fill in bucket, endpoint parts and keys, then select **Validate Connection & Continue**. Then select the storage on a database backup schedule.
