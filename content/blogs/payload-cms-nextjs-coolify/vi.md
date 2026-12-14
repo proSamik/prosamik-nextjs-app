@@ -18,6 +18,8 @@ Payload là một CMS chạy ngay bên trong app Next.js của bạn, nên deplo
 
 Mình chưa tự deploy Payload cho bài này. Các thông tin về Payload lấy từ trang deploy chính thức của họ. Phần Coolify và Docker đến từ những lần mình deploy Next.js trên Coolify, mô tả ở dạng chung.
 
+![Sơ đồ: Git repository đi qua Dockerfile build pack của Coolify (output: standalone) rồi chạy thành container Next.js + Payload trong Coolify project, với node server.js ở cổng 3000. app.example.com/admin tới được qua HTTPS nhờ Coolify proxy. Biến runtime PAYLOAD_SECRET và DATABASE_URL được đưa vào app, DATABASE_URL trỏ tới Postgres nội bộ, còn file upload đi vào storage plugin để không mất sau mỗi lần deploy.](https://cdn.prosamik.com/blogs/payload-cms-nextjs-coolify/payload-cms-coolify-deploy-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Đặt `output: 'standalone'` trong `next.config`, build bằng Dockerfile nhiều stage chạy dưới user không phải root và khởi động `node server.js` với `HOSTNAME=0.0.0.0`, rồi truyền `PAYLOAD_SECRET` và `DATABASE_URL` cho container dưới dạng biến runtime. Thêm một resource Postgres trong Coolify, bật healthcheck, và cấu hình plugin lưu trữ cloud nếu filesystem không bền vững.
