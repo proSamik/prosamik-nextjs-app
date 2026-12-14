@@ -18,6 +18,8 @@ RevenueCat 后台里有几类对象，彼此之间有依赖关系，创建的顺
 
 ::youtube[X6xesg7YrU0] iOS 版 RevenueCat 教程：后台完整配置指南（2026）
 
+![示意图：按顺序创建 RevenueCat 对象。1. 项目。2. 连接 App Store Connect 的 iOS 应用。3. 按商店 ID 添加的产品：monthly_pro、annual 和可选的 lifetime，全部关联到 4. 权益 pro。5. 当前 offering default 包含 $rc_monthly、$rc_annual 和 $rc_lifetime 三个 package，每个 package 指向一个产品。6. 你的应用使用公开 SDK 密钥，检查 pro 权益并读取当前 offering。](https://cdn.prosamik.com/blogs/revenuecat-tutorial-for-ios-dashboard-setup/revenuecat-ios-dashboard-object-model-diagram-20261214.webp)
+
 ## 快速回答
 
 1. 创建项目并添加 iOS 应用（参见[连接 App Store Connect](/blogs/how-to-connect-revenuecat-to-app-store-connect)）。
