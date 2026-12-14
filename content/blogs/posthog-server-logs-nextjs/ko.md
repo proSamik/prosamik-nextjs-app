@@ -18,6 +18,8 @@ PostHog에는 Next.js 서버 로그를 분석 데이터, 에러와 한곳에 저
 
 저는 제 사이트의 분석에 PostHog를 쓰고 있어요. 다만 PostHog Logs를 제 앱에서 직접 돌려 본 적은 없어요. 아래 내용은 모두 PostHog 문서를 바탕으로 했어요. 쓰기 전에 최신 문서에서 세부 내용을 꼭 확인하세요.
 
+![다이어그램: Node.js 런타임의 Next.js 라우트에서 PostHog Logs로 가는 길은 두 가지예요. A, 네이티브 로거는 posthog-node 5.65 이상에서 posthog.logger.info()를 호출하고 설정이 가장 적어요. B는 직접 쓰는 OpenTelemetry SDK로, NEXT_RUNTIME이 nodejs일 때 instrumentation.ts가 시작하고, logger.emit()이 OTLP 로그 익스포터를 거쳐 /i/v1/logs로 가요. 둘 다 us 또는 eu 호스트와 프로젝트 토큰을 써요. 토큰, 쿠키, 헤더, 개인 정보는 절대 로그에 남기지 마세요.](https://cdn.prosamik.com/blogs/posthog-server-logs-nextjs/posthog-logs-nextjs-two-paths-diagram-20261214.webp)
+
 ## 빠른 답
 
 `posthog-node` 5.65.0 이상을 설치하고, `logs: { serviceName: 'my-app' }`를 넣어 클라이언트를 만든 다음 `posthog.logger.info('message', { attributes })`를 호출해요. OpenTelemetry를 선호한다면 OTLP 로그 익스포터를 설치하고 `https://us.i.posthog.com/i/v1/logs`(EU는 해당 호스트)로 `Authorization: Bearer <project token>`과 함께 보내요. 어느 쪽이든 `instrumentation.ts`에서 Node.js 런타임 확인 안에서 시작하세요. 쓰는 건 프로젝트 토큰이고 개인 API 키가 아니에요.
