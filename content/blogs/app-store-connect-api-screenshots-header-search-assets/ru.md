@@ -4,9 +4,9 @@ seoTitle: App Store Connect API: скриншоты, шапка и видео д
 description: Загружаем скриншоты для iPhone и iPad, шапку страницы из iOS 27 и видео для результатов поиска через App Store Connect API. С рабочими скриптами на Node.
 category: Apple App Store
 publishedAt: 2026-12-13T23:35:00+05:30
-updatedAt: 2026-12-14T13:00:00+05:30
+updatedAt: 2026-12-14T20:00:00+05:30
 order: 178
-readTime: 17 min
+readTime: 21 min
 primaryKeyword: app store header image
 keywords: [app store header image, app store connect api screenshots, upload screenshots app store connect api, app store search results asset, appAssetLibraryPlacements, product page header asset, app store connect asset library api, appScreenshotSets api, ios 27 product page header, app store search results video, APP_IPHONE_67 display type, app store connect openapi spec, шапка страницы app store, загрузить скриншоты app store connect api, скриншоты app store через api, ассет для результатов поиска app store, видео в поиске app store, шапка страницы приложения ios 27, app store connect asset library]
 related: [app-store-screenshots-claude-code, launch-ios-app-app-store-connect-api-agent, app-store-connect-api-automation-use-cases, how-to-create-app-store-screenshots-figma]
@@ -147,6 +147,7 @@ for (const l of locs.data) {
 | Устройство | Тип экрана | Что мы загрузили |
 | --- | --- | --- |
 | iPhone 6,9 дюйма | `APP_IPHONE_67` | 1290x2796, вертикально |
+| iPhone 6,1 дюйма | `APP_IPHONE_61` | 1179x2556, вертикально (см. «Особенности отправки на проверку») |
 | iPad 13 дюймов | `APP_IPAD_PRO_3GEN_129` | 2732x2048, горизонтально |
 
 Если дать только набор для iPhone 6,9 дюйма, App Store Connect сам уменьшит его для iPhone поменьше. Но только когда набора меньшего размера нет. Поэтому мы удалили старый набор 6,5 дюйма (шаг 4), чтобы новые слайды 6,9 дюйма показывались на всех iPhone.
@@ -447,6 +448,127 @@ grep -o '"PRODUCT_PAGE_HEADER_ASSET"' openapi.oas.json | head -1
 
 Скриншоты должны показывать настоящее приложение, так что сними и проверь экраны на реальном iPhone или iPad, прежде чем строить вокруг них дизайн. [Mirror Howl](/projects/mirror-howl) (открытый код на https://github.com/proSamik/mirror-howl) это наше приложение для Mac и MCP-сервер. Он показывает экран реального iPhone или iPad на Mac и даёт агенту открыть приложение, ходить по нему тапами, свайпами и вводом текста, читать текст на экране и делать скриншоты. Этот путь мы и советуем, чтобы получать чистые актуальные снимки и ловить баги интерфейса до того, как они попадут в карточку: на нашем экране экспорта на iPad всё ещё было написано "On this iPhone", а это правка в коде, а не в картинке.
 
+## Особенности отправки на проверку
+
+14 декабря 2026 года мы готовили четыре приложения к App Review (Viral Captions, AI Video Editor, Mirror Howl и Panda Stream) и наткнулись на несколько вещей, которых нет в шагах выше. Здесь собраны те, что касаются API. Заметки для проверки и чек-лист рисков, по которому мы прошлись, есть в статье [как я сделал скриншоты App Store, шапку и видео для поиска с Claude Code](/blogs/app-store-screenshots-claude-code).
+
+### Добавь набор для iPhone 6,1 дюйма и создавай набор, если его нет
+
+Новый Media Manager в App Store Connect показывает слот "iPhone with Dynamic Island (medium display)" пустым, если скриншоты есть только в `APP_IPHONE_67`. Загрузи копии 1179x2556 как `APP_IPHONE_61` (одну такую копию делает `magick in.png -resize 1179x2556! -alpha off out.png`). После этого библиотека ассетов показывает группы размещений `IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE`, `IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE` и `IPAD_13_PROFILE`.
+
+У нового типа экрана ещё нет набора скриншотов, поэтому скрипт замены должен создать набор, а не рассчитывать, что он уже есть:
+
+```js
+const TYPE = 'APP_IPHONE_61';               // 1179x2556
+const sets = await api('GET', `/v1/appStoreVersionLocalizations/${LOC}/appScreenshotSets?include=appScreenshots`);
+let set = sets.data.find((s) => s.attributes.screenshotDisplayType === TYPE);
+if (!set) {
+  set = (await api('POST', '/v1/appScreenshotSets', { data: {
+    type: 'appScreenshotSets',
+    attributes: { screenshotDisplayType: TYPE },
+    relationships: { appStoreVersionLocalization: { data: { type: 'appStoreVersionLocalizations', id: LOC } } },
+  } })).data;
+  console.log('created set', set.id);
+} else {
+  for (const r of set.relationships.appScreenshots.data || []) await api('DELETE', `/v1/appScreenshots/${r.id}`);
+}
+// then reserve, PUT and commit each PNG exactly as in shots.cjs
+```
+
+Приложение только для iPad (`TARGETED_DEVICE_FAMILY = 2`) может оставить наборы для iPhone пустыми.
+
+### Заполни поля, которые требует Add for Review
+
+У нового приложения несколько обязательных полей не заполнены. Все их можно задать через API:
+
+```js
+// review-fields.cjs: copyright, content rights, categories
+const { api } = require('./asc.cjs');
+const APP = 'MY_APP_ID', VERSION = 'MY_VERSION_ID';
+
+(async () => {
+  await api('PATCH', `/v1/appStoreVersions/${VERSION}`, { data: { type: 'appStoreVersions', id: VERSION,
+    attributes: { copyright: '2026 My Name' } } });
+
+  await api('PATCH', `/v1/apps/${APP}`, { data: { type: 'apps', id: APP,
+    attributes: { contentRightsDeclaration: 'DOES_NOT_USE_THIRD_PARTY_CONTENT' } } });
+
+  // the app info that is still editable, not the live one
+  const info = (await api('GET', `/v1/apps/${APP}/appInfos`)).data
+    .find((i) => i.attributes.state !== 'READY_FOR_DISTRIBUTION');
+  await api('PATCH', `/v1/appInfos/${info.id}`, { data: { type: 'appInfos', id: info.id, relationships: {
+    primaryCategory: { data: { type: 'appCategories', id: 'PHOTO_AND_VIDEO' } },
+    secondaryCategory: { data: { type: 'appCategories', id: 'PRODUCTIVITY' } },
+  } } });
+})().catch((e) => { console.error(e.message); process.exit(1); });
+```
+
+Если в дополнительной категории уже стоит та, которую ты хочешь сделать основной, PATCH падает с "You may not select the same category twice". Сначала поставь в дополнительную другую категорию, потом задай основную.
+
+В декларации возрастного рейтинга около 26 вопросов, и у нового приложения большинство из них не заполнено. Получи её из информации о приложении и ответь на все вопросы одним PATCH. Ниже ответы для видеоприложения без контента для взрослых; прочитай полный список в спецификации и честно ответь за своё приложение:
+
+```js
+const decl = (await api('GET', `/v1/appInfos/${info.id}/ageRatingDeclaration`)).data;
+await api('PATCH', `/v1/ageRatingDeclarations/${decl.id}`, { data: { type: 'ageRatingDeclarations', id: decl.id,
+  attributes: {
+    alcoholTobaccoOrDrugUseOrReferences: 'NONE', contests: 'NONE', gamblingSimulated: 'NONE',
+    gunsOrOtherWeapons: 'NONE', medicalOrTreatmentInformation: 'NONE', profanityOrCrudeHumor: 'NONE',
+    sexualContentGraphicAndNudity: 'NONE', sexualContentOrNudity: 'NONE', horrorOrFearThemes: 'NONE',
+    matureOrSuggestiveThemes: 'NONE', violenceCartoonOrFantasy: 'NONE', violenceRealistic: 'NONE',
+    violenceRealisticProlongedGraphicOrSadistic: 'NONE',
+    advertising: false, ageAssurance: false, datingAndRelationships: false, gambling: false,
+    healthOrWellnessTopics: false, lootBox: false, messagingAndChat: false, parentalControls: false,
+    sharedLocation: false, socialMedia: false, unrestrictedWebAccess: false, userGeneratedContent: false,
+  } } });
+```
+
+### Контакт и заметки для проверки
+
+Контакт для проверки и заметки для App Review хранятся в `appStoreReviewDetails`. Мы скопировали контакт из данных бета-проверки приложения в TestFlight, так что в обоих местах одно и то же:
+
+```js
+const beta = (await api('GET', `/v1/apps/${APP}/betaAppReviewDetail`)).data.attributes;
+const contact = {
+  contactFirstName: beta.contactFirstName, contactLastName: beta.contactLastName,
+  contactPhone: beta.contactPhone, contactEmail: beta.contactEmail,
+  demoAccountRequired: false,
+  notes: 'How to test, step by step. Companion apps and where to download them.',
+};
+const existing = (await api('GET', `/v1/appStoreVersions/${VERSION}/appStoreReviewDetail`)).data;
+if (existing) {
+  await api('PATCH', `/v1/appStoreReviewDetails/${existing.id}`, { data: {
+    type: 'appStoreReviewDetails', id: existing.id, attributes: contact } });
+} else {
+  await api('POST', '/v1/appStoreReviewDetails', { data: { type: 'appStoreReviewDetails', attributes: contact,
+    relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: VERSION } } } } });
+}
+```
+
+### Support URL и What's New отвечают 409
+
+- **`supportUrl` не может быть ссылкой `mailto:`.** PATCH локализации версии отвечает 409. Добавь раздел Support с email поддержки на настоящую страницу (мы добавили `#support` на сайт каждого приложения на GitHub Pages) и используй этот URL. `marketingUrl` может вести в другое место; у нас это страницы проектов на нашем сайте.
+- **`whatsNew` нельзя задать для первой версии 1.0.** Ответ будет `409 STATE_ERROR`. Не передавай его в PATCH до первого обновления.
+
+### Бета-проверка TestFlight через API
+
+Каждой сборке нужно своё одобрение Beta App Review; одобрение старой сборки не переносится, а сборки истекают через 90 дней. Перед отправкой сборки заполни её текст "What to Test", это `whatsNew` в `betaBuildLocalizations`:
+
+```js
+const BUILD = 'MY_BUILD_ID';
+const l10n = (await api('GET', `/v1/builds/${BUILD}/betaBuildLocalizations`)).data[0];
+await api('PATCH', `/v1/betaBuildLocalizations/${l10n.id}`, { data: { type: 'betaBuildLocalizations', id: l10n.id,
+  attributes: { whatsNew: 'Test the new caption styles and the export screen.' } } });
+
+await api('POST', '/v1/betaAppReviewSubmissions', { data: { type: 'betaAppReviewSubmissions',
+  relationships: { build: { data: { type: 'builds', id: BUILD } } } } });
+```
+
+Для двух наших сборок POST ответил `422 ENTITY_UNPROCESSABLE` с "Please try again later" и без причины. What to Test был заполнен, email для отзывов и контакт указаны, `usesNonExemptEncryption` у сборки был false, а сборки были из релизного Xcode. Запрос всё равно отклоняли. Сначала проверь, нет ли в App Store Connect баннера с непринятым соглашением, потом отправь сборку там: в новой версии на странице группы нет кнопки Submit, но сайт показывает настоящую причину, а API нет.
+
+### App Privacy только в веб-интерфейсе
+
+Для ответов App Privacy нет API, так что заполняй их в App Store Connect. "Data Not Collected" подходит приложению без аналитики и без сервера. С PostHog мы указали Email, User ID, Product Interaction и Diagnostics для "Analytics", плюс Coarse Location (GeoIP) и Device ID (ID установки для аналитики), всё связано с пользователем и ничего не используется для отслеживания. В текущем интерфейсе каждый тип данных публикуется сам, когда ты заканчиваешь его диалог, а добавление цели к сохранённому типу у нас переключило "Linked to user" обратно на No, так что в конце проверь каждый тип ещё раз.
+
 ## Если что-то не работает
 
 | Симптом | Причина | Что сделать |
@@ -458,6 +580,11 @@ grep -o '"PRODUCT_PAGE_HEADER_ASSET"' openapi.oas.json | head -1
 | Страницы документации Apple приходят пустыми в fetch или агенту | Документация рендерится через JavaScript | Скачай zip со спецификацией OpenAPI и ищи по нему через grep |
 | Вторую загрузку с тем же `referenceName` отклоняют | В библиотеке ассетов имена нельзя использовать повторно | Давай каждой загрузке новый `referenceName`, например с датой или «v2» |
 | Новая шапка или новый ассет для поиска должны заменить уже размещённые | На локализации уже есть размещение этого типа | `GET /v1/appStoreVersionLocalizations/{id}/placements`, потом `DELETE /v1/appAssetLibraryPlacements/{id}` того же типа, потом размести новый ассет |
+| Media Manager показывает слот iPhone 6,1 дюйма пустым | Скриншоты есть только в `APP_IPHONE_67` | Загрузи PNG 1179x2556 в `APP_IPHONE_61`; если набора нет, создай его через `POST /v1/appScreenshotSets` |
+| `POST /v1/betaAppReviewSubmissions` отвечает 422 "Please try again later" | В ответе нет причины | Заполни What to Test, проверь контакт и `usesNonExemptEncryption`, поищи непринятое соглашение, потом отправь в App Store Connect, чтобы увидеть причину |
+| PATCH `supportUrl` отвечает 409 | Ссылка `mailto:` | Используй настоящую веб-страницу с разделом Support |
+| PATCH `whatsNew` отвечает `409 STATE_ERROR` | Первая версия 1.0 | Не передавай `whatsNew` до первого обновления |
+| "You may not select the same category twice" | В дополнительной категории уже стоит та, которую ты хочешь сделать основной | Сначала поменяй дополнительную категорию через PATCH |
 | Сразу после подтверждения ассет всё ещё в AWAITING_UPLOAD или UPLOAD_COMPLETE | Обработка идёт на стороне Apple и занимает время | Опрашивай с паузой (у нас шаги по 6 с и до 40 попыток), а не проверяй один раз: работа продолжается |
 
 ## Безопасность
@@ -520,6 +647,10 @@ Rules:
 ### Какой тип экрана нужен для скриншотов 1290x2796?
 
 `APP_IPHONE_67`, набор для iPhone 6,9 дюйма. Для скриншотов iPad 2732x2048 используй `APP_IPAD_PRO_3GEN_129`. Если убрать наборы для iPhone поменьше, App Store Connect сам уменьшит набор 6,9 дюйма для маленьких iPhone.
+
+### Почему App Store Connect показывает, что скриншотов для iPhone 6,1 дюйма нет?
+
+В новом Media Manager есть отдельный слот "iPhone with Dynamic Island (medium display)". Если ты загрузил только `APP_IPHONE_67`, он показывается пустым. Загрузи копии 1179x2556 как `APP_IPHONE_61`, а если такого набора скриншотов нет, сначала создай его через `POST /v1/appScreenshotSets`.
 
 ### Нужна ли шапке и ассету для поиска отдельная проверка?
 
