@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz ajoute ce que l'analytics web ne montre pas : ta visibil
 
 Il n'y a pas de meilleur outil d'analytics dans l'absolu. Le bon dépend de la question que tu te poses : combien de personnes passent sur ton site, ce qu'elles font dans ton produit, à quel moment elles décrochent, ou comment tes pages se positionnent dans la recherche. Voici un chemin de décision et un comparatif rapide pour choisir vite, quitte à changer plus tard.
 
+![Schéma : six questions, chacune reliée à l’outil qui y répond. Combien de visites et d’où : Plausible ou Umami, ou Google Analytics. Quelles fonctionnalités sont utilisées, où les gens abandonnent l’inscription et ce qu’un utilisateur a vraiment fait : PostHog, avec événements, funnels et session replay. Quelles requêtes amènent du trafic : Google Search Console. Quelles réponses d’IA me citent : un outil de suivi de visibilité IA.](https://cdn.prosamik.com/blogs/best-analytics-tool-for-developers-self-hosted/analytics-tool-decision-by-question-diagram-20261214.webp)
+
 ## La réponse courte
 
 Pour un simple blog, prends un outil léger et respectueux de la vie privée, comme Plausible ou Umami. Pour un produit avec des inscriptions et des fonctionnalités, prends PostHog pour les événements, les entonnoirs et le replay. Ne garde Google Analytics que si tu as besoin de ses intégrations avec la pub et Search. Dans tous les cas, ajoute Google Search Console pour les données de recherche.
