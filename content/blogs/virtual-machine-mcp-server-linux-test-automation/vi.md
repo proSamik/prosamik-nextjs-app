@@ -18,6 +18,8 @@ Bài này hướng dẫn bạn thiết lập một máy Linux, ảo hay thật �
 
 Đây là bài được nghiên cứu, đối chiếu với tài liệu upstream vào ngày 2026-11-17. Mình chưa chạy thử bản thiết lập Linux này. Mình có chạy bản tương tự trên Windows (guest UTM Windows 11 ARM64 trên Shared Network (địa chỉ `192.168.x.x`), `windows-mcp` ở cổng 8000), và kiến trúc bên dưới giống hệt.
 
+![Sơ đồ: dù máy đích là VM, máy Ubuntu riêng hay instance trên cloud, trước hết hãy kiểm tra $DISPLAY đã được đặt chưa. Nếu có, dùng phiên X11 sẵn có. Nếu chưa, cài XFCE với xrdp, hoặc thử Xvfb cùng window manager và dbus-run-session. computer-use-linux chạy trong phiên đó ở 127.0.0.1:5200 với token, và agent trên Mac kết nối tới qua SSH tunnel.](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-linux-test-automation/linux-mcp-target-desktop-choice-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Chọn mục tiêu: một VM trên Mac, hoặc một máy Ubuntu riêng.
