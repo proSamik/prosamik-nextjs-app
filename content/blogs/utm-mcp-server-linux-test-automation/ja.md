@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz は UTM や MCP の解説記事が検索で上位に出て
 
 これは調べてまとめたガイドで、実体験の失敗談ではありません。コマンドは UTM のドキュメントと `computer-use-linux` の README を 2026-11-17 に確認したものです。この Linux 構成はまだ実際に動かしていません。動かしたのは Windows 版です。UTM 上の Windows 11 ARM64 ゲストを Shared Network(`192.168.x.x` のアドレス)につなぎ、`windows-mcp` をポート 8000 で動かしました。以下の Linux の流れも、その形に沿っています。
 
+![図:Mac では Claude Code の linux-vm エントリが Bearer トークン付きで、ポート 5200 の ssh -N -L トンネルを通ります。UTM（QEMU バックエンド、共有ネットワーク）の中では、127.0.0.1:5200 で待ち受ける computer-use-linux に届きます。このサーバーが Ubuntu on Xorg セッションの MyApp を操作し、その下にゲストツールと Ubuntu 24.04 ARM64 があります。毎回の実行後に utmctl でスナップショット clean-mcp-ready を復元します。](https://cdn.prosamik.com/blogs/utm-mcp-server-linux-test-automation/utm-ubuntu-guest-mcp-stack-diagram-20261214.webp)
+
 ## 先に結論
 
 1. UTM で Shared Network の Ubuntu 24.04 ARM64 VM を作る。
