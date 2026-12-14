@@ -4,9 +4,9 @@ seoTitle: API で App Store のヘッダーとスクリーンショットをア�
 description: App Store Connect API で、iPhone と iPad のスクリーンショット、iOS 27 のプロダクトページのヘッダー、検索結果の動画をアップロードする方法を、実際に使った Node スクリプトで解説します。
 category: Apple App Store
 publishedAt: 2026-12-13T23:35:00+05:30
-updatedAt: 2026-12-14T13:00:00+05:30
+updatedAt: 2026-12-14T20:00:00+05:30
 order: 178
-readTime: 17 min
+readTime: 21 min
 primaryKeyword: app store header image
 keywords: [app store header image, app store connect api screenshots, upload screenshots app store connect api, app store search results asset, appAssetLibraryPlacements, product page header asset, app store connect asset library api, appScreenshotSets api, ios 27 product page header, app store search results video, APP_IPHONE_67 display type, app store connect openapi spec, app store ヘッダー画像, app store connect api スクリーンショット, スクリーンショット アップロード app store connect api, app store 検索結果 素材, ios 27 プロダクトページ ヘッダー, app store 検索結果 動画]
 related: [app-store-screenshots-claude-code, launch-ios-app-app-store-connect-api-agent, app-store-connect-api-automation-use-cases, how-to-create-app-store-screenshots-figma]
@@ -147,6 +147,7 @@ Apple が受け付けるピクセルサイズは、ディスプレイタイプ�
 | デバイス | ディスプレイタイプ | アップロードしたサイズ |
 | --- | --- | --- |
 | iPhone 6.9 インチ | `APP_IPHONE_67` | 1290x2796 縦向き |
+| iPhone 6.1 インチ | `APP_IPHONE_61` | 1179x2556 縦向き(「提出時のつまずき」を参照) |
 | iPad 13 インチ | `APP_IPAD_PRO_3GEN_129` | 2732x2048 横向き |
 
 6.9 インチの iPhone のセットだけを用意すると、App Store Connect が小さい iPhone 向けに縮小してくれます。ただし、それは小さいサイズのセットがないときだけです。そこで古い 6.5 インチのセットを削除し(ステップ 4)、新しい 6.9 インチのスライドがすべての iPhone に表示されるようにしました。
@@ -447,6 +448,127 @@ grep -o '"PRODUCT_PAGE_HEADER_ASSET"' openapi.oas.json | head -1
 
 スクリーンショットには本物のアプリを写すべきなので、デザインに取りかかる前に、実機の iPhone や iPad で画面をキャプチャして確認しましょう。[Mirror Howl](/projects/mirror-howl)(オープンソース、https://github.com/proSamik/mirror-howl)は、実機の iPhone や iPad の画面を Mac に映し、エージェントがアプリを開いて、タップ、スワイプ、文字入力で操作し、画面上のテキストを読み、スクリーンショットを撮れる、私たちの Mac アプリ兼 MCP サーバーです。きれいで最新のキャプチャを撮り、UI のバグが掲載情報に紛れ込む前に見つける方法として、これをおすすめしています。私たちの iPad の書き出し画面には「On this iPhone」と出たままでしたが、これは画像ではなくコードで直すものです。
 
+## 提出時のつまずき
+
+2026 年 12 月 14 日、4 本のアプリ(Viral Captions、AI Video Editor、Mirror Howl、Panda Stream)を App Review に出せる状態にしたところ、ここまでの手順では扱っていないことにいくつかぶつかりました。ここでは API 側のものをまとめます。審査メモと、実際に確認した審査リスクのチェックリストは [Claude Code で App Store のスクリーンショット、ヘッダー、検索動画を作った方法](/blogs/app-store-screenshots-claude-code)にあります。
+
+### 6.1 インチの iPhone のセットを足し、なければセットを作る
+
+App Store Connect の新しい Media Manager では、`APP_IPHONE_67` にしかスクリーンショットがないと、"iPhone with Dynamic Island (medium display)" の枠が空と表示されます。1179x2556 のコピーを `APP_IPHONE_61` としてアップロードしてください(`magick in.png -resize 1179x2556! -alpha off out.png` で 1 枚作れます)。そのあと Asset Library には、`IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE`、`IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE`、`IPAD_13_PROFILE` の配置グループが出ます。
+
+新しいディスプレイタイプにはまだスクリーンショットセットがないので、差し替え用のスクリプトは、セットがある前提にせず、セットを作る必要があります。
+
+```js
+const TYPE = 'APP_IPHONE_61';               // 1179x2556
+const sets = await api('GET', `/v1/appStoreVersionLocalizations/${LOC}/appScreenshotSets?include=appScreenshots`);
+let set = sets.data.find((s) => s.attributes.screenshotDisplayType === TYPE);
+if (!set) {
+  set = (await api('POST', '/v1/appScreenshotSets', { data: {
+    type: 'appScreenshotSets',
+    attributes: { screenshotDisplayType: TYPE },
+    relationships: { appStoreVersionLocalization: { data: { type: 'appStoreVersionLocalizations', id: LOC } } },
+  } })).data;
+  console.log('created set', set.id);
+} else {
+  for (const r of set.relationships.appScreenshots.data || []) await api('DELETE', `/v1/appScreenshots/${r.id}`);
+}
+// then reserve, PUT and commit each PNG exactly as in shots.cjs
+```
+
+iPad 専用アプリ(`TARGETED_DEVICE_FAMILY = 2`)なら、iPhone のセットは空のままでかまいません。
+
+### Add for Review が求める項目を埋める
+
+新しいアプリでは、必須の項目がいくつか未設定の状態から始まります。次の項目はすべて API で設定できます。
+
+```js
+// review-fields.cjs: copyright, content rights, categories
+const { api } = require('./asc.cjs');
+const APP = 'MY_APP_ID', VERSION = 'MY_VERSION_ID';
+
+(async () => {
+  await api('PATCH', `/v1/appStoreVersions/${VERSION}`, { data: { type: 'appStoreVersions', id: VERSION,
+    attributes: { copyright: '2026 My Name' } } });
+
+  await api('PATCH', `/v1/apps/${APP}`, { data: { type: 'apps', id: APP,
+    attributes: { contentRightsDeclaration: 'DOES_NOT_USE_THIRD_PARTY_CONTENT' } } });
+
+  // the app info that is still editable, not the live one
+  const info = (await api('GET', `/v1/apps/${APP}/appInfos`)).data
+    .find((i) => i.attributes.state !== 'READY_FOR_DISTRIBUTION');
+  await api('PATCH', `/v1/appInfos/${info.id}`, { data: { type: 'appInfos', id: info.id, relationships: {
+    primaryCategory: { data: { type: 'appCategories', id: 'PHOTO_AND_VIDEO' } },
+    secondaryCategory: { data: { type: 'appCategories', id: 'PRODUCTIVITY' } },
+  } } });
+})().catch((e) => { console.error(e.message); process.exit(1); });
+```
+
+プライマリにしたいカテゴリがすでにセカンダリに入っていると、PATCH が "You may not select the same category twice" で失敗します。先にセカンダリを別のカテゴリにしてから、プライマリを設定してください。
+
+年齢制限の申告には質問が約 26 個あり、新しいアプリではほとんどが未設定の状態から始まります。アプリ情報から申告を取得し、1 回の PATCH ですべてに回答します。以下は成人向けの内容がない動画アプリの回答です。仕様で全項目を読み、自分のアプリについて正直に回答してください。
+
+```js
+const decl = (await api('GET', `/v1/appInfos/${info.id}/ageRatingDeclaration`)).data;
+await api('PATCH', `/v1/ageRatingDeclarations/${decl.id}`, { data: { type: 'ageRatingDeclarations', id: decl.id,
+  attributes: {
+    alcoholTobaccoOrDrugUseOrReferences: 'NONE', contests: 'NONE', gamblingSimulated: 'NONE',
+    gunsOrOtherWeapons: 'NONE', medicalOrTreatmentInformation: 'NONE', profanityOrCrudeHumor: 'NONE',
+    sexualContentGraphicAndNudity: 'NONE', sexualContentOrNudity: 'NONE', horrorOrFearThemes: 'NONE',
+    matureOrSuggestiveThemes: 'NONE', violenceCartoonOrFantasy: 'NONE', violenceRealistic: 'NONE',
+    violenceRealisticProlongedGraphicOrSadistic: 'NONE',
+    advertising: false, ageAssurance: false, datingAndRelationships: false, gambling: false,
+    healthOrWellnessTopics: false, lootBox: false, messagingAndChat: false, parentalControls: false,
+    sharedLocation: false, socialMedia: false, unrestrictedWebAccess: false, userGeneratedContent: false,
+  } } });
+```
+
+### 審査用の連絡先とメモ
+
+審査用の連絡先と App Review 向けのメモは `appStoreReviewDetails` にあります。私たちは連絡先をそのアプリの TestFlight のベータ版審査の情報からコピーしたので、どちらも同じ内容です。
+
+```js
+const beta = (await api('GET', `/v1/apps/${APP}/betaAppReviewDetail`)).data.attributes;
+const contact = {
+  contactFirstName: beta.contactFirstName, contactLastName: beta.contactLastName,
+  contactPhone: beta.contactPhone, contactEmail: beta.contactEmail,
+  demoAccountRequired: false,
+  notes: 'How to test, step by step. Companion apps and where to download them.',
+};
+const existing = (await api('GET', `/v1/appStoreVersions/${VERSION}/appStoreReviewDetail`)).data;
+if (existing) {
+  await api('PATCH', `/v1/appStoreReviewDetails/${existing.id}`, { data: {
+    type: 'appStoreReviewDetails', id: existing.id, attributes: contact } });
+} else {
+  await api('POST', '/v1/appStoreReviewDetails', { data: { type: 'appStoreReviewDetails', attributes: contact,
+    relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: VERSION } } } } });
+}
+```
+
+### サポート URL と新機能は 409 を返す
+
+- **`supportUrl` には `mailto:` リンクを使えません。** バージョンのローカライズへの PATCH が 409 を返します。サポート用のメールアドレスを載せた Support セクションを実在するページに足し(私たちは各アプリの GitHub Pages サイトに `#support` を足しました)、その URL を使います。`marketingUrl` は別の場所に向けてかまいません。私たちのものは自分たちのサイトのプロジェクトページです。
+- **最初のバージョン 1.0 には `whatsNew` を設定できません。** `409 STATE_ERROR` が返ります。最初のアップデートまで PATCH から外しておきます。
+
+### API で TestFlight のベータ版審査に出す
+
+ビルドごとに Beta App Review の承認が必要です。古いビルドが承認済みでも引き継がれず、ビルドは 90 日で期限切れになります。ビルドを提出する前に、その "What to Test" のテキストを埋めてください。これは `betaBuildLocalizations` の `whatsNew` です。
+
+```js
+const BUILD = 'MY_BUILD_ID';
+const l10n = (await api('GET', `/v1/builds/${BUILD}/betaBuildLocalizations`)).data[0];
+await api('PATCH', `/v1/betaBuildLocalizations/${l10n.id}`, { data: { type: 'betaBuildLocalizations', id: l10n.id,
+  attributes: { whatsNew: 'Test the new caption styles and the export screen.' } } });
+
+await api('POST', '/v1/betaAppReviewSubmissions', { data: { type: 'betaAppReviewSubmissions',
+  relationships: { build: { data: { type: 'builds', id: BUILD } } } } });
+```
+
+私たちのビルドのうち 2 本では、POST が理由なしで "Please try again later" とともに `422 ENTITY_UNPROCESSABLE` を返しました。What to Test は埋めてあり、フィードバック用のメールと連絡先も設定済み、ビルドの `usesNonExemptEncryption` は false で、ビルドはリリース版の Xcode で作っています。それでも拒否されました。まず App Store Connect に未承認の契約のバナーが出ていないか確認し、それから Web 画面で提出してください。新しいレイアウトではグループページに提出ボタンがありませんが、API では出ない本当の理由が Web サイトには表示されます。
+
+### App Privacy は Web 画面でしか設定できない
+
+App Privacy の回答には API がないので、App Store Connect で入力します。分析ツールもサーバーもないアプリなら "Data Not Collected" です。PostHog を使う場合、私たちは "Analytics" の目的で Email、User ID、Product Interaction、Diagnostics に加え、Coarse Location(GeoIP)と Device ID(分析用のインストール ID)を申告しました。すべてユーザーに紐づき、トラッキングには使いません。現在の画面では、各データの種類はそのダイアログを終えた時点でそれぞれ公開されます。また、保存済みの種類に目的を追加すると、私たちの場合 "Linked to user" が No に戻ったので、最後にもう一度すべての種類を確認してください。
+
 ## トラブルシューティング
 
 | 症状 | 原因 | 対処 |
@@ -459,6 +581,11 @@ grep -o '"PRODUCT_PAGE_HEADER_ASSET"' openapi.oas.json | head -1
 | 確定した直後も素材が AWAITING_UPLOAD や UPLOAD_COMPLETE のまま | 処理は Apple 側で行われ、少し時間がかかる | 1 回だけ確認せず、待ちながらポーリングする(私たちは 6 秒間隔で最大 40 回)。処理は続いている |
 | 同じ `referenceName` での 2 回目のアップロードが拒否される | Asset Library では参照名を使い回せない | アップロードごとに新しい `referenceName` を使う(日付や "v2" を付けるなど) |
 | すでに配置済みのヘッダーや検索素材を新しいものに差し替えたい | ローカライズにその種類の配置がすでにある | `GET /v1/appStoreVersionLocalizations/{id}/placements` のあと、同じ種類の `DELETE /v1/appAssetLibraryPlacements/{id}` を実行してから新しい素材を配置する |
+| Media Manager で 6.1 インチの iPhone の枠が空と表示される | `APP_IPHONE_67` にしかスクリーンショットがない | 1179x2556 の PNG を `APP_IPHONE_61` にアップロードする。セットがなければ `POST /v1/appScreenshotSets` で作る |
+| `POST /v1/betaAppReviewSubmissions` が 422 "Please try again later" を返す | レスポンスに理由がない | What to Test を埋め、連絡先と `usesNonExemptEncryption` を確認し、未承認の契約がないか見てから、App Store Connect で提出して理由を確認する |
+| `supportUrl` の PATCH が 409 を返す | `mailto:` リンクになっている | Support セクションのある実在する Web ページを使う |
+| `whatsNew` の PATCH が `409 STATE_ERROR` を返す | 最初のバージョン 1.0 | 最初のアップデートまで `whatsNew` を外す |
+| "You may not select the same category twice" | プライマリにしたいカテゴリがすでにセカンダリに入っている | 先にセカンダリを別のカテゴリに PATCH する |
 
 ## セキュリティ
 
@@ -520,6 +647,10 @@ iOS 27 の App Store 検索で、アプリに表示される 3:2 の画像か動
 ### 1290x2796 のスクリーンショットにはどのディスプレイタイプを使いますか?
 
 6.9 インチの iPhone のセット、`APP_IPHONE_67` です。2732x2048 の iPad のスクリーンショットには `APP_IPAD_PRO_3GEN_129` を使います。小さい iPhone のセットを削除すると、App Store Connect が 6.9 インチのセットを小さい iPhone 向けに縮小します。
+
+### App Store Connect で 6.1 インチの iPhone のスクリーンショットがないと表示されるのはなぜですか?
+
+新しい Media Manager には、"iPhone with Dynamic Island (medium display)" という別の枠があります。`APP_IPHONE_67` しかアップロードしていないと、そこが空と表示されます。1179x2556 のコピーを `APP_IPHONE_61` としてアップロードし、そのスクリーンショットセットがなければ、先に `POST /v1/appScreenshotSets` で作ってください。
 
 ### ヘッダーと検索結果素材には別の審査が必要ですか?
 
