@@ -18,6 +18,8 @@ PostHog kann der Error Tracker für deine Next.js-App sein, egal ob sie auf Cool
 
 Server-Logs verschicken wiederhole ich hier nicht. Dazu gibt es [How to Send Next.js Server Logs to PostHog](/blogs/posthog-server-logs-nextjs).
 
+![Diagramm: In deiner Next.js-App auf Coolify oder Vercel schickt der Browser Fehler und Events mit posthog-js an /yourpath auf deiner eigenen Domain. Dort leiten die Rewrites in next.config sie an PostHog weiter, sodass Adblocker sie übersehen. Der Server meldet Exceptions aus instrumentation.ts mit onRequestError. PostHog Error tracking zeigt sie neben deinen Events und Nutzern, ein KI-Agent kann sie über den PostHog MCP-Server abfragen, und ein Billing-Limit hält die Kosten klein.](https://cdn.prosamik.com/blogs/posthog-error-tracking-coolify-vercel/posthog-nextjs-error-tracking-proxy-diagram-20261214.webp)
+
 ## Kurze Antwort
 
 Installiere `posthog-js`, initialisiere es in `instrumentation-client.ts` mit `capture_exceptions: true`, rufe `posthog.captureException(error)` in deinen `error.tsx`- und `global-error.tsx`-Dateien auf und füge den Server-Hook aus PostHogs Next.js-Guide für Server-Fehler hinzu. Setz in `next.config` ein Rewrite, damit der Browser mit einem Pfad auf deiner eigenen Domain spricht. Tracke nur Fehler plus eine kurze Liste wichtiger Events und setz ein Billing-Limit.
