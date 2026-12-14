@@ -18,6 +18,8 @@ O dashboard do RevenueCat tem alguns objetos que dependem uns dos outros, e a or
 
 ::youtube[X6xesg7YrU0] Tutorial de RevenueCat para iOS: configuração completa do dashboard (2026)
 
+![Diagrama: crie os objetos do RevenueCat nesta ordem. 1. Projeto. 2. App iOS conectado ao App Store Connect. 3. Produtos adicionados pelo ID da loja: monthly_pro, annual e um lifetime opcional, todos ligados a 4. o entitlement pro. 5. A offering atual default contém os packages $rc_monthly, $rc_annual e $rc_lifetime, e cada package aponta para um produto. 6. O seu app usa a chave pública do SDK, confere o entitlement pro e lê a offering atual.](https://cdn.prosamik.com/blogs/revenuecat-tutorial-for-ios-dashboard-setup/revenuecat-ios-dashboard-object-model-diagram-20261214.webp)
+
 ## Resposta rápida
 
 1. Crie um projeto e adicione seu app iOS (veja [como conectar ao App Store Connect](/blogs/how-to-connect-revenuecat-to-app-store-connect)).
