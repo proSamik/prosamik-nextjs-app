@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz stellt SEO- und KI-Suchdaten über eine REST-API und einen
 
 Viele Dienste haben eine REST-API, aber keinen offiziellen MCP-Server. Dir bleiben trotzdem zwei gute Wege. Du lässt deinen KI-Agenten ein kurzes `.mjs`-Skript schreiben, das die paar Endpunkte kapselt, die du brauchst, dazu eine Markdown-Datei mit Anweisungen, die du jedes Mal wiederverwendest. Oder du nimmst einen Community-MCP-Server, falls es einen vertrauenswürdigen gibt. Dieser Guide zeigt beides, am Beispiel der App Store Connect API und ähnlicher Dienste, und erklärt, wie du einen Server von Dritten prüfst, bevor er an deine Accounts darf.
 
+![Diagramm: Zuerst die Frage, ob es einen vertrauenswürdigen Community-MCP-Server gibt. Wenn ja, prüfst du ihn erst: Code lesen, auf Prompt Injection, Datendiebstahl und Vertrauenssignale achten, dann mit einem schmalen Read-only-Token nutzen. Wenn nein, schreibt der Agent scripts/myservice.mjs. Das Skript liest MY_SERVICE_TOKEN aus der Umgebung, ruft die Endpunkte der REST API auf und ist für die nächste Session in docs/myservice.md beschrieben.](https://cdn.prosamik.com/blogs/ai-agent-api-wrapper-script-no-mcp/rest-api-wrapper-script-agent-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 1. Erstelle einen eng gefassten API-Token und lege ihn in eine Umgebungsvariable, nie ins Repo und nie in den Chat.
