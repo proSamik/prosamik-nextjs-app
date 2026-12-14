@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 帮你追踪 Mac 应用落地页在搜索中的排名，�
 
 ::youtube[GL1Q9ZC_7tQ] 用 SwiftUI 把 iOS 应用转成 macOS 应用
 
+![示意图：Mac 应用的销售分成两条路。A 路是 Mac App Store，优势是商店曝光和内置支付：App Sandbox、通过 StoreKit 或 RevenueCat 的 App 内购买、每次发布都要过 Apple 审核、由商店负责更新。B 路是用 Developer ID 直接销售，换来掌控权和客户邮箱：Developer ID 证书和 Hardened Runtime、公证并装订票据、签名的 .dmg 或 .zip、支付服务商或 Merchant of Record，以及许可证密钥和 Sparkle 这类更新工具。](https://cdn.prosamik.com/blogs/launch-mac-app-with-payments/mac-app-store-vs-direct-sales-diagram-20261214.webp)
+
 ## 先说结论
 
 想要容易被发现、自带支付和自动更新，就选 Mac App Store，代价是接受苹果的抽成和沙盒规则。想要更多自主权、费用结构也不同，就选直接分发，代价是授权、支付、更新和公证都得自己搞定。不少开发者两种都做。
