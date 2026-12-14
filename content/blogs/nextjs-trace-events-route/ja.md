@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz は公開したガイドの検索順位と AI 検索での
 
 必要なのは、Next.js アプリ(App Router)と、HTTP でイベントを受け付ける送信先です。
 
+![図:ブラウザはsendBeaconでPOST /api/eventsにイベントを送ります。app/api/events/route.tsの中で、OriginがMY_PUBLIC_APP_URLと一致するか(違えば403)、レート制限内か(429)、bodyが2,000バイト未満か(413)、正しいJSONか(400)、許可されたイベント名とパスか(422)を順に確認します。通ったイベントだけをサーバー側からBearer MY_INGEST_TOKEN付きでバックエンドへ転送します。PostHogのプロキシだけならrewritesを使います。](https://cdn.prosamik.com/blogs/nextjs-trace-events-route/nextjs-events-route-checks-diagram-20261214.webp)
+
 ## 先に結論
 
 `app/api/events/route.ts` を作り、POST だけを受け付けます。ボディサイズを制限し、許可リストにあるイベント名とフィールドだけを JSON から通し、クライアントごとにレート制限をかけます。そのうえで、サーバー側のシークレットを使ってきれいにしたイベントをバックエンドへ転送し、本文なしの `204` を返します。生のヘッダー、Cookie、自由入力のテキストは絶対に転送しないでください。送信先が PostHog でプロキシだけ欲しい場合は、コードを書かずに `next.config` の `rewrites` を使い、`skipTrailingSlashRedirect: true` を設定します。
