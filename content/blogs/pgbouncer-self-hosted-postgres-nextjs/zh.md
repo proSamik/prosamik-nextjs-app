@@ -18,6 +18,8 @@ PgBouncer 是一个夹在应用和 Postgres 之间的连接池。大量应用连
 
 我自己的环境是 Coolify 上的一个 Next.js 站点，Postgres 是 Coolify 里单独的一个资源，应用直连 Postgres。下面关于 PgBouncer 的内容，都来自 PgBouncer、Prisma、node-postgres 和 Coolify 的官方文档，不是我在生产环境里用 PgBouncer 的经验。没能验证的地方，我会明说。
 
+![示意图：Next.js 实例 1 和 2（各自 pool max 5）以及自带连接池的 worker 或 cron，通过 MY_DB_URL 连到 6432 端口的 PgBouncer，配置为 pool_mode = transaction、default_pool_size 20、max_client_conn 200。PgBouncer 只向 5432 端口的 Postgres 开少量服务端连接。Prisma Migrate 等迁移绕过连接池，走 MY_DIRECT_DB_URL。transaction 模式下 SET、LISTEN、advisory lock 和 PREPARE 会失效。](https://cdn.prosamik.com/blogs/pgbouncer-self-hosted-postgres-nextjs/pgbouncer-transaction-pooling-diagram-20261214.webp)
+
 ## 快速回答
 
 在 Postgres 旁边单独跑一个 PgBouncer 容器，设置 `pool_mode = transaction`，运行时查询让应用连 PgBouncer 的 URL（端口 6432）。另外再准备一个直连 Postgres 的 URL 给迁移用，因为迁移工具会依赖会话状态。应用代码里要避开会话级功能：`SET`、`LISTEN`、会话级 advisory lock，以及 SQL 层面的 `PREPARE`。
