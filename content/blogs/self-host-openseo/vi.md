@@ -18,6 +18,8 @@ OpenSEO là một nền tảng SEO mã nguồn mở, dùng giấy phép MIT, b�
 
 Bài này đi theo cách dùng Docker Compose trong tài liệu self-hosting của chính dự án. Mình chưa tự cài thử, nên mọi thứ bên dưới đều lấy từ tài liệu chính thức của repository, và chỗ nào mình không kiểm chứng được thì mình sẽ nói rõ.
 
+![Sơ đồ: trình duyệt hoặc MCP client đăng nhập qua reverse proxy có HTTPS và WebSockets, proxy chuyển tiếp tới Nginx ở 127.0.0.1:3001 trong Docker Compose. Nginx đưa request tới web và crawl-gateway, hai service này chờ init chạy xong migration, bên cạnh runtime và volume config chứa secret. web lấy dữ liệu SEO từ DataForSEO API bằng key của bạn. Tài khoản đầu tiên sẽ thành admin.](https://cdn.prosamik.com/blogs/self-host-openseo/openseo-docker-compose-setup-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Clone repository, đặt `COMPOSE_FILE` trỏ tới `deploy/standalone/compose.yaml`, copy file env mẫu, điền `STORAGE_SECRET_KEY` và `DATAFORSEO_API_KEY`, rồi chạy `docker compose pull` và `docker compose up -d`. Chờ dòng `OpenSEO initialized and ready.` trong log của `init` rồi mở cổng 3001. Tài khoản đầu tiên bạn tạo sẽ là quản trị viên.
