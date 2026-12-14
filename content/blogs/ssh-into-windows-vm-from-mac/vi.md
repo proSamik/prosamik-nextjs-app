@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz theo dõi xem các bài hướng dẫn bạn đăng có l�
 
 Bài này đưa bạn từ Terminal trên Mac vào máy ảo Windows 11 qua SSH, đăng nhập bằng key, để bạn khởi động lại Windows MCP server và đọc log mà không cần mở cửa sổ máy ảo. Bạn cần một máy ảo Windows 11 mà Mac truy cập được (máy của mình là máy ảo UTM trong Shared Network mặc định, địa chỉ `192.168.x.x`) và một PowerShell chạy bằng quyền Administrator bên trong. Mình nói thẳng luôn chỗ mình bị kẹt: trên máy ảo của mình, bước cài OpenSSH Server bị treo, và ghi chú của mình không cho thấy nó từng cài xong. Vì vậy phần cài đặt chỉ nêu các bước theo tài liệu, sau đó là phần xử lý sự cố cho đúng lỗi treo này. Các lệnh lấy từ tài liệu OpenSSH của Microsoft.
 
+![Sơ đồ: trên Mac, key ed25519 và mục winvm trong ~/.ssh/config cho phép ssh winvm kết nối qua cổng 22. Trong VM Windows 11, rule firewall OpenSSH-Server-In-TCP cho kết nối đi tới service sshd, rồi sshd mở PowerShell làm shell mặc định để khởi động lại task windows-mcp-server và đọc server.log. Public key nằm trong administrators_authorized_keys nếu là tài khoản admin, còn không thì trong authorized_keys của user.](https://cdn.prosamik.com/blogs/ssh-into-windows-vm-from-mac/ssh-windows-vm-openssh-keys-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Trong PowerShell chạy bằng quyền Administrator trên Windows: `Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0`
