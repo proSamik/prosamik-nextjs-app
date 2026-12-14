@@ -18,6 +18,8 @@ Xong bài này, bạn sẽ có một MCP server chạy trên desktop Ubuntu, cho
 
 Nói thật một chút: đây là bài hướng dẫn mình nghiên cứu rồi viết lại. Các lệnh lấy từ README và tài liệu của từng dự án, mình kiểm tra ngày 2026-11-17. Mình chưa chạy đúng bộ cài Linux này. Bản Windows thì mình đã chạy (guest Windows 11 ARM64 trong UTM, `windows-mcp` qua HTTP ở cổng 8000), và bản Linux có cùng hình dạng: agent nằm trên Mac, MCP server nằm trong máy bạn muốn điều khiển. Chỗ nào mình không xác minh được từ nguồn gốc, mình sẽ nói rõ.
 
+![Sơ đồ: trên Mac, Claude Code có mục linux-vm trỏ tới http://127.0.0.1:5200/mcp kèm bearer token. Tunnel ssh -N -L 5200 đi tới computer-use-linux mcp --listen 127.0.0.1:5200, chạy trong phiên desktop Ubuntu on Xorg. Server đọc cây accessibility AT-SPI và dùng xdotool, wmctrl, xprop cho input và cửa sổ để chụp màn hình, click và gõ trong các app desktop. Request không có token nhận 401, chứng tỏ tunnel đã thông. Wayland cần setup nhiều hơn, nên hãy bắt đầu với X11.](https://cdn.prosamik.com/blogs/linux-mcp-server-ubuntu-desktop-control/linux-mcp-server-ssh-tunnel-x11-diagram-20261214.webp)
+
 ## Quick answer
 
 Đường ngắn nhất đã có tài liệu là `computer-use-linux` trên phiên X11 của Ubuntu, lắng nghe ở localhost và truy cập qua SSH tunnel.
