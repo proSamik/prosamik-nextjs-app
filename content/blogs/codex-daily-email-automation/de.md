@@ -18,6 +18,8 @@ Eine tägliche E-Mail von Codex ist eine geplante Aufgabe, die etwas erledigt, e
 
 Ich habe für diesen Beitrag keine Mail-Automation dauerhaft betrieben. Zeitplan und CLI-Verhalten stammen aus der OpenAI-Doku, die Optionen für den Mailversand sind Vorschläge von mir und als solche gekennzeichnet.
 
+![Diagramm: Bei Option 1 läuft eine geplante Aufgabe in der App täglich und legt das Ergebnis unter Scheduled ab, optional als Entwurf über einen Mail-Connector, den du selbst abschickst. Bei Option 2 startet cron codex exec mit Read-only-Sandbox und --output-last-message, das latest.txt schreibt. Dein eigenes Sendeskript hält die Mail-Zugangsdaten und schickt den Digest an genau einen fest eingetragenen Empfänger.](https://cdn.prosamik.com/blogs/codex-daily-email-automation/codex-daily-digest-email-flow-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 Leg in der ChatGPT-Desktop-App oder in Codex eine geplante Aufgabe an, gib ihr einen dauerhaft brauchbaren Prompt und die engste Sandbox, die noch funktioniert, und lass sie den Digest in ihren Posteingang schreiben. Für die Mail gibt es zwei Wege: Entweder die Aufgabe legt über einen Mail-Connector, den du kontrollierst, einen Entwurf an. Oder du startest `codex exec` per Cron, speicherst die letzte Nachricht mit `--output-last-message` und verschickst sie mit einem normalen Mail-Tool. Bei App-Zeitplänen muss der Rechner an und die App offen sein.
