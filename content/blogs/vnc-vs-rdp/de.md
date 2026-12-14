@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz trackt Keyword-Rankings und Zitate in KI-Suchen. So siehst
 
 VNC und RDP zeigen dir beide den Desktop eines entfernten Rechners, funktionieren aber unterschiedlich. VNC schickt Bildschirm-Pixel und läuft auf fast jedem Betriebssystem. RDP ist das Protokoll von Microsoft, schickt Zeichenbefehle und ist meist schneller und besser in Windows integriert. Hier erfährst du den Unterschied, vergleichst Sicherheit und Performance und siehst, was du vom Mac aus nehmen solltest.
 
+![Diagramm: Vom Mac aus entscheidet das Ziel. Für Windows nimmst du RDP über die Windows App auf Port 3389 mit TLS und NLA. Für macOS nimmst du VNC über die eingebaute Bildschirmfreigabe (Screen Sharing) auf Port 5900. Für Linux VNC, oder RDP, wenn dort xrdp läuft. Ein KI-Agent braucht keins von beiden, weil der MCP-Server den Bildschirm selbst aufnimmt. Keinen der Ports ins Internet stellen, lieber per SSH tunneln.](https://cdn.prosamik.com/blogs/vnc-vs-rdp/vnc-vs-rdp-mac-decision-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 - **VNC** (Virtual Network Computing, basiert auf dem RFB-Protokoll): plattformübergreifend, teilt einen sichtbaren Bildschirm, Standardport 5900, meist unverschlüsselt, solange du keinen Tunnel oder TLS ergänzt.
