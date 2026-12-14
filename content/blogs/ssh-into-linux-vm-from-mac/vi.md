@@ -18,6 +18,8 @@ Bài này đưa bạn từ một máy Ubuntu mới tinh tới lúc gõ `ssh linu
 
 Các lệnh lấy từ tài liệu OpenSSH của Ubuntu và các công cụ OpenSSH tiêu chuẩn, mình kiểm tra ngày 2026-11-17. Mình chưa tự chạy trên một Linux VM. Mình đã SSH vào guest Windows 11 trên UTM của mình, bài đó nằm ở [SSH vào Windows VM từ Mac](/blogs/ssh-into-windows-vm-from-mac).
 
+![Sơ đồ: trên Mac, MCP client hoặc curl gọi http://127.0.0.1:5200/mcp. ssh -N -L chuyển cổng 5200 của Mac qua SSH ở cổng 22 tới ssh.service trong VM Ubuntu, và ssh.service chỉ nhận key sau khi đặt PasswordAuthentication no trong một file drop-in. Tunnel kết thúc ở loopback của VM, 127.0.0.1:5200, nơi computer-use-linux lắng nghe với bearer token. Từ mạng chỉ vào được cổng 22.](https://cdn.prosamik.com/blogs/ssh-into-linux-vm-from-mac/ssh-linux-vm-localhost-tunnel-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Trên Ubuntu: `sudo apt install -y openssh-server && sudo systemctl enable --now ssh`
