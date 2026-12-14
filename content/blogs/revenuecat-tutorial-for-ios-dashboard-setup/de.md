@@ -18,6 +18,8 @@ Im RevenueCat-Dashboard hängen ein paar Objekte voneinander ab, und die Reihenf
 
 ::youtube[X6xesg7YrU0] RevenueCat-Tutorial für iOS: Dashboard komplett einrichten (2026)
 
+![Diagramm: Lege die RevenueCat-Objekte in dieser Reihenfolge an. 1. Projekt. 2. iOS-App, verbunden mit App Store Connect. 3. Produkte, hinzugefügt per Store-ID: monthly_pro, annual und optional lifetime, alle verknüpft mit 4. dem Entitlement pro. 5. Das aktuelle Offering default enthält die Packages $rc_monthly, $rc_annual und $rc_lifetime, und jedes Package zeigt auf genau ein Produkt. 6. Deine App nutzt den öffentlichen SDK-Key, prüft das Entitlement pro und liest das aktuelle Offering.](https://cdn.prosamik.com/blogs/revenuecat-tutorial-for-ios-dashboard-setup/revenuecat-ios-dashboard-object-model-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 1. Leg ein Projekt an und füge deine iOS-App hinzu (siehe [Verbindung zu App Store Connect](/blogs/how-to-connect-revenuecat-to-app-store-connect)).
