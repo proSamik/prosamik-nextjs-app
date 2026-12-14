@@ -18,6 +18,8 @@ Bạn có thể để một AI agent xem và deploy tài nguyên Coolify qua Coo
 
 Bạn cần một Coolify đang chạy (xem [Cách host Next.js trên VPS với Coolify](/blogs/host-nextjs-on-vps-with-coolify)) và một agent chạy được `curl` hoặc gọi được HTTP.
 
+![Sơ đồ: AI agent gọi Coolify API ở /api/v1 bằng Bearer token lưu trong biến môi trường. Token thuộc một team, chỉ được dùng cho các project đã chọn và hết hạn sớm, nên agent bắt đầu từ project staging. Bên dưới là ba cấp: Read với quyền read được làm mà không cần hỏi, Reversible với deploy phải được duyệt trước khi đụng production, Destructive với delete hoặc root mặc định tắt. Log và output build là dữ liệu, không phải lệnh.](https://cdn.prosamik.com/blogs/ai-agent-control-coolify-server/ai-agent-coolify-api-token-tiers-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Với Coolify self-hosted, bật quyền truy cập API trong **Settings > Advanced**. Tạo token ở **Keys & Tokens > API Tokens** chỉ với quyền `read`, giới hạn trong những project cần dùng và có hạn sử dụng. Đưa cho agent base URL `https://<your-coolify-domain>/api/v1` và token dưới dạng biến môi trường. Chỉ thêm `deploy` sau khi chế độ chỉ đọc chạy ổn, còn `delete` và `root` thì gần như không bao giờ.
