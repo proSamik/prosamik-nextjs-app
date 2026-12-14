@@ -18,6 +18,8 @@ A Postgres database on Coolify is not backed up until you schedule a backup, sen
 
 My setup is a Next.js site on Coolify with Postgres as a separate Coolify resource. The Coolify behavior below comes from the official Coolify backup documentation, and the restore commands come from the PostgreSQL documentation. I have not published numbers about my own backup sizes or timings, because I do not have verified ones to share.
 
+![Diagram: a schedule (cron, daily, hourly or weekly) is added with + Add schedule to the Postgres resource in Coolify, which writes a scheduled dump to /data/coolify/backups on the same server, where you set retention. An upload sends it to an off-server copy on S3, SFTP, FTPS or WebDAV. pg_restore -O loads it into restore_test, a disposable database, and you check the data with \dt, count(*) and a staging app.](https://cdn.prosamik.com/blogs/postgres-backups-coolify/coolify-postgres-backup-restore-diagram-20261214.webp)
+
 ## Quick answer
 
 Open the Postgres resource in Coolify, select **Backups**, select **+ Add**, enter a cron expression or a named frequency such as `daily`, and select **Add schedule**. Set retention, add an off-server destination, then restore a copy into a throwaway database and check your app's tables. A backup you have never restored is only a file.
