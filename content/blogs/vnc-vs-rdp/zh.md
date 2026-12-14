@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz 可以追踪关键词排名和 AI 搜索中的引用情况
 
 VNC 和 RDP 都能让你看到远程电脑的桌面，但工作方式不一样。VNC 传输的是屏幕像素，几乎所有操作系统都能用。RDP 是微软的协议，传输的是绘图指令，通常更快，和 Windows 的结合也更好。这篇文章会讲清两者的区别，对比安全性和性能，并告诉你从 Mac 连接时该用哪个。
 
+![示意图：从 Mac 出发，用哪个取决于目标机器。Windows 用 Windows App 走 RDP，端口 3389，带 TLS 和 NLA。macOS 用自带的屏幕共享（Screen Sharing）走 VNC，端口 5900。Linux 用 VNC，装了 xrdp 的话也可以用 RDP。AI 智能体两个都不需要，MCP 服务器会自己截屏。两种端口都不要暴露到公网，改用 SSH 隧道。](https://cdn.prosamik.com/blogs/vnc-vs-rdp/vnc-vs-rdp-mac-decision-diagram-20261214.webp)
+
 ## 简短回答
 
 - **VNC**（Virtual Network Computing，基于 RFB 协议）：跨平台，共享的是当前显示的那一个屏幕，默认端口 5900。除非另外加隧道或 TLS，否则通常不加密。
