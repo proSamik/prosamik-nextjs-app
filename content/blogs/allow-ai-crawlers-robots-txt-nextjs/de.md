@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz trackt Rankings und KI-Zitate, und die Browser-Extensions 
 
 KI-Firmen schicken Crawler mit eigenen User-Agents los, und deine `robots.txt` entscheidet, welche davon deine Seiten abrufen dürfen. Viele Sites sperren sie aus Versehen, über eine kopierte Vorlage oder eine "Bot-Schutz"-Einstellung im CDN. Hier siehst du, wie du bewusst entscheidest, die Datei in Next.js schreibst und das Ergebnis prüfst.
 
+![Diagramm: Ein KI-Crawler wie GPTBot, ClaudeBot oder PerplexityBot schickt eine Anfrage, die zuerst auf CDN und Firewall trifft. Dort können Bot-Schutz, eine WAF-Regel oder ein Rate Limit eine 403 oder eine Challenge-Seite liefern. Danach kommt die robots.txt aus app/robots.ts, wo eine benannte Gruppe mit disallow den Bot aussperrt. Ist er erlaubt, bekommt er die serverseitig gerenderte Seite mit echtem HTML und 200, was du mit curl -A PerplexityBot prüfst.](https://cdn.prosamik.com/blogs/allow-ai-crawlers-robots-txt-nextjs/ai-crawler-robots-txt-request-path-diagram-20261214.webp)
+
 ## Kurze Antwort
 
 Trag jeden Crawler, den du erlauben oder sperren willst, in `app/robots.ts` ein, lass Suchcrawler zu, verweis auf deine Sitemap und teste dann mit `curl` und dem User-Agent des Bots, ob du echtes HTML bekommst und keine Block-Seite.
