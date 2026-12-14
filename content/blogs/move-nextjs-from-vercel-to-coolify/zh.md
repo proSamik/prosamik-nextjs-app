@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 会追踪迁移后的站点是否仍被收录、是否在 
 
 你需要一个已经接入服务器的 Coolify 实例、一个 Git 仓库，以及一个能在本地构建成功的 Next.js 应用。和宿主相关的工作其实很少。大部分精力花在替换 Vercel 一直默默替你做的事情上：定时任务、构建钩子、预览部署，还有环境变量的作用域。
 
+![示意图：Vercel 替你做的五件事，各用箭头连到 Coolify 中的替代方案。vercel.json 里的 crons 变成每个 cron 一个 Scheduled Task；vercel-build 脚本变成在 Dockerfile 构建或部署前步骤里跑迁移；环境变量作用域变成 NEXT_PUBLIC_* 在构建时、密钥只在运行时；自动健康检查和回滚变成 GET /api/health 健康检查加重新部署上一个提交；每个 PR 的预览部署变成给 staging 分支的第二个应用。右侧是构建包的选择：零配置、用 next start 的普通 Next.js 应用选 Railpack；需要构建内迁移、非 root 用户、standalone 输出和原生库时选 Dockerfile。](https://cdn.prosamik.com/blogs/move-nextjs-from-vercel-to-coolify/vercel-to-coolify-replacements-diagram-20261214.webp)
+
 ## 先说结论
 
 在 Coolify 里用你的 Git 仓库新建一个应用，然后选一个构建方式（build pack）。普通的 Next.js 应用选 Railpack，不用加任何额外文件就能部署。如果用到原生库、要在构建时跑数据库迁移、要用非 root 用户，或者想用 standalone 输出，就用 Dockerfile。两种方式都一样：`NEXT_PUBLIC_*` 设为构建时变量，密钥只放运行时，加上健康检查，再把每个 Vercel cron 重建为 Coolify 的 Scheduled Task。
