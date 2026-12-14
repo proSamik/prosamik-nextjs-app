@@ -18,6 +18,8 @@ In Coolify hostet ein Server Projekte, ein Projekt enthält Environments, und ei
 
 Vorab eine Einschränkung: Die Coolify-Doku-Seiten, die ich abrufen konnte, behandeln die Konzepte und Shared Variables, aber nicht jeden Button zum Klonen oder Verschieben von Ressourcen. Wo ich ein UI-Detail nicht prüfen konnte, sage ich das dazu.
 
+![Diagramm: Ein Server enthält das Projekt my-app mit zwei Environments. Production hat eine web-Ressource für die Next.js-App auf app.example.com und eine postgres-Ressource, die sie zur Laufzeit über MY_DB_URL erreicht. Staging hat eine eigene web-Ressource auf dem Staging-Branch unter staging.example.com und eine separate postgres-Datenbank. Beide web-Ressourcen referenzieren eine geteilte Projektvariable.](https://cdn.prosamik.com/blogs/coolify-projects-environments-nextjs/coolify-project-environment-resource-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 Nimm ein Projekt pro Produkt und darin Environments wie production und staging. Die Next.js-App und ihre Postgres-Datenbank kommen als getrennte Ressourcen in dasselbe Environment. Für Werte, die mehrere Ressourcen brauchen, nutzt du Shared Variables mit der Schreibweise `{{project.NAME}}`. Secrets setzt du nur zur Laufzeit.
