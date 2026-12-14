@@ -18,6 +18,8 @@ Con el SDK de RevenueCat, vender una suscripción en SwiftUI se reduce a cuatro 
 
 ::youtube[8LA1O_ykskA] Cómo implementar RevenueCat en apps iOS (con Supabase)
 
+![Diagrama: Al abrir la app se ejecuta Purchases.configure con la clave pública del SDK. La app carga offerings().current y el paywall muestra los paquetes con localizedPriceString. Cuando el usuario toca un plan se llama a purchase(package:), que no hace nada si userCancelled y si no devuelve customerInfo. La app comprueba si el entitlement pro está isActive y, si es así, desbloquea las funciones Pro. Restaurar compras con restorePurchases() pasa por la misma comprobación.](https://cdn.prosamik.com/blogs/revenuecat-swift-in-app-subscriptions/revenuecat-swiftui-purchase-flow-diagram-20261214.webp)
+
 ## Respuesta rápida
 
 Añade el paquete con Swift Package Manager, llama a `Purchases.configure(withAPIKey:)` al arrancar con tu clave pública del SDK, carga `Purchases.shared.offerings()`, compra un paquete y desbloquea las funciones cuando `customerInfo.entitlements["pro"]?.isActive == true`.
