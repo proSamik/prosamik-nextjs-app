@@ -18,6 +18,8 @@ Plunk는 트랜잭션 메일, 연락처, 세그먼트, 캠페인, 자동화를 �
 
 저는 Plunk 도구를 쓰고 있고 Coolify 서버도 있어요. 그렇다고 직접 셀프 호스팅한 Plunk를 프로덕션에서 운영한다고 말하지는 않을게요. 아래 내용은 전부 2026년 11월에 확인한 Plunk 공식 셀프 호스팅 문서와 AWS SES 문서를 바탕으로 해요. Plunk는 활발하게 개발 중이라, 파일 이름과 기본값은 최신 문서에서 다시 확인하세요.
 
+![다이어그램: app, api, docs, www 서브도메인이 TLS를 종료하는 리버스 프록시를 가리키고, 프록시는 포트 80을 Docker Compose 안의 plunk 서비스로 넘겨요. 옆의 Postgres 16, Redis 7, Minio, ntfy는 내부에서만 돌아요. plunk는 IAM 키로 Amazon SES를 통해 메일을 보내고, SES는 configuration sets를 거쳐 이벤트를 SNS 토픽으로 보내며, SNS가 /webhooks/sns를 호출해요. DNS에는 Plunk가 보여 주는 DKIM 레코드를 넣어 SES가 도메인을 검증하게 해요.](https://cdn.prosamik.com/blogs/self-host-plunk-amazon-ses/plunk-amazon-ses-architecture-diagram-20261214.webp)
+
 ## 빠른 답변
 
 Plunk 저장소의 `next` 브랜치에서 `docker-compose.yml`을 내려받고, 문서에 나온 환경 변수를 설정한 뒤 `docker compose up -d`를 실행해요. 그다음 서비스마다 서브도메인을 하나씩 줘요(대시보드, API, 문서, 랜딩). SES용 IAM 사용자, `/webhooks/sns`로 향하는 HTTPS 구독이 있는 SNS 토픽, 구성 세트 두 개를 만들어요. Plunk 대시보드에서 발신 도메인을 추가하고, 화면에 나온 DNS 레코드를 등록해요. 샌드박스에서 나오려면 SES 프로덕션 액세스를 요청하세요.
