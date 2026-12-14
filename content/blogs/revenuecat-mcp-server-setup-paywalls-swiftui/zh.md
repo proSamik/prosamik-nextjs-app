@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz 同样提供 MCP Server 和 REST API，你的 Agent 可以
 
 RevenueCat 有官方的 MCP Server。接上之后，AI Agent 能帮你创建项目、产品、权益（entitlement）、Offering 和 Package，还能协助把付费墙接进 SwiftUI，不用你在后台一页页点。这篇文章讲怎么安装、该让 Agent 做什么、操作的先后顺序，以及避免 Agent 误改线上价格的安全守则。RevenueCat 更新工具很频繁，请以你的 MCP 客户端显示的工具列表为准，同时查看最新的 RevenueCat 文档。
 
+![示意图：装了 AI Toolkit 插件，或手动添加了 MCP 服务器的 AI 智能体，通过 OAuth 或最小权限的 API v2 密钥连接到 mcp.revenuecat.ai/mcp 上的 RevenueCat MCP 服务器，服务器再对你的 RevenueCat 项目调用工具。智能体 1. 先读取，2. 规划改动，3. 每次创建、更新或删除都由你批准。写入按依赖顺序进行：iOS 应用、产品、权益 pro、带 package 的 offering default，最后是一个未发布的付费墙。之后把公开 SDK 密钥放进 SwiftUI，在沙盒中测试。](https://cdn.prosamik.com/blogs/revenuecat-mcp-server-setup-paywalls-swiftui/revenuecat-mcp-agent-approval-flow-diagram-20261214.webp)
+
 ## 快速回答
 
 1. 在 Agent 里安装 RevenueCat AI Toolkit 插件，或者手动添加 MCP Server。
