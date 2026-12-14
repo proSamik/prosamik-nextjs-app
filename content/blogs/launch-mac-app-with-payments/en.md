@@ -18,6 +18,8 @@ You can sell a Mac app in two main ways: through the Mac App Store using Apple's
 
 ::youtube[GL1Q9ZC_7tQ] Convert iOS App to macOS with SwiftUI
 
+![Diagram: Your Mac app splits into two paths. Path A, the Mac App Store, brings store discovery and built-in payments: App Sandbox, in-app purchase via StoreKit or RevenueCat, Apple review of every release, and store updates. Path B, direct with Developer ID, gives control and your customers' emails: Developer ID certificate and Hardened Runtime, notarize and staple, a signed .dmg or .zip, a payment provider or merchant of record, and a license key plus an updater such as Sparkle.](https://cdn.prosamik.com/blogs/launch-mac-app-with-payments/mac-app-store-vs-direct-sales-diagram-20261214.webp)
+
 ## Quick answer
 
 Pick the Mac App Store for easy discovery, built-in payments and automatic updates, accepting Apple's commission and sandbox rules. Pick direct distribution for more control and different fees, accepting that you handle licensing, payments, updates and notarization yourself. Many developers do both.
