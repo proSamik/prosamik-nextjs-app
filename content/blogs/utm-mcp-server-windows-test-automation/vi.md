@@ -18,6 +18,8 @@ Bài này hướng dẫn biến một VM Windows trong UTM thành môi trường
 
 Phần guest Windows 11 ARM, Shared Network và MCP server là mình đã tự chạy. Phần `utmctl` và AppleScript bên dưới lấy từ tài liệu của UTM, mình chưa chạy đúng những lệnh đó. Chỗ nào quan trọng mình sẽ nói rõ.
 
+![Sơ đồ: trước mỗi lần test Windows có một vòng lặp sáu bước. utmctl dừng VM, khôi phục snapshot clean-with-mcp rồi khởi động lại. Sau đó bạn tìm IP của máy khách bằng utmctl ip-address hoặc arp -a, dùng curl hỏi cổng 8000 tới khi trả về 400, rồi để agent chạy prompt test. Snapshot chỉ chụp một lần, lúc Windows đã đăng nhập, MCP server đang chạy và app chưa bị đụng tới.](https://cdn.prosamik.com/blogs/utm-mcp-server-windows-test-automation/utm-windows-snapshot-test-loop-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Cứ dùng Shared Network, trừ khi bạn có lý do khác. Mac sẽ truy cập guest qua địa chỉ dạng `192.168.x.x`.
