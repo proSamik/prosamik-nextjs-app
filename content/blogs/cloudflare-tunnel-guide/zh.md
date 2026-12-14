@@ -18,6 +18,8 @@ Cloudflare Tunnel 能让一台机器把 Web 应用、SSH 服务或远程桌面�
 
 你需要：一个 DNS 已托管到 Cloudflare 的域名、一个免费的 Cloudflare 账号，以及一台能发起出站连接的机器。
 
+![示意图：在你的机器上，无论是笔记本、家里的电脑还是 VPS，cloudflared 都以服务方式运行，并通过 7844 端口向 Cloudflare 网络建立出站连接。访客打开 app.example.com，Cloudflare 负责 HTTPS、DNS 记录和 Access 策略，再通过隧道把流量送回 http://localhost:3000 上的本地服务。防火墙挡住所有入站流量。](https://cdn.prosamik.com/blogs/cloudflare-tunnel-guide/cloudflare-tunnel-outbound-connection-diagram-20261214.webp)
+
 ## 快速回答
 
 在 Cloudflare 控制台依次打开 Networking、Tunnels，创建一个隧道，在你的机器上运行它给出的安装命令，然后添加一条 Published application 路由，把主机名映射到 `http://localhost:3000` 这样的本地地址。连接成功后，隧道会显示 Healthy。路由器和 VPS 防火墙都不需要开放任何端口。
