@@ -18,6 +18,8 @@ Codex CLI kết nối với MCP server theo hai cách: lệnh `codex mcp add`, h
 
 Mình chưa chạy từng lệnh bên dưới trên một máy mới tinh. Lệnh và key được trích từ tài liệu chính thức, còn chỗ nào tài liệu không nói tới thì mình có ghi chú rõ.
 
+![Sơ đồ: server stdio cục bộ thêm bằng codex mcp add <name> -- <command> và server streamable HTTP từ xa thêm bằng --url đều ghi một bảng [mcp_servers.<name>] vào config.toml. File đó là ~/.codex/config.toml cho mọi project hoặc .codex/config.toml chỉ cho project đã tin cậy. App desktop, Codex CLI và extension IDE dùng chung file này, và bạn kiểm tra bằng codex mcp list hoặc /mcp.](https://cdn.prosamik.com/blogs/codex-mcp-server-setup/codex-mcp-add-config-toml-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Với server chạy cục bộ bằng một lệnh, dùng `codex mcp add <server-name> -- <command>`. Với server remote, dùng `codex mcp add <server-name> --url https://mcp.example.com`. Nếu server dùng OAuth, chạy `codex mcp login <server-name>`. Xem cái gì đang kết nối bằng `codex mcp list`, hoặc `/mcp` trong TUI của Codex.
