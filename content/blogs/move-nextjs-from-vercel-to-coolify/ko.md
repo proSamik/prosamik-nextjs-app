@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz는 이전한 사이트가 계속 색인되는지, AI 검�
 
 필요한 건 서버가 연결된 Coolify 인스턴스, Git 저장소, 그리고 로컬에서 빌드되는 Next.js 앱이에요. 호스트에 따라 달라지는 작업은 많지 않아요. 대부분의 수고는 Vercel이 말없이 해 주던 일, 즉 크론, 빌드 훅, 프리뷰, 환경 변수 범위를 직접 대체하는 데 들어가요.
 
+![다이어그램: Vercel이 대신 해 주던 다섯 가지와 각각의 Coolify 대체를 화살표로 연결했어요. vercel.json의 crons는 cron마다 하나의 Scheduled Task로, vercel-build 스크립트는 Dockerfile 빌드나 배포 전 단계의 마이그레이션으로, 환경 변수 범위는 빌드 시점의 NEXT_PUBLIC_*와 런타임 전용 시크릿으로, 자동 헬스 체크와 롤백은 GET /api/health 헬스체크와 이전 커밋 재배포로, PR별 프리뷰 배포는 staging 브랜치용 두 번째 앱으로 바뀌어요. 오른쪽은 빌드팩 선택이에요. 설정 없이 next start로 도는 단순한 Next.js 앱이면 Railpack, 빌드 안 마이그레이션, non-root 사용자, standalone 출력, 네이티브 라이브러리가 필요하면 Dockerfile이에요.](https://cdn.prosamik.com/blogs/move-nextjs-from-vercel-to-coolify/vercel-to-coolify-replacements-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 Coolify에서 Git 저장소로 새 애플리케이션을 만들고 빌드 팩을 골라요. 평범한 Next.js 앱이라면 Railpack을 고르고 추가 파일 없이 배포하면 돼요. 네이티브 라이브러리, 빌드 중 마이그레이션, 비 root 사용자, standalone 출력이 필요하면 Dockerfile을 쓰세요. 두 경우 모두 `NEXT_PUBLIC_*`는 빌드 시점 변수로 두고, 시크릿은 런타임 전용으로 두고, 헬스체크를 추가하고, Vercel 크론은 하나씩 Coolify Scheduled Task로 다시 만들어요.
