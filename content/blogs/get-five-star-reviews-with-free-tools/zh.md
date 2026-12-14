@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 追踪页面的排名和被引用情况,而用户评价正
 
 ::youtube[SfOeUJ6q3H4] iOS 应用评价:如何在合适的时机向用户请求评价
 
+![示意图：用户使用你的免费工具。如果结果没有被下载、复制或查看，比如出错或输出为空，就什么都不显示。如果有结果，先看这个浏览器里是否已经问过，问过就不再问。没问过的话，稍等片刻，再弹出一个小的评价窗口，包含一键 Leave a review 和 Not now。要问所有成功的用户，而不只是满意的用户，因为 Trustpilot 和 Google 都提醒不要做评价筛选（review gating）。](https://cdn.prosamik.com/blogs/get-five-star-reviews-with-free-tools/review-prompt-after-success-diagram-20261214.webp)
+
 ## 快速回答
 
 1. 做一个一步就能出结果的免费工具。
