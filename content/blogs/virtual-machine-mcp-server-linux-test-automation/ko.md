@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz는 웹 앱, REST API, MCP로 키워드를 조사하고 순
 
 이 글은 자료를 조사해서 정리한 가이드이고, 2026-11-17에 업스트림 문서와 대조해서 확인했어요. Linux 구성은 아직 직접 돌려 보지 못했어요. 직접 돌려 본 건 Windows 쪽이에요. UTM의 Windows 11 ARM64 게스트를 Shared Network(`192.168.x.x` 주소)에 연결하고, `windows-mcp`를 8000번 포트에서 띄웠어요. 아래 구조는 그것과 같아요.
 
+![다이어그램: 대상이 VM이든 전용 Ubuntu 머신이든 클라우드 인스턴스든, 먼저 $DISPLAY가 설정되어 있는지 확인해요. 있으면 기존 X11 세션을 써요. 없으면 XFCE와 xrdp를 설치하거나, 실험 삼아 Xvfb에 윈도 매니저와 dbus-run-session을 붙여요. computer-use-linux는 그 세션 안에서 토큰과 함께 127.0.0.1:5200으로 돌고, Mac의 에이전트는 SSH 터널로 접속해요.](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-linux-test-automation/linux-mcp-target-desktop-choice-diagram-20261214.webp)
+
 ## 빠른 답
 
 1. 대상을 고릅니다. Mac 위의 VM이나 전용 Ubuntu 머신이에요.
