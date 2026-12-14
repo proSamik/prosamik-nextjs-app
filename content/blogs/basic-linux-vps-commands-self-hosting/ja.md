@@ -20,6 +20,8 @@ VPS は SSH で操作する自分専用の Linux サーバーです。Next.js �
 
 ここに書いたコマンドは、Coolify でホストしている自分の Next.js アプリのサーバーで使っているものです。ファイアウォールと Docker まわりの内容は、Ubuntu と Docker の公式ドキュメント、Coolify のファイアウォールのページを参考にしています。
 
+![図:Linux VPS のコマンドを使う順に並べています。1. ssh root@<server-ip> でログイン。2. apt update と apt upgrade -y で更新。3. df -h、free -h、htop でリソース確認。4. docker ps、docker logs、docker system df で Docker を確認。5. ufw allow 22 と ufw enable に加えてプロバイダーのファイアウォールを使います (公開ポートは ufw をすり抜けるため)。6. image と builder の prune を until=168h と flock -n で回す週1回のクリーンアップ cron。赤い枠は、データベースのデータが入っていることがあるのでボリュームは絶対に prune しないよう警告し、灰色の枠は Coolify 組み込みのクリーンアップ (毎日、ディスク 80% のしきい値、ボリュームは既定でオフ) を示しています。](https://cdn.prosamik.com/blogs/basic-linux-vps-commands-self-hosting/linux-vps-commands-docker-cleanup-diagram-20261214.webp)
+
 ## 先に結論
 
 `ssh root@<server-ip>` でログインして、`apt update && apt upgrade -y` で更新します。空き容量は `df -h`、メモリは `free -h` で確認し、プロセスは `htop` で見ます。コンテナは `docker ps` で一覧にして、ログは `docker logs` で読みます。ポートは `ufw` で必要なものだけ開けますが、Docker が公開したポートは ufw をすり抜けることがあるので注意してください。`docker image prune` とビルドキャッシュの prune は cron で定期実行します。ただし、ボリュームを無差別に prune するのは絶対にやめましょう。
