@@ -18,6 +18,8 @@ Vercel Log Drain отправляет логи твоих деплоев на HT
 
 Тебе нужны команда Vercel на тарифе Pro или Enterprise, проект и публичный HTTPS-эндпоинт, который будет принимать логи.
 
+![Схема: деплойменты Vercel отправляют логи в drain, настроенный в Team Settings > Drains с правилами сэмплирования, фильтрами и форматом NDJSON. Drain шлёт пачки с заголовком x-vercel-signature через POST на роут Next.js /api/vercel-logs, который читает сырое тело и проверяет HMAC SHA-1 с MY_DRAIN_SECRET. При верной подписи роут отвечает 200, а записи фильтруются и сохраняются, при несовпадении отвечает 403.](https://cdn.prosamik.com/blogs/vercel-log-drains-nextjs/vercel-log-drain-signed-endpoint-diagram-20261214.webp)
+
 ## Короткий ответ
 
 В дашборде Vercel открой **Team Settings > Drains**, нажми **Add Drain**, выбери **Logs**, отметь проекты, затем выбери **Custom Endpoint** и введи свой HTTPS-адрес. Формат бери NDJSON, секрет подписи держи в тайне, а эндпоинт пусть проверяет заголовок `x-vercel-signature` и отвечает `200 OK`. Vercel группирует данные в пакеты до 1 МБ. Если важны объём или стоимость, добавь правило sampling.
