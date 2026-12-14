@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz は、この記事のようなガイドのキーワード�
 
 この構成はまだ自分では動かしていません。コマンドと製品の情報は上流のドキュメントが出典で、2026-11-17 に確認しました。情報源に記載がなかったり食い違っていたりする箇所は、その旨を書いています。
 
+![図:ゴールデン VM には macOS、使い捨てユーザー、リモートログイン、macos-mcp が入り、アクセシビリティと画面収録の許可も一度だけ済ませてあります。毎回の実行では tart clone でコピーし、tart run で起動、tart ip で IP を取り、ポート 8000 への SSH トンネルを開いて macos-vm サーバー経由でエージェントのテストを回し、tart stop と tart delete でクローンを消します。ゴールデン VM には手を付けません。](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-macos-test-automation/macos-vm-golden-clone-loop-diagram-20261214.webp)
+
 ## 先に結論
 
 1. Apple Silicon の macOS ゲストに対応したハイパーバイザーを選びます。スクリプトで扱いやすいのは Tart、GUI で手軽なのは UTM です。
