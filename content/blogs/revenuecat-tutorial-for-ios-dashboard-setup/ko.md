@@ -18,6 +18,8 @@ RevenueCat 대시보드에는 서로 의존하는 객체가 몇 가지 있어서
 
 ::youtube[X6xesg7YrU0] iOS용 RevenueCat 튜토리얼: 대시보드 설정 완전 가이드 (2026)
 
+![다이어그램: RevenueCat 객체는 이 순서로 만들어요. 1. 프로젝트. 2. App Store Connect와 연결한 iOS 앱. 3. 스토어 ID로 추가한 상품 monthly_pro, annual, 선택 사항인 lifetime, 모두 4. 엔타이틀먼트 pro에 연결해요. 5. 현재 오퍼링 default에는 $rc_monthly, $rc_annual, $rc_lifetime 패키지가 들어 있고, 각 패키지는 상품 하나를 가리켜요. 6. 앱은 공개 SDK 키를 쓰고, pro 엔타이틀먼트를 확인하고, 현재 오퍼링을 읽어요.](https://cdn.prosamik.com/blogs/revenuecat-tutorial-for-ios-dashboard-setup/revenuecat-ios-dashboard-object-model-diagram-20261214.webp)
+
 ## 빠른 요약
 
 1. 프로젝트를 만들고 iOS 앱을 추가해요([App Store Connect 연결](/blogs/how-to-connect-revenuecat-to-app-store-connect) 참고).
