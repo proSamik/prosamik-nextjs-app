@@ -20,6 +20,8 @@ Hier geht es um den Linux-Server. Läuft auf deinem Laptop macOS oder Windows, f
 
 Ich nutze das alles auf dem Server, auf dem meine Next.js-Apps mit Coolify laufen. Die Details zu Firewall und Docker stammen aus der Dokumentation von Ubuntu und Docker und aus der Firewall-Seite von Coolify.
 
+![Diagramm: Linux-VPS-Befehle in der Reihenfolge, in der du sie brauchst. 1. Einloggen mit ssh root@<server-ip>. 2. Aktualisieren mit apt update und apt upgrade -y. 3. Ressourcen prüfen mit df -h, free -h und htop. 4. Docker mit docker ps, docker logs und docker system df. 5. Firewall mit ufw allow 22 und ufw enable plus der Firewall des Providers, weil veröffentlichte Ports ufw umgehen. 6. Ein wöchentlicher Cleanup-Cron mit image und builder prune, until=168h und flock -n. Ein roter Kasten warnt: Volumes nie prunen, sie können deine Datenbankdaten enthalten. Ein grauer Kasten nennt das eingebaute Cleanup von Coolify: täglich, 80 % Festplatten-Schwelle, Volumes standardmäßig aus.](https://cdn.prosamik.com/blogs/basic-linux-vps-commands-self-hosting/linux-vps-commands-docker-cleanup-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 Logge dich mit `ssh root@<server-ip>` ein, führe `apt update && apt upgrade -y` aus, prüfe den Speicherplatz mit `df -h` und den Arbeitsspeicher mit `free -h`, beobachte Prozesse mit `htop`, liste Container mit `docker ps` auf und lies Logs mit `docker logs`. Öffne mit `ufw` nur die Ports, die du brauchst, und denk daran, dass von Docker veröffentlichte Ports ufw umgehen können. Plane `docker image prune` und einen Build-Cache-Prune per Cron ein, aber lösche Volumes nie blind.
