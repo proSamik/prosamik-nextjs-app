@@ -16,6 +16,8 @@ rankizzBlurb: O Rankizz acompanha citações e rankings em IA, com explorador de
 
 Um arquivo `llms.txt` é um índice em Markdown na raiz do seu site que diz às ferramentas baseadas em modelos de linguagem quais páginas importam. Um "gêmeo Markdown" é uma cópia limpa de cada página em Markdown, em uma URL previsível. Juntos, eles entregam o conteúdo aos agentes sem menus, anúncios nem scripts. Neste guia eu mostro o padrão para um site com o App Router do Next.js.
 
+![Diagrama: Seus posts, lidos pelo mesmo loader do sitemap, alimentam três rotas: /llms.txt com título, resumo e links para as páginas .md, o gêmeo em Markdown em /blogs/slug.md servido como text/markdown, e a página HTML em /blogs/slug. Agentes leem o índice primeiro, buscam o .md ou mandam Accept: text/markdown, e navegadores e buscadores recebem o HTML. O gêmeo aponta para a página HTML com um header Link canonical.](https://cdn.prosamik.com/blogs/llms-txt-and-markdown-twins-for-ai-agents/llms-txt-markdown-twin-routes-diagram-20261214.webp)
+
 ## Resposta rápida
 
 - Ou deixe o Dualmark gerar tudo isso (veja o atalho mais abaixo).
