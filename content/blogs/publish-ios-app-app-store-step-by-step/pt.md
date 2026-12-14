@@ -18,6 +18,8 @@ Publicar um app iOS significa entrar no Apple Developer Program, criar um regist
 
 ::youtube[xAXPj7uLaQA] Enviando meu primeiro app iOS (tutorial ao vivo)
 
+![Diagrama: Os passos para publicar, na ordem. 1, entrar no Apple Developer Program. 2, criar o bundle ID e o registro do app no App Store Connect. 3, no Xcode, configurar assinatura, versão e build e depois Product, Archive. 4, enviar e testar no TestFlight. 5, completar a página com capturas de tela, privacidade, classificação etária e preço. 6, enviar para revisão. Se aprovar, lance manual ou automaticamente. Se rejeitar, corrija o problema apontado no Resolution Center e reenvie.](https://cdn.prosamik.com/blogs/publish-ios-app-app-store-step-by-step/ios-app-store-publishing-steps-diagram-20261214.webp)
+
 ## Resposta rápida
 
 1. Entre no Apple Developer Program.
