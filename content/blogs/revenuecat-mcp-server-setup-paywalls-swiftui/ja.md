@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz にも MCP サーバーと REST API があります。サ�
 
 RevenueCat には公式の MCP サーバーがあります。使えば、AI エージェントがプロジェクト、プロダクト、エンタイトルメント、オファリング、パッケージを作成し、SwiftUI へのペイウォール組み込みまで手伝ってくれます。ダッシュボードを何度もクリックする必要はありません。この記事では、導入方法、頼むこと、作業の順番、そしてエージェントが本番の価格をうっかり変えないための安全ルールをまとめました。RevenueCat はツールをこまめに更新します。お使いの MCP クライアントのツール一覧を正としつつ、最新の RevenueCat ドキュメントも確認してください。
 
+![図:AI Toolkit プラグイン入り、または MCP サーバーを手動で追加した AI エージェントが、OAuth か最小権限の API v2 キーで mcp.revenuecat.ai/mcp の RevenueCat MCP サーバーに接続し、サーバーが RevenueCat プロジェクトに対してツールを呼び出します。エージェントは 1. まず読み取り、2. 変更を計画し、3. 作成、更新、削除のたびにあなたが承認します。書き込みは依存関係の順に進みます。iOS アプリ、プロダクト、エンタイトルメント pro、パッケージ付きのオファリング default、最後に未公開のペイウォールです。そのあと公開 SDK キーを SwiftUI に入れ、サンドボックスでテストします。](https://cdn.prosamik.com/blogs/revenuecat-mcp-server-setup-paywalls-swiftui/revenuecat-mcp-agent-approval-flow-diagram-20261214.webp)
+
 ## 先に結論
 
 1. エージェントに RevenueCat AI Toolkit プラグインを入れるか、MCP サーバーを手動で追加します。
