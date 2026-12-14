@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz показывает, ранжируется ли техн
 
 Именно эту связку я пока не запускал. Детали про UTM, Apple и MCP-сервер взяты из официальной документации, проверено 2026-11-17. А вот Windows-версию этого воркфлоу я протестировал (хост macOS, UTM, гость Windows 11 ARM64), и связка хоста с гостем устроена так же. Эта история описана в [UTM MCP-сервер для автотестов в Windows](/blogs/utm-mcp-server-windows-test-automation).
 
+![Схема: шесть шагов превращают гостевую macOS в UTM в ВМ, готовую для агента. Создай ВМ через Virtualization для macOS 12+, заведи одноразового пользователя с Remote Login и запусти macos-mcp по SSH на localhost. Разреши Accessibility и Screen Recording один раз в графическом интерфейсе гостя, по SSH этого не сделать. Сделай снапшот или клон как эталонную копию, затем пробрось порт 8000 с хоста и добавь macos-vm в Claude Code.](https://cdn.prosamik.com/blogs/utm-mcp-server-macos-test-automation/utm-macos-guest-mcp-setup-diagram-20261214.webp)
+
 ## Если коротко
 
 1. Создай macOS-виртуалку в UTM (Virtualization, macOS 12+) и дай ей скачать свежий IPSW.
