@@ -18,6 +18,8 @@ Cron của Vercel không chạy trên Coolify. Thứ thay thế là Scheduled Ta
 
 Bạn cần có app Next.js đã deploy trên Coolify, route muốn chạy theo lịch, và một secret để bảo vệ route đó.
 
+![Sơ đồ: một Coolify Scheduled Task với tần suất 0 */4 * * * và timeout 300 giây chạy bên trong container của app Next.js, không cần docker exec. Ở đó lệnh node -e "fetch(...)" dưới 255 ký tự gọi /api/cron/<job> trên 127.0.0.1:PORT kèm bearer token, và route kiểm tra bằng timingSafeEqual. Exit 0 là thành công, exit 1 là lần chạy lỗi. Ai gọi từ internet mà không có token sẽ nhận 401. Ghi chú: crons trong vercel.json không bao giờ chạy trên Coolify, và hãy chọn container của app, không phải PostgreSQL.](https://cdn.prosamik.com/blogs/coolify-cron-jobs-nextjs-scheduled-tasks/coolify-scheduled-task-nextjs-cron-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Trong Coolify, mở application, vào Scheduled Tasks rồi tạo một task. Đặt frequency là một biểu thức cron, chọn container của application (không phải database), và dùng một lệnh đủ ngắn để nằm trong giới hạn 255 ký tự của Coolify. Lệnh này gọi route của bạn trên `127.0.0.1` kèm bearer token, và thoát với mã khác 0 khi lỗi.
