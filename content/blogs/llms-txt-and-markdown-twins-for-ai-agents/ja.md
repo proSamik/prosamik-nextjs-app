@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz は AI 引用と検索順位を追跡できます。サイ
 
 `llms.txt` は、サイトのルートに置く Markdown 形式のインデックスです。言語モデル系のツールに「どのページが大事か」を伝えます。「Markdown ツイン」は、各ページをわかりやすい URL で取れるようにしたクリーンな Markdown 版のことです。この 2 つがあれば、エージェントはナビゲーションや広告、スクリプトなしで中身だけ読めます。この記事では、Next.js の App Router サイトでの作り方を紹介します。
 
+![図:サイトマップと同じローダーで読み込んだ記事から、3 つのルートを生成します。タイトル、要約、.md ページへのリンクを持つ /llms.txt、text/markdown で返す /blogs/slug.md の Markdown ツイン、そして /blogs/slug の HTML ページです。エージェントはまずインデックスを読み、.md を取得するか Accept: text/markdown を送ります。ブラウザと検索エンジンは HTML を受け取ります。ツインは canonical の Link ヘッダーで HTML ページを指します。](https://cdn.prosamik.com/blogs/llms-txt-and-markdown-twins-for-ai-agents/llms-txt-markdown-twin-routes-diagram-20261214.webp)
+
 ## 結論
 
 - Dualmark に全部生成させる方法もあります（下の近道を参照）。
