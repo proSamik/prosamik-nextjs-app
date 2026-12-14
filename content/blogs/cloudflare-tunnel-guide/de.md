@@ -18,6 +18,8 @@ Mit Cloudflare Tunnel kann ein Rechner eine Web-App, einen SSH-Server oder einen
 
 Du brauchst eine Domain, deren Nameserver bei Cloudflare liegen, einen kostenlosen Cloudflare-Account und einen Rechner, der ausgehende Verbindungen aufbauen darf.
 
+![Diagramm: Auf deinem Rechner, ob Laptop, Heim-PC oder VPS, läuft cloudflared als Dienst und öffnet eine ausgehende Verbindung über Port 7844 zum Cloudflare-Netzwerk. Ein Besucher ruft app.example.com auf, Cloudflare übernimmt HTTPS, den DNS-Eintrag und die Access-Policy und schickt den Traffic durch den Tunnel zurück an den lokalen Dienst unter http://localhost:3000. Die Firewall blockt jeden eingehenden Traffic.](https://cdn.prosamik.com/blogs/cloudflare-tunnel-guide/cloudflare-tunnel-outbound-connection-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 Öffne im Cloudflare-Dashboard Networking, Tunnels, lege einen Tunnel an und führe den angezeigten Installationsbefehl auf deinem Rechner aus. Danach fügst du eine Published-application-Route hinzu, die einen Hostnamen auf eine lokale Adresse wie `http://localhost:3000` abbildet. Ist der Tunnel verbunden, steht er auf Healthy. An Router oder VPS-Firewall musst du nichts öffnen.
