@@ -18,6 +18,8 @@ No fim deste guia, um agente no seu Mac (eu uso o Claude Code) vai conseguir tir
 
 Um servidor Windows MCP é um programa que roda dentro do Windows e expõe ações da área de trabalho como ferramentas MCP. O agente nunca mexe no Windows diretamente. Ele chama ferramentas como `Screenshot`, `Click` e `Type` pela rede, e o servidor executa. O servidor que usei é o [Windows-MCP](https://github.com/CursorTouch/Windows-MCP), um projeto de código aberto.
 
+![Diagrama: no Mac, a entrada windows-vm do Claude Code envia HTTP para a porta 8000 /mcp. Dentro da VM Windows 11 ARM no UTM, a requisição passa pela regra do Firewall do Windows para TCP 8000 e chega ao windows-mcp serve, que controla a área de trabalho do Windows. A tarefa agendada windows-mcp-server inicia o servidor no login. Um curl que retorna 400 Missing session ID prova que o Mac alcança o servidor.](https://cdn.prosamik.com/blogs/windows-mcp-server-for-mac-utm-vm/windows-mcp-server-utm-vm-diagram-20261214.webp)
+
 ## Resposta rápida
 
 Na VM Windows, nesta ordem:
