@@ -18,6 +18,8 @@ Hier baust du ein wiederholbares macOS-Test-Setup für KI-Agenten: Hypervisor au
 
 Ich habe dieses Setup noch nicht selbst durchgespielt. Befehle und Produktangaben stammen aus den Upstream-Docs, Stand 2026-11-17. Wo eine Quelle schwieg oder sich widersprach, sage ich es dazu.
 
+![Diagramm: Die goldene VM hat macOS, einen Wegwerf-Benutzer, Remote Login, macos-mcp und einmal erteilte Rechte für Accessibility und Screen Recording. Jeder Lauf kopiert sie mit tart clone, bootet mit tart run, holt die IP mit tart ip, öffnet einen SSH-Tunnel zu Port 8000, führt den Agenten-Test über den Server macos-vm aus und entfernt den Klon mit tart stop und tart delete. Die goldene VM bleibt unberührt.](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-macos-test-automation/macos-vm-golden-clone-loop-diagram-20261214.webp)
+
 ## Kurze Antwort
 
 1. Nimm einen Hypervisor, der macOS-Gäste auf Apple Silicon unterstützt. Tart lässt sich am besten skripten, UTM ist die einfachste GUI.
