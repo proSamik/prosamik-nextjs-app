@@ -18,6 +18,8 @@ Google 로그인은 Apple로 로그인과 함께 많은 앱이 제공하는 로�
 
 ::youtube[8QGghYtaX04] Supabase로 Google 로그인 구현하기: iOS 튜토리얼
 
+![다이어그램: iOS 앱이 GoogleSignIn SDK로 Google 계정 선택 화면을 열고, ID 토큰을 받아 signInWithIdToken으로 Supabase Auth에 넘기면 Supabase가 검증하고 세션을 돌려줘요. 아래쪽에서는 OAuth 동의 화면을 갖춘 Google Cloud 프로젝트가 Xcode에 역순 URL 스킴과 함께 넣는 iOS 클라이언트 ID와, Supabase Google 제공자에 넣는 웹 클라이언트 ID와 시크릿을 만들어요.](https://cdn.prosamik.com/blogs/google-sign-in-supabase-ios-tutorial/google-sign-in-supabase-token-flow-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 1. Google Cloud에서 OAuth 동의 화면을 설정하고 **iOS** 클라이언트 ID와 **Web** 클라이언트 ID를 만들어요.
