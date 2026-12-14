@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz は順位と AI からの引用を追跡できます。ブ
 
 AI 企業はそれぞれ専用のユーザーエージェントでクローラーを動かしていて、どれにページを取得させるかは `robots.txt` で決まります。ところが、コピーしてきたテンプレートや CDN の「ボット対策」設定のせいで、知らないうちにブロックしているサイトが少なくありません。この記事では、自分の意思で選ぶ方法と、Next.js でのファイルの書き方、結果の確認までを紹介します。
 
+![図:GPTBot、ClaudeBot、PerplexityBot などの AI クローラーのリクエストは、まず CDN とファイアウォールを通ります。ここでボット対策、WAF ルール、レート制限に引っかかると 403 やチャレンジページが返ります。次に app/robots.ts から出力される robots.txt を確認し、名前付きグループの disallow があればボットは入れません。許可されていれば、サーバーでレンダリングされた本物の HTML が 200 で返ります。curl -A PerplexityBot で確認できます。](https://cdn.prosamik.com/blogs/allow-ai-crawlers-robots-txt-nextjs/ai-crawler-robots-txt-request-path-diagram-20261214.webp)
+
 ## 先に結論
 
 許可またはブロックしたいクローラーを `app/robots.ts` に一つずつ書き、検索系クローラーは許可したままにして、サイトマップも指定します。そのあと、ボットのユーザーエージェントを付けた `curl` で試し、ブロック用のページではなく本物の HTML が返ってくるか確認してください。
