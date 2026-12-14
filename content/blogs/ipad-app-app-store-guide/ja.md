@@ -18,6 +18,8 @@ iPad アプリは、たいてい iPhone アプリと同じプロジェクトで�
 
 ::youtube[Cfjh_jeP_zQ] Mac Catalyst と Designed for iPad の違い
 
+![図:iPhone アプリを 1 つのユニバーサルアプリとして iPad に出す 5 つのステップです。1. General の Supported Destinations で iPad を追加。2. NavigationSplitView、horizontalSizeClass、柔軟なグリッドでレイアウトを調整。3. 縦向き、横向き、Split View、Slide Over、小さい iPad と大きい iPad のすべてでテスト。4. 実際の画面で撮った必要な iPad スクリーンショットをアップロード。5. 同じアプリレコードで提出し、iPad での価格、アプリ内課金、ペイウォールを確認。App Review は iPad でもテストするので、そこでのクラッシュはリリース全体を止めることがあります。](https://cdn.prosamik.com/blogs/ipad-app-app-store-guide/universal-ipad-app-launch-steps-diagram-20261214.webp)
+
 ## 先に結論
 
 ターゲットの Supported Destinations に iPad を追加し、SwiftUI の適応型レイアウト(`NavigationSplitView`、サイズクラス、フレキシブルなグリッド)を使います。iPad シミュレータで縦向き、横向き、Split View を確認し、App Store Connect に iPad のスクリーンショットをアップロードして、あとはいつもどおり申請します。
