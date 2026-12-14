@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 可以通过网页应用、REST API 和 MCP 服务器，�
 
 Windows 11 ARM 客户机、共享网络和 MCP 服务器这几部分，我都亲手跑过。下面的 `utmctl` 和 AppleScript 部分来自 UTM 文档，我没有运行过这些具体命令。重要的地方我会特别说明。
 
+![示意图：每次 Windows 测试前都跑一个六步循环。utmctl 停止虚拟机，恢复 clean-with-mcp 快照，再重新启动。然后用 utmctl ip-address 或 arp -a 找到客户机 IP，用 curl 轮询 8000 端口直到返回 400，再让智能体执行测试提示词。快照只拍一次，那时 Windows 已登录、MCP 服务器在运行、应用还没动过。](https://cdn.prosamik.com/blogs/utm-mcp-server-windows-test-automation/utm-windows-snapshot-test-loop-diagram-20261214.webp)
+
 ## 先说结论
 
 1. 没有特殊原因就用共享网络（Shared Network）。Mac 通过 `192.168.x.x` 这样的地址访问客户机。
