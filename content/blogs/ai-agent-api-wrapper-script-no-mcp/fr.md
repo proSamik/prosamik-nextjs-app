@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz expose ses données SEO et de recherche IA via une API RES
 
 Beaucoup de services proposent une API REST mais pas de serveur MCP officiel. Tu as quand même deux bonnes options. Tu peux demander à ton agent IA d'écrire un petit script `.mjs` qui enveloppe les quelques endpoints dont tu as besoin, avec un fichier Markdown d'instructions que tu réutilises à chaque fois, ou utiliser un serveur MCP communautaire s'il y en a un digne de confiance. Ce guide couvre les deux, avec l'API App Store Connect et des services similaires en exemple, et t'explique comment vérifier un serveur tiers avant qu'il touche à tes comptes.
 
+![Schéma : d’abord la question, existe-t-il un serveur MCP communautaire digne de confiance ? Si oui, tu le vérifies avant : lire le code, chercher les risques de prompt injection et de vol de données, regarder les signaux de confiance, puis l’utiliser avec un token en lecture seule au périmètre réduit. Si non, l’agent écrit scripts/myservice.mjs, qui lit MY_SERVICE_TOKEN dans l’environnement, appelle les endpoints de la REST API et se décrit dans docs/myservice.md pour la session suivante.](https://cdn.prosamik.com/blogs/ai-agent-api-wrapper-script-no-mcp/rest-api-wrapper-script-agent-diagram-20261214.webp)
+
 ## Réponse rapide
 
 1. Crée un token d'API aux droits limités et mets-le dans une variable d'environnement, jamais dans le repo ni dans le chat.
