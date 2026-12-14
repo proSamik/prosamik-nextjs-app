@@ -18,6 +18,8 @@ rankizzBlurb: 登录功能上线、开始推广之后，可以用 Rankizz 追踪
 
 ::youtube[E1j70_Up6aU] Supabase 接入 Apple 登录：iOS 教程
 
+![示意图：app 生成原始 nonce 并保留，Apple 登录面板拿到的是它的 SHA-256 哈希。Apple 返回 identity token，用户名只在首次登录时提供。app 用 token 和原始 nonce 调用 signInWithIdToken，Supabase 的 Apple provider 检查 bundle ID 并确认 nonce 哈希一致，然后创建会话。credential.fullName 要立刻保存。](https://cdn.prosamik.com/blogs/apple-sign-in-supabase-ios-tutorial/apple-sign-in-supabase-nonce-flow-diagram-20261214.webp)
+
 ## 快速上手
 
 1. 在 App ID 和 Xcode 里都启用 **Sign in with Apple** Capability。
