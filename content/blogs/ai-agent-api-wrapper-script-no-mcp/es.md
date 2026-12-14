@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz ofrece datos de SEO y de búsqueda con IA por API REST y p
 
 Muchos servicios tienen API REST pero ningún servidor MCP oficial. Aun así tienes dos buenas opciones. Puedes pedirle a tu agente de IA que escriba un script `.mjs` corto que envuelva los pocos endpoints que necesitas, junto con un archivo Markdown de instrucciones que reutilizas cada vez, o puedes usar un servidor MCP de la comunidad si hay uno de fiar. Esta guía cubre las dos, con la API de App Store Connect y servicios parecidos como ejemplo, y te enseña a revisar un servidor de terceros antes de que toque tus cuentas.
 
+![Diagrama: Primero la pregunta de si existe un servidor MCP de la comunidad en el que puedas confiar. Si existe, revísalo antes: lee el código y busca prompt injection, robo de datos y señales de confianza, y úsalo con un token de solo lectura y alcance mínimo. Si no, el agente escribe scripts/myservice.mjs, que lee MY_SERVICE_TOKEN del entorno, llama a los endpoints de la REST API y queda documentado en docs/myservice.md para la próxima sesión.](https://cdn.prosamik.com/blogs/ai-agent-api-wrapper-script-no-mcp/rest-api-wrapper-script-agent-diagram-20261214.webp)
+
 ## Respuesta rápida
 
 1. Crea un token de API con el menor alcance posible y guárdalo en una variable de entorno, nunca en el repo ni en el chat.
