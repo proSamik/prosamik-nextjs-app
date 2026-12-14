@@ -18,6 +18,8 @@ Codex는 iOS 앱의 코드를 작성하고 고치고, 빌드를 돌리고, 릴�
 
 이 글을 쓰려고 Codex로 앱을 실제로 출시해 본 건 아니라서, 제 출시 경험담은 없어요. Apple 단계는 Apple 공식 문서를, Codex 단계는 OpenAI의 CLI 문서를 따랐어요. 플래그나 화면 표기를 확인하지 못한 부분은 그렇다고 밝혀 두었어요.
 
+![다이어그램: Codex는 샌드박스에서 코드, 테스트, 빌드 수정, 릴리스 노트를 맡아요. Apple 단계는 Xcode와 App Store Connect에서 직접 해요. AGENTS.md와 /permissions, Developer Program과 앱 레코드, 코드가 준비되면 Product > Archive, Distribute App으로 업로드, 내부 테스터와 TestFlight(깨진 부분은 Codex로 돌려보내요), 마지막으로 Submit for review로 App Review에 보내요. 서명 키, Apple ID, 업로드, 제출은 에이전트에게 맡기지 마세요.](https://cdn.prosamik.com/blogs/launch-ios-app-app-store-with-codex/ios-app-store-launch-codex-diagram-20261214.webp)
+
 ## 먼저 결론
 
 Apple Developer Program에 가입하고, App Store Connect에서 앱 레코드를 만들고, Xcode에서 아카이브(Product > Archive)를 만든 뒤 Distribute App으로 업로드해요. TestFlight에서 테스트한 다음 그 빌드를 심사에 제출하면 돼요. Codex는 코드 수정, 빌드 오류 해결, 체크리스트 작성에 쓰되, 서명 키와 계정에 닿지 않는 샌드박스 안에서 돌리세요.
