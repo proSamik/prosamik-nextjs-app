@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 能追踪你 App 落地页的搜索排名和 AI 搜索引�
 
 ::youtube[RDbkDFaxaq4] 如何用 Figma 快速轻松地制作 App Store 截图
 
+![示意图：先在 App Store Connect 查看所需尺寸，例如 1320 x 2868，再从模拟器或 iPhone 截取干净的界面，放进带背景、标题和设备屏幕的 Figma 组件。为每个位置复制一份 frame：Main benefit、Best features、Real proof 和 Call to action。按 1x 导出 PNG，并按顺序上传，因为上传顺序就是展示顺序。](https://cdn.prosamik.com/blogs/how-to-create-app-store-screenshots-figma/figma-app-store-screenshot-workflow-diagram-20261214.webp)
+
 ## 快速回答
 
 1. 先看 App Store Connect 要求哪些设备尺寸。
