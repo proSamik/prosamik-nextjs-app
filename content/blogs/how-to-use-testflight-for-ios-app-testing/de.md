@@ -18,6 +18,8 @@ TestFlight ist Apples Tool, um Beta-Builds zu verteilen. Du lädst einen Build i
 
 ::youtube[NDiRMxNdEX8] TestFlight für iOS-App-Tests nutzen (komplette Anleitung)
 
+![Diagramm: Xcode lädt den Build zu App Store Connect hoch, dort wird er verarbeitet, danach beantwortest du die Export Compliance. Der Build geht an interne Tester aus deinem Team ohne Review oder, beim ersten Build über Beta App Review, an externe Tester per E-Mail oder öffentlichem Link. Alle installieren ihn in der TestFlight-App, schicken Feedback und Crashes, und du lädst nach dem Fix eine höhere Build-Nummer hoch.](https://cdn.prosamik.com/blogs/how-to-use-testflight-for-ios-app-testing/testflight-beta-testing-flow-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 1. Lade einen Build aus Xcode nach App Store Connect hoch und warte, bis er verarbeitet ist.
