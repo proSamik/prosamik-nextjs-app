@@ -4,9 +4,9 @@ seoTitle: API로 App Store 헤더와 스크린샷 올리는 법
 description: App Store Connect API로 iPhone, iPad 스크린샷, iOS 27 제품 페이지 헤더, 검색 결과 동영상을 올리는 방법을 실제로 쓴 Node 스크립트와 함께 정리했어요.
 category: Apple App Store
 publishedAt: 2026-12-13T23:35:00+05:30
-updatedAt: 2026-12-14T13:00:00+05:30
+updatedAt: 2026-12-14T20:00:00+05:30
 order: 178
-readTime: 17 min
+readTime: 21 min
 primaryKeyword: app store header image
 keywords: [app store header image, app store connect api screenshots, upload screenshots app store connect api, app store search results asset, appAssetLibraryPlacements, product page header asset, app store connect asset library api, appScreenshotSets api, ios 27 product page header, app store search results video, APP_IPHONE_67 display type, app store connect openapi spec, app store 헤더 이미지, app store connect api 스크린샷, app store connect api 스크린샷 업로드, app store 검색 결과 에셋, ios 27 제품 페이지 헤더, app store 검색 결과 동영상]
 related: [app-store-screenshots-claude-code, launch-ios-app-app-store-connect-api-agent, app-store-connect-api-automation-use-cases, how-to-create-app-store-screenshots-figma]
@@ -147,6 +147,7 @@ for (const l of locs.data) {
 | 기기 | 디스플레이 유형 | 올린 크기 |
 | --- | --- | --- |
 | iPhone 6.9인치 | `APP_IPHONE_67` | 1290x2796 세로 |
+| iPhone 6.1인치 | `APP_IPHONE_61` | 1179x2556 세로(제출하면서 만난 문제들 참고) |
 | iPad 13인치 | `APP_IPAD_PRO_3GEN_129` | 2732x2048 가로 |
 
 6.9인치 iPhone 세트만 올리면 App Store Connect가 더 작은 iPhone에 맞게 줄여 줘요. 다만 더 작은 세트가 없을 때만 그래요. 그래서 저희는 예전 6.5인치 세트를 지워서(4단계) 새 6.9인치 슬라이드가 모든 iPhone에 보이게 했어요.
@@ -447,6 +448,127 @@ grep -o '"PRODUCT_PAGE_HEADER_ASSET"' openapi.oas.json | head -1
 
 스크린샷은 실제 앱을 보여 줘야 해요. 그러니 화면을 중심으로 디자인하기 전에 실제 iPhone이나 iPad에서 캡처하고 확인하세요. [Mirror Howl](/projects/mirror-howl)(https://github.com/proSamik/mirror-howl 에서 오픈 소스로 공개)은 실제 iPhone이나 iPad 화면을 Mac에 띄우는 저희 Mac 앱이자 MCP 서버예요. 에이전트가 앱을 열고, 탭, 스와이프, 입력으로 이동하고, 화면 텍스트를 읽고, 스크린샷을 찍을 수 있어요. 깔끔한 최신 캡처를 얻고, UI 버그가 스토어에 올라가기 전에 잡을 때 저희가 추천하는 방법이에요. 저희 iPad 내보내기 화면에는 아직 "On this iPhone"이라고 적혀 있었는데, 이건 이미지가 아니라 코드에서 고칠 문제예요.
 
+## 제출하면서 만난 문제들
+
+2026년 12월 14일에 앱 네 개(Viral Captions, AI Video Editor, Mirror Howl, Panda Stream)를 App Review에 낼 수 있게 준비하다가, 위 단계에서 다루지 않은 몇 가지에 부딪혔어요. 여기에는 API 쪽 문제만 모았어요. 심사 메모와 직접 돌린 심사 위험 체크리스트는 [Claude Code로 App Store 스크린샷, 헤더, 검색 동영상을 만든 방법](/blogs/app-store-screenshots-claude-code)에 있어요.
+
+### 6.1인치 iPhone 세트를 추가하고, 세트가 없으면 만들기
+
+App Store Connect의 새 Media Manager는 `APP_IPHONE_67`에만 스크린샷이 있으면 "iPhone with Dynamic Island (medium display)" 칸을 비어 있다고 보여 줘요. 1179x2556 복사본을 `APP_IPHONE_61`로 올리세요(`magick in.png -resize 1179x2556! -alpha off out.png`로 하나 만들 수 있어요). 그러고 나면 에셋 라이브러리에 placement 그룹 `IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE`, `IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE`, `IPAD_13_PROFILE`이 나와요.
+
+새 디스플레이 유형에는 아직 스크린샷 세트가 없어요. 그래서 교체 스크립트는 세트가 있다고 가정하지 말고 만들어야 해요.
+
+```js
+const TYPE = 'APP_IPHONE_61';               // 1179x2556
+const sets = await api('GET', `/v1/appStoreVersionLocalizations/${LOC}/appScreenshotSets?include=appScreenshots`);
+let set = sets.data.find((s) => s.attributes.screenshotDisplayType === TYPE);
+if (!set) {
+  set = (await api('POST', '/v1/appScreenshotSets', { data: {
+    type: 'appScreenshotSets',
+    attributes: { screenshotDisplayType: TYPE },
+    relationships: { appStoreVersionLocalization: { data: { type: 'appStoreVersionLocalizations', id: LOC } } },
+  } })).data;
+  console.log('created set', set.id);
+} else {
+  for (const r of set.relationships.appScreenshots.data || []) await api('DELETE', `/v1/appScreenshots/${r.id}`);
+}
+// then reserve, PUT and commit each PNG exactly as in shots.cjs
+```
+
+iPad 전용 앱(`TARGETED_DEVICE_FAMILY = 2`)은 iPhone 세트를 비워 둬도 돼요.
+
+### Add for Review가 요구하는 항목 채우기
+
+새 앱은 필수 항목 여러 개가 설정되지 않은 상태로 시작해요. 아래 항목은 전부 API로 설정할 수 있어요.
+
+```js
+// review-fields.cjs: copyright, content rights, categories
+const { api } = require('./asc.cjs');
+const APP = 'MY_APP_ID', VERSION = 'MY_VERSION_ID';
+
+(async () => {
+  await api('PATCH', `/v1/appStoreVersions/${VERSION}`, { data: { type: 'appStoreVersions', id: VERSION,
+    attributes: { copyright: '2026 My Name' } } });
+
+  await api('PATCH', `/v1/apps/${APP}`, { data: { type: 'apps', id: APP,
+    attributes: { contentRightsDeclaration: 'DOES_NOT_USE_THIRD_PARTY_CONTENT' } } });
+
+  // the app info that is still editable, not the live one
+  const info = (await api('GET', `/v1/apps/${APP}/appInfos`)).data
+    .find((i) => i.attributes.state !== 'READY_FOR_DISTRIBUTION');
+  await api('PATCH', `/v1/appInfos/${info.id}`, { data: { type: 'appInfos', id: info.id, relationships: {
+    primaryCategory: { data: { type: 'appCategories', id: 'PHOTO_AND_VIDEO' } },
+    secondaryCategory: { data: { type: 'appCategories', id: 'PRODUCTIVITY' } },
+  } } });
+})().catch((e) => { console.error(e.message); process.exit(1); });
+```
+
+기본으로 쓰려는 카테고리가 이미 보조 카테고리에 들어 있으면 PATCH가 "You may not select the same category twice"로 실패해요. 보조 카테고리를 먼저 다른 것으로 바꾸고, 그다음 기본 카테고리를 설정하세요.
+
+연령 등급 설문은 질문이 26개쯤 되고, 새 앱은 대부분이 설정되지 않은 상태로 시작해요. 앱 정보에서 가져와서 PATCH 한 번으로 모든 질문에 답하세요. 아래는 성인용 콘텐츠가 없는 동영상 앱의 답이에요. 스펙에서 전체 목록을 읽고 내 앱에 맞게 사실대로 답하세요.
+
+```js
+const decl = (await api('GET', `/v1/appInfos/${info.id}/ageRatingDeclaration`)).data;
+await api('PATCH', `/v1/ageRatingDeclarations/${decl.id}`, { data: { type: 'ageRatingDeclarations', id: decl.id,
+  attributes: {
+    alcoholTobaccoOrDrugUseOrReferences: 'NONE', contests: 'NONE', gamblingSimulated: 'NONE',
+    gunsOrOtherWeapons: 'NONE', medicalOrTreatmentInformation: 'NONE', profanityOrCrudeHumor: 'NONE',
+    sexualContentGraphicAndNudity: 'NONE', sexualContentOrNudity: 'NONE', horrorOrFearThemes: 'NONE',
+    matureOrSuggestiveThemes: 'NONE', violenceCartoonOrFantasy: 'NONE', violenceRealistic: 'NONE',
+    violenceRealisticProlongedGraphicOrSadistic: 'NONE',
+    advertising: false, ageAssurance: false, datingAndRelationships: false, gambling: false,
+    healthOrWellnessTopics: false, lootBox: false, messagingAndChat: false, parentalControls: false,
+    sharedLocation: false, socialMedia: false, unrestrictedWebAccess: false, userGeneratedContent: false,
+  } } });
+```
+
+### 심사 연락처와 메모
+
+심사 연락처와 App Review 메모는 `appStoreReviewDetails`에 있어요. 저희는 연락처를 앱의 TestFlight 베타 심사 정보에서 복사해서 둘이 같은 내용이 되게 했어요.
+
+```js
+const beta = (await api('GET', `/v1/apps/${APP}/betaAppReviewDetail`)).data.attributes;
+const contact = {
+  contactFirstName: beta.contactFirstName, contactLastName: beta.contactLastName,
+  contactPhone: beta.contactPhone, contactEmail: beta.contactEmail,
+  demoAccountRequired: false,
+  notes: 'How to test, step by step. Companion apps and where to download them.',
+};
+const existing = (await api('GET', `/v1/appStoreVersions/${VERSION}/appStoreReviewDetail`)).data;
+if (existing) {
+  await api('PATCH', `/v1/appStoreReviewDetails/${existing.id}`, { data: {
+    type: 'appStoreReviewDetails', id: existing.id, attributes: contact } });
+} else {
+  await api('POST', '/v1/appStoreReviewDetails', { data: { type: 'appStoreReviewDetails', attributes: contact,
+    relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: VERSION } } } } });
+}
+```
+
+### Support URL과 What's New가 409를 돌려줘요
+
+- **`supportUrl`은 `mailto:` 링크가 될 수 없어요.** 버전 localization에 PATCH하면 409가 나와요. 지원 이메일을 담은 Support 섹션을 실제 페이지에 추가하고(저희는 앱마다 GitHub Pages 사이트에 `#support`를 추가했어요) 그 URL을 쓰세요. `marketingUrl`은 다른 곳을 가리켜도 돼요. 저희는 저희 사이트의 프로젝트 페이지를 써요.
+- **첫 버전 1.0에는 `whatsNew`를 설정할 수 없어요.** `409 STATE_ERROR`가 나와요. 첫 업데이트 전까지는 PATCH에서 빼 두세요.
+
+### API로 TestFlight 베타 심사 받기
+
+빌드마다 Beta App Review 승인이 따로 필요해요. 예전 빌드가 승인받았어도 이어지지 않고, 빌드는 90일이 지나면 만료돼요. 빌드를 제출하기 전에 "What to Test" 텍스트를 채우세요. `betaBuildLocalizations`의 `whatsNew`예요.
+
+```js
+const BUILD = 'MY_BUILD_ID';
+const l10n = (await api('GET', `/v1/builds/${BUILD}/betaBuildLocalizations`)).data[0];
+await api('PATCH', `/v1/betaBuildLocalizations/${l10n.id}`, { data: { type: 'betaBuildLocalizations', id: l10n.id,
+  attributes: { whatsNew: 'Test the new caption styles and the export screen.' } } });
+
+await api('POST', '/v1/betaAppReviewSubmissions', { data: { type: 'betaAppReviewSubmissions',
+  relationships: { build: { data: { type: 'builds', id: BUILD } } } } });
+```
+
+저희 빌드 두 개는 POST가 이유 없이 "Please try again later"와 함께 `422 ENTITY_UNPROCESSABLE`을 돌려줬어요. What to Test는 채워져 있었고, 피드백 이메일과 연락처도 설정돼 있었고, 빌드의 `usesNonExemptEncryption`은 false였고, 빌드는 정식 버전 Xcode로 만들었어요. 그래도 거부됐어요. 먼저 App Store Connect에 대기 중인 계약 배너가 있는지 확인하고, 그다음 거기서 제출하세요. 새 레이아웃에는 그룹 페이지에 Submit 버튼이 없지만, API가 알려 주지 않는 진짜 이유를 웹사이트는 보여 줘요.
+
+### App Privacy는 웹 UI에서만 돼요
+
+App Privacy 답변은 API가 없으니 App Store Connect에서 하세요. 분석 도구도 서버도 없는 앱에는 "Data Not Collected"가 맞아요. PostHog를 쓰는 앱에서는 "Analytics" 용도로 Email, User ID, Product Interaction, Diagnostics, 그리고 Coarse Location(GeoIP)과 Device ID(분석 도구의 설치 ID)를 신고했어요. 모두 사용자와 연결되고, 추적에는 하나도 쓰지 않아요. 지금 UI에서는 데이터 유형마다 대화 상자를 끝내는 순간 각자 게시돼요. 그리고 저장한 유형에 용도를 추가했더니 "Linked to user"가 다시 No로 바뀌었어요. 그러니 마지막에 모든 유형을 다시 확인하세요.
+
 ## 문제 해결
 
 | 증상 | 원인 | 해결 |
@@ -459,6 +581,11 @@ grep -o '"PRODUCT_PAGE_HEADER_ASSET"' openapi.oas.json | head -1
 | 커밋 직후에도 에셋이 AWAITING_UPLOAD나 UPLOAD_COMPLETE로 나와요 | Apple 쪽에서 처리하는 데 시간이 조금 걸려요 | 한 번만 확인하지 말고 기다리면서 폴링하세요(저희는 6초 간격으로 최대 40번). 처리는 계속 진행돼요 |
 | 같은 `referenceName`으로 올린 두 번째 업로드가 거부돼요 | 에셋 라이브러리에서는 reference name을 다시 쓸 수 없어요 | 업로드마다 새 `referenceName`을 쓰세요. 예를 들어 날짜나 "v2"를 넣어요 |
 | 새 헤더나 검색 에셋으로 이미 배치된 것을 교체해야 해요 | localization에 그 유형의 placement가 이미 있어요 | `GET /v1/appStoreVersionLocalizations/{id}/placements`, 그다음 같은 유형에 `DELETE /v1/appAssetLibraryPlacements/{id}`, 그다음 새 에셋을 배치하세요 |
+| Media Manager에 6.1인치 iPhone 칸이 비어 있다고 나와요 | `APP_IPHONE_67`에만 스크린샷이 있어요 | 1179x2556 PNG를 `APP_IPHONE_61`에 올리세요. 세트가 없으면 `POST /v1/appScreenshotSets`로 만드세요 |
+| `POST /v1/betaAppReviewSubmissions`가 422 "Please try again later"를 돌려줘요 | 응답에 이유가 없어요 | What to Test를 채우고, 연락처와 `usesNonExemptEncryption`을 확인하고, 대기 중인 계약이 있는지 본 다음, App Store Connect에서 제출해서 이유를 확인하세요 |
+| `supportUrl` PATCH가 409를 돌려줘요 | `mailto:` 링크예요 | Support 섹션이 있는 실제 웹 페이지를 쓰세요 |
+| `whatsNew` PATCH가 `409 STATE_ERROR`를 돌려줘요 | 첫 버전 1.0이에요 | 첫 업데이트 전까지 `whatsNew`는 빼 두세요 |
+| "You may not select the same category twice" | 기본으로 쓰려는 카테고리가 이미 보조 카테고리에 들어 있어요 | 보조 카테고리를 먼저 다른 카테고리로 PATCH하세요 |
 
 ## 보안
 
@@ -520,6 +647,10 @@ iOS 27의 App Store 검색에서 내 앱에 보이는 3:2 이미지나 동영상
 ### 1290x2796 스크린샷에는 어떤 디스플레이 유형을 쓰나요?
 
 6.9인치 iPhone 세트인 `APP_IPHONE_67`이요. 2732x2048 iPad 스크린샷은 `APP_IPAD_PRO_3GEN_129`를 써요. 더 작은 iPhone 세트를 지우면 App Store Connect가 6.9인치 세트를 작은 iPhone에 맞게 줄여 줘요.
+
+### App Store Connect에 6.1인치 iPhone 스크린샷이 없다고 나오는 이유는 뭔가요?
+
+새 Media Manager에는 "iPhone with Dynamic Island (medium display)" 칸이 따로 있어요. `APP_IPHONE_67`만 올렸다면 이 칸이 비어 있다고 나와요. 1179x2556 복사본을 `APP_IPHONE_61`로 올리고, 그 스크린샷 세트가 없으면 먼저 `POST /v1/appScreenshotSets`로 만드세요.
 
 ### 헤더와 검색 결과 에셋은 따로 심사를 받아야 하나요?
 
