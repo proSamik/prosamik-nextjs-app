@@ -18,6 +18,8 @@ Le plus simple pour récolter de bons avis, c'est de les demander au moment où 
 
 ::youtube[SfOeUJ6q3H4] Avis sur les apps iOS : comment les demander aux utilisateurs au bon moment
 
+![Schéma : quelqu'un utilise ton outil gratuit. Si aucun résultat n'a été téléchargé, copié ou affiché, par exemple après une erreur ou une sortie vide, n'affiche rien. Sinon, vérifie si tu as déjà demandé dans ce navigateur et, si oui, ne redemande pas. Si non, attends un instant et affiche une petite modale d'avis avec Leave a review en un clic et Not now. Demande à tous ceux qui ont réussi, pas seulement aux contents, car Trustpilot et Google mettent en garde contre le review gating.](https://cdn.prosamik.com/blogs/get-five-star-reviews-with-free-tools/review-prompt-after-success-diagram-20261214.webp)
+
 ## Réponse rapide
 
 1. Crée un outil gratuit qui donne un résultat en une seule étape.
