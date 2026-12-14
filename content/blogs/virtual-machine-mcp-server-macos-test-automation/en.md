@@ -18,6 +18,8 @@ This guide shows you how to build a repeatable macOS test setup for AI agents: p
 
 I have not run this setup yet. Commands and product facts come from upstream docs, checked on 2026-11-17. Where a source was silent or conflicting, I say so.
 
+![Diagram: The golden VM has macOS, a throwaway user, Remote Login, macos-mcp, and Accessibility and Screen Recording granted once. Each run copies it with tart clone, boots it with tart run, gets the IP with tart ip, opens an SSH tunnel to port 8000, runs the agent test through the macos-vm server, then removes the clone with tart stop and tart delete. The golden VM stays untouched.](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-macos-test-automation/macos-vm-golden-clone-loop-diagram-20261214.webp)
+
 ## Quick answer
 
 1. Pick a hypervisor that supports macOS guests on Apple Silicon. Tart is the most script-friendly; UTM is the easiest GUI.
