@@ -16,6 +16,8 @@ rankizzBlurb: O Rankizz traz dados de SEO e de visibilidade em buscas com IA que
 
 Não existe uma ferramenta de analytics que seja a melhor para tudo. A certa depende da pergunta que você quer responder: quantas pessoas visitam, o que elas fazem no seu produto, em que ponto desistem ou como as páginas vão na busca. Neste guia eu mostro um caminho de decisão e uma comparação rápida para você escolher logo e, se precisar, trocar depois.
 
+![Diagrama: Seis perguntas, cada uma apontando para a ferramenta que responde. Quantas visitas e de onde: Plausible ou Umami, ou Google Analytics. Quais recursos as pessoas usam, onde desistem do cadastro e o que o usuário fez de fato: PostHog com eventos, funis e session replay. Quais buscas trazem tráfego: Google Search Console. Quais respostas de IA me citam: um rastreador de visibilidade em IA.](https://cdn.prosamik.com/blogs/best-analytics-tool-for-developers-self-hosted/analytics-tool-decision-by-question-diagram-20261214.webp)
+
 ## Resposta rápida
 
 Para um blog simples, vá de uma ferramenta leve e que respeita a privacidade, como Plausible ou Umami. Para um produto com cadastro e funcionalidades, escolha o PostHog para eventos, funis e replay. Só fique com o Google Analytics se você precisa das integrações com anúncios e com a Busca do Google. Seja qual for a escolha, use junto o Google Search Console para ter os dados de busca.
