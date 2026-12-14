@@ -18,6 +18,8 @@ Nếu bạn quản lý VPS từ máy Mac, chắc bạn đã quen các lệnh Lin
 
 Bạn cần một máy Mac có ứng dụng Terminal (Applications, Utilities, Terminal). Không lệnh nào ở đây cần `sudo`, trừ khi có ghi rõ.
 
+![Sơ đồ: bản đồ các nhóm lệnh Terminal trên macOS trong bài, xoay quanh zsh với userland BSD. File với ls -la và cp -R, process với top và kill, port với lsof -i, kiểm tra mạng với ping, curl, dig và nc, ssh với ssh-keygen và ssh-add, dung lượng ổ đĩa với df, du và ncdu, bảo trì Homebrew, và job theo lịch với cron hoặc launchd. Bắt đầu bằng xcode-select --install, rồi cài Homebrew.](https://cdn.prosamik.com/blogs/macos-terminal-commands-for-developers/macos-terminal-command-groups-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Dùng `ls`, `cd`, `cp`, `mv` và `rm` cho file, `top` hoặc `ps aux` cho tiến trình, `lsof -i :3000` để xem cái gì đang giữ port, `ssh` để vào server, `df -h` và `du -sh` cho ổ đĩa, và `brew` cho package. Với job chạy theo lịch trên Mac, Apple khuyên dùng `launchd` thay cho `cron`.
