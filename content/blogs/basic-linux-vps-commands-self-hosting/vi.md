@@ -20,6 +20,8 @@ Bài này nói về server Linux. Nếu laptop của bạn chạy macOS hoặc W
 
 Mình dùng những lệnh này trên server chạy các app Next.js của mình qua Coolify. Phần tường lửa và Docker lấy từ tài liệu của Ubuntu, Docker và trang firewall của Coolify.
 
+![Sơ đồ: các lệnh Linux VPS theo thứ tự bạn dùng. 1. Đăng nhập bằng ssh root@<server-ip>. 2. Cập nhật bằng apt update và apt upgrade -y. 3. Kiểm tra tài nguyên bằng df -h, free -h và htop. 4. Docker với docker ps, docker logs và docker system df. 5. Firewall với ufw allow 22 và ufw enable, cộng thêm firewall của nhà cung cấp, vì port đã publish sẽ lách qua ufw. 6. Một cron dọn dẹp hằng tuần với image và builder prune, until=168h và flock -n. Ô đỏ cảnh báo không bao giờ prune volume vì chúng có thể chứa dữ liệu database, còn ô xám ghi chú tính năng dọn dẹp có sẵn của Coolify: hằng ngày, ngưỡng ổ đĩa 80%, volume tắt mặc định.](https://cdn.prosamik.com/blogs/basic-linux-vps-commands-self-hosting/linux-vps-commands-docker-cleanup-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Đăng nhập bằng `ssh root@<server-ip>`, chạy `apt update && apt upgrade -y`, kiểm tra dung lượng bằng `df -h` và bộ nhớ bằng `free -h`, theo dõi tiến trình bằng `htop`, liệt kê container bằng `docker ps`, đọc log bằng `docker logs`. Chỉ mở những cổng bạn cần bằng `ufw`, và nhớ rằng cổng Docker publish có thể vượt qua ufw. Hẹn giờ `docker image prune` và dọn build cache bằng cron, nhưng đừng bao giờ prune volume một cách mù quáng.
