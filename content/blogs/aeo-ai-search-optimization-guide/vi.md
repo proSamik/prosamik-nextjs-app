@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz gom độ hiển thị trên AI, thứ hạng, dữ liệu
 
 Answer engine optimization (AEO) nghĩa là viết và cấu trúc trang web sao cho các trợ lý AI như ChatGPT, Perplexity, Claude và Google AI Overviews tìm được, trích dẫn được và nêu tên site của bạn là nguồn. AEO nằm trên nền SEO thông thường: trang không crawl, không index và không hiểu được thì cũng sẽ không được trích dẫn. Bài này là checklist ngắn, kèm link tới hướng dẫn chi tiết cho từng bước.
 
+![Sơ đồ: con đường để được AI trích dẫn. Chỉ mục tìm kiếm tìm thấy trang, crawler tải HTML thật, AI trích một đoạn trả lời gọn gàng, và câu trả lời ghi tên site của bạn làm nguồn. Dưới mỗi bước là việc bạn kiểm soát được: gửi sitemap và kiếm lượt nhắc tên, cho phép AI crawler và thêm bản Markdown cùng llms.txt, viết đoạn trả lời trước kèm FAQ thật và dữ liệu có cấu trúc, rồi kiểm tra trích dẫn mỗi tháng và lặp lại.](https://cdn.prosamik.com/blogs/aeo-ai-search-optimization-guide/aeo-ai-answer-citation-path-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Đặt câu trả lời trực tiếp ngay trong một hai câu đầu dưới mỗi heading.
