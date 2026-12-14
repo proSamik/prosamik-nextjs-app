@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz adds search and AI-citation visibility alongside the produ
 
 Event observability means recording the handful of things that tell you whether your app works and whether people use it: signups, payments, errors, key button clicks. You do not need an expensive platform. A small helper, a free tier or a self-hosted tool, and a few naming rules cover most small products.
 
+![Diagram: the browser calls track('signup_completed'), which sends a POST to the /api/events route. The route checks allowed event names, caps body size and rate-limits by IP, then forwards events with a server-side key to a PostHog free tier or self-hosted instance, a JSON log drain or your own table. Server handlers for signup and the payment webhook send reliable key events directly, because ad blockers drop browser events. Alerts on payment failures and error spikes go to a channel you read. Use an anonymous ID instead of emails or names.](https://cdn.prosamik.com/blogs/free-event-observability-nextjs/nextjs-free-event-tracking-flow-diagram-20261214.webp)
+
 ## Quick answer
 
 Write one `track(eventName, properties)` function, call it for five to ten key events on the server and the client, send them to a free-tier or self-hosted tool, avoid personal data, and set an alert for failures such as payment errors.
