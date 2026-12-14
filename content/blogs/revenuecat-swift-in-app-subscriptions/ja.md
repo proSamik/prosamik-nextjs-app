@@ -18,6 +18,8 @@ RevenueCat の SDK を使えば、SwiftUI でサブスクを売るまでの流�
 
 ::youtube[8LA1O_ykskA] iOS アプリに RevenueCat を実装する方法(Supabase 連携)
 
+![図:アプリ起動時に公開 SDK キーで Purchases.configure を呼びます。アプリは offerings().current を取得し、ペイウォールが localizedPriceString 付きでパッケージを表示します。ユーザーがプランをタップすると purchase(package:) が走り、userCancelled なら何もせず、そうでなければ customerInfo が返ります。アプリはエンタイトルメント pro の isActive を確認し、true なら Pro 機能を解放します。restorePurchases() による購入の復元も同じエンタイトルメント確認につながります。](https://cdn.prosamik.com/blogs/revenuecat-swift-in-app-subscriptions/revenuecat-swiftui-purchase-flow-diagram-20261214.webp)
+
 ## 先に結論
 
 Swift Package Manager でパッケージを追加し、起動時に公開 SDK キーで `Purchases.configure(withAPIKey:)` を呼びます。次に `Purchases.shared.offerings()` を読み込み、パッケージを購入して、`customerInfo.entitlements["pro"]?.isActive == true` になったら機能を解放します。
