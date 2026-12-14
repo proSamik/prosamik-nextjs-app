@@ -18,6 +18,8 @@ Vercel Log Drain gửi log của các deployment đến một HTTP endpoint do b
 
 Bạn cần một team Vercel gói Pro hoặc Enterprise, một project và một endpoint HTTPS công khai để nhận log.
 
+![Sơ đồ: các deployment trên Vercel gửi log tới một drain tạo ở Team Settings > Drains, có sampling rule, filter và định dạng NDJSON. Drain POST từng batch kèm header x-vercel-signature tới route Next.js /api/vercel-logs, route này đọc raw body và kiểm tra HMAC SHA-1 bằng MY_DRAIN_SECRET. Chữ ký đúng thì trả 200 rồi lọc và lưu các bản ghi, sai thì trả 403.](https://cdn.prosamik.com/blogs/vercel-log-drains-nextjs/vercel-log-drain-signed-endpoint-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Trong dashboard Vercel, vào **Team Settings > Drains**, bấm **Add Drain**, chọn **Logs**, chọn project, rồi chọn **Custom Endpoint** và nhập URL HTTPS của bạn. Dùng định dạng NDJSON, giữ kín signature secret, và để endpoint xác thực header `x-vercel-signature` rồi trả về `200 OK`. Vercel gom payload thành lô tối đa 1 MB. Nếu lo về lượng log hoặc chi phí, hãy thêm một rule sampling.
