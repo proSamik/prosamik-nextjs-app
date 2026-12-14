@@ -18,6 +18,8 @@ Codex có thể viết và sửa code cho app iOS, chạy build và soạn relea
 
 Mình chưa phát hành app nào bằng Codex cho bài này, nên không có câu chuyện launch cá nhân ở đây. Các bước Apple lấy từ tài liệu chính thức của Apple, các bước Codex lấy từ tài liệu CLI của OpenAI. Chỗ nào mình không kiểm chứng được flag hay tên nút, mình sẽ nói rõ.
 
+![Sơ đồ: Codex làm việc trong sandbox với code, test, sửa lỗi build và release notes. Các bước của Apple thì bạn tự làm trong Xcode và App Store Connect: AGENTS.md và /permissions, Developer Program và app record, Product > Archive khi code đã sẵn sàng, upload bằng Distribute App, TestFlight với tester nội bộ (chỗ nào hỏng thì trả lại cho Codex), rồi Submit for review tới App Review. Signing key, Apple ID, bước upload và bước submit thì giữ lại, đừng giao cho agent.](https://cdn.prosamik.com/blogs/launch-ios-app-app-store-with-codex/ios-app-store-launch-codex-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Tham gia Apple Developer Program, tạo app record trong App Store Connect, tạo archive trong Xcode (Product > Archive), upload bằng Distribute App, test trong TestFlight rồi nộp build để review. Dùng Codex cho việc sửa code, sửa lỗi build và làm checklist, trong một sandbox không chạm được vào signing key hay tài khoản của bạn.
