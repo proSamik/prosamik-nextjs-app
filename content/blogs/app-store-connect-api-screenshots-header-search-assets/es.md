@@ -4,7 +4,7 @@ seoTitle: Sube la cabecera y las capturas del App Store con la API
 description: Sube capturas de iPhone y iPad, la cabecera de iOS 27 y el vídeo de resultados de búsqueda con la API de App Store Connect, con scripts de Node reales.
 category: Apple App Store
 publishedAt: 2026-12-13T23:35:00+05:30
-updatedAt: 2026-12-13T23:35:00+05:30
+updatedAt: 2026-12-14T13:00:00+05:30
 order: 178
 readTime: 17 min
 primaryKeyword: app store header image
@@ -253,7 +253,7 @@ La cabecera y el asset de resultados de búsqueda no usan sets de capturas. Vive
 ### El flujo
 
 1. `GET /v1/apps/{id}/assetLibrary` devuelve el ID de la biblioteca (tipo `appAssetLibraries`).
-2. `POST /v1/appAssetLibraryImages` o `POST /v1/appAssetLibraryVideos` con `category: "CREATIVE_ASSETS"`, `fileName`, `fileSize`, un `referenceName` opcional y la relación `assetLibrary`. La respuesta trae `uploadOperations`.
+2. `POST /v1/appAssetLibraryImages` o `POST /v1/appAssetLibraryVideos` con `category: "CREATIVE_ASSETS"`, `fileName`, `fileSize`, un `referenceName` y la relación `assetLibrary`. La respuesta trae `uploadOperations`. Un `referenceName` no se puede reutilizar, así que dale uno nuevo a cada subida.
 3. `PUT` de cada parte, exactamente igual que con las capturas.
 4. `PATCH /v1/appAssetLibraryImages/{id}` (o `Videos`) con `uploaded: true`. Estos registros no tienen campo de checksum.
 5. Consulta con `GET` el asset hasta que su `state` salga de `AWAITING_UPLOAD` y `UPLOAD_COMPLETE`. Los nuestros pasaron a `PREPARE_FOR_SUBMISSION` en los dos archivos. `FAILED` viene acompañado de `stateDetails`.
@@ -295,7 +295,8 @@ const jobs = [
         category: 'CREATIVE_ASSETS',
         fileName: name,
         fileSize: buf.length,
-        referenceName: `My App 2.0 ${j.rel === 'image' ? 'header' : 'search results'}`,
+        // must be new for every upload: a reused reference name is rejected
+        referenceName: `My App 2.0 ${j.rel === 'image' ? 'header' : 'search results'} ${new Date().toISOString().slice(0, 10)}`,
       },
       relationships: { assetLibrary: { data: { type: 'appAssetLibraries', id: lib.id } } },
     } })).data;
@@ -351,6 +352,23 @@ const jobs = [
 Una nota sincera: el enum de estados de placement en la especificación 4.6.1 incluye `ASSET_PROCESSING`, `FAILED` y los estados `PARENT_*` (`PARENT_PREPARE_FOR_SUBMISSION`, `PARENT_READY_FOR_REVIEW`, `PARENT_WAITING_FOR_REVIEW`, `PARENT_IN_REVIEW`, `PARENT_APPROVED`), pero no `ACTIVE`. Aun así, nuestras respuestas decían `ACTIVE`, así que trata cualquier estado de placement que no sea `FAILED` como un éxito y guarda en el log el valor tal cual.
 
 La cabecera y el asset de resultados de búsqueda se revisan junto con la versión. No hay un envío aparte para ellos, y nuestros scripts no enviaron nada. Los estados del asset para más adelante en su ciclo de vida (`READY_FOR_REVIEW`, `WAITING_FOR_REVIEW`, `IN_REVIEW`, `ACCEPTED`, `APPROVED`, `REJECTED`) siguen a la versión durante la revisión.
+
+### Reemplaza una cabecera o un asset de búsqueda que ya colocaste
+
+Para cambiar la cabecera o el asset de resultados de búsqueda de una versión, por ejemplo después de un rediseño, borra el placement antiguo del mismo tipo antes de añadir el nuevo. El archivo antiguo se queda en la asset library; solo se va su placement. Ejecuta esto antes del paso 6 del script:
+
+```js
+// remove this localization's existing placement of the same type, then place the new asset
+const placementType = 'APP_STORE_SEARCH_RESULTS_ASSET'; // or 'PRODUCT_PAGE_HEADER_ASSET'
+const old = (await api('GET', `/v1/appStoreVersionLocalizations/${LOC}/placements?limit=50`)).data
+  .filter((p) => p.attributes.placementType === placementType);
+for (const p of old) {
+  await api('DELETE', `/v1/appAssetLibraryPlacements/${p.id}`);
+  console.log('removed old placement', p.id);
+}
+```
+
+Lo usamos para reemplazar los primeros vídeos de resultados de búsqueda y de cabecera de tres apps por versiones nuevas. Sube el archivo nuevo con un `referenceName` nuevo: reutilizar el nombre antiguo se rechaza. El script completo que usamos para eso, que busca la versión en borrador y reemplaza el placement de una vez, está en [cómo hice las capturas, la cabecera y el vídeo de búsqueda del App Store con Claude Code](/blogs/app-store-screenshots-claude-code).
 
 ### También se puede con la misma API
 
@@ -435,6 +453,8 @@ Las capturas tienen que mostrar la app real, así que captura y revisa las panta
 | Las capturas viejas de 6.5 pulgadas siguen saliendo en los iPhone más pequeños | Existe un set más pequeño, así que Apple no reduce el set de 6.9 pulgadas | Borra el set más pequeño si las capturas de 6.9 pulgadas deben verse en todas partes |
 | Las páginas de documentación de Apple llegan vacías a una herramienta de fetch o a un agente | La documentación se renderiza con JavaScript | Descarga el zip de la especificación OpenAPI y haz grep |
 | El asset sigue en AWAITING_UPLOAD o UPLOAD_COMPLETE justo después de confirmar | El procesado ocurre en el lado de Apple y tarda un poco | Consulta con espera (nosotros usamos pasos de 6 s y hasta 40 intentos) en vez de mirar una sola vez; el trabajo sigue en marcha |
+| Una segunda subida con el mismo `referenceName` se rechaza | Los nombres de referencia no se pueden reutilizar en la asset library | Usa un `referenceName` nuevo en cada subida, por ejemplo con una fecha o "v2" |
+| Una cabecera o un asset de búsqueda nuevo tiene que reemplazar a uno ya colocado | La localización ya tiene un placement de ese tipo | `GET /v1/appStoreVersionLocalizations/{id}/placements`, luego `DELETE /v1/appAssetLibraryPlacements/{id}` del mismo tipo, y luego coloca el asset nuevo |
 
 ## Seguridad
 
