@@ -20,6 +20,8 @@ Ce post parle du serveur Linux. Si ton portable tourne sous macOS ou Windows, le
 
 Je m'en sers sur le serveur qui fait tourner mes apps Next.js hébergées avec Coolify. Les détails sur le pare-feu et Docker viennent de la documentation d'Ubuntu et de Docker, et de la page pare-feu de Coolify.
 
+![Schéma : les commandes d’un VPS Linux dans l’ordre où tu t’en sers. 1. Se connecter avec ssh root@<server-ip>. 2. Mettre à jour avec apt update et apt upgrade -y. 3. Vérifier les ressources avec df -h, free -h et htop. 4. Docker avec docker ps, docker logs et docker system df. 5. Pare-feu avec ufw allow 22 et ufw enable, plus le pare-feu de l’hébergeur, car les ports publiés contournent ufw. 6. Un cron de nettoyage hebdomadaire avec image et builder prune, until=168h et flock -n. Un cadre rouge prévient de ne jamais faire de prune sur les volumes, qui peuvent contenir les données de ta base, et un cadre gris résume le nettoyage intégré de Coolify : quotidien, seuil disque à 80 %, volumes désactivés par défaut.](https://cdn.prosamik.com/blogs/basic-linux-vps-commands-self-hosting/linux-vps-commands-docker-cleanup-diagram-20261214.webp)
+
 ## La réponse courte
 
 Connecte-toi avec `ssh root@<server-ip>`, lance `apt update && apt upgrade -y`, vérifie l'espace avec `df -h` et la mémoire avec `free -h`, surveille les processus avec `htop`, liste les conteneurs avec `docker ps`, lis les logs avec `docker logs`, n'ouvre que les ports dont tu as besoin avec `ufw` (attention, les ports publiés par Docker peuvent contourner ufw), et planifie `docker image prune` et un nettoyage du cache de build avec cron (ne purge jamais les volumes à l'aveugle).
