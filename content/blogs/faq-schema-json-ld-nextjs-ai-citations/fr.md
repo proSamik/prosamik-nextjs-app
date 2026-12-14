@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz suit tes positions et tes citations dans les IA, et ses ex
 
 Les données structurées, c'est du JSON lisible par les machines que tu places dans ta page pour décrire ce qu'elle est : un article, une liste de questions et réponses, un fil d'Ariane. Les moteurs de recherche s'en servent pour comprendre la page, et une page bien structurée donne aux IA des passages propres à citer. Ce guide te montre comment l'ajouter dans Next.js et ce qu'il faut éviter.
 
+![Schéma : le frontmatter et la FAQ visible génèrent trois schémas à partir des mêmes données : Article ou BlogPosting, BreadcrumbList, et FAQPage seulement si la FAQ est visible. Les trois vont dans une balise script de type application/ld+json rendue côté serveur, avec le < échappé. Google s'en sert pour comprendre la page, même si les résultats enrichis FAQ sont limités, et les parseurs IA récupèrent des paires question-réponse nettes. Valide avec le Rich Results Test, puis le Schema Markup Validator, et ne balise que ce que le lecteur voit.](https://cdn.prosamik.com/blogs/faq-schema-json-ld-nextjs-ai-citations/nextjs-json-ld-faq-schema-diagram-20261214.webp)
+
 ## La réponse courte
 
 Affiche une balise `<script type="application/ld+json">` dans le composant de ta page pour `Article`, `BreadcrumbList` et, quand la page a une FAQ visible, `FAQPage`. Les données doivent correspondre à ce que voit le lecteur. Valide-les avec le Test des résultats enrichis de Google et le Schema Markup Validator.
