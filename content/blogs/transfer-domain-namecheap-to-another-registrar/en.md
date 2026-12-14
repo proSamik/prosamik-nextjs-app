@@ -18,6 +18,8 @@ To transfer a domain out of Namecheap, confirm it is older than 60 days and not 
 
 Steps and UI labels below come from Namecheap's and Cloudflare's own documentation. Registrars change their screens, so check the current page before you act.
 
+![Diagram: seven steps in order. Check eligibility (older than 60 days, no recent transfer or registrant change), record every DNS record, prepare DNS at the destination, unlock the domain and get the Auth Code in Namecheap's Transfer Out section, enter the code at the new registrar, approve and wait up to 5 days, then verify. DNS records stay the same the whole time, so the site stays up.](https://cdn.prosamik.com/blogs/transfer-domain-namecheap-to-another-registrar/namecheap-domain-transfer-out-steps-diagram-20261214.webp)
+
 ## Quick answer
 
 In Namecheap, go to Domain List, click Manage, open the Sharing & Transfer tab, and in Transfer Out unlock the domain and get the Auth Code. The code goes to the Registrant email, which may differ from your account email. Start the transfer at the new registrar, paste the code, and approve any release email. Keep DNS working throughout.
