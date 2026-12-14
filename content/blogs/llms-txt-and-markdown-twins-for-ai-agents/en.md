@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz tracks AI citations and rankings, with a sitemap explorer,
 
 An `llms.txt` file is a plain Markdown index at the root of your site that tells language-model tools which pages matter, and a "Markdown twin" is a clean Markdown copy of each page at a predictable URL. Together they give agents the content without navigation, ads and scripts. This guide shows the pattern for a Next.js App Router site.
 
+![Diagram: Your posts, read by the same loader as the sitemap, feed three routes: /llms.txt with a title, summary and links to .md pages, the Markdown twin at /blogs/slug.md served as text/markdown, and the HTML page at /blogs/slug. Agents read the index first, fetch the .md or send Accept: text/markdown, and browsers and search engines get the HTML. The twin points to the HTML page with a canonical Link header.](https://cdn.prosamik.com/blogs/llms-txt-and-markdown-twins-for-ai-agents/llms-txt-markdown-twin-routes-diagram-20261214.webp)
+
 ## Quick answer
 
 - Or let Dualmark generate all of this (see the shortcut below).
