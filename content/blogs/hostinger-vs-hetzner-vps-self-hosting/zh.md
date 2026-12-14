@@ -18,6 +18,8 @@ Hostinger 和 Hetzner 都出租能跑 Coolify 的 Linux VPS，所以怎么选，
 
 这篇文章我没有对任何一家做过跑分，所以不会给出速度方面的结论。价格和套餐经常变，截至 2026 年 11 月的情况，下单前请再看一遍各家定价页。下面的数字，是我抓取页面时看到的内容。
 
+![示意图：第一台 VPS 的选择流程。第一台 VPS，或者还在学 Coolify？是则选 Hetzner Cloud，按月付费，重建成本低。否则看是否需要巴西、印度、印度尼西亚或马来西亚，需要就选 Hostinger。接着，如果是长期服务器，且已清楚内存、磁盘和机房位置，就选预付的 Hostinger KVM 套餐，否则选按月的 Hetzner Cloud。两者都能跑 Coolify。](https://cdn.prosamik.com/blogs/hostinger-vs-hetzner-vps-self-hosting/hostinger-vs-hetzner-vps-decision-diagram-20261214.webp)
+
 ## 先说结论
 
 如果你想按月用欧元付费，想要美国、德国、芬兰、新加坡的机房，还想在共享或独享 CPU 之间选，选 Hetzner Cloud。如果你想要固定套餐里更大的内存和 NVMe、免费的每周备份，以及在技术栈选项里直接有 Coolify，并且不介意长期预付，选 Hostinger。两家的中档套餐，都满足 Coolify 的最低要求：2 核 CPU、2 GB 内存、10 GB 空闲磁盘。
