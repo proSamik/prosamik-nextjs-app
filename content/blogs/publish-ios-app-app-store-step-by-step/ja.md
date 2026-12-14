@@ -18,6 +18,8 @@ iOS アプリを公開するには、Apple Developer Program に登録し、App 
 
 ::youtube[xAXPj7uLaQA] はじめての iOS アプリ申請(ライブ解説)
 
+![図:公開までの手順を順番に並べています。1、Apple Developer Program に登録。2、App Store Connect で Bundle ID とアプリのレコードを作成。3、Xcode で署名、バージョン、ビルド番号を設定し、Product、Archive。4、アップロードして TestFlight でテスト。5、スクリーンショット、プライバシー、年齢制限、価格を入れて掲載情報を仕上げる。6、審査に提出。承認されたら手動か自動でリリース。リジェクトされたら Resolution Center で指摘点を直して再提出します。](https://cdn.prosamik.com/blogs/publish-ios-app-app-store-step-by-step/ios-app-store-publishing-steps-diagram-20261214.webp)
+
 ## 結論
 
 1. Apple Developer Program に登録する。
