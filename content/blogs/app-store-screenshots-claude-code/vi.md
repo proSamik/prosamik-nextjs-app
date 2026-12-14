@@ -302,7 +302,7 @@ Mirror Howl và Panda Stream là mã nguồn mở. Muốn thử: Mirror Howl t�
 
 ## Bước 6: Lên kế hoạch cho video header và video search results
 
-Header trang sản phẩm và search results asset có thể là ảnh tĩnh hoặc một video ngắn. Mình làm video cho cả bốn app: header 6 giây ở 3840x1646 và video search results 5 giây ở 1920x1280, cả hai đều lặp. Viral Captions lên trước với header ảnh tĩnh và một video search; ba app còn lại thì cả hai đều là video.
+Header trang sản phẩm và search results asset có thể là ảnh tĩnh hoặc một video ngắn. Mình làm video cho cả bốn app: header 6 giây ở 3840x1646 và video search results 5 giây ở 1920x1280. Viral Captions lên trước với header ảnh tĩnh và một video search; khi ba app còn lại đã có video header, header ảnh tĩnh của nó cũng được thay bằng video.
 
 ### Cho thấy kết quả, không phải UI
 
@@ -327,11 +327,11 @@ Mọi pixel trong các video này đều đến từ thứ có thật: ảnh ch�
 
 ### Bốn kết quả
 
-Viral Captions giữ header ảnh tĩnh như trước, còn video search của nó là bức tường style caption:
+Viral Captions chạm vào chữ "tap", rồi các style caption của nó lần lượt xuất hiện; video search của nó là bức tường style caption:
+
+![Video header của Viral Captions, dạng động: logo Subclip và "Add viral captions in one tap" bắt đầu ở giữa trong khi một bàn tay chỉ 3D màu vàng chạm vào chữ "tap" kèm một vòng sóng; phần chữ trượt lên trên, bảy video kiểu caption dọc của các creator lần lượt xuất hiện từ trái sang phải ("building with Subclip", "If your videos", "feel boring", "Dynamic Captions" ở thẻ giữa lớn hơn, "moments people REMEMBER", "right captions can", "that already look good feel native"), và cuối cùng tất cả các thẻ cùng lóe sáng với một nhịp phóng to nhẹ rồi trở lại.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-header-video-20261213.webp)
 
 ![Video search results của Viral Captions, dạng động: logo Subclip và "Add viral captions in one tap" đứng yên ở trên, còn bảy cột thẻ style caption thật cuộn bên dưới, các cột xen kẽ chạy lên và xuống, trong một vòng lặp 5 giây liền mạch.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.webp)
-
-![Ảnh header 3840x1646 của Viral Captions, hiển thị thu nhỏ: logo Subclip và wordmark ở chính giữa phía trên, "Add viral captions in one tap" bên dưới, một bàn tay chỉ 3D màu vàng chạm vào chữ "tap" với hai vòng sóng, và một hàng bảy thẻ kiểu caption của các creator với các caption như "building with Subclip", "Dynamic Captions" ở thẻ giữa lớn hơn và "moments people REMEMBER".](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/header-asset-20261213.webp)
 
 AI Video Editor cho thấy một prompt đang được gõ và video đã sửa mà nó tạo ra:
 
@@ -351,7 +351,7 @@ Panda Stream cho thấy các livestream mà iPad tạo ra:
 
 ![Video search results của Panda Stream, dạng động: icon Panda Stream, "Your iPad" chữ lớn và "is the streaming studio" bên trái; bên phải là hai cột thẻ livestream có huy hiệu LIVE màu đỏ cuộn lên không ngừng: màn hình Mac có camera ở góc, các scene đặt cạnh nhau, cận cảnh avatar AI, một kính lúp trên màn hình Mac và các thẻ "Be right back".](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.webp)
 
-Mỗi video cũng có bản MP4 nhỏ nếu bạn muốn xem từng frame: AI Video Editor [header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-header-video-20261213.mp4) và [search](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-search-video-20261213.mp4), Mirror Howl [header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-header-video-20261213.mp4) và [search](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-search-video-20261213.mp4), Panda Stream [header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-header-video-20261213.mp4) và [search](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.mp4), và Viral Captions [search](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.mp4).
+Mỗi video cũng có bản MP4 nhỏ nếu bạn muốn xem từng frame: AI Video Editor [header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-header-video-20261213.mp4) và [search](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-search-video-20261213.mp4), Mirror Howl [header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-header-video-20261213.mp4) và [search](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-search-video-20261213.mp4), Panda Stream [header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-header-video-20261213.mp4) và [search](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.mp4), và Viral Captions [header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-header-video-20261213.mp4) và [search](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.mp4).
 
 ### Mở chúng dưới dạng project sửa được
 
@@ -549,6 +549,33 @@ tl.to(["#l2", "#l3", "#l4", "#l5"], { opacity: 0, duration: 0.45 }, 4.9);
 ```
 
 Bấm AC ở cuối không chỉ là một nhịp đẹp: chính nó đưa màn hình về trạng thái của frame đầu, nên vòng lặp nối liền.
+
+### Mẫu 6: chạm, rồi các thẻ lần lượt xuất hiện, rồi lóe sáng
+
+Header của Viral Captions kể "in one tap" thành một câu chuyện nhỏ. Trong giây đầu tiên, logo và tiêu đề nằm ở giữa, và một bàn tay chạm vào chữ "tap" kèm một vòng sóng. Sau đó phần chữ trượt lên trên cùng, bảy video caption lần lượt xuất hiện từ trái sang phải, và cuối cùng tất cả các thẻ cùng lóe sáng với một nhịp phóng to nhẹ rồi trở lại. Đây là một câu chuyện chứ không phải vòng lặp liền mạch: khi App Store phát lại, nó bắt đầu lại từ cú chạm.
+
+Phác thảo đã cắt gọn của timeline (không phải source chính xác của layer):
+
+```js
+const CARDS = ["#c0", "#c1", "#c2", "#c3", "#c4", "#c5", "#c6"]; // left to right
+tl.fromTo("#hand", { scale: 1 }, { scale: 0.9, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, 0.5);
+tl.fromTo("#ripple", { scale: 0.6, opacity: 0.8 }, { scale: 1.6, opacity: 0, duration: 0.5, immediateRender: false }, 0.6);
+tl.to("#hand", { opacity: 0, duration: 0.2 }, 1.0);
+tl.to("#title", { y: -340, duration: 0.6, ease: "power3.inOut" }, 1.0);             // text glides to the top
+CARDS.forEach((c, i) => tl.fromTo(c, { opacity: 0, y: 60, scale: 0.92 },           // cards arrive one by one
+  { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, 1.5 + i * 0.25));
+tl.to(CARDS, { scale: 1.04, duration: 0.3, ease: "sine.out" }, 4.9)                 // shine together
+  .to(CARDS, { scale: 1, duration: 0.4, ease: "sine.inOut" }, 5.2);
+tl.fromTo(CARDS.map((c) => c + " .sheen"), { x: "-120%" }, { x: "220%", duration: 0.7, ease: "power2.inOut", immediateRender: false }, 4.9);
+tl.set({}, {}, 6);
+```
+
+Mình dựng nó bằng cách sửa layer HyperFrames bên trong [project Viral Captions](https://www.subclip.app/showcase/o66Hn37) đã chia sẻ, có kích thước 3840x2160, render ở 4K rồi cắt dải header ở giữa ra:
+
+```bash
+ffmpeg -i render-4k.mp4 -vf crop=3840:1646:0:257 -an -c:v libx264 -preset slow -crf 16 \
+  -pix_fmt yuv420p -movflags +faststart header-video-3840x1646.mp4
+```
 
 ### Lặp lại theo phản hồi
 
@@ -835,7 +862,7 @@ Stop there and show me the 6 PNGs. Do not upload anything to App Store Connect.
 
 ### Screenshot App Store, header và video search cần kích thước bao nhiêu?
 
-Trong lần chạy này: screenshot iPhone 1290x2796 (bộ 6.9 inch), screenshot iPad 2732x2048 cho bộ 13 inch, header 3840x1646 (PNG cho Viral Captions, video 6 giây cho ba app còn lại) với nội dung chính nằm trong vùng an toàn tại x 1097 đến 2743, y 493 đến 1154, và video search results tỉ lệ 3:2 ở 1920x1280 (tối đa 3840x2560). Các video là H.264, yuv420p, 30 fps, không có track âm thanh. Hãy kiểm tra danh sách hiện tại trong App Store Connect trước khi export, vì Apple hay thay đổi nó.
+Trong lần chạy này: screenshot iPhone 1290x2796 (bộ 6.9 inch), screenshot iPad 2732x2048 cho bộ 13 inch, header 3840x1646 (video 6 giây cho cả bốn app; Viral Captions lúc đầu dùng PNG) với nội dung chính nằm trong vùng an toàn tại x 1097 đến 2743, y 493 đến 1154, và video search results tỉ lệ 3:2 ở 1920x1280 (tối đa 3840x2560). Các video là H.264, yuv420p, 30 fps, không có track âm thanh. Hãy kiểm tra danh sách hiện tại trong App Store Connect trước khi export, vì Apple hay thay đổi nó.
 
 ### Người và bàn tay do AI tạo có được phép dùng trong screenshot App Store không?
 
