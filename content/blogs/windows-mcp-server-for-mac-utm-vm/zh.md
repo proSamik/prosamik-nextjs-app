@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 通过网页应用、REST API 和 MCP 服务器，追踪�
 
 Windows MCP 服务器是运行在 Windows 里的程序，它把桌面操作暴露成 MCP 工具。智能体并不直接操作 Windows，而是通过网络调用 `Screenshot`、`Click`、`Type` 这类工具，由服务器去执行。我用的是开源项目 [Windows-MCP](https://github.com/CursorTouch/Windows-MCP)。
 
+![示意图：Mac 上 Claude Code 里的 windows-vm 条目通过 HTTP 访问 8000 端口的 /mcp。在 UTM 中的 Windows 11 ARM 虚拟机里，请求经过放行 TCP 8000 的 Windows Firewall 规则，到达 windows-mcp serve，由它操作 Windows 桌面。计划任务 windows-mcp-server 在登录时启动服务器。curl 返回 400 Missing session ID，就说明 Mac 已经连上了。](https://cdn.prosamik.com/blogs/windows-mcp-server-for-mac-utm-vm/windows-mcp-server-utm-vm-diagram-20261214.webp)
+
 ## 快速回答
 
 在 Windows 虚拟机里，按这个顺序操作：
