@@ -302,7 +302,7 @@ Mirror Howl и Panda Stream с открытым кодом. Попробоват
 
 ## Шаг 6: продумай видео для шапки и для результатов поиска
 
-Шапка страницы продукта и ассет для результатов поиска могут быть картинкой или коротким видео. Я сделал видео для всех четырёх приложений: 6-секундную шапку 3840x1646 и 5-секундное видео для поиска 1920x1280, оба зациклены. Viral Captions вышел первым со статичной шапкой и видео для поиска, а три других приложения получили видео в обоих местах.
+Шапка страницы продукта и ассет для результатов поиска могут быть картинкой или коротким видео. Я сделал видео для всех четырёх приложений: 6-секундную шапку 3840x1646 и 5-секундное видео для поиска 1920x1280. Viral Captions вышел первым со статичной шапкой и видео для поиска; когда у трёх других приложений появились видео для шапки, его статичную шапку тоже заменило видео.
 
 ### Показывай результат, а не интерфейс
 
@@ -327,11 +327,11 @@ Mirror Howl и Panda Stream с открытым кодом. Попробоват
 
 ### Что получилось у всех четырёх
 
-У Viral Captions осталась прежняя статичная шапка, а видео для поиска это стена из стилей субтитров:
+У Viral Captions сначала нажимается «tap», потом прилетают стили субтитров; видео для поиска это стена из стилей субтитров:
+
+![Анимированное видео Viral Captions для шапки: логотип Subclip и «Add viral captions in one tap» сначала стоят по центру, а жёлтая 3D-рука тапает по слову «tap» с кругом ряби; потом текст уезжает наверх, семь вертикальных видео со стилями субтитров от авторов появляются по одному слева направо («building with Subclip», «If your videos», «feel boring», «Dynamic Captions» на большой центральной карточке, «moments people REMEMBER», «right captions can», «that already look good feel native»), а в конце все карточки вместе вспыхивают бликом, чуть увеличиваясь и возвращаясь обратно.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-header-video-20261213.webp)
 
 ![Анимированное видео Viral Captions для результатов поиска: логотип Subclip и «Add viral captions in one tap» стоят на месте сверху, а под ними прокручиваются семь колонок настоящих карточек стилей субтитров, соседние вверх и вниз, в бесшовном 5-секундном цикле.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.webp)
-
-![Шапка Viral Captions 3840x1646 в уменьшенном виде: логотип Subclip и вордмарк по центру сверху, под ними «Add viral captions in one tap», жёлтая 3D-рука тапает по слову «tap» с двумя кругами ряби, и ряд из семи карточек стилей субтитров с авторами и субтитрами вроде «building with Subclip», «Dynamic Captions» на большой центральной карточке и «moments people REMEMBER».](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/header-asset-20261213.webp)
 
 AI Video Editor показывает, как набирается промпт и какое видео из него получается:
 
@@ -351,7 +351,7 @@ Panda Stream показывает живые стримы, которые соб
 
 ![Анимированное видео Panda Stream для результатов поиска: иконка Panda Stream, крупное «Your iPad» и «is the streaming studio» слева; справа две колонки карточек живого стрима с красными плашками LIVE бесконечно едут вверх: экраны Mac с камерой в углу, сцены рядом друг с другом, крупные планы ИИ-аватара, лупа над экраном Mac и карточки «Be right back».](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.webp)
 
-Каждое из них есть и в виде небольшого MP4, если хочешь пройтись по кадрам: AI Video Editor [шапка](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-header-video-20261213.mp4) и [поиск](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-search-video-20261213.mp4), Mirror Howl [шапка](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-header-video-20261213.mp4) и [поиск](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-search-video-20261213.mp4), Panda Stream [шапка](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-header-video-20261213.mp4) и [поиск](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.mp4), а также Viral Captions [поиск](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.mp4).
+Каждое из них есть и в виде небольшого MP4, если хочешь пройтись по кадрам: AI Video Editor [шапка](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-header-video-20261213.mp4) и [поиск](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-search-video-20261213.mp4), Mirror Howl [шапка](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-header-video-20261213.mp4) и [поиск](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-search-video-20261213.mp4), Panda Stream [шапка](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-header-video-20261213.mp4) и [поиск](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.mp4), а также Viral Captions [шапка](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-header-video-20261213.mp4) и [поиск](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.mp4).
 
 ### Открой их как редактируемые проекты
 
@@ -549,6 +549,33 @@ tl.to(["#l2", "#l3", "#l4", "#l5"], { opacity: 0, duration: 0.45 }, 4.9);
 ```
 
 Нажатие AC в конце не просто красивый ход: именно оно возвращает экран калькулятора в состояние первого кадра, и цикл смыкается.
+
+### Паттерн 6: тап, потом карточки по одной, потом блик
+
+Шапка Viral Captions рассказывает «in one tap» как маленькую историю. Первую секунду логотип и заголовок стоят по центру, а рука тапает по слову «tap» с кругом ряби. Потом текст уезжает наверх, семь видео с субтитрами появляются по одному слева направо, а в конце все карточки вместе вспыхивают бликом, чуть увеличиваясь и возвращаясь обратно. Это история, а не бесшовный цикл: когда App Store проигрывает её снова, она начинается заново с тапа.
+
+Сокращённый набросок таймлайна (не точный исходник слоя):
+
+```js
+const CARDS = ["#c0", "#c1", "#c2", "#c3", "#c4", "#c5", "#c6"]; // left to right
+tl.fromTo("#hand", { scale: 1 }, { scale: 0.9, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, 0.5);
+tl.fromTo("#ripple", { scale: 0.6, opacity: 0.8 }, { scale: 1.6, opacity: 0, duration: 0.5, immediateRender: false }, 0.6);
+tl.to("#hand", { opacity: 0, duration: 0.2 }, 1.0);
+tl.to("#title", { y: -340, duration: 0.6, ease: "power3.inOut" }, 1.0);             // text glides to the top
+CARDS.forEach((c, i) => tl.fromTo(c, { opacity: 0, y: 60, scale: 0.92 },           // cards arrive one by one
+  { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, 1.5 + i * 0.25));
+tl.to(CARDS, { scale: 1.04, duration: 0.3, ease: "sine.out" }, 4.9)                 // shine together
+  .to(CARDS, { scale: 1, duration: 0.4, ease: "sine.inOut" }, 5.2);
+tl.fromTo(CARDS.map((c) => c + " .sheen"), { x: "-120%" }, { x: "220%", duration: 0.7, ease: "power2.inOut", immediateRender: false }, 4.9);
+tl.set({}, {}, 6);
+```
+
+Я собрал его, правя слой HyperFrames внутри общего [проекта Viral Captions](https://www.subclip.app/showcase/o66Hn37) размером 3840x2160, отрендерил в 4K и вырезал полосу шапки из середины:
+
+```bash
+ffmpeg -i render-4k.mp4 -vf crop=3840:1646:0:257 -an -c:v libx264 -preset slow -crf 16 \
+  -pix_fmt yuv420p -movflags +faststart header-video-3840x1646.mp4
+```
 
 ### Итерации по фидбеку
 
@@ -835,7 +862,7 @@ Stop there and show me the 6 PNGs. Do not upload anything to App Store Connect.
 
 ### Какие размеры нужны для скриншотов App Store, шапки и видео для поиска?
 
-В этом прогоне: скриншоты iPhone 1290x2796 (набор 6,9 дюйма), скриншоты iPad 2732x2048 для набора 13 дюймов, шапка 3840x1646 (PNG у Viral Captions, 6-секундное видео у трёх других приложений), где главное лежит внутри безопасной зоны x от 1097 до 2743, y от 493 до 1154, и видео для результатов поиска 3:2 в 1920x1280 (до 3840x2560). Видео в H.264, yuv420p, 30 fps, без аудиодорожки. Перед экспортом сверься с актуальным списком в App Store Connect, Apple его меняет.
+В этом прогоне: скриншоты iPhone 1290x2796 (набор 6,9 дюйма), скриншоты iPad 2732x2048 для набора 13 дюймов, шапка 3840x1646 (6-секундное видео у всех четырёх приложений; Viral Captions начинал с PNG), где главное лежит внутри безопасной зоны x от 1097 до 2743, y от 493 до 1154, и видео для результатов поиска 3:2 в 1920x1280 (до 3840x2560). Видео в H.264, yuv420p, 30 fps, без аудиодорожки. Перед экспортом сверься с актуальным списком в App Store Connect, Apple его меняет.
 
 ### Можно ли использовать на скриншотах App Store людей и руки, сгенерированные ИИ?
 
