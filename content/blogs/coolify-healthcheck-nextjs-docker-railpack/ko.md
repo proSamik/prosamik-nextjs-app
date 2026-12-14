@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz는 배포한 페이지가 색인되고 AI 검색에서 인
 
 이 글에서는 Dockerfile 빌드와 Railpack 빌드를 둘 다 다뤄요. Coolify에서 운영하는 앱 두 개의 설정을 바탕으로 했어요. Railpack을 쓰는 작은 사이트와 Dockerfile을 쓰는 더 큰 앱이에요.
 
+![다이어그램: 롤링 업데이트에서 새 컨테이너가 시작되고, start period(실패를 세기 전 유예 시간)를 기다린 뒤 컨테이너 안에서 curl이나 wget이 GET localhost:3000/api/health를 실행해요. 200이 오면 새 컨테이너가 트래픽을 받고 이전 컨테이너는 제거돼요. 재시도 후에도 healthy가 되지 않으면 새 컨테이너가 제거되고 이전 버전이 계속 서빙해요. 빨간 메모: 체크는 실패하는데 사이트는 된다면 이미지에 curl이나 wget이 없는 거라 RAILPACK_DEPLOY_APT_PACKAGES=curl로 고쳐요. connection refused면 HOSTNAME=0.0.0.0을 설정해요. 회색 메모는 대시보드 헬스체크를 켜면 Dockerfile의 HEALTHCHECK가 무시된다는 내용이에요.](https://cdn.prosamik.com/blogs/coolify-healthcheck-nextjs-docker-railpack/coolify-healthcheck-rolling-update-diagram-20261214.webp)
+
 ## 빠른 답
 
 `200 {"status":"ok"}`를 반환하는 라우트를 만들고, Coolify에서 헬스체크를 켜요. 메서드는 GET, 호스트는 `localhost`, 포트는 앱 포트, 경로는 `/api/health`로 설정해요. Coolify는 컨테이너 안에서 체크를 실행하기 때문에, 이미지에 `curl`이나 `wget`이 있어야 해요. 둘 다 넣을 수 없다면 Dockerfile에 Node 기반 `HEALTHCHECK`를 쓰고, Coolify 대시보드의 체크는 꺼 두세요.
