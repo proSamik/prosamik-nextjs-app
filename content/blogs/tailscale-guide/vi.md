@@ -18,6 +18,8 @@ Tailscale dựng một mạng riêng giữa các thiết bị của chính bạn
 
 Bạn cần một tài khoản Tailscale (đăng nhập qua một identity provider), ít nhất hai thiết bị và một VPS nếu muốn làm phần server.
 
+![Sơ đồ: laptop, điện thoại và ba server nằm chung một tailnet, mỗi máy có địa chỉ 100.x.y.z và tên MagicDNS. Laptop chạy ssh user@app-eu, app-eu kết nối tới db-eu, nơi port database chỉ mở trong tailnet, còn điện thoại đẩy toàn bộ traffic qua một exit node, nên internet chỉ thấy IP của exit node. Bot trên internet không tìm thấy port SSH công khai nào.](https://cdn.prosamik.com/blogs/tailscale-guide/tailscale-tailnet-mesh-vpn-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Cài Tailscale trên từng thiết bị, đăng nhập cùng một tài khoản, và mỗi thiết bị sẽ có một địa chỉ riêng dạng `100.x.y.z` cùng một cái tên để gọi (MagicDNS). Trên server Linux:
