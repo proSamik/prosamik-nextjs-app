@@ -18,6 +18,8 @@ O registrador de domínios mais barato é o que tem o menor custo total ao longo
 
 Eu não cito preços atuais. Eles variam por extensão e mudam com frequência, então, em novembro de 2026, confira a página de preços de cada registrador para o TLD exato que você quer. O que eu verifiquei foi como cada um estrutura seus preços.
 
+![Diagrama: primeiro compare o preço de renovação da sua TLD exata, somando o primeiro ano, as renovações e a privacidade WHOIS pelos anos em que você vai manter o domínio. Depois escolha Cloudflare se o seu DNS está na Cloudflare e você quer preço de custo, Porkbun para privacidade e DNS grátis e um ano de renovação na transferência, ou Namecheap se você já tem domínios lá. Em qualquer caso, aponte os nameservers para a Cloudflare.](https://cdn.prosamik.com/blogs/cheapest-domain-registrar-for-developers/domain-registrar-choice-diagram-20261214.webp)
+
 ## Resposta rápida
 
 Meu ranking como desenvolvedor é: 1º Spaceship, 2º Cloudflare, 3º Porkbun, 4º Namecheap. É um ranking pessoal, não um benchmark de preço. A Cloudflare sobe por causa do DNS, dos nameservers e do R2, não porque seja sempre a mais barata para registrar. E tem uma regra que importa mais que o ranking: o registrador e o provedor de DNS podem ser diferentes, então você pode comprar onde quiser e apontar os nameservers para a Cloudflare.
