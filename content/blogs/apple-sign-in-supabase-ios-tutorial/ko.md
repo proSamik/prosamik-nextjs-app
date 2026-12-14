@@ -18,6 +18,8 @@ Apple로 로그인을 쓰면 사용자가 비밀번호 없이 한 번의 탭으�
 
 ::youtube[E1j70_Up6aU] Supabase로 Apple 로그인 구현하기: iOS 튜토리얼
 
+![다이어그램: 앱은 원본 nonce를 만들어 보관하고, Apple 시트에는 그 SHA-256 해시를 보내요. Apple은 identity token을 돌려주고, 이름은 첫 로그인 때만 줘요. 앱이 토큰과 원본 nonce로 signInWithIdToken을 호출하면 Supabase의 Apple 제공자가 번들 ID와 nonce 해시가 맞는지 확인하고 세션을 만들어요. credential.fullName은 바로 저장해요.](https://cdn.prosamik.com/blogs/apple-sign-in-supabase-ios-tutorial/apple-sign-in-supabase-nonce-flow-diagram-20261214.webp)
+
 ## 빠른 답변
 
 1. App ID와 Xcode 양쪽에서 **Sign in with Apple** Capability를 켜요.
