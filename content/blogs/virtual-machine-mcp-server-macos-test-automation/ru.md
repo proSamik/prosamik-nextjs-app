@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz отслеживает ключевые слова и ци
 
 Эту схему я пока не прогонял сам. Команды и факты о продуктах взяты из документации проектов, проверено 2026-11-17. Если источник молчал или противоречил другому, я так и пишу.
 
+![Схема: в эталонной ВМ есть macOS, одноразовый пользователь, Remote Login, macos-mcp и один раз выданные разрешения Accessibility и Screen Recording. Каждый прогон копирует её через tart clone, запускает через tart run, берёт IP через tart ip, открывает SSH-туннель к порту 8000, гоняет тест агента через сервер macos-vm и удаляет клон через tart stop и tart delete. Эталонная ВМ остаётся нетронутой.](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-macos-test-automation/macos-vm-golden-clone-loop-diagram-20261214.webp)
+
 ## Коротко
 
 1. Выбери гипервизор с поддержкой гостевой macOS на Apple Silicon. Tart проще всего автоматизировать, UTM — самый удобный с GUI.
