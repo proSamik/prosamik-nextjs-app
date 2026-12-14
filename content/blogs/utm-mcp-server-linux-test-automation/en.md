@@ -18,6 +18,8 @@ After this guide you can boot an Ubuntu guest in UTM on an Apple Silicon Mac, ru
 
 This is a researched guide, not a war story. Commands come from UTM's docs and the `computer-use-linux` README, checked 2026-11-17. I have not run this Linux setup yet. I did run the Windows version: a Windows 11 ARM64 guest in UTM on Shared Network (a `192.168.x.x` address), with `windows-mcp` on port 8000. The Linux flow below follows that shape.
 
+![Diagram: On the Mac, the linux-vm entry in Claude Code, with a bearer token, goes through an ssh -N -L tunnel on port 5200. In UTM, on the QEMU backend with Shared Network, it reaches computer-use-linux listening on 127.0.0.1:5200. That server drives MyApp in the Ubuntu on Xorg session, on top of the guest tools and Ubuntu 24.04 ARM64. utmctl restores the clean-mcp-ready snapshot after each run.](https://cdn.prosamik.com/blogs/utm-mcp-server-linux-test-automation/utm-ubuntu-guest-mcp-stack-diagram-20261214.webp)
+
 ## Quick answer
 
 1. Create an Ubuntu 24.04 ARM64 VM in UTM with Shared Network.
