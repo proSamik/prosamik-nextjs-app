@@ -18,6 +18,8 @@ RevenueCat은 앱과 App Store 사이에 있어서, 여러분의 App Store Conne
 
 ::youtube[dKrKa27ECQg] RevenueCat과 App Store Connect 연결하는 방법: 전체 설정 가이드
 
+![다이어그램: App Store Connect에서 구독 상품, In-App Purchase 키(.p8 파일, Key ID, Issuer ID), 역할을 최소로 둔 App Store Connect API 키를 만들어요. 키는 같은 번들 ID를 쓰는 RevenueCat의 App Store 앱에 올려 구매를 검증하고, API 키로 상품을 가져와요. 자격 증명이 통과하면 실제 기기에서 한 샌드박스 구매가 고객 화면에 나타나요.](https://cdn.prosamik.com/blogs/how-to-connect-revenuecat-to-app-store-connect/revenuecat-app-store-connect-keys-diagram-20261214.webp)
+
 ## 빠른 요약
 
 1. App Store Connect에서 앱과 구독 상품을 만들어요.
