@@ -18,6 +18,8 @@ App Store のページでまず目に入るのはスクリーンショットで�
 
 ::youtube[RDbkDFaxaq4] Figma で App Store スクリーンショットを手早く簡単に作る方法
 
+![図:App Store Connectで必要なサイズ（例:1320 x 2868）を確認し、シミュレーターかiPhoneできれいな画面を撮って、背景、見出し、端末画面を持つFigmaコンポーネントに配置します。スロットごとにフレームを複製し、Main benefit、Best features、Real proof、Call to actionを作ります。PNGの1xで書き出し、表示したい順にアップロードします。](https://cdn.prosamik.com/blogs/how-to-create-app-store-screenshots-figma/figma-app-store-screenshot-workflow-diagram-20261214.webp)
+
 ## 先に結論
 
 1. App Store Connect が求めるデバイスサイズを確認する。
