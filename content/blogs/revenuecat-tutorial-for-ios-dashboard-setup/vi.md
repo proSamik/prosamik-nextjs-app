@@ -18,6 +18,8 @@ Dashboard của RevenueCat có vài đối tượng phụ thuộc lẫn nhau, n�
 
 ::youtube[X6xesg7YrU0] Hướng dẫn RevenueCat cho iOS: cài đặt dashboard từ A đến Z (2026)
 
+![Sơ đồ: tạo các đối tượng RevenueCat theo thứ tự. 1. Project. 2. App iOS kết nối với App Store Connect. 3. Các product thêm theo ID trên store: monthly_pro, annual và lifetime tùy chọn, tất cả gắn vào 4. entitlement pro. 5. Offering hiện tại default chứa các package $rc_monthly, $rc_annual và $rc_lifetime, mỗi package trỏ tới một product. 6. App của bạn dùng public SDK key, kiểm tra entitlement pro và đọc offering hiện tại.](https://cdn.prosamik.com/blogs/revenuecat-tutorial-for-ios-dashboard-setup/revenuecat-ios-dashboard-object-model-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Tạo một project và thêm app iOS của bạn (xem [kết nối với App Store Connect](/blogs/how-to-connect-revenuecat-to-app-store-connect)).
