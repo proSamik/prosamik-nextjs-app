@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz показывает, как лендинг твоего �
 
 ::youtube[X6xesg7YrU0] RevenueCat для iOS: пошаговая настройка дашборда (2026)
 
+![Схема: объекты RevenueCat создаются в таком порядке. 1. Проект. 2. iOS-приложение, связанное с App Store Connect. 3. Продукты, добавленные по ID из магазина: monthly_pro, annual и необязательный lifetime, все привязаны к 4. entitlement pro. 5. Текущий offering default содержит пакеты $rc_monthly, $rc_annual и $rc_lifetime, и каждый пакет указывает на один продукт. 6. Приложение использует публичный ключ SDK, проверяет entitlement pro и читает текущий offering.](https://cdn.prosamik.com/blogs/revenuecat-tutorial-for-ios-dashboard-setup/revenuecat-ios-dashboard-object-model-diagram-20261214.webp)
+
 ## Если коротко
 
 1. Создай проект и добавь своё iOS-приложение (см. [подключение к App Store Connect](/blogs/how-to-connect-revenuecat-to-app-store-connect)).
