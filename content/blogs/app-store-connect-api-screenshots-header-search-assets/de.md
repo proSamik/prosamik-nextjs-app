@@ -4,7 +4,7 @@ seoTitle: App Store Header und Screenshots per API hochladen
 description: iPhone- und iPad-Screenshots, den Header der Produktseite aus iOS 27 und das Suchergebnis-Video per App Store Connect API hochladen, mit echten Node-Skripten.
 category: Apple App Store
 publishedAt: 2026-12-13T23:35:00+05:30
-updatedAt: 2026-12-13T23:35:00+05:30
+updatedAt: 2026-12-14T13:00:00+05:30
 order: 178
 readTime: 17 min
 primaryKeyword: app store header image
@@ -253,7 +253,7 @@ Header und Suchergebnis-Asset nutzen keine Screenshot-Sets. Sie liegen in der **
 ### Der Ablauf
 
 1. `GET /v1/apps/{id}/assetLibrary` liefert die ID der Library (Typ `appAssetLibraries`).
-2. `POST /v1/appAssetLibraryImages` oder `POST /v1/appAssetLibraryVideos` mit `category: "CREATIVE_ASSETS"`, `fileName`, `fileSize`, einem optionalen `referenceName` und der Beziehung `assetLibrary`. Die Antwort enthält `uploadOperations`.
+2. `POST /v1/appAssetLibraryImages` oder `POST /v1/appAssetLibraryVideos` mit `category: "CREATIVE_ASSETS"`, `fileName`, `fileSize`, einem `referenceName` und der Beziehung `assetLibrary`. Die Antwort enthält `uploadOperations`. Ein `referenceName` lässt sich nicht wiederverwenden, gib also jedem Upload einen neuen.
 3. Jeden Teil per `PUT` hochladen, genau wie bei Screenshots.
 4. `PATCH /v1/appAssetLibraryImages/{id}` (oder `Videos`) mit `uploaded: true`. Ein Feld für die Prüfsumme gibt es bei diesen Einträgen nicht.
 5. Das Asset per `GET` abfragen, bis `state` `AWAITING_UPLOAD` und `UPLOAD_COMPLETE` hinter sich lässt. Bei uns wurde es für beide Dateien `PREPARE_FOR_SUBMISSION`. `FAILED` kommt mit `stateDetails`.
@@ -295,7 +295,8 @@ const jobs = [
         category: 'CREATIVE_ASSETS',
         fileName: name,
         fileSize: buf.length,
-        referenceName: `My App 2.0 ${j.rel === 'image' ? 'header' : 'search results'}`,
+        // must be new for every upload: a reused reference name is rejected
+        referenceName: `My App 2.0 ${j.rel === 'image' ? 'header' : 'search results'} ${new Date().toISOString().slice(0, 10)}`,
       },
       relationships: { assetLibrary: { data: { type: 'appAssetLibraries', id: lib.id } } },
     } })).data;
@@ -351,6 +352,23 @@ const jobs = [
 Ehrlicherweise ein Hinweis: Das Enum für den Zustand von Platzierungen in Spec 4.6.1 listet `ASSET_PROCESSING`, `FAILED` und die `PARENT_*`-Zustände (`PARENT_PREPARE_FOR_SUBMISSION`, `PARENT_READY_FOR_REVIEW`, `PARENT_WAITING_FOR_REVIEW`, `PARENT_IN_REVIEW`, `PARENT_APPROVED`), aber kein `ACTIVE`. Unsere Antworten sagten trotzdem `ACTIVE`. Werte also jeden Zustand außer `FAILED` als Erfolg und logge den Rohwert.
 
 Header und Suchergebnis-Asset werden zusammen mit der Version reviewt. Es gibt keine eigene Einreichung dafür, und unsere Skripte haben nichts eingereicht. Die Zustände später im Lebenszyklus (`READY_FOR_REVIEW`, `WAITING_FOR_REVIEW`, `IN_REVIEW`, `ACCEPTED`, `APPROVED`, `REJECTED`) folgen der Version durchs Review.
+
+### Einen bereits platzierten Header oder ein Such-Asset ersetzen
+
+Willst du den Header oder das Suchergebnis-Asset einer Version austauschen, etwa nach einem Redesign, löschst du zuerst die alte Platzierung desselben Typs und fügst dann die neue hinzu. Die alte Datei bleibt in der Asset Library, nur ihre Platzierung verschwindet. Führ das vor Schritt 6 des Skripts aus:
+
+```js
+// remove this localization's existing placement of the same type, then place the new asset
+const placementType = 'APP_STORE_SEARCH_RESULTS_ASSET'; // or 'PRODUCT_PAGE_HEADER_ASSET'
+const old = (await api('GET', `/v1/appStoreVersionLocalizations/${LOC}/placements?limit=50`)).data
+  .filter((p) => p.attributes.placementType === placementType);
+for (const p of old) {
+  await api('DELETE', `/v1/appAssetLibraryPlacements/${p.id}`);
+  console.log('removed old placement', p.id);
+}
+```
+
+So haben wir bei drei Apps die ersten Suchergebnis- und Header-Videos durch neue Versionen ersetzt. Lade die neue Datei mit einem neuen `referenceName` hoch: Der alte Name wird abgelehnt. Das komplette Skript, das wir dafür genutzt haben und das die Entwurfsversion findet und die Platzierung in einem Rutsch ersetzt, steht in [wie ich App Store Screenshots, einen Header und ein Suchvideo mit Claude Code gebaut habe](/blogs/app-store-screenshots-claude-code).
 
 ### Was mit derselben API noch geht
 
@@ -435,6 +453,8 @@ Screenshots sollen die echte App zeigen. Nimm die Screens also auf einem echten 
 | Alte 6,5-Zoll-Screenshots erscheinen weiter auf kleineren iPhones | Es gibt ein kleineres Set, also skaliert Apple das 6,9-Zoll-Set nicht herunter | Das kleinere Set löschen, wenn die 6,9-Zoll-Slides überall erscheinen sollen |
 | Apples Doku-Seiten kommen bei einem Fetcher oder Agenten leer zurück | Die Doku wird per JavaScript gerendert | Das Zip mit der OpenAPI-Spec herunterladen und mit grep durchsuchen |
 | Das Asset steht direkt nach dem Bestätigen noch auf AWAITING_UPLOAD oder UPLOAD_COMPLETE | Die Verarbeitung läuft bei Apple und dauert einen Moment | Mit Wartezeit abfragen (wir haben Schritte von 6 s und bis zu 40 Versuche genutzt) statt nur einmal zu prüfen; die Arbeit läuft weiter |
+| Ein zweiter Upload mit demselben `referenceName` wird abgelehnt | Referenznamen lassen sich in der Asset Library nicht wiederverwenden | Für jeden Upload einen neuen `referenceName` nutzen, zum Beispiel mit Datum oder "v2" |
+| Ein neuer Header oder ein neues Such-Asset soll ein bereits platziertes ersetzen | Die Lokalisierung hat schon eine Platzierung dieses Typs | `GET /v1/appStoreVersionLocalizations/{id}/placements`, dann `DELETE /v1/appAssetLibraryPlacements/{id}` für denselben Typ, dann das neue Asset platzieren |
 
 ## Sicherheit
 
