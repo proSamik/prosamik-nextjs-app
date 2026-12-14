@@ -18,6 +18,8 @@ In dieser Anleitung siehst du einen Ubuntu-Desktop auf deinem Mac und steuerst i
 
 Die Befehle stammen aus der Ubuntu- und xrdp-Dokumentation und aus Community-Artikeln, Stand 2026-11-17. Genau dieses Setup habe ich selbst nicht auf Linux durchgespielt. Was ich nicht prüfen konnte, ist gekennzeichnet.
 
+![Diagramm: Windows App auf dem Mac fügt den PC über seine <vm-ip> hinzu und verbindet sich per RDP auf TCP 3389 mit dem xrdp-Dienst unter Ubuntu. xrdp liest ~/.xsession mit xfce4-session und startet pro Login eine neue X11-Sitzung mit XFCE, in der ein MCP-Server zur Desktop-Steuerung laufen kann. Hinweise: Über Netzwerke hinweg mit ssh -N -L 3390:127.0.0.1:3389 tunneln, und bei schwarzem Bildschirm XFCE statt GNOME nehmen und die lokale Sitzung abmelden.](https://cdn.prosamik.com/blogs/rdp-from-mac-to-linux/rdp-mac-ubuntu-xrdp-xfce-diagram-20261214.webp)
+
 ## Kurzantwort
 
 1. Auf Ubuntu: `sudo apt install -y xfce4 xfce4-goodies xrdp`
