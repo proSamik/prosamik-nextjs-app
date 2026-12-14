@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz는 키워드 순위를 추적하고, 이런 가이드가 �
 
 먼저 출처를 밝혀 둘게요. 이 구성을 그대로 끝까지 실행해 본 건 아니에요. 아래 명령어는 각 프로젝트의 공식 README에서 가져온 것이고, 확인한 날짜는 2026-11-17이에요. 공식 문서에 없던 부분은 없다고 적어 뒀어요.
 
+![다이어그램: Claude Code나 Cursor가 uvx macos-mcp serve로 시작한 macos-mcp 서버와 stdio로 MCP 통신을 해요. Terminal이나 Cursor처럼 서버를 실행한 앱에 권한을 주는 TCC 상자 안에서, 서버는 Accessibility로 클릭, 입력, UI 트리 읽기를 하고 Screen Recording으로 스크린샷을 찍어 TextEdit, Finder 같은 Mac 앱을 조작해요. blocked 화살표는 조작할 수 없는 비밀번호 필드와 인증 대화상자를 가리켜요. 테스트는 버려도 되는 사용자나 VM에서 해요.](https://cdn.prosamik.com/blogs/macos-mcp-server-computer-use/macos-mcp-server-tcc-permissions-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 macOS MCP 서버는 Model Context Protocol로 AI 에이전트에게 데스크톱 도구(스크린샷, 클릭, 입력, 접근성 트리 읽기)를 주는 로컬 프로세스예요. 가장 빠른 순서는 이래요.
