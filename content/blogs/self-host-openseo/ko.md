@@ -18,6 +18,8 @@ OpenSEO는 직접 운영할 수 있는 오픈 소스 SEO 플랫폼이에요. 라
 
 이 글은 프로젝트 공식 셀프 호스팅 문서에 나온 Docker Compose 방식을 다뤄요. 저는 이 설치를 직접 돌려 보지는 않았어요. 아래 내용은 전부 공식 저장소 문서에서 가져왔고, 확인하지 못한 부분은 그때그때 표시해 뒀어요.
 
+![다이어그램: 브라우저나 MCP 클라이언트가 HTTPS와 WebSockets를 지원하는 리버스 프록시로 로그인하고, 프록시는 Docker Compose 안의 127.0.0.1:3001 Nginx로 넘겨요. Nginx는 요청을 web과 crawl-gateway로 보내고, 이 둘은 init이 마이그레이션을 끝낼 때까지 기다려요. 옆에는 runtime과 시크릿을 담는 config 볼륨이 있어요. web은 내 키로 DataForSEO API에서 SEO 데이터를 가져와요. 첫 계정이 관리자가 돼요.](https://cdn.prosamik.com/blogs/self-host-openseo/openseo-docker-compose-setup-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 저장소를 클론하고 `COMPOSE_FILE`이 `deploy/standalone/compose.yaml`을 가리키게 한 다음, 예시 env 파일을 복사해요. `STORAGE_SECRET_KEY`와 `DATAFORSEO_API_KEY`를 채우고 `docker compose pull`, `docker compose up -d`를 실행해요. `init` 로그에 `OpenSEO initialized and ready.`가 뜨면 3001번 포트를 열어요. 처음 만든 계정이 관리자가 돼요.
