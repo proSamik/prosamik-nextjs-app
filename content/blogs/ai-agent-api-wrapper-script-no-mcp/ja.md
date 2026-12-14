@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz は SEO と AI 検索のデータを REST API と MCP サ�
 
 REST API はあるのに、公式の MCP サーバーがないサービスは多いです。そんなときの選択肢は 2 つあります。1 つは、必要なエンドポイントだけをまとめた短い `.mjs` スクリプトを AI エージェントに書いてもらい、毎回使い回す手順書の Markdown ファイルも一緒に作ってもらう方法。もう 1 つは、信頼できるものがあればコミュニティ製の MCP サーバーを使う方法です。この記事では App Store Connect API などを例に両方を紹介し、サードパーティのサーバーを自分のアカウントにつなぐ前に確かめるポイントも説明します。
 
+![図:まず、信頼できるコミュニティ製の MCP サーバーがあるかを判断します。ある場合は、コードを読み、プロンプトインジェクション、データの持ち出し、信頼のシグナルを確認してから、権限を絞った読み取り専用トークンで使います。ない場合は、エージェントが scripts/myservice.mjs を書きます。このスクリプトは環境変数の MY_SERVICE_TOKEN を読み、REST API のエンドポイントを呼び出し、次のセッション用に docs/myservice.md に使い方をまとめます。](https://cdn.prosamik.com/blogs/ai-agent-api-wrapper-script-no-mcp/rest-api-wrapper-script-agent-diagram-20261214.webp)
+
 ## 先に結論
 
 1. 権限を絞った API トークンを作り、環境変数に入れます。リポジトリにもチャットにも書かないでください。
