@@ -18,6 +18,8 @@ iPad 应用通常和 iPhone 应用是同一个项目，只是布局更好地利�
 
 ::youtube[Cfjh_jeP_zQ] Mac Catalyst 和 Designed for iPad 的区别
 
+![示意图：把 iPhone 应用做成一个通用应用并上架 iPad 的五个步骤。1. 在 General 的 Supported Destinations 中添加 iPad。2. 用 NavigationSplitView、horizontalSizeClass 和弹性网格调整布局。3. 测试所有模式：竖屏、横屏、Split View、Slide Over，以及大小不同的 iPad。4. 上传用真实界面截取的 iPad 截图。5. 用同一个应用记录提交，并检查 iPad 上的价格、内购和付费墙。App Review 会在 iPad 上测试，在那里崩溃可能会卡住整个版本。](https://cdn.prosamik.com/blogs/ipad-app-app-store-guide/universal-ipad-app-launch-steps-diagram-20261214.webp)
+
 ## 先说结论
 
 在 target 的 Supported Destinations 里加上 iPad，用自适应的 SwiftUI 布局（`NavigationSplitView`、尺寸类别、灵活的网格）。在 iPad 模拟器上测试竖屏、横屏和分屏，到 App Store Connect 上传 iPad 截图，然后照常提交。
