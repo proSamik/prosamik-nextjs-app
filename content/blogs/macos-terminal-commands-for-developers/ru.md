@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz следит, как твои гайды ранжирую�
 
 Тебе нужен Mac с приложением Terminal (Программы, Утилиты, Терминал). Нигде здесь не нужен `sudo`, кроме мест, где это прямо сказано.
 
+![Схема: карта групп команд терминала macOS из этого гайда вокруг zsh и BSD-окружения. Файлы через ls -la и cp -R, процессы через top и kill, порты через lsof -i, проверка сети через ping, curl, dig и nc, ssh через ssh-keygen и ssh-add, место на диске через df, du и ncdu, обслуживание Homebrew и задачи по расписанию через cron или launchd. Начни с xcode-select --install, затем поставь Homebrew.](https://cdn.prosamik.com/blogs/macos-terminal-commands-for-developers/macos-terminal-command-groups-diagram-20261214.webp)
+
 ## Если коротко
 
 Для файлов используй `ls`, `cd`, `cp`, `mv` и `rm`, для процессов — `top` или `ps aux`, а `lsof -i :3000` покажет, кто занял порт. На сервер заходишь через `ssh`, место на диске смотришь через `df -h` и `du -sh`, пакеты ставишь через `brew`. Для задач по расписанию на Mac Apple советует `launchd`, а не `cron`.
