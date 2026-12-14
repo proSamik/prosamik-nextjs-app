@@ -18,6 +18,8 @@ O PostHog pode servir como rastreador de erros de um app Next.js, rodando no Coo
 
 Ele não repete o envio de logs do servidor. Para isso, veja [Como enviar os logs do servidor do Next.js para o PostHog](/blogs/posthog-server-logs-nextjs).
 
+![Diagrama: dentro do seu app Next.js no Coolify ou na Vercel, o navegador envia erros e eventos com posthog-js para /yourpath no seu próprio domínio, onde os rewrites do next.config repassam tudo para o PostHog, e os bloqueadores de anúncio não pegam. O servidor reporta exceções a partir do instrumentation.ts com onRequestError. O PostHog Error tracking mostra tudo ao lado dos seus eventos e usuários, um agente de IA consulta pelo servidor MCP do PostHog e um limite de cobrança mantém o custo baixo.](https://cdn.prosamik.com/blogs/posthog-error-tracking-coolify-vercel/posthog-nextjs-error-tracking-proxy-diagram-20261214.webp)
+
 ## Resposta rápida
 
 Instale o `posthog-js`, inicialize em `instrumentation-client.ts` com `capture_exceptions: true`, chame `posthog.captureException(error)` nos arquivos `error.tsx` e `global-error.tsx` e adicione o hook de servidor do guia de Next.js do PostHog para os erros do servidor. Adicione um rewrite no `next.config` para o navegador falar com um caminho do seu próprio domínio. Rastreie só erros e uma lista curta de eventos-chave, e defina um limite de cobrança.
