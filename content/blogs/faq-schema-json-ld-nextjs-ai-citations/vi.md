@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz theo dõi thứ hạng và trích dẫn của AI, còn ext
 
 Structured data là đoạn JSON máy đọc được, đặt trong trang để mô tả trang đó là gì: một bài viết, danh sách câu hỏi và trả lời, hay đường dẫn breadcrumb. Công cụ tìm kiếm dùng nó để hiểu trang, còn các trang có cấu trúc tốt giúp hệ thống AI có những đoạn gọn gàng để trích dẫn. Trong bài này mình chỉ bạn cách thêm nó vào Next.js và những điều nên tránh.
 
+![Sơ đồ: frontmatter và phần FAQ hiển thị tạo ra ba schema từ cùng một dữ liệu: Article hoặc BlogPosting, BreadcrumbList, và FAQPage chỉ khi FAQ hiển thị trên trang. Cả ba được đặt trong thẻ script kiểu application/ld+json render phía server, với ký tự < đã escape. Google dùng nó để hiểu trang, dù rich result cho FAQ bị giới hạn, còn các parser AI nhận được các cặp câu hỏi và câu trả lời rõ ràng. Kiểm tra bằng Rich Results Test, rồi Schema Markup Validator, và chỉ đánh dấu những gì người đọc thấy.](https://cdn.prosamik.com/blogs/faq-schema-json-ld-nextjs-ai-citations/nextjs-json-ld-faq-schema-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Render một thẻ `<script type="application/ld+json">` trong component của trang cho `Article`, `BreadcrumbList` và, nếu trang có phần FAQ hiển thị, thêm `FAQPage`. Dữ liệu phải khớp với những gì người đọc nhìn thấy. Kiểm tra bằng Rich Results Test của Google và Schema Markup Validator.
