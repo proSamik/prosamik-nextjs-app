@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz는 SEO와 AI 검색 데이터를 REST API와 MCP 서버로
 
 REST API는 있는데 공식 MCP 서버는 없는 서비스가 많아요. 그래도 괜찮은 방법이 두 가지 있어요. 하나는 AI 에이전트에게 필요한 엔드포인트만 감싼 짧은 `.mjs` 스크립트를 쓰게 하고, 매번 재사용할 지침 Markdown 파일도 같이 만들게 하는 거예요. 다른 하나는 믿을 만한 커뮤니티 MCP 서버가 있다면 그걸 쓰는 거고요. 이 글에서는 App Store Connect API 같은 서비스를 예로 두 방법을 모두 다루고, 서드파티 서버를 내 계정에 연결하기 전에 어떻게 검증하는지도 보여 드려요.
 
+![다이어그램: 먼저 믿을 만한 커뮤니티 MCP 서버가 있는지 판단해요. 있다면 코드를 읽고 프롬프트 인젝션, 데이터 유출, 신뢰 신호를 확인한 뒤 범위를 좁힌 읽기 전용 토큰으로 써요. 없다면 에이전트가 scripts/myservice.mjs를 작성해요. 이 스크립트는 환경 변수에서 MY_SERVICE_TOKEN을 읽고 REST API 엔드포인트를 호출하며, 다음 세션을 위해 docs/myservice.md에 사용법이 정리돼요.](https://cdn.prosamik.com/blogs/ai-agent-api-wrapper-script-no-mcp/rest-api-wrapper-script-agent-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 1. 권한을 최소로 줄인 API 토큰을 만들어 환경 변수에 넣으세요. 저장소나 채팅에는 절대 넣지 마세요.
