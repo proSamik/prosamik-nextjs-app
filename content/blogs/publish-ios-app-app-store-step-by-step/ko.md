@@ -18,6 +18,8 @@ iOS 앱을 출시하려면 Apple Developer Program에 가입하고, App Store Co
 
 ::youtube[xAXPj7uLaQA] 첫 iOS 앱 제출하기 (라이브 따라 하기)
 
+![다이어그램: 출시 단계를 순서대로 보여 줘요. 1, Apple Developer Program 가입. 2, App Store Connect에서 번들 ID와 앱 레코드 생성. 3, Xcode에서 서명, 버전, 빌드를 설정하고 Product, Archive. 4, 업로드한 뒤 TestFlight로 테스트. 5, 스크린샷, 개인정보, 연령 등급, 가격으로 스토어 정보 완성. 6, 심사 제출. 승인되면 수동이나 자동으로 출시하고, 리젝되면 Resolution Center에서 지적된 문제를 고쳐 다시 제출해요.](https://cdn.prosamik.com/blogs/publish-ios-app-app-store-step-by-step/ios-app-store-publishing-steps-diagram-20261214.webp)
+
 ## 빠른 답변
 
 1. Apple Developer Program에 가입해요.
