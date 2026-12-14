@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz は Web アプリ、REST API、MCP からキーワード�
 
 この記事は調べた内容をまとめたもので、2026-11-17 時点の公式ドキュメントと照らし合わせています。Linux の構成はまだ実際には動かしていません。動かしたのは Windows 版です(UTM の Windows 11 ARM64 ゲストを Shared Network(`192.168.x.x` のアドレス)につなぎ、`windows-mcp` をポート 8000 で起動)。構成は以下とほぼ同じです。
 
+![図:対象が VM でも、専用の Ubuntu マシンでも、クラウドのインスタンスでも、まず $DISPLAY が設定されているかを確認します。設定済みなら既存の X11 セッションを使います。未設定なら XFCE と xrdp を入れるか、試験的に Xvfb とウィンドウマネージャー、dbus-run-session を組み合わせます。computer-use-linux はそのセッションの中で 127.0.0.1:5200 にトークン付きで動き、Mac のエージェントは SSH トンネル経由でつなぎます。](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-linux-test-automation/linux-mcp-target-desktop-choice-diagram-20261214.webp)
+
 ## 先に結論
 
 1. ターゲットを決めます。Mac 上の VM か、専用の Ubuntu マシンです。
