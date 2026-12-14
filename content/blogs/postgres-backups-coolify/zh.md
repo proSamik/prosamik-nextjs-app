@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 能追踪你发布的页面在搜索和 AI 搜索中的排
 
 我的环境是 Coolify 上的一个 Next.js 网站，Postgres 作为单独的 Coolify 资源运行。下面提到的 Coolify 行为来自官方备份文档，恢复命令来自 PostgreSQL 文档。我没有公布自己备份的大小和耗时，因为手上没有验证过的数据。
 
+![示意图：用 + Add schedule 给 Coolify 里的 Postgres 资源加一个计划（cron、daily、hourly 或 weekly），它把定时 dump 写到同一台服务器的 /data/coolify/backups，并在那里设置保留策略。上传步骤把副本送到服务器之外的 S3、SFTP、FTPS 或 WebDAV。pg_restore -O 把它恢复到一次性数据库 restore_test，再用 \dt、count(*) 和 staging 应用检查数据。](https://cdn.prosamik.com/blogs/postgres-backups-coolify/coolify-postgres-backup-restore-diagram-20261214.webp)
+
 ## 快速回答
 
 在 Coolify 里打开 Postgres 资源，选择 **Backups**，再选择 **+ Add**，输入 cron 表达式或 `daily` 这样的预设频率，然后选择 **Add schedule**。接着设置保留策略，添加一个服务器之外的存储位置，最后把一份备份恢复到临时数据库里，检查应用的表。没恢复过的备份，只是一个文件。
