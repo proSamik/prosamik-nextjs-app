@@ -4,9 +4,9 @@ seoTitle: Upload header và screenshot App Store bằng API
 description: Upload screenshot iPhone, iPad, header trang sản phẩm iOS 27 và video search results bằng App Store Connect API, kèm các script Node mình dùng thật.
 category: Apple App Store
 publishedAt: 2026-12-13T23:35:00+05:30
-updatedAt: 2026-12-14T13:00:00+05:30
+updatedAt: 2026-12-14T20:00:00+05:30
 order: 178
-readTime: 17 min
+readTime: 21 min
 primaryKeyword: app store header image
 keywords: [app store header image, app store connect api screenshots, upload screenshots app store connect api, app store search results asset, appAssetLibraryPlacements, product page header asset, app store connect asset library api, appScreenshotSets api, ios 27 product page header, app store search results video, APP_IPHONE_67 display type, app store connect openapi spec, ảnh header app store, upload screenshot app store connect bằng api, kích thước header app store, video kết quả tìm kiếm app store]
 related: [app-store-screenshots-claude-code, launch-ios-app-app-store-connect-api-agent, app-store-connect-api-automation-use-cases, how-to-create-app-store-screenshots-figma]
@@ -147,6 +147,7 @@ Display type quyết định Apple chấp nhận kích thước pixel nào. Hai 
 | Thiết bị | Display type | Kích thước mình upload |
 | --- | --- | --- |
 | iPhone 6.9 inch | `APP_IPHONE_67` | 1290x2796 dọc |
+| iPhone 6.1 inch | `APP_IPHONE_61` | 1179x2556 dọc (xem Những điểm lắt léo khi gửi duyệt) |
 | iPad 13 inch | `APP_IPAD_PRO_3GEN_129` | 2732x2048 ngang |
 
 Nếu bạn chỉ có bộ iPhone 6.9 inch, App Store Connect sẽ thu nhỏ nó cho các iPhone nhỏ hơn. Việc này chỉ xảy ra khi không có bộ nhỏ hơn nào, nên mình đã xóa bộ 6.5 inch cũ (Bước 4) để slide 6.9 inch mới hiện trên mọi iPhone.
@@ -447,6 +448,127 @@ grep -o '"PRODUCT_PAGE_HEADER_ASSET"' openapi.oas.json | head -1
 
 Screenshot nên cho thấy app thật, nên hãy chụp và kiểm tra các màn hình trên iPhone hoặc iPad thật trước khi thiết kế dựa trên chúng. [Mirror Howl](/projects/mirror-howl) (mã nguồn mở tại https://github.com/proSamik/mirror-howl) là app Mac kiêm MCP server của mình, hiện màn hình iPhone hoặc iPad thật trên Mac và cho agent mở app, điều hướng bằng chạm, vuốt và gõ phím, đọc chữ trên màn hình và chụp screenshot. Đó là cách mình khuyên dùng để có ảnh chụp sạch, mới nhất và để bắt bug UI trước khi chúng lọt vào trang app: màn hình export trên iPad của mình vẫn ghi "On this iPhone", thứ phải sửa trong code chứ không phải trong ảnh.
 
+## Những điểm lắt léo khi gửi duyệt
+
+Ngày 14 tháng 12 năm 2026, mình chuẩn bị bốn app để gửi App Review (Viral Captions, AI Video Editor, Mirror Howl và Panda Stream) và gặp vài thứ mà các bước ở trên không nói tới. Dưới đây là những thứ ở phía API. Ghi chú review và checklist rủi ro khi review mà mình đã rà nằm trong [cách mình làm screenshot App Store, header và video search results bằng Claude Code](/blogs/app-store-screenshots-claude-code).
+
+### Thêm bộ iPhone 6.1 inch, và tạo set khi nó chưa có
+
+Media Manager mới trong App Store Connect hiện ô "iPhone with Dynamic Island (medium display)" là trống khi chỉ `APP_IPHONE_67` có screenshot. Upload bản 1179x2556 dưới dạng `APP_IPHONE_61` (`magick in.png -resize 1179x2556! -alpha off out.png` tạo ra một bản). Sau đó, asset library liệt kê các nhóm placement `IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE`, `IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE` và `IPAD_13_PROFILE`.
+
+Display type mới chưa có screenshot set, nên script thay thế phải tạo set thay vì giả định là nó đã tồn tại:
+
+```js
+const TYPE = 'APP_IPHONE_61';               // 1179x2556
+const sets = await api('GET', `/v1/appStoreVersionLocalizations/${LOC}/appScreenshotSets?include=appScreenshots`);
+let set = sets.data.find((s) => s.attributes.screenshotDisplayType === TYPE);
+if (!set) {
+  set = (await api('POST', '/v1/appScreenshotSets', { data: {
+    type: 'appScreenshotSets',
+    attributes: { screenshotDisplayType: TYPE },
+    relationships: { appStoreVersionLocalization: { data: { type: 'appStoreVersionLocalizations', id: LOC } } },
+  } })).data;
+  console.log('created set', set.id);
+} else {
+  for (const r of set.relationships.appScreenshots.data || []) await api('DELETE', `/v1/appScreenshots/${r.id}`);
+}
+// then reserve, PUT and commit each PNG exactly as in shots.cjs
+```
+
+App chỉ dành cho iPad (`TARGETED_DEVICE_FAMILY = 2`) có thể để trống các set iPhone.
+
+### Điền các trường mà Add for Review đòi
+
+App mới bắt đầu với vài trường bắt buộc chưa được đặt. Tất cả đều đặt được bằng API:
+
+```js
+// review-fields.cjs: copyright, content rights, categories
+const { api } = require('./asc.cjs');
+const APP = 'MY_APP_ID', VERSION = 'MY_VERSION_ID';
+
+(async () => {
+  await api('PATCH', `/v1/appStoreVersions/${VERSION}`, { data: { type: 'appStoreVersions', id: VERSION,
+    attributes: { copyright: '2026 My Name' } } });
+
+  await api('PATCH', `/v1/apps/${APP}`, { data: { type: 'apps', id: APP,
+    attributes: { contentRightsDeclaration: 'DOES_NOT_USE_THIRD_PARTY_CONTENT' } } });
+
+  // the app info that is still editable, not the live one
+  const info = (await api('GET', `/v1/apps/${APP}/appInfos`)).data
+    .find((i) => i.attributes.state !== 'READY_FOR_DISTRIBUTION');
+  await api('PATCH', `/v1/appInfos/${info.id}`, { data: { type: 'appInfos', id: info.id, relationships: {
+    primaryCategory: { data: { type: 'appCategories', id: 'PHOTO_AND_VIDEO' } },
+    secondaryCategory: { data: { type: 'appCategories', id: 'PRODUCTIVITY' } },
+  } } });
+})().catch((e) => { console.error(e.message); process.exit(1); });
+```
+
+Nếu category phụ đang giữ đúng category bạn muốn làm category chính, lệnh PATCH sẽ lỗi với "You may not select the same category twice". Hãy đổi category phụ sang cái khác trước, rồi mới đặt category chính.
+
+Khai báo age rating có khoảng 26 câu hỏi, và app mới bắt đầu với phần lớn câu chưa được trả lời. Lấy nó từ app info và trả lời tất cả trong một lệnh PATCH duy nhất. Đây là câu trả lời cho một app video không có nội dung người lớn; hãy đọc danh sách đầy đủ trong spec và trả lời trung thực cho app của bạn:
+
+```js
+const decl = (await api('GET', `/v1/appInfos/${info.id}/ageRatingDeclaration`)).data;
+await api('PATCH', `/v1/ageRatingDeclarations/${decl.id}`, { data: { type: 'ageRatingDeclarations', id: decl.id,
+  attributes: {
+    alcoholTobaccoOrDrugUseOrReferences: 'NONE', contests: 'NONE', gamblingSimulated: 'NONE',
+    gunsOrOtherWeapons: 'NONE', medicalOrTreatmentInformation: 'NONE', profanityOrCrudeHumor: 'NONE',
+    sexualContentGraphicAndNudity: 'NONE', sexualContentOrNudity: 'NONE', horrorOrFearThemes: 'NONE',
+    matureOrSuggestiveThemes: 'NONE', violenceCartoonOrFantasy: 'NONE', violenceRealistic: 'NONE',
+    violenceRealisticProlongedGraphicOrSadistic: 'NONE',
+    advertising: false, ageAssurance: false, datingAndRelationships: false, gambling: false,
+    healthOrWellnessTopics: false, lootBox: false, messagingAndChat: false, parentalControls: false,
+    sharedLocation: false, socialMedia: false, unrestrictedWebAccess: false, userGeneratedContent: false,
+  } } });
+```
+
+### Thông tin liên hệ và ghi chú review
+
+Thông tin liên hệ cho review và ghi chú App Review nằm trên `appStoreReviewDetails`. Mình chép thông tin liên hệ từ beta review details trên TestFlight của app, nên cả hai giống nhau:
+
+```js
+const beta = (await api('GET', `/v1/apps/${APP}/betaAppReviewDetail`)).data.attributes;
+const contact = {
+  contactFirstName: beta.contactFirstName, contactLastName: beta.contactLastName,
+  contactPhone: beta.contactPhone, contactEmail: beta.contactEmail,
+  demoAccountRequired: false,
+  notes: 'How to test, step by step. Companion apps and where to download them.',
+};
+const existing = (await api('GET', `/v1/appStoreVersions/${VERSION}/appStoreReviewDetail`)).data;
+if (existing) {
+  await api('PATCH', `/v1/appStoreReviewDetails/${existing.id}`, { data: {
+    type: 'appStoreReviewDetails', id: existing.id, attributes: contact } });
+} else {
+  await api('POST', '/v1/appStoreReviewDetails', { data: { type: 'appStoreReviewDetails', attributes: contact,
+    relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: VERSION } } } } });
+}
+```
+
+### Support URL và What's New trả về 409
+
+- **`supportUrl` không được là link `mailto:`.** Lệnh PATCH trên version localization trả về 409. Thêm một mục Support có email hỗ trợ của bạn vào một trang thật (mình thêm `#support` vào trang GitHub Pages của từng app) và dùng URL đó. `marketingUrl` có thể trỏ đến chỗ khác; của mình là các trang project trên site riêng.
+- **Không đặt được `whatsNew` cho version đầu tiên 1.0.** Nó trả về `409 STATE_ERROR`. Bỏ nó ra khỏi lệnh PATCH cho đến bản cập nhật đầu tiên.
+
+### TestFlight beta review bằng API
+
+Mỗi build cần được Beta App Review duyệt riêng; build cũ đã được duyệt không áp dụng sang build mới, và build hết hạn sau 90 ngày. Trước khi gửi một build, hãy điền phần "What to Test" của nó, tức là `whatsNew` trên `betaBuildLocalizations`:
+
+```js
+const BUILD = 'MY_BUILD_ID';
+const l10n = (await api('GET', `/v1/builds/${BUILD}/betaBuildLocalizations`)).data[0];
+await api('PATCH', `/v1/betaBuildLocalizations/${l10n.id}`, { data: { type: 'betaBuildLocalizations', id: l10n.id,
+  attributes: { whatsNew: 'Test the new caption styles and the export screen.' } } });
+
+await api('POST', '/v1/betaAppReviewSubmissions', { data: { type: 'betaAppReviewSubmissions',
+  relationships: { build: { data: { type: 'builds', id: BUILD } } } } });
+```
+
+Với hai build của mình, lệnh POST trả về `422 ENTITY_UNPROCESSABLE` kèm "Please try again later" mà không có lý do. What to Test đã được điền, email feedback và thông tin liên hệ đã có, `usesNonExemptEncryption` là false trên build, và các build được làm từ Xcode bản release. Nó vẫn từ chối. Hãy kiểm tra xem có banner thỏa thuận nào đang chờ trong App Store Connect không trước, rồi gửi ở đó: giao diện mới không có nút Submit trên trang nhóm, nhưng website hiện lý do thật ở chỗ API không hiện.
+
+### App Privacy chỉ làm được trên web UI
+
+Các câu trả lời App Privacy không có API, nên hãy làm trong App Store Connect. "Data Not Collected" hợp với app không có analytics và không có server. Với PostHog, mình khai báo Email, User ID, Product Interaction và Diagnostics cho mục "Analytics", cộng thêm Coarse Location (GeoIP) và Device ID (install ID của analytics), tất cả đều liên kết với người dùng và không cái nào dùng để tracking. Trong UI hiện tại, mỗi loại dữ liệu được publish riêng khi bạn hoàn tất hộp thoại của nó, và với mình, thêm một purpose vào loại đã lưu làm "Linked to user" bị đổi lại thành No, nên cuối cùng hãy kiểm tra lại từng loại.
+
 ## Xử lý lỗi
 
 | Triệu chứng | Nguyên nhân | Cách sửa |
@@ -459,6 +581,11 @@ Screenshot nên cho thấy app thật, nên hãy chụp và kiểm tra các màn
 | Asset vẫn báo AWAITING_UPLOAD hoặc UPLOAD_COMPLETE ngay sau khi commit | Việc xử lý chạy phía Apple và cần chút thời gian | Poll có chờ (mình dùng bước 6 s và tối đa 40 lần) thay vì kiểm tra một lần; việc xử lý vẫn đang tiếp tục |
 | Lần upload thứ hai với cùng `referenceName` bị từ chối | Reference name trong asset library không dùng lại được | Dùng một `referenceName` mới cho mỗi lần upload, ví dụ thêm ngày hoặc "v2" |
 | Header hoặc search asset mới cần thay cái đã gắn | Localization đã có một placement cùng loại | `GET /v1/appStoreVersionLocalizations/{id}/placements`, rồi `DELETE /v1/appAssetLibraryPlacements/{id}` của placement cùng loại, rồi gắn asset mới |
+| Media Manager hiện ô iPhone 6.1 inch là trống | Chỉ `APP_IPHONE_67` có screenshot | Upload PNG 1179x2556 vào `APP_IPHONE_61`; tạo set bằng `POST /v1/appScreenshotSets` nếu chưa có |
+| `POST /v1/betaAppReviewSubmissions` trả về 422 "Please try again later" | Response không có lý do | Điền What to Test, kiểm tra thông tin liên hệ và `usesNonExemptEncryption`, tìm thỏa thuận đang chờ, rồi gửi trong App Store Connect để xem lý do |
+| PATCH `supportUrl` trả về 409 | Link `mailto:` | Dùng một trang web thật có mục Support |
+| PATCH `whatsNew` trả về `409 STATE_ERROR` | Version đầu tiên 1.0 | Bỏ `whatsNew` ra cho đến bản cập nhật đầu tiên |
+| "You may not select the same category twice" | Category phụ đang giữ category bạn muốn làm category chính | PATCH category phụ sang category khác trước |
 
 ## Bảo mật
 
@@ -520,6 +647,10 @@ Rules:
 ### Screenshot 1290x2796 thì dùng display type nào?
 
 `APP_IPHONE_67`, bộ iPhone 6.9 inch. Với screenshot iPad 2732x2048 thì dùng `APP_IPAD_PRO_3GEN_129`. Nếu bạn gỡ các bộ iPhone nhỏ hơn, App Store Connect sẽ thu nhỏ bộ 6.9 inch cho các iPhone nhỏ hơn.
+
+### Vì sao App Store Connect báo thiếu screenshot iPhone 6.1 inch?
+
+Media Manager mới có một ô "iPhone with Dynamic Island (medium display)" riêng. Nếu bạn chỉ upload `APP_IPHONE_67`, ô đó hiện là trống. Upload bản 1179x2556 dưới dạng `APP_IPHONE_61`, và tạo screenshot set đó bằng `POST /v1/appScreenshotSets` trước nếu nó chưa có.
 
 ### Header và search results asset có cần duyệt riêng không?
 
