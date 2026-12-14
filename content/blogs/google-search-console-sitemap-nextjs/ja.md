@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz はインデックス登録後の順位を追跡できま�
 
 Google Search Console は、検索結果でサイトがどう表示されているかを確認できる Google 公式の無料ツールです。自分がサイトの所有者であることを確認し、サイトマップを送ってページを見つけてもらい、インデックスを妨げている問題をレポートで直していきます。この記事では、Next.js サイトの設定をひととおり順番に説明します。
 
+![図:Next.js アプリでは app/sitemap.ts が /sitemap.xml を、app/robots.ts が /robots.txt を生成し、robots.txt の Sitemap: 行がサイトマップを指します。Googlebot はまず robots.txt を読み、サイトマップからページを見つけます。Google Search Console では、1. DNS の TXT レコードでドメインプロパティを確認し、2. sitemap.xml を送信し、3. URL 検査でインデックス登録を 1 回だけリクエストし、4. ページのインデックス登録レポートで未登録、重複、noindex のステータスを直します。内部リンクがあると新しいページは早く見つかります。](https://cdn.prosamik.com/blogs/google-search-console-sitemap-nextjs/search-console-sitemap-nextjs-setup-diagram-20261214.webp)
+
 ## 先に結論
 
 ドメインプロパティを追加して DNS の TXT レコードで所有権を確認し、Next.js の `sitemap.ts` の仕組みで `sitemap.xml` を生成します。その URL を「サイトマップ」から送信し、主要なページは URL 検査でチェックしましょう。インデックスされるまでには、数日から数週間かかります。
