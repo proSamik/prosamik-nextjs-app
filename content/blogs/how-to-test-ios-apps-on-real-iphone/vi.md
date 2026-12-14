@@ -18,6 +18,8 @@ Simulator chạy nhanh, nhưng nó không cho bạn thấy hiệu năng thật, 
 
 ::youtube[uhiy6nbmLgU] Cách test app iOS trên iPhone thật (hướng dẫn đầy đủ cho người mới)
 
+![Sơ đồ: sáu bước theo thứ tự. Thêm Apple ID trong Xcode Accounts và chọn team, cắm cáp và chạm Trust This Computer, bật Developer Mode rồi khởi động lại, chọn iPhone làm đích chạy và bấm Run, tin cậy profile trong VPN and Device Management nếu cần, và tùy chọn bật Connect via network. Apple ID miễn phí có giới hạn, muốn chia sẻ build thì dùng TestFlight.](https://cdn.prosamik.com/blogs/how-to-test-ios-apps-on-real-iphone/xcode-real-iphone-setup-steps-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Thêm Apple ID vào Xcode và chọn nó làm signing team.
