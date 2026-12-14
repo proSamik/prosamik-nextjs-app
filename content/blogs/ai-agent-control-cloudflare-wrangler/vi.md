@@ -18,6 +18,8 @@ AI agent có thể chạy Wrangler CLI để liệt kê R2 bucket, kiểm tra Wo
 
 Kinh nghiệm của mình: phần quản lý DNS và nameserver của Cloudflare là tốt nhất trong những gì mình từng dùng. Mua domain ở registrar nào cũng được, sau đó trỏ nameserver về Cloudflare để quản lý DNS miễn phí, mà bạn vốn cũng cần Cloudflare cho R2 bucket. Xem [so sánh các registrar](/blogs/cheapest-domain-registrar-for-developers) và [R2 với Wrangler cho Next.js](/blogs/nextjs-cloudflare-r2-cdn-wrangler).
 
+![Sơ đồ: AI agent dùng một API token có phạm vi hẹp, CLOUDFLARE_API_TOKEN, chỉ cho một zone và có hạn dùng. Token này đi tới Wrangler CLI để quản lý R2 buckets và Workers, và tới Cloudflare API để quản lý DNS records. Bên dưới, mỗi lệnh thuộc một cấp: Read không cần duyệt, Reversible cần duyệt khi chạy production, Destructive phải chờ bạn nói yes rõ ràng.](https://cdn.prosamik.com/blogs/ai-agent-control-cloudflare-wrangler/ai-agent-cloudflare-wrangler-token-tiers-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Tạo một Cloudflare API token chỉ với những quyền mà việc cần làm đòi hỏi, export nó thành `CLOUDFLARE_API_TOKEN` trong shell của agent, rồi chạy `npx wrangler whoami` để xác nhận. Bắt đầu bằng các lệnh đọc (`r2 bucket list`, `versions list`, `secret list`). Coi `deploy`, `secret put` và sửa DNS là thao tác đảo ngược được, nhưng vẫn hỏi trước. Các lệnh `delete` thì phá hủy dữ liệu, cần bạn đồng ý rõ ràng.
