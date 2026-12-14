@@ -18,6 +18,8 @@ O Codex consegue escrever e corrigir o código de um app iOS, rodar builds e pre
 
 Eu não publiquei um app com o Codex para este post, então não há aqui uma história de lançamento em primeira pessoa. Os passos da Apple vêm da documentação oficial da Apple, e os do Codex, da documentação do CLI da OpenAI. Onde não consegui verificar uma flag ou um rótulo, eu aviso.
 
+![Diagrama: o Codex trabalha num sandbox com código, testes, correções de build e release notes. Os passos da Apple você faz à mão no Xcode e no App Store Connect: AGENTS.md e /permissions, Developer Program e registro do app, Product > Archive quando o código está pronto, upload com Distribute App, TestFlight com testers internos (o que quebra volta para o Codex) e, por fim, Submit for review para o App Review. Chaves de assinatura, Apple ID, upload e envio ficam longe do agente.](https://cdn.prosamik.com/blogs/launch-ios-app-app-store-with-codex/ios-app-store-launch-codex-diagram-20261214.webp)
+
 ## Resposta rápida
 
 Entre no Apple Developer Program, crie um registro do app no App Store Connect, gere um archive no Xcode (Product > Archive), envie com Distribute App, teste no TestFlight e depois envie o build para revisão. Use o Codex para mudanças de código, correção de builds e checklists, em um sandbox que não alcance suas chaves de assinatura nem sua conta.
