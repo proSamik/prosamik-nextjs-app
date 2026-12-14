@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz bổ sung dữ liệu SEO và độ hiển thị trên AI 
 
 Không có công cụ analytics nào tốt nhất cho mọi trường hợp. Chọn cái nào là tùy vào câu hỏi bạn muốn trả lời: bao nhiêu người vào site, họ làm gì trong sản phẩm, họ bỏ đi ở đâu, hay trang nào đang lên top tìm kiếm. Trong bài này mình đưa ra cách chọn theo từng câu hỏi và một bảng so sánh ngắn, để bạn chọn nhanh rồi đổi sau nếu cần.
 
+![Sơ đồ: Sáu câu hỏi, mỗi câu trỏ tới công cụ trả lời nó. Bao nhiêu lượt truy cập và từ đâu: Plausible hoặc Umami, hay Google Analytics. Người dùng dùng tính năng nào, bỏ dở đăng ký ở đâu và thực sự đã làm gì: event, funnel và session replay của PostHog. Truy vấn nào mang traffic tìm kiếm: Google Search Console. Câu trả lời AI nào trích dẫn mình: công cụ theo dõi AI visibility.](https://cdn.prosamik.com/blogs/best-analytics-tool-for-developers-self-hosted/analytics-tool-decision-by-question-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Blog đơn giản thì cứ dùng một công cụ nhẹ, tôn trọng quyền riêng tư như Plausible hoặc Umami. Sản phẩm có đăng ký và nhiều tính năng thì chọn PostHog để có event, funnel và session replay. Chỉ giữ Google Analytics nếu bạn cần các tích hợp với Google Ads và Search. Dùng công cụ nào thì cũng nên gắn thêm Google Search Console để có dữ liệu tìm kiếm.
