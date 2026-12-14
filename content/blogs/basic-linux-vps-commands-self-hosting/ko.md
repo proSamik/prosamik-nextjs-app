@@ -20,6 +20,8 @@ VPS는 SSH로 접속해서 쓰는 내 Linux 서버예요. Next.js 앱을 셀프 
 
 저는 Coolify로 호스팅하는 Next.js 앱 서버에서 이 명령어들을 써요. 방화벽과 Docker 관련 내용은 Ubuntu와 Docker 공식 문서, Coolify의 방화벽 페이지를 참고했어요.
 
+![다이어그램: Linux VPS 명령을 쓰는 순서대로 보여 줘요. 1. ssh root@<server-ip>로 로그인. 2. apt update와 apt upgrade -y로 업데이트. 3. df -h, free -h, htop으로 리소스 확인. 4. docker ps, docker logs, docker system df로 Docker 확인. 5. ufw allow 22와 ufw enable에 더해 프로바이더 방화벽까지 써요. 게시된 포트는 ufw를 우회하거든요. 6. image와 builder prune을 until=168h, flock -n으로 돌리는 주간 정리 cron. 빨간 상자는 데이터베이스 데이터가 들어 있을 수 있으니 볼륨은 절대 prune하지 말라고 경고하고, 회색 상자는 Coolify 내장 정리(매일, 디스크 80% 임계값, 볼륨은 기본 꺼짐)를 알려 줘요.](https://cdn.prosamik.com/blogs/basic-linux-vps-commands-self-hosting/linux-vps-commands-docker-cleanup-diagram-20261214.webp)
+
 ## 빠른 답변
 
 `ssh root@<server-ip>`로 로그인하고 `apt update && apt upgrade -y`를 실행해요. 디스크는 `df -h`, 메모리는 `free -h`로 확인하고, 프로세스는 `htop`으로 봐요. 컨테이너 목록은 `docker ps`, 로그는 `docker logs`로 읽어요. `ufw`로는 필요한 포트만 열되, Docker가 게시한 포트는 ufw를 우회할 수 있다는 점을 기억하세요. `docker image prune`과 빌드 캐시 정리는 cron으로 예약하고, 볼륨은 절대 함부로 정리하지 마세요.
