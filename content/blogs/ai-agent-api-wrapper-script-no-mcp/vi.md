@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz cung cấp dữ liệu SEO và AI search qua cả REST API
 
 Nhiều dịch vụ có REST API nhưng không có MCP server chính thức. Bạn vẫn có hai hướng đi tốt. Một là nhờ AI agent viết một script `.mjs` ngắn bọc vài endpoint bạn cần, kèm một file Markdown hướng dẫn để dùng lại mỗi lần. Hai là dùng MCP server của cộng đồng nếu có cái đáng tin. Bài này mình đi qua cả hai hướng, lấy App Store Connect API và các dịch vụ tương tự làm ví dụ, đồng thời chỉ cách kiểm tra một server bên thứ ba trước khi cho nó đụng vào tài khoản của bạn.
 
+![Sơ đồ: Đầu tiên là câu hỏi có MCP server cộng đồng nào đáng tin không. Nếu có, bạn kiểm tra trước: đọc code, xem rủi ro prompt injection, đánh cắp dữ liệu và các dấu hiệu tin cậy, rồi dùng với token chỉ đọc, phạm vi hẹp. Nếu không, agent viết scripts/myservice.mjs, script này đọc MY_SERVICE_TOKEN từ biến môi trường, gọi các endpoint của REST API và được mô tả trong docs/myservice.md cho phiên sau.](https://cdn.prosamik.com/blogs/ai-agent-api-wrapper-script-no-mcp/rest-api-wrapper-script-agent-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Tạo API token với quyền hẹp nhất có thể và để trong biến môi trường, không bao giờ để trong repo hay trong chat.
