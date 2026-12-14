@@ -18,6 +18,8 @@ Une route d'événements est un route handler Next.js sur ton propre domaine, qu
 
 Il te faut une app Next.js (App Router) et une destination qui accepte des événements en HTTP.
 
+![Schéma : le navigateur envoie un événement avec sendBeacon vers POST /api/events. Dans app/api/events/route.ts, il passe cinq contrôles dans l'ordre : Origin égale à MY_PUBLIC_APP_URL (sinon 403), sous le rate limit (429), body sous 2,000 octets (413), JSON valide (400), nom d'événement et path autorisés (422). Ensuite l'événement nettoyé part côté serveur avec Bearer MY_INGEST_TOKEN vers ton backend. Pour un simple proxy PostHog, utilise rewrites.](https://cdn.prosamik.com/blogs/nextjs-trace-events-route/nextjs-events-route-checks-diagram-20261214.webp)
+
 ## Réponse rapide
 
 Crée `app/api/events/route.ts` qui accepte uniquement le POST, limite la taille du body, valide le JSON contre une liste autorisée de noms d'événements et de champs, applique un rate limit par client, puis transmet l'événement nettoyé à ton backend avec un secret côté serveur. Renvoie `204` sans body. Ne transmets jamais les headers bruts, les cookies ni du texte libre. Si la destination est PostHog et que tu n'as besoin que d'un proxy, utilise `rewrites` dans `next.config` avec `skipTrailingSlashRedirect: true`.
