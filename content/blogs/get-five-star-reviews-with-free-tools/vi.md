@@ -18,6 +18,8 @@ Cách dễ nhất để có review tốt là xin ngay lúc người dùng vừa 
 
 ::youtube[SfOeUJ6q3H4] Review app iOS: cách hỏi người dùng đúng thời điểm
 
+![Sơ đồ: người dùng chạy công cụ miễn phí của bạn. Nếu không có kết quả nào được tải về, sao chép hay xem, ví dụ do lỗi hoặc đầu ra trống, thì không hiện gì. Nếu có, kiểm tra xem bạn đã hỏi trong trình duyệt này chưa, nếu rồi thì không hỏi lại. Nếu chưa, chờ một chút rồi hiện một modal đánh giá nhỏ với Leave a review chỉ một cú nhấp và Not now. Hãy hỏi mọi người đã thành công, không chỉ người hài lòng, vì Trustpilot và Google đều cảnh báo về review gating.](https://cdn.prosamik.com/blogs/get-five-star-reviews-with-free-tools/review-prompt-after-success-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Làm một tool miễn phí cho ra kết quả chỉ trong một bước.
