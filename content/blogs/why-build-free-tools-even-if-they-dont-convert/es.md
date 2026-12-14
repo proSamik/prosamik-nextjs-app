@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz sigue cómo posicionan y cómo se citan las páginas de tu
 
 Una herramienta gratis es una utilidad pequeña y útil de tu web que resuelve una sola tarea sin registro: convertir un archivo, comprobar un ajuste, generar un snippet. La mayoría de los visitantes nunca te pagará, y no pasa nada, porque la herramienta te devuelve el esfuerzo de otras formas. En este post te cuento qué valor tiene, cuáles son sus límites y cómo probarlo sin gastar mucho.
 
+![Diagrama: Alguien busca convert X to Y y llega a una herramienta gratuita con una entrada, una salida y sin registro. La mayoría se va al terminar la tarea, y es normal. Aun así la herramienta devuelve tráfico de búsqueda, backlinks, confianza, reseñas tras un resultado exitoso y aprendizaje a partir de búsquedas y uso. Todo eso alimenta la medición de resultados asistidos, con una revisión a los 90 días.](https://cdn.prosamik.com/blogs/why-build-free-tools-even-if-they-dont-convert/free-tool-value-loop-diagram-20261214.webp)
+
 ## La respuesta corta
 
 Crea herramientas gratis para ganar tráfico de búsqueda, enlaces, confianza y reseñas, no para vender de forma directa. Mide sesiones, backlinks, número de reseñas y registros asistidos, y mantén cada herramienta lo bastante pequeña como para hacerla en unos pocos días.
