@@ -18,6 +18,8 @@ Bạn có thể bán app Mac theo hai cách chính: qua Mac App Store với in-a
 
 ::youtube[GL1Q9ZC_7tQ] Chuyển app iOS sang macOS bằng SwiftUI
 
+![Sơ đồ: App Mac của bạn chia thành hai con đường. Đường A, Mac App Store, mang lại khả năng được tìm thấy trên store và thanh toán có sẵn: App Sandbox, in-app purchase qua StoreKit hoặc RevenueCat, Apple duyệt mỗi bản phát hành và cập nhật qua store. Đường B, bán trực tiếp với Developer ID, cho bạn quyền kiểm soát và email khách hàng: chứng chỉ Developer ID và Hardened Runtime, notarize và staple, file .dmg hoặc .zip đã ký, nhà cung cấp thanh toán hoặc merchant of record, cùng license key và trình cập nhật như Sparkle.](https://cdn.prosamik.com/blogs/launch-mac-app-with-payments/mac-app-store-vs-direct-sales-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Chọn Mac App Store nếu bạn muốn dễ được tìm thấy, có sẵn thanh toán và tự động cập nhật, đổi lại phải chấp nhận hoa hồng và quy tắc sandbox của Apple. Chọn phân phối trực tiếp nếu bạn muốn kiểm soát nhiều hơn và mức phí khác, đổi lại phải tự lo license, thanh toán, cập nhật và notarization. Nhiều developer làm cả hai.
