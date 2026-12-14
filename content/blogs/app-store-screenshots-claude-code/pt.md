@@ -4,9 +4,9 @@ seoTitle: Screenshots, header e vídeo da App Store com o Claude Code
 description: Como o Claude Code fez screenshots, vídeos de header e de resultados de busca da App Store para quatro apps com Figma e HyperFrames, e subiu tudo pela API.
 category: Apple App Store
 publishedAt: 2026-12-13T23:30:00+05:30
-updatedAt: 2026-12-14T13:00:00+05:30
+updatedAt: 2026-12-14T20:00:00+05:30
 order: 177
-readTime: 32 min
+readTime: 36 min
 primaryKeyword: app store screenshot generator
 keywords: [app store screenshot generator, app store header image, app store search results video, app store screenshots claude code, figma mcp app store screenshots, app store connect api screenshots, ai app store screenshots, app store product page header, app store screenshot sizes 2026, gerador de screenshots app store, screenshots app store com ia, imagem de header app store, vídeo dos resultados de busca app store, tamanhos de screenshots app store 2026]
 related: [app-store-connect-api-screenshots-header-search-assets, how-to-create-app-store-screenshots-figma, design-app-mockups-figma-ai-agent-mcp, ai-agent-test-app-real-iphone-android]
@@ -801,6 +801,89 @@ Todos os placements voltaram `ACTIVE`, e os vídeos ficaram em `PREPARE_FOR_SUBM
 
 Nada foi enviado para revisão nesta sessão. Tudo espera no rascunho da 2.0 até eu mesmo enviar.
 
+## Particularidades do envio
+
+Fazer os visuais levou um dia. Deixar os quatro apps (Viral Captions, AI Video Editor, Mirror Howl e Panda Stream) prontos para o App Review em 14 de dezembro de 2026 levou mais um dia de pequenos ajustes. Aqui vai cada um, com o que resolveu. As chamadas de API por trás deles, com scripts, estão [no guia da API do App Store Connect](/blogs/app-store-connect-api-screenshots-header-search-assets).
+
+### O Media Manager também quer um conjunto de iPhone de 6,1"
+
+O Media Manager mais novo do App Store Connect mostra o espaço "iPhone with Dynamic Island (medium display)" (iPhone com Dynamic Island, tela média) vazio quando você só subiu o conjunto de 6,7" (`APP_IPHONE_67`). Redimensionei os mesmos slides para 1179x2556 e subi como `APP_IPHONE_61`:
+
+```bash
+mkdir -p iphone-61
+for f in iphone/*.png; do
+  magick "$f" -resize 1179x2556! -alpha off "iphone-61/$(basename "$f")"
+done
+```
+
+Depois disso, a asset library mostra os grupos de placement `IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE`, `IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE` e `IPAD_13_PROFILE`. O tipo de tela novo ainda não tinha screenshot set, então um script de substituição precisa criar o conjunto quando ele não existe, em vez de supor que já existe. Um app só de iPad (`TARGETED_DEVICE_FAMILY = 2`, como o Panda Stream) pode deixar as abas de iPhone vazias.
+
+### TestFlight: cada build precisa da própria revisão beta
+
+- Cada build precisa da própria aprovação do Beta App Review. Um build antigo aprovado não passa a aprovação para o novo, e os builds do TestFlight expiram depois de 90 dias de qualquer jeito.
+- `POST /v1/betaAppReviewSubmissions` respondeu `422 ENTITY_UNPROCESSABLE` com "Please try again later" (tente de novo mais tarde) e nenhum motivo. Conferimos as causas de sempre: o "What to Test" estava vazio em um build, então preenchemos; o e-mail de feedback e o contato estavam definidos; `usesNonExemptEncryption` estava false; e os builds foram feitos com o Xcode de release. Mesmo assim, recusou.
+- O layout web mais novo não tem botão de Submit na página do grupo do TestFlight. Procure primeiro um banner de contrato pendente e depois envie pelo App Store Connect, que mostra o motivo real em vez de um 422 seco.
+
+### Support URL, URL de marketing e What's New
+
+- **A Support URL não pode ser um link `mailto:`.** O PATCH respondeu 409. Coloque uma seção de suporte com o seu e-mail de suporte numa página de verdade (adicionamos `#support` ao site no GitHub Pages de cada app) e aponte a Support URL para lá. A URL de marketing pode ser outra página; as nossas são as páginas dos projetos no prosamik.com.
+- **O What's New não pode ser definido numa primeira versão 1.0.** `whatsNew` respondeu `409 STATE_ERROR`. Deixe vazio até a primeira atualização.
+
+### Campos para preencher antes do Add for Review
+
+O App Store Connect pede todos estes antes do Add for Review, e a API consegue definir cada um:
+
+- `copyright` na versão da App Store.
+- A categoria principal e a secundária no app info. Se a secundária já tem a categoria que você quer como principal, aparece "You may not select the same category twice" (você não pode escolher a mesma categoria duas vezes), então troque a secundária primeiro.
+- `contentRightsDeclaration` no app.
+- A declaração completa de classificação etária. Ela tem umas 26 perguntas, e um app novo começa com a maioria sem resposta.
+- O contato e as notas para o App Review. Copiamos o contato dos detalhes da revisão beta do TestFlight do app.
+
+### App Privacy só pela interface web
+
+As respostas do App Privacy não podem ser definidas pela API, então faça no App Store Connect:
+
+- Um app sem analytics e sem servidor: "Data Not Collected" (dados não coletados).
+- Um app com PostHog: Email, User ID, Product Interaction e Diagnostics para "Analytics", mais Coarse Location (do GeoIP) e Device ID (o ID de instalação do analytics). Tudo vinculado ao usuário, nada usado para rastreamento.
+- Cada tipo de dado é publicado sozinho quando você termina o diálogo dele. Não existe um publicar único no fim.
+- Adicionar uma finalidade a um tipo de dado já salvo voltou o "Linked to user" (vinculado ao usuário) para No no nosso caso. Abra cada tipo de novo no fim e confira.
+
+### Notas de revisão para apps que precisam de um app companheiro
+
+O Mirror Howl precisa do Mirror Howl para Mac, e o recurso de controle precisa do Developer Mode do iOS 27. Um revisor que não sabe disso vai recusar, então as notas do App Review dizem:
+
+- como conseguir o app de Mac (um link para os releases no GitHub);
+- como testar, passo a passo;
+- que o app iOS usa só APIs públicas e que o controle vem dos serviços de dispositivo de desenvolvedor do macOS, os mesmos que o Xcode usa;
+- que todo o resto funciona sem Developer Mode.
+
+As notas do Panda Stream explicam onde baixar o emissor para Mac e como parear, e que transmitir ao vivo é opcional, porque precisa de uma stream key.
+
+### Um checklist de risco de revisão
+
+Antes de enviar, revisei cada app atrás das coisas que costumam fazer apps serem recusados:
+
+- **Passes com prazo vendidos como consumíveis.** Acesso que acaba deve ser uma assinatura ou uma assinatura não renovável.
+- **Marcas de concorrentes nas palavras-chave**, por exemplo "tiktok editor". Tire.
+- **"Beta" ou TestFlight na descrição da App Store.** A ficha da loja descreve o app lançado.
+- **Código GPL ou AGPL** num build da App Store. Confira a sua licença e a de cada dependência.
+- **Sign in with Apple** quando o app oferece login com Google.
+- **Exclusão de conta** dentro do app quando ele tem contas.
+- **Restore Purchases** quando ele vende alguma coisa.
+
+### Dois bugs nossos
+
+**O vídeo do HyperFrames congelava nas exportações do Subclip.** Um vídeo dentro de uma camada HyperFrames mostrava o primeiro frame durante o clipe inteiro. O renderizador só buscava frames de vídeo de endereços HTTPS públicos, e a mídia do projeto chegava para ele como um endereço `127.0.0.1`. Um segundo caminho de captura, usado nas exportações de segmentos e nos stills do `view_frame`, nunca injetava frames de vídeo. A correção, no código do AI Editor e chegando no próximo build do app, liga o vídeo do projeto na pasta de renderização como arquivos locais e usa o injetor de frames de vídeo do engine do HyperFrames. Dentro de uma camada HyperFrames, a mídia do projeto é referenciada assim:
+
+```html
+<video id="hero-v" class="clip" src="subclip-media://asset/<ASSET_ID>" muted playsinline
+       data-start="0" data-duration="5" data-track-index="1"></video>
+```
+
+Um projeto compartilhado do Subclip só toca um vídeo na página de showcase quando tem uma exportação completa e finalizada da versão atual. Depois de uma edição, exporte de novo para a página ter um vídeo da versão atual.
+
+**O editor de iOS arredondava a duração do projeto para cima, em segundos inteiros.** Um clipe que terminava em 12,03 s gerava um projeto de 13 s. Agora a duração é sempre igual ao fim do último item, cresce ao vivo enquanto você arrasta e volta ao lugar quando o arraste termina. Seja qual for a ferramenta que fez o seu vídeo, confira a duração real antes de subir: a linha do `ffprobe` no Passo 7 mostra isso.
+
 ## Solução de problemas
 
 | Sintoma | Causa | Solução |
@@ -821,6 +904,13 @@ Nada foi enviado para revisão nesta sessão. Tudo espera no rascunho da 2.0 at�
 | Um pulo visível quando o vídeo recomeça | Um tween não volta ao início, ou uma rolagem anda mais ou menos que um período | Termine cada tween onde ele começou, faça as rolagens andarem exatamente um período com `ease: "none"` e compare os stills de 0 s e do fim |
 | Um clipe dentro de um card pula no ponto do loop | O clipe não está no primeiro frame no fim | Faça crossfade de uma segunda cópia nos últimos 0,5 s para ela cair no primeiro frame |
 | As primeiras versões de três vídeos foram recusadas | Mostravam a interface do app, não o que ele faz | Mostre resultados: vídeos prontos, transmissões, um aparelho sendo controlado |
+| O Media Manager mostra o espaço do iPhone de 6,1" vazio | Só o conjunto de 6,7" (`APP_IPHONE_67`) foi enviado | Suba cópias de 1179x2556 como `APP_IPHONE_61`, criando o conjunto se ele não existir |
+| `POST /v1/betaAppReviewSubmissions` responde 422 "Please try again later" | Nenhum motivo informado; no nosso caso não era o What to Test vazio, o contato nem a criptografia | Procure um banner de contrato pendente e depois envie pelo App Store Connect para ver o motivo real |
+| Salvar a Support URL responde 409 | Um link `mailto:` não é aceito | Aponte para uma página de verdade com uma seção de suporte |
+| Definir o What's New responde `409 STATE_ERROR` | A versão é a primeira do app, a 1.0 | Pule o What's New até a primeira atualização |
+| "You may not select the same category twice" | A categoria secundária já tem a categoria que você quer como principal | Troque a secundária primeiro, depois a principal |
+| "Linked to user" volta a No no App Privacy | Adicionar uma finalidade a um tipo de dado salvo resetou o valor | Abra cada tipo de dado de novo no fim e defina outra vez |
+| Um vídeo numa camada HyperFrames fica congelado no primeiro frame numa exportação do Subclip | Builds antigos do app passavam a mídia do projeto para o renderizador como um endereço `127.0.0.1` | Atualize o app; referencie a mídia como `subclip-media://asset/<id>` |
 
 ## Segurança
 
@@ -882,7 +972,11 @@ Consegue. Eles passam pela App Asset Library: crie um asset de imagem ou vídeo 
 
 ### Quantos screenshots eu devo subir?
 
-Usei 6 por aparelho: uma capa com a promessa principal e depois uma função por slide. A Apple aceita até 10 por tamanho de tela. Suba o maior tamanho de iPhone e a Apple reduz para os iPhones menores, e é por isso que apaguei o conjunto antigo de 6,5 polegadas.
+Usei 6 por aparelho: uma capa com a promessa principal e depois uma função por slide. A Apple aceita até 10 por tamanho de tela. Suba o maior tamanho de iPhone e a Apple reduz para os iPhones menores, e é por isso que apaguei o conjunto antigo de 6,5 polegadas. O Media Manager mais novo ainda mostra vazio o espaço de 6,1 polegadas "iPhone with Dynamic Island (medium display)", então também subi cópias de 1179x2556 como `APP_IPHONE_61`.
+
+### Do que o App Store Connect precisa antes de o Add for Review funcionar?
+
+Além dos screenshots e de um build: o copyright, uma categoria principal e uma secundária, a declaração de direitos de conteúdo, o questionário completo de classificação etária, um contato de revisão com notas, uma Support URL que seja uma página web de verdade (não `mailto:`) e as respostas do App Privacy. Tudo menos o App Privacy pode ser definido com a API do App Store Connect; o App Privacy é só pela interface web.
 
 ### Dá para pular o Figma e gerar os slides direto?
 
