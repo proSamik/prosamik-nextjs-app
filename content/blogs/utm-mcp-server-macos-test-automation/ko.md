@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz는 기술 가이드가 "utm macos vm" 같은 키워드에�
 
 이 구성을 그대로 돌려 본 적은 아직 없어요. UTM, Apple, MCP 서버에 관한 내용은 업스트림 문서를 바탕으로 했고, 2026-11-17에 확인했어요. 대신 Windows 버전(macOS 호스트, UTM, Windows 11 ARM64 게스트)은 직접 테스트해 봤고, 호스트와 게스트를 연결하는 방식은 똑같아요. 그 이야기는 [UTM MCP server for Windows test automation](/blogs/utm-mcp-server-windows-test-automation)에 있어요.
 
+![다이어그램: UTM의 macOS 게스트를 에이전트가 쓸 수 있는 VM으로 만드는 6단계예요. Virtualization으로 macOS 12+ VM을 만들고, 일회용 사용자를 만들어 원격 로그인(Remote Login)을 켠 뒤, SSH로 localhost에서 macos-mcp를 띄워요. 손쉬운 사용(Accessibility)과 화면 기록(Screen Recording)은 SSH로 안 되니 게스트 GUI에서 한 번만 허용해요. VM을 스냅샷이나 클론으로 골든 카피로 만들고, 호스트에서 포트 8000을 터널링한 뒤 Claude Code에 macos-vm을 추가해요.](https://cdn.prosamik.com/blogs/utm-mcp-server-macos-test-automation/utm-macos-guest-mcp-setup-diagram-20261214.webp)
+
 ## 먼저 요약
 
 1. UTM에서 macOS VM을 만들어요(Virtualization, macOS 12+). 최신 IPSW는 알아서 다운로드돼요.
