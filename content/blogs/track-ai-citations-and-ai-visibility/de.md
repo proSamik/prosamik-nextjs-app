@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz führt KI-Sichtbarkeits-Checks und Rank-Tracking durch, b�
 
 KI-Sichtbarkeit heißt: Wie oft erwähnt ein KI-Assistent deine Marke oder zitiert deine Seiten, wenn Leute Fragen zu deinem Thema stellen? Anders als bei Rankings gibt es dafür keinen öffentlichen Report. Du misst es, indem du die Fragen selbst stellst und dir den Traffic ansiehst, der von KI-Produkten kommt. Diese Anleitung zeigt eine Methode, die von Hand funktioniert, und wo Automatisierung hilft.
 
+![Diagramm: Eine Schleife in fünf Schritten. 1, eine Liste mit 20 bis 50 echten Kundenfragen. 2, sie abgemeldet und mehrmals in den Assistenten ausführen. 3, jede Antwort protokollieren: erwähnt, verlinkt oder stattdessen zitiert. 4, die zitierten Quellen lesen und KI-Referral-Traffic prüfen. 5, Seiten verbessern, regelmäßig wiederholen und den eigenen Anteil vergleichen, dann monatlich von vorn. Darunter: Rankizz automatisiert die Läufe, ChatGPT Business Hub zeigt Erwähnungen, Klicks und Themen, nur für ChatGPT.](https://cdn.prosamik.com/blogs/track-ai-citations-and-ai-visibility/ai-citation-tracking-loop-diagram-20261214.webp)
+
 ## Quick answer
 
 1. Schreib 20 bis 50 echte Fragen auf, die deine Kunden stellen.
