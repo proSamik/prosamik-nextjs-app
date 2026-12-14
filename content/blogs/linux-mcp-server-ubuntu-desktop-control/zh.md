@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 通过网页应用、REST API 和 MCP 追踪关键词排�
 
 先说句实话。这是一篇查资料写出来的搭建指南，命令来自上游的 README 和文档，核对日期是 2026-11-17。我还没有完整跑过这套 Linux 配置。我实际跑过的是 Windows 版（UTM 里的 Windows 11 ARM64 虚拟机，`windows-mcp` 通过 HTTP 暴露在 8000 端口），Linux 的结构一样：智能体在 Mac 上，MCP 服务器在你要控制的机器里。上游里没法确认的地方，我都会直接说明。
 
+![示意图：Mac 上的 Claude Code 有一个 linux-vm 条目，指向 http://127.0.0.1:5200/mcp 并带 bearer token。ssh -N -L 5200 隧道连到在 Ubuntu on Xorg 桌面会话里启动的 computer-use-linux mcp --listen 127.0.0.1:5200。服务器读取 AT-SPI 无障碍树，用 xdotool、wmctrl 和 xprop 处理输入和窗口，在桌面应用里截图、点击、输入。不带 token 的请求返回 401，说明隧道已通。Wayland 需要更多配置，所以先从 X11 开始。](https://cdn.prosamik.com/blogs/linux-mcp-server-ubuntu-desktop-control/linux-mcp-server-ssh-tunnel-x11-diagram-20261214.webp)
+
 ## 简短结论
 
 文档里最短的路径是：在 Ubuntu 的 X11 会话里运行 `computer-use-linux`，监听 localhost，再通过 SSH 隧道访问。
