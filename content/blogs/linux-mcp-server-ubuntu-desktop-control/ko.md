@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz는 웹 앱, REST API, MCP로 키워드 순위와 AI 검색
 
 먼저 솔직하게 말씀드릴게요. 이 글은 조사해서 쓴 설정 가이드예요. 명령어는 업스트림 README와 문서에서 가져왔고, 2026-11-17에 확인했어요. 이 Linux 구성을 그대로 실행해 본 적은 아직 없어요. 제가 실제로 돌려 본 건 Windows 버전이에요(UTM의 Windows 11 ARM64 게스트에서 `windows-mcp`를 HTTP 8000번 포트로 띄웠어요). Linux도 구조는 같아요. 에이전트는 Mac에 있고, MCP 서버는 제어하려는 머신 안에 있어요. 업스트림에서 확인하지 못한 부분은 그때그때 밝혀 둘게요.
 
+![다이어그램: Mac의 Claude Code에는 bearer 토큰과 함께 http://127.0.0.1:5200/mcp를 쓰는 linux-vm 항목이 있어요. ssh -N -L 5200 터널이 Ubuntu on Xorg 데스크톱 세션에서 시작한 computer-use-linux mcp --listen 127.0.0.1:5200에 닿아요. 서버는 AT-SPI 접근성 트리를 읽고, 입력과 창 관리는 xdotool, wmctrl, xprop으로 처리해서 데스크톱 앱의 스크린샷, 클릭, 입력을 해요. 토큰 없는 요청은 401을 받는데, 이게 터널이 동작한다는 증거예요. Wayland는 설정이 더 필요하니 X11로 시작해요.](https://cdn.prosamik.com/blogs/linux-mcp-server-ubuntu-desktop-control/linux-mcp-server-ssh-tunnel-x11-diagram-20261214.webp)
+
 ## 빠른 답
 
 문서에 나온 가장 짧은 경로는 Ubuntu X11 세션에서 `computer-use-linux`를 localhost로 띄우고 SSH 터널로 접속하는 방법이에요.
