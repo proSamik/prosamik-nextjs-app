@@ -20,6 +20,8 @@ VPS 就是一台通过 SSH 控制的 Linux 服务器，自托管 Next.js 应用�
 
 这些命令我平时就在跑 Coolify 托管的 Next.js 应用的服务器上用。防火墙和 Docker 的细节来自 Ubuntu 和 Docker 的官方文档，以及 Coolify 的防火墙页面。
 
+![示意图：按使用顺序排列的 Linux VPS 命令。1. 用 ssh root@<server-ip> 登录。2. 用 apt update 和 apt upgrade -y 更新。3. 用 df -h、free -h 和 htop 查看资源。4. 用 docker ps、docker logs 和 docker system df 查看 Docker。5. 防火墙用 ufw allow 22 和 ufw enable，再加上服务商防火墙，因为发布的端口会绕过 ufw。6. 每周一次的清理 cron，用 image 和 builder prune，加 until=168h 和 flock -n。红框警告：永远不要 prune 卷，里面可能有数据库数据。灰框说明 Coolify 自带的清理：每天一次、磁盘阈值 80%、默认不清理卷。](https://cdn.prosamik.com/blogs/basic-linux-vps-commands-self-hosting/linux-vps-commands-docker-cleanup-diagram-20261214.webp)
+
 ## 快速回答
 
 先用 `ssh root@<server-ip>` 登录，再运行 `apt update && apt upgrade -y`。用 `df -h` 看磁盘空间，用 `free -h` 看内存，用 `htop` 看进程，用 `docker ps` 列出容器，用 `docker logs` 读日志。用 `ufw` 只开放需要的端口，但要记住，Docker 发布的端口可能绕过 ufw。最后用 cron 定时执行 `docker image prune` 和构建缓存清理（千万不要随手清理卷）。
