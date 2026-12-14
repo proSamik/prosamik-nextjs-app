@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz は、公開したガイドが検索で上位に出てい�
 
 Windows MCP サーバーとは、Windows の中で動き、デスクトップ操作を MCP ツールとして公開するプログラムです。エージェントが Windows を直接触るわけではありません。`Screenshot`、`Click`、`Type` といったツールをネットワーク越しに呼ぶと、サーバーが代わりに実行します。私が使ったのは、オープンソースの [Windows-MCP](https://github.com/CursorTouch/Windows-MCP) です。
 
+![図:Mac 上の Claude Code にある windows-vm エントリが、ポート 8000 の /mcp に HTTP で接続します。UTM 上の Windows 11 ARM VM では、リクエストが TCP 8000 を許可した Windows Firewall のルールを通って windows-mcp serve に届き、サーバーが Windows のデスクトップを操作します。スケジュールタスク windows-mcp-server がログイン時にサーバーを起動し、curl で 400 Missing session ID が返れば Mac から届いている証拠です。](https://cdn.prosamik.com/blogs/windows-mcp-server-for-mac-utm-vm/windows-mcp-server-utm-vm-diagram-20261214.webp)
+
 ## 先に結論
 
 Windows VM 側で、次の順に進めます。
