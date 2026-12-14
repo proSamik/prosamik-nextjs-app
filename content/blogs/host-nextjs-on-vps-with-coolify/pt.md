@@ -18,6 +18,8 @@ Você pode hospedar um app Next.js em um VPS Linux barato instalando o Coolify, 
 
 Eu rodo assim um site pequeno em Next.js 16, buildado com Railpack e sem Dockerfile no repositório, e um app maior buildado a partir de um Dockerfile. Os comandos e os caminhos da interface vêm da documentação do Coolify, a não ser quando eu digo que vêm da minha própria configuração.
 
+![Diagrama: no Deploy, o Coolify pega o repositório Git, faz o build com Railpack ou um Dockerfile em uma imagem Docker e roda como o contêiner do Next.js na porta 3000. Uma requisição do navegador para app.example.com segue o registro A até a VPS Linux, passa pelo firewall do provedor e pelo ufw, chega ao proxy do Coolify, que cuida do HTTPS nas portas 80 e 443, e segue para o contêiner.](https://cdn.prosamik.com/blogs/host-nextjs-on-vps-with-coolify/nextjs-vps-coolify-build-request-path-diagram-20261214.webp)
+
 ## Resposta rápida
 
 Alugue um servidor Linux zerado com pelo menos 2 núcleos de CPU, 2 GB de RAM e 10 GB livres de disco. Rode o script de instalação do Coolify como root, abra o painel na porta 8000 e crie a conta de administrador imediatamente. Depois crie um projeto, adicione seu repositório Git como recurso, escolha um build pack, defina a porta e um domínio, e faça o deploy.
