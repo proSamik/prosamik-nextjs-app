@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 会追踪你发布的教程在搜索中的排名和被 AI 
 
 下面的步骤和界面名称来自 Namecheap 和 Cloudflare 的官方文档。注册商经常改界面，操作前请先看一下当前页面。
 
+![示意图：按顺序走七步。确认可以转出（注册超过 60 天，最近没有转移过，也没改过注册人信息），记下所有 DNS 记录，在目标方准备好 DNS，在 Namecheap 的 Transfer Out 里解锁域名并获取 Auth Code，在新注册商处输入这个代码，批准后最多等 5 天，最后验证。DNS 记录全程不变，网站不会掉线。](https://cdn.prosamik.com/blogs/transfer-domain-namecheap-to-another-registrar/namecheap-domain-transfer-out-steps-diagram-20261214.webp)
+
 ## 快速回答
 
 在 Namecheap 中进入 Domain List，点击 Manage，打开 Sharing & Transfer 标签页，在 Transfer Out 里解锁域名并获取 Auth Code。这个码会发到 Registrant 邮箱，它可能和你的账号邮箱不同。到新注册商那里发起转移，粘贴 Auth Code，收到释放确认邮件就批准。整个过程中要保持 DNS 正常解析。
