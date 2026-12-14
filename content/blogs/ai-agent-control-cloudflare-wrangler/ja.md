@@ -18,6 +18,8 @@ AI エージェントは Wrangler CLI を使って R2 バケットの一覧、Wo
 
 私の経験では、Cloudflare の DNS 管理とネームサーバーは、これまで使った中でいちばん使いやすいです。どのレジストラでドメインを買っても、ネームサーバーを Cloudflare に向ければ DNS 管理は無料ですし、R2 バケットを使うなら結局 Cloudflare は必要になります。[レジストラの比較](/blogs/cheapest-domain-registrar-for-developers)と、[Next.js 向けの Wrangler による R2 設定](/blogs/nextjs-cloudflare-r2-cdn-wrangler)も参考にしてください。
 
+![図:AIエージェントは、1つのゾーンに限定し有効期限を付けたスコープ付きAPIトークン（CLOUDFLARE_API_TOKEN）を使います。トークンでWrangler CLIからR2 bucketsとWorkersを、Cloudflare APIからDNS recordsを扱います。下段では、すべてのコマンドが3段階のどれかに入ります。Readは承認不要、Reversibleは本番で承認が必要、Destructiveは明確な「yes」を待ちます。](https://cdn.prosamik.com/blogs/ai-agent-control-cloudflare-wrangler/ai-agent-cloudflare-wrangler-token-tiers-diagram-20261214.webp)
+
 ## 先に結論
 
 作業に必要な権限だけを付けた Cloudflare API トークンを作り、エージェントのシェルで `CLOUDFLARE_API_TOKEN` として export し、`npx wrangler whoami` で確認します。最初は読み取りコマンド(`r2 bucket list`、`versions list`、`secret list`)から始めましょう。`deploy`、`secret put`、DNS の編集は元に戻せる操作として扱い、実行前に確認を取ります。`delete` 系は取り返しがつかないので、必ず明示的に承認してからにします。
