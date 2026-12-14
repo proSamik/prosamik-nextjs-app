@@ -18,6 +18,8 @@ The simulator is fast, but it cannot show real performance, camera, push notific
 
 ::youtube[uhiy6nbmLgU] How to Test iOS Apps on Real iPhone (Complete Setup for Beginners)
 
+![Diagram: six setup steps in order. Add your Apple ID in Xcode Accounts and pick the team, plug in the cable and tap Trust This Computer, turn on Developer Mode and restart, pick the iPhone as destination and Run, trust your profile in VPN and Device Management if needed, and optionally connect via network. A free Apple ID has limits, so share builds with TestFlight.](https://cdn.prosamik.com/blogs/how-to-test-ios-apps-on-real-iphone/xcode-real-iphone-setup-steps-diagram-20261214.webp)
+
 ## Quick answer
 
 1. Add your Apple ID to Xcode and pick it as the signing team.
