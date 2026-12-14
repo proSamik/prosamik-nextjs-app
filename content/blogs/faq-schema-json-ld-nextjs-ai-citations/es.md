@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz sigue tus posiciones y tus citas en IA, y sus extensiones 
 
 Los datos estructurados son JSON legible por máquinas que metes en tu página para describir qué es: un artículo, una lista de preguntas y respuestas, una ruta de migas de pan. Los buscadores lo usan para entender la página, y una página bien estructurada le da a las IA pasajes limpios que citar. En esta guía te enseño cómo añadirlo en Next.js y qué evitar.
 
+![Diagrama: el frontmatter y el FAQ visible generan tres schemas a partir de los mismos datos: Article o BlogPosting, BreadcrumbList y FAQPage, este último solo si el FAQ es visible. Los tres van en una etiqueta script de tipo application/ld+json renderizada en el servidor, con < escapado. Google lo usa para entender la página, aunque los resultados enriquecidos de FAQ son limitados, y los parsers de IA reciben pares claros de pregunta y respuesta. Valida con el Rich Results Test y luego con el Schema Markup Validator, y marca solo lo que el lector ve.](https://cdn.prosamik.com/blogs/faq-schema-json-ld-nextjs-ai-citations/nextjs-json-ld-faq-schema-diagram-20261214.webp)
+
 ## La respuesta corta
 
 Renderiza una etiqueta `<script type="application/ld+json">` en el componente de tu página para `Article`, `BreadcrumbList` y, si la página tiene un FAQ visible, `FAQPage`. Los datos tienen que coincidir con lo que ve el lector. Valídalos con la Prueba de resultados enriquecidos de Google y con el Schema Markup Validator.
