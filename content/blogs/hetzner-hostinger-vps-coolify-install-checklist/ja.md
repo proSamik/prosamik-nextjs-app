@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz は公開したガイドの検索順位や AI 検索での
 
 ここでは詳しい解説は繰り返しません。このあと Next.js アプリをデプロイするなら [Coolify で VPS に Next.js をホストする方法](/blogs/host-nextjs-on-vps-with-coolify)を、プロバイダーの比較は [Hostinger と Hetzner のセルフホスティング比較](/blogs/hostinger-vs-hetzner-vps-self-hosting)を読んでください。
 
+![図:14ステップのチェックリストを1本の流れで示しています。HetznerかHostingerを選び、SSHキーを作り、Ubuntu LTSのサーバーを作成してログインし、システムを更新し、root以外のユーザーを追加します。次にファイアウォールを2層で設定し、Cloudflare Tunnelを置き、rootでCoolifyをインストールし、すぐに管理者アカウントを作ります。その後DNS、HTTPS、小さな最初のアプリ、サーバー外へのバックアップと進みます。あとからCoolifyがSSH経由でサーバーを追加できます。](https://cdn.prosamik.com/blogs/hetzner-hostinger-vps-coolify-install-checklist/vps-coolify-install-checklist-steps-diagram-20261214.webp)
+
 ## 先に結論
 
 SSH 鍵つきで Ubuntu の VPS を作り、アップデートして、root 以外のユーザーを作ります。プロバイダーのダッシュボードのファイアウォールと `ufw` を設定し、前段に Cloudflare Tunnel を置いてから、root で Coolify の公式インストールスクリプトを実行します。ダッシュボードはポート 8000 で開き、すぐに管理者アカウントを作成してください。そのあとドメインに A レコードを設定し、HTTPS を有効にして、アプリを 1 つデプロイし、バックアップを設定します。Coolify のドキュメントにある公式のインストールコマンドはこちらです。
