@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz liefert Daten zu SEO und Sichtbarkeit in KI-Suchen, die di
 
 Das eine beste Analytics-Tool gibt es nicht. Welches zu dir passt, hängt davon ab, was du wissen willst: wie viele Leute vorbeikommen, was sie in deinem Produkt machen, wo sie abspringen oder wie deine Seiten in der Suche abschneiden. Hier bekommst du einen klaren Entscheidungsweg und einen kurzen Vergleich, damit du schnell wählen und später ohne Drama wechseln kannst.
 
+![Diagramm: Sechs Fragen, jede zeigt auf das Tool, das sie beantwortet. Wie viele Besuche und woher: Plausible oder Umami, alternativ Google Analytics. Welche Features genutzt werden, wo Nutzer beim Signup abspringen und was ein Nutzer wirklich getan hat: PostHog mit Events, Funnels und Session Replay. Welche Suchanfragen Traffic bringen: Google Search Console. Welche KI-Antworten mich zitieren: ein AI-Visibility-Tracker.](https://cdn.prosamik.com/blogs/best-analytics-tool-for-developers-self-hosted/analytics-tool-decision-by-question-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 Für einen einfachen Blog reicht ein schlankes, datenschutzfreundliches Tool wie Plausible oder Umami. Hast du ein Produkt mit Registrierung und Features, nimm PostHog für Events, Funnels und Replays. Google Analytics lohnt sich nur noch, wenn du die Anbindung an Google Ads und die Suche brauchst. Egal, wofür du dich entscheidest: Die Suchdaten holst du dir zusätzlich aus der Google Search Console.
