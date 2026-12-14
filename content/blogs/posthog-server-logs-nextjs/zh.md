@@ -18,6 +18,8 @@ PostHog 可以把 Next.js 的服务端日志和你的分析数据、错误信息
 
 我自己的网站用 PostHog 做分析，但还没在自己的应用里跑过 PostHog Logs，所以下面关于它的内容都来自 PostHog 的文档。用之前请对照最新文档核实细节。
 
+![示意图：运行在 Node.js runtime 的 Next.js 路由有两条路通往 PostHog Logs。A 是原生 logger，用 posthog-node 5.65 及以上调用 posthog.logger.info()，配置最少。B 用你自己的 OpenTelemetry SDK，由 instrumentation.ts 在 NEXT_RUNTIME 为 nodejs 时启动，logger.emit() 经 OTLP 日志导出器发到 /i/v1/logs。两者都用 us 或 eu 主机和项目 token。永远不要记录 token、cookie、请求头或个人数据。](https://cdn.prosamik.com/blogs/posthog-server-logs-nextjs/posthog-logs-nextjs-two-paths-diagram-20261214.webp)
+
 ## 简短回答
 
 安装 `posthog-node` 5.65.0 或更高版本，创建客户端时加上 `logs: { serviceName: 'my-app' }`，然后调用 `posthog.logger.info('message', { attributes })`。如果你更想用 OpenTelemetry，就安装 OTLP 日志导出器，把日志发到 `https://us.i.posthog.com/i/v1/logs`（EU 用对应的域名），并带上 `Authorization: Bearer <project token>`。两种方式都在 `instrumentation.ts` 里，放在 Node.js 运行时判断之内启动。用的是项目 token，不是个人 API 密钥。
