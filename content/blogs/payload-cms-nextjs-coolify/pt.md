@@ -18,6 +18,8 @@ O Payload é um CMS que roda dentro do seu app Next.js. Então fazer o deploy de
 
 Eu não fiz deploy do Payload para escrever este post. Os fatos sobre o Payload vêm da página oficial de deploy. Os detalhes de Coolify e Docker vêm dos meus próprios deploys de Next.js no Coolify, descritos de forma genérica.
 
+![Diagrama: o repositório Git passa pelo Dockerfile build pack do Coolify (output: standalone) e roda como o container Next.js + Payload no projeto do Coolify, com node server.js na porta 3000. app.example.com/admin chega por HTTPS pelo proxy do Coolify. As variáveis de runtime PAYLOAD_SECRET e DATABASE_URL vão para o app, DATABASE_URL aponta para o Postgres interno e os uploads vão para um plugin de storage, para sobreviver aos deploys.](https://cdn.prosamik.com/blogs/payload-cms-nextjs-coolify/payload-cms-coolify-deploy-diagram-20261214.webp)
+
 ## Resposta rápida
 
 Defina `output: 'standalone'` no `next.config`, faça o build com um Dockerfile multi-stage que rode com um usuário não root e inicie `node server.js` com `HOSTNAME=0.0.0.0`, e passe `PAYLOAD_SECRET` e `DATABASE_URL` para o container como variáveis de runtime. Adicione um recurso de Postgres no Coolify, ative um healthcheck e configure um plugin de armazenamento em nuvem se o sistema de arquivos não for persistente.
