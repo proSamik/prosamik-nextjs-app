@@ -18,6 +18,8 @@ En esta guía te cuento cómo ver y usar un escritorio Ubuntu desde tu Mac por R
 
 Los comandos salen de la documentación de Ubuntu y xrdp y de guías de la comunidad, revisadas el 2026-11-17. No he probado esta configuración exacta en Linux yo mismo. Lo que no pude verificar lo he marcado.
 
+![Diagrama: Windows App en el Mac añade el PC por su <vm-ip> y se conecta por RDP en TCP 3389 al servicio xrdp de Ubuntu. xrdp lee ~/.xsession con xfce4-session y abre una sesión X11 nueva con XFCE en cada login, donde puede correr un servidor MCP de control del escritorio. Notas: entre redes, usa un túnel con ssh -N -L 3390:127.0.0.1:3389, y si ves una pantalla negra, usa XFCE en lugar de GNOME y cierra la sesión local.](https://cdn.prosamik.com/blogs/rdp-from-mac-to-linux/rdp-mac-ubuntu-xrdp-xfce-diagram-20261214.webp)
+
 ## Respuesta rápida
 
 1. En Ubuntu: `sudo apt install -y xfce4 xfce4-goodies xrdp`
