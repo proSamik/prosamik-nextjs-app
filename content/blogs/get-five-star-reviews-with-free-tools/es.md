@@ -18,6 +18,8 @@ La forma más fácil de conseguir buenas reseñas es pedirlas justo cuando la pe
 
 ::youtube[SfOeUJ6q3H4] Reseñas en apps de iOS: cómo pedírselas a los usuarios en el momento justo
 
+![Diagrama: alguien usa tu herramienta gratuita. Si no descargó, copió ni vio ningún resultado, por ejemplo tras un error o una salida vacía, no muestres nada. Si lo hizo, comprueba si ya le preguntaste en este navegador y, si es así, no vuelvas a preguntar. Si no, espera un momento y muestra un pequeño modal de reseña con Leave a review en un clic y Not now. Pregunta a todos los que tuvieron éxito, no solo a los contentos, porque Trustpilot y Google advierten contra el review gating.](https://cdn.prosamik.com/blogs/get-five-star-reviews-with-free-tools/review-prompt-after-success-diagram-20261214.webp)
+
 ## Respuesta rápida
 
 1. Crea una herramienta gratis que dé un resultado en un solo paso.
