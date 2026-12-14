@@ -18,6 +18,8 @@ Database Postgres trên Coolify chưa được coi là an toàn cho đến khi b
 
 Setup của mình là một site Next.js chạy trên Coolify, còn Postgres là một resource riêng trong Coolify. Phần hành vi của Coolify bên dưới lấy từ tài liệu backup chính thức của Coolify, còn các lệnh restore lấy từ tài liệu PostgreSQL. Mình không đưa số liệu về dung lượng hay thời gian backup của mình, vì mình chưa có số đã kiểm chứng để chia sẻ.
 
+![Sơ đồ: dùng + Add schedule để thêm lịch (cron, daily, hourly hoặc weekly) cho resource Postgres trong Coolify, resource này ghi bản dump định kỳ vào /data/coolify/backups trên cùng server, nơi bạn đặt retention. Bước upload đưa một bản sao ra ngoài server, lên S3, SFTP, FTPS hoặc WebDAV. pg_restore -O nạp bản đó vào restore_test, một database dùng xong bỏ, rồi bạn kiểm tra dữ liệu bằng \dt, count(*) và app staging.](https://cdn.prosamik.com/blogs/postgres-backups-coolify/coolify-postgres-backup-restore-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Mở resource Postgres trong Coolify, chọn **Backups**, chọn **+ Add**, nhập một cron expression hoặc tên tần suất như `daily`, rồi chọn **Add schedule**. Đặt retention, thêm một nơi lưu ngoài server, sau đó restore một bản sao vào database dùng một lần và kiểm tra các bảng của app. Backup mà bạn chưa từng restore thì chỉ là một cái file.
