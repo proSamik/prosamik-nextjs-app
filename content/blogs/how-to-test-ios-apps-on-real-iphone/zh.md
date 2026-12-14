@@ -18,6 +18,8 @@ rankizzBlurb: 应用准备好对外分享后，Rankizz 可以追踪它的落地�
 
 ::youtube[uhiy6nbmLgU] 如何在 iPhone 真机上测试 iOS 应用（新手完整设置指南）
 
+![示意图：按顺序的六个步骤。在 Xcode Accounts 添加 Apple ID 并选择团队，连上数据线并点 Trust This Computer，打开 Developer Mode 并重启，把 iPhone 选为运行目标后点 Run，需要时在 VPN and Device Management 里信任描述文件，也可以选择开启 Connect via network。免费 Apple ID 有限制，分享 build 要用 TestFlight。](https://cdn.prosamik.com/blogs/how-to-test-ios-apps-on-real-iphone/xcode-real-iphone-setup-steps-diagram-20261214.webp)
+
 ## 简短回答
 
 1. 在 Xcode 里添加 Apple ID，并选为签名团队。
