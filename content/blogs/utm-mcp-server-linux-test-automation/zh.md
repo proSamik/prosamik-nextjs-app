@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 追踪你的 UTM 和 MCP 教程在搜索中的排名，以
 
 这是一篇查资料整理出来的指南，不是踩坑实录。命令来自 UTM 官方文档和 `computer-use-linux` 的 README，核对日期是 2026-11-17。这套 Linux 方案我还没实际跑过。我跑过的是 Windows 版：UTM 里的 Windows 11 ARM64 虚拟机，用 Shared Network（得到 `192.168.x.x` 的地址），`windows-mcp` 跑在 8000 端口。下面的 Linux 流程照着这个思路来。
 
+![示意图：在 Mac 上，Claude Code 里带 bearer token 的 linux-vm 条目经过 5200 端口的 ssh -N -L 隧道。在 UTM（QEMU 后端、Shared Network）里，它到达监听 127.0.0.1:5200 的 computer-use-linux。这个服务器在 Ubuntu on Xorg 会话中操作 MyApp，下面是客户机工具和 Ubuntu 24.04 ARM64。每次跑完，utmctl 恢复 clean-mcp-ready 快照。](https://cdn.prosamik.com/blogs/utm-mcp-server-linux-test-automation/utm-ubuntu-guest-mcp-stack-diagram-20261214.webp)
+
 ## 简短回答
 
 1. 在 UTM 里创建 Ubuntu 24.04 ARM64 虚拟机，网络选 Shared Network。
