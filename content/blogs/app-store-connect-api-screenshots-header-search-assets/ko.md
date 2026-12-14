@@ -48,6 +48,10 @@ iOS 27은 App Store에 앱을 보여 주는 크리에이티브 에셋을 두 개
 
 ![Viral Captions의 3840x1646 App Store 제품 페이지 헤더를 축소해 보여 줘요. 위쪽에 Subclip 로고와 파란색과 청록색 워드마크, "Add viral captions in one tap" 헤드라인이 있고, 크리에이터가 말하는 세로형 캡션 스타일 카드 7장이 한 줄로 놓여 있어요. 가운데 카드의 "Dynamic Captions"를 비롯해 "moments people REMEMBER", "right captions can", "If your videos", "building with Subclip", "that already look good feel native"가 보이고, 노란 3D 손가락이 "tap"이라는 단어를 누르고 있어요](https://cdn.prosamik.com/blogs/app-store-connect-api-screenshots-header-search-assets/header-asset-20261213.webp)
 
+그 정지 헤더는 첫 버전이었어요. 하루 뒤에 6초짜리 헤더 동영상으로 바꿨어요. 손이 "tap"을 누르는 동안 로고와 헤드라인이 가운데에서 시작하고, 텍스트가 위쪽으로 미끄러지듯 올라가고, 캡션 동영상 7개가 하나씩 나타나고, 마지막에 모든 카드가 함께 반짝여요. 올리는 방법은 같은 App Asset Library 흐름이었어요. 예전 헤더 placement를 지운 다음, 새 `referenceName`을 단 `appAssetLibraryVideos` 에셋으로 올렸어요(아래 "이미 배치한 헤더나 검색 에셋 교체하기" 참고).
+
+![Viral Captions 헤더 동영상 애니메이션이에요. 노란 3D 손가락이 물결과 함께 "tap"을 누르는 동안 Subclip 로고와 "Add viral captions in one tap"이 가운데에 있고, 텍스트가 위쪽으로 미끄러지듯 올라가고, 크리에이터가 나오는 세로형 캡션 스타일 동영상 7개가 왼쪽에서 오른쪽으로 하나씩 나타나고, 마지막에 모든 카드가 함께 반짝여요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-header-video-20261213.webp)
+
 검색 결과 에셋은 1920x1280, 30fps, 정확히 5.0초짜리 동영상이고 오디오 트랙이 없어요. 위에는 로고와 헤드라인이 있고, 아래에는 캡션 카드 7열이 벽처럼 세로로 스크롤돼요. 열마다 번갈아 위아래로 움직여요. 각 열은 5초 동안 정확히 한 주기만큼 움직여서, 마지막 프레임이 첫 프레임과 같아지고 루프가 끊김 없이 이어져요.
 
 ![1920x1280 검색 결과 동영상의 0초, 1.25초, 2.5초 프레임 세 장이에요. 각 프레임 위쪽 흰 배경에 Subclip 로고와 "Add viral captions in one tap" 헤드라인이 있고, 그 아래에 크리에이터가 나오는 캡션 스타일 카드 7열이 프레임마다 위아래로 움직여요](https://cdn.prosamik.com/blogs/app-store-connect-api-screenshots-header-search-assets/search-video-frames-20261213.webp)
