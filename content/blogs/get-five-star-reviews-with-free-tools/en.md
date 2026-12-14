@@ -18,6 +18,8 @@ The easiest way to collect good reviews is to ask at the moment a person has jus
 
 ::youtube[SfOeUJ6q3H4] iOS App Reviews: How to Ask Users at the Right Time
 
+![Diagram: a user runs your free tool. If no result was downloaded, copied or viewed, for example after an error or an empty output, show nothing. If it was, check whether you already asked in this browser, and if so, do not ask again. If not, wait a moment and show a small review modal with a one-click Leave a review option and Not now. Ask everyone who succeeds, not only happy users, because Trustpilot and Google warn against review gating.](https://cdn.prosamik.com/blogs/get-five-star-reviews-with-free-tools/review-prompt-after-success-diagram-20261214.webp)
+
 ## Quick answer
 
 1. Build a free tool that produces a result in one step.
