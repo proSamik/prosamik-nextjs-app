@@ -18,6 +18,8 @@ RevenueCat 夹在你的应用和 App Store 之间，所以需要获得访问你 
 
 ::youtube[dKrKa27ECQg] 如何连接 RevenueCat 和 App Store Connect：完整设置指南
 
+![示意图：在 App Store Connect 里创建订阅产品、一个 In-App Purchase 密钥（.p8 文件、Key ID、Issuer ID）和一个权限尽量小的 App Store Connect API 密钥。密钥上传到 RevenueCat 中 bundle ID 相同的 App Store app，用来验证购买，API 密钥则用来导入产品。凭据验证通过后，在真机上完成的沙盒购买会出现在客户视图里。](https://cdn.prosamik.com/blogs/how-to-connect-revenuecat-to-app-store-connect/revenuecat-app-store-connect-keys-diagram-20261214.webp)
+
 ## 简短回答
 
 1. 在 App Store Connect 创建应用和订阅商品。
