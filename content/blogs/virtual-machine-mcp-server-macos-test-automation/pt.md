@@ -18,6 +18,8 @@ Neste guia você monta um ambiente de testes de macOS repetível para agentes de
 
 Ainda não rodei essa configuração. Os comandos e os dados dos produtos vêm da documentação oficial, conferida em 2026-11-17. Quando uma fonte não dizia nada ou se contradizia, eu aviso.
 
+![Diagrama: a VM mestre tem macOS, um usuário descartável, Remote Login, macos-mcp e as permissões de Accessibility e Screen Recording concedidas uma vez. Cada execução copia a VM com tart clone, liga com tart run, pega o IP com tart ip, abre um túnel SSH para a porta 8000, roda o teste do agente pelo servidor macos-vm e apaga o clone com tart stop e tart delete. A VM mestre fica intocada.](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-macos-test-automation/macos-vm-golden-clone-loop-diagram-20261214.webp)
+
 ## Resposta rápida
 
 1. Escolha um hipervisor que suporte convidados macOS em Apple Silicon. O Tart é o mais fácil de automatizar; o UTM é a opção gráfica mais simples.
