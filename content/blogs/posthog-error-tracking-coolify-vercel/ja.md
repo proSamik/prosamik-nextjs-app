@@ -18,6 +18,8 @@ PostHog は、Coolify でも Vercel でも動く Next.js アプリのエラー�
 
 サーバーログの送信については触れません。そちらは [Next.js のサーバーログを PostHog に送る方法](/blogs/posthog-server-logs-nextjs)をどうぞ。
 
+![図:CoolifyまたはVercel上のNext.jsアプリでは、ブラウザがposthog-jsでエラーとイベントを自分のドメインの/yourpathに送り、next.configのrewritesがそれをPostHogへ転送します。そのため広告ブロッカーに落とされません。サーバー側の例外はinstrumentation.tsのonRequestErrorで送ります。PostHogのError trackingは例外をイベントやユーザーの隣に並べ、AIエージェントはPostHog MCPサーバー経由で問い合わせられます。請求上限を設定すればコストも小さく抑えられます。](https://cdn.prosamik.com/blogs/posthog-error-tracking-coolify-vercel/posthog-nextjs-error-tracking-proxy-diagram-20261214.webp)
+
 ## 先に結論
 
 `posthog-js` をインストールし、`instrumentation-client.ts` で `capture_exceptions: true` を付けて初期化します。`error.tsx` と `global-error.tsx` では `posthog.captureException(error)` を呼び、サーバー側のエラーは PostHog の Next.js ガイドにあるサーバーフックで拾います。ブラウザが自分のドメインのパスと通信するように、`next.config` に rewrite を追加します。収集するのはエラーと、少数のキーイベントだけにして、課金の上限も設定しておきましょう。
