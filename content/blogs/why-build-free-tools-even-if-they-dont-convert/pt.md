@@ -16,6 +16,8 @@ rankizzBlurb: O Rankizz acompanha como as páginas das suas ferramentas grátis 
 
 Uma ferramenta grátis é um utilitário pequeno e útil no seu site que resolve uma única tarefa sem cadastro: converter um arquivo, checar uma configuração, gerar um snippet. A maioria dos visitantes nunca vai pagar, e tudo bem, porque a ferramenta se paga de outras formas. Neste post eu explico o valor, os limites e como fazer o experimento sem gastar muito.
 
+![Diagrama: Alguém pesquisa convert X to Y e chega a uma ferramenta grátis com uma entrada, uma saída e sem cadastro. A maioria vai embora depois da tarefa, e tudo bem. Mesmo assim a ferramenta dá retorno em tráfego de busca, backlinks, confiança, avaliações depois de um resultado bem-sucedido e aprendizado com buscas e uso. Tudo isso entra na medição de resultados assistidos, com uma revisão depois de 90 dias.](https://cdn.prosamik.com/blogs/why-build-free-tools-even-if-they-dont-convert/free-tool-value-loop-diagram-20261214.webp)
+
 ## Resposta rápida
 
 Crie ferramentas grátis para ganhar tráfego de busca, links, confiança e avaliações, não para vender direto. Meça sessões, backlinks, número de avaliações e cadastros assistidos, e mantenha cada ferramenta pequena o bastante para ficar pronta em poucos dias.
