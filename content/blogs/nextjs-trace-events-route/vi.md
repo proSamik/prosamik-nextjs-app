@@ -18,6 +18,8 @@ Route events là một route handler Next.js chạy trên chính domain của b�
 
 Bạn cần một app Next.js (App Router) và một đích nhận event qua HTTP.
 
+![Sơ đồ: trình duyệt gửi event bằng sendBeacon tới POST /api/events. Trong app/api/events/route.ts, event đi qua năm bước kiểm tra theo thứ tự: Origin khớp MY_PUBLIC_APP_URL (nếu không thì 403), chưa vượt rate limit (429), body dưới 2,000 byte (413), JSON hợp lệ (400), tên event và path được cho phép (422). Sau đó event đã làm sạch được chuyển từ phía server kèm Bearer MY_INGEST_TOKEN tới backend của bạn. Nếu chỉ cần proxy PostHog, hãy dùng rewrites.](https://cdn.prosamik.com/blogs/nextjs-trace-events-route/nextjs-events-route-checks-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Tạo `app/api/events/route.ts`. Route này chỉ nhận POST, giới hạn kích thước body, validate JSON theo danh sách cho phép gồm tên event và các field, áp dụng rate limit theo từng client, rồi chuyển event đã làm sạch về backend bằng secret phía server. Trả về `204` và không có body. Đừng bao giờ chuyển tiếp header thô, cookie hay text tự do. Nếu đích là PostHog và bạn chỉ cần proxy, hãy dùng `rewrites` trong `next.config` với `skipTrailingSlashRedirect: true`.
