@@ -18,6 +18,8 @@ RevenueCat SDK를 쓰면 SwiftUI에서 구독을 판매하는 데 호출 네 번
 
 ::youtube[8LA1O_ykskA] iOS 앱에 RevenueCat 적용하는 방법 (Supabase 연동)
 
+![다이어그램: 앱이 시작되면 공개 SDK 키로 Purchases.configure를 호출해요. 앱이 offerings().current를 가져오고, 페이월은 localizedPriceString과 함께 패키지를 보여 줘요. 사용자가 플랜을 탭하면 purchase(package:)가 실행되고, userCancelled면 아무것도 하지 않으며 아니면 customerInfo가 돌아와요. 앱은 엔타이틀먼트 pro가 isActive인지 확인하고 true면 Pro 기능을 열어요. restorePurchases()로 구매를 복원해도 같은 엔타이틀먼트 확인으로 이어져요.](https://cdn.prosamik.com/blogs/revenuecat-swift-in-app-subscriptions/revenuecat-swiftui-purchase-flow-diagram-20261214.webp)
+
 ## 빠른 답변
 
 Swift Package Manager로 패키지를 추가하고, 앱 시작 때 공개 SDK 키로 `Purchases.configure(withAPIKey:)`를 호출하세요. 그다음 `Purchases.shared.offerings()`를 불러와 패키지를 구매하고, `customerInfo.entitlements["pro"]?.isActive == true`가 되면 기능을 열어 주면 돼요.
