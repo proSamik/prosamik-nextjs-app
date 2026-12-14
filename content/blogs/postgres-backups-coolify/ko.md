@@ -18,6 +18,8 @@ Coolify의 Postgres 데이터베이스는 백업 일정을 잡고, 사본을 서
 
 제 환경은 Coolify 위에서 돌아가는 Next.js 사이트와, 별도의 Coolify 리소스로 만든 Postgres예요. 아래의 Coolify 동작은 공식 백업 문서를 따랐고, 복원 명령은 PostgreSQL 문서를 따랐어요. 제 백업 크기나 소요 시간 같은 수치는 검증한 게 없어서 싣지 않았어요.
 
+![다이어그램: + Add schedule로 Coolify의 Postgres 리소스에 스케줄(cron, daily, hourly, weekly)을 추가하면, 같은 서버의 /data/coolify/backups에 예약 덤프가 쌓이고 여기서 보관 기간을 정해요. 업로드로 S3, SFTP, FTPS, WebDAV의 서버 밖 사본을 만들어요. pg_restore -O로 일회용 데이터베이스 restore_test에 복원하고, \dt, count(*), 스테이징 앱으로 데이터를 확인해요.](https://cdn.prosamik.com/blogs/postgres-backups-coolify/coolify-postgres-backup-restore-diagram-20261214.webp)
+
 ## 빠른 답
 
 Coolify에서 Postgres 리소스를 열고 **Backups**를 선택한 다음 **+ Add**를 선택해요. cron 표현식이나 `daily` 같은 이름 있는 주기를 입력하고 **Add schedule**을 선택하면 돼요. 그다음 보존 기간을 정하고, 서버 밖의 저장소를 추가해요. 마지막으로 일회용 데이터베이스에 사본을 복원해서 앱의 테이블을 확인해 보세요. 한 번도 복원해 보지 않은 백업은 그냥 파일일 뿐이에요.
