@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz theo dõi thứ hạng và lượt AI search trích dẫn 
 
 Các bước và tên nút bên dưới lấy từ tài liệu của Namecheap và Cloudflare. Nhà đăng ký hay đổi giao diện, nên trước khi làm bạn hãy xem lại trang hiện tại.
 
+![Sơ đồ: bảy bước theo thứ tự. Kiểm tra điều kiện (domain hơn 60 ngày, gần đây không transfer hay đổi thông tin registrant), ghi lại mọi bản ghi DNS, chuẩn bị DNS ở nơi chuyển đến, mở khóa domain và lấy Auth Code ở mục Transfer Out của Namecheap, nhập mã ở registrar mới, duyệt và chờ tối đa 5 ngày, rồi kiểm tra lại. Bản ghi DNS giữ nguyên suốt quá trình nên site vẫn chạy.](https://cdn.prosamik.com/blogs/transfer-domain-namecheap-to-another-registrar/namecheap-domain-transfer-out-steps-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Trong Namecheap, vào Domain List, bấm Manage, mở tab Sharing & Transfer, rồi ở mục Transfer Out thì mở khóa domain và lấy Auth Code. Mã được gửi tới email Registrant, email này có thể khác email tài khoản của bạn. Bắt đầu chuyển ở nhà đăng ký mới, dán mã vào và duyệt email nhả domain nếu có. Suốt quá trình này DNS phải luôn chạy bình thường.
