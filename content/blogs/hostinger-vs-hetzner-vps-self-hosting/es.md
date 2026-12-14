@@ -18,6 +18,8 @@ Tanto Hostinger como Hetzner alquilan servidores VPS Linux donde corre Coolify, 
 
 No he medido el rendimiento de ninguno para este post, así que aquí no hay promesas de velocidad. Los precios y planes cambian a menudo, por eso, a noviembre de 2026, revisa la página de precios de cada uno antes de comprar. Las cifras de abajo son las que mostraban las páginas cuando las consulté.
 
+![Diagrama: un flujo de decisión para tu primer VPS. ¿Primer VPS o todavía aprendes Coolify? Sí lleva a Hetzner Cloud, mensual y barato de rehacer. No pregunta si necesitas Brasil, India, Indonesia o Malasia, lo que lleva a Hostinger. Después, un servidor a largo plazo con RAM, disco y ubicación claros lleva a un plan KVM de Hostinger pagado por adelantado; si no, Hetzner Cloud mes a mes. Los dos corren Coolify.](https://cdn.prosamik.com/blogs/hostinger-vs-hetzner-vps-self-hosting/hostinger-vs-hetzner-vps-decision-diagram-20261214.webp)
+
 ## Respuesta rápida
 
 Elige Hetzner Cloud si quieres facturación mensual en euros, ubicaciones en EE. UU., Alemania, Finlandia y Singapur, y opciones de CPU compartida o dedicada. Elige Hostinger si quieres un plan KVM fijo con mucha RAM y NVMe por el precio, backups semanales gratis y una opción de Coolify en su selector de stack, y no te importa pagar por adelantado un plazo largo. Los dos cumplen el mínimo de Coolify (2 núcleos de CPU, 2 GB de RAM y 10 GB libres de disco) en sus planes intermedios.
