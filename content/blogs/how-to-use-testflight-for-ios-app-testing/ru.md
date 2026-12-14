@@ -18,6 +18,8 @@ TestFlight — это инструмент Apple для раздачи бета-
 
 ::youtube[NDiRMxNdEX8] Как пользоваться TestFlight для тестирования iOS-приложений (полный гайд)
 
+![Схема: Xcode загружает билд в App Store Connect, там он обрабатывается, потом ты отвечаешь на вопрос об export compliance. Билд уходит внутренним тестерам из твоей команды без проверки или, для первого билда через Beta App Review, внешним тестерам по email или публичной ссылке. Все ставят его через приложение TestFlight, присылают отзывы и краши, а ты исправляешь и загружаешь билд с большим номером.](https://cdn.prosamik.com/blogs/how-to-use-testflight-for-ios-app-testing/testflight-beta-testing-flow-diagram-20261214.webp)
+
 ## Короткий ответ
 
 1. Загрузи сборку из Xcode в App Store Connect и дождись обработки.
