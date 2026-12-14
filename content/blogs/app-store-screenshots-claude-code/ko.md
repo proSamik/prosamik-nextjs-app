@@ -1,12 +1,12 @@
 ---
 title: Claude Code로 App Store 스크린샷, 헤더, 검색 동영상을 만든 방법
 seoTitle: Claude Code로 만든 App Store 스크린샷, 헤더, 검색 동영상
-description: Claude Code가 Figma와 HyperFrames로 App Store 스크린샷 12장, 제품 페이지 헤더, 검색 결과 동영상을 만들고 UI나 API로 올린 과정을 정리했어요.
+description: Claude Code가 Figma와 HyperFrames로 앱 네 개의 App Store 스크린샷, 헤더 동영상, 검색 결과 동영상을 만들고 API로 올린 과정을 정리했어요.
 category: Apple App Store
 publishedAt: 2026-12-13T23:30:00+05:30
-updatedAt: 2026-12-13T23:30:00+05:30
+updatedAt: 2026-12-14T13:00:00+05:30
 order: 177
-readTime: 22 min
+readTime: 32 min
 primaryKeyword: app store screenshot generator
 keywords: [app store screenshot generator, app store header image, app store search results video, app store screenshots claude code, figma mcp app store screenshots, app store connect api screenshots, ai app store screenshots, app store product page header, app store screenshot sizes 2026, app store 스크린샷 생성기, app store 스크린샷 만들기, app store 헤더 이미지, app store 검색 결과 동영상, claude code app store 스크린샷, figma mcp 스크린샷, app store 스크린샷 크기 2026]
 related: [app-store-connect-api-screenshots-header-search-assets, how-to-create-app-store-screenshots-figma, design-app-mockups-figma-ai-agent-mcp, ai-agent-test-app-real-iphone-android]
@@ -14,7 +14,7 @@ subclipBlurb: Subclip은 macOS 앱과 MCP 도구를 갖춘 AI 동영상 편집�
 rankizzBlurb: Rankizz는 App Store 키워드 순위와 앱 가이드의 검색 순위, AI 검색 인용 여부를 추적해요. 새 스토어 페이지를 공개한 뒤 확인하기 좋아요.
 ---
 
-Claude Code에 일을 하나 맡겼어요. 제 iOS 앱 [Subclip](subclip:inline-viral-captions)의 Viral Captions 2.0 버전 App Store 페이지를 통째로 만드는 일이요. iPhone 스크린샷 6장, iPad 스크린샷 6장, 새로 생긴 제품 페이지 헤더 이미지, 5초짜리 검색 결과 동영상을 만들어 2.0 초안에 전부 올려야 했어요. Claude Code는 이걸 터미널 세션 하나에서 다 해냈어요. MCP 서버로 Figma를 조작하고, 앱의 실제 화면, AI 이미지와 말하는 아바타, ImageMagick, HyperFrames, App Store Connect API를 썼어요.
+Claude Code에 일을 하나 맡겼어요. 제 iOS 앱 [Subclip](subclip:inline-viral-captions)의 Viral Captions 2.0 버전 App Store 페이지를 통째로 만드는 일이요. iPhone 스크린샷 6장, iPad 스크린샷 6장, 새로 생긴 제품 페이지 헤더 이미지, 5초짜리 검색 결과 동영상을 만들어 2.0 초안에 전부 올려야 했어요. Claude Code는 이걸 터미널 세션 하나에서 다 해냈어요. MCP 서버로 Figma를 조작하고, 앱의 실제 화면, AI 이미지와 말하는 아바타, ImageMagick, HyperFrames, App Store Connect API를 썼어요. 그다음 같은 파이프라인을 앱 세 개, AI Video Editor, Mirror Howl, Panda Stream에도 돌렸어요. 이번에는 앱마다 헤더 동영상과 검색 결과 동영상을 하나씩 만들었어요.
 
 이 글은 그 작업 전체를 순서대로, 망가졌던 부분까지 담았어요. 템플릿이 아니라 내 실제 앱을 쓰는 "App Store 스크린샷 생성기"를 원하고, 클릭은 에이전트에게 맡겨도 괜찮은 인디 개발자를 위한 글이에요. Mac, Figma, Claude Code(또는 MCP를 지원하는 다른 에이전트), App Store Connect 계정이 필요해요.
 
@@ -26,10 +26,10 @@ Claude Code에 일을 하나 맡겼어요. 제 iOS 앱 [Subclip](subclip:inline-
 
 1. 경쟁 앱 스크린샷 세트 5~10개를 Figma 파일에 모으고 따라갈 스타일 하나를 골라요.
 2. Talk to Figma MCP 서버로 Claude Code를 Figma에 연결하고, 슬라이드마다 배경, 화면, 기기 프레임, 팝아웃 카드, 헤드라인을 각각 별도 레이어로 만들게 해요.
-3. 실기기에서 앱의 실제 화면을 얻어요. 저는 [Mirror Howl](/projects/mirror-howl)의 MCP 서버를 추천해요. 에이전트가 직접 앱을 열고, 이동하고, 스크린샷을 찍어요. 특정 화면을 바로 여는 디버그 전용 실행 인자를 두면 훨씬 빨라요.
-4. 캡처를 모두 정리해요. 상태 막대는 9:41로, 가격·요금제·크레딧은 전부 빼요.
+3. 실기기에서 앱의 실제 화면을 얻어요. 저는 [Mirror Howl](/projects/mirror-howl)의 MCP 서버를 추천해요([최신 릴리스](https://github.com/proSamik/mirror-howl/releases/latest), [TestFlight 베타](https://testflight.apple.com/join/3zDd4t7f)). 에이전트가 직접 앱을 열고, 이동하고, 스크린샷을 찍어요. 특정 화면을 바로 여는 디버그 전용 실행 인자를 두면 훨씬 빨라요.
+4. 캡처를 모두 정리해요. 상태 막대는 9:41로, 가격, 요금제, 크레딧은 전부 빼요.
 5. 사람과 손은 순수한 초록 화면을 든 모습으로 AI로 만들고, 초록색을 키잉으로 빼서 실제 화면을 안에 넣어요.
-6. 3840x1646 헤더 이미지와 1920x1280 검색 결과 동영상(HyperFrames, 5초, 끊김 없는 루프)을 만들어요.
+6. 헤더(3840x1646, 약 6초)와 검색 결과 동영상(1920x1280, 5초)을 HyperFrames로 만들어요. 앱 UI가 아니라 앱이 만들어 내는 결과를 보여 주고, 핵심 텍스트는 안전 영역 안에 두고, 모든 움직임이 끊김 없이 반복되게 해요.
 7. App Store Connect에 파일을 끌어다 놓거나, App Store Connect API로 올려요. 스크린샷은 스크린샷 세트로, 헤더와 검색 동영상은 App Asset Library로요.
 
 ## 사용한 도구
@@ -37,14 +37,14 @@ Claude Code에 일을 하나 맡겼어요. 제 iOS 앱 [Subclip](subclip:inline-
 | 도구 | 이번 작업에서 한 일 |
 |---|---|
 | Claude Code | 에이전트예요. 아래 모든 걸 터미널 세션 하나에서 돌렸어요 |
-| Talk to Figma MCP | 오픈 소스 Figma 플러그인과 WebSocket MCP 서버예요. 모든 슬라이드를 Figma에서 만들고 수정했어요 |
+| [Talk to Figma MCP](https://github.com/proSamik/claude-code-figma-free-mcp-server-plugin/releases/latest) | 오픈 소스 Figma 플러그인과 WebSocket MCP 서버예요. 모든 슬라이드를 Figma에서 만들고 수정했어요 |
 | Mirror Howl MCP | 실제 iPhone, iPad, Android 화면을 다루는 제 Mac 앱이자 MCP 서버예요. 실행, 탭, 스와이프, 스크린샷을 해요. 실제 화면을 캡처할 때 추천하는 방법이에요 |
 | [Subclip MCP](subclip:inline-tools-table) | `generate_ai_media`로 손과 태블릿 이미지, 크리에이터 인물 사진, 말하는 아바타 영상을 만들었어요 |
-| HyperFrames | HTML과 GSAP를 MP4로 렌더링해요. 검색 결과 동영상에 썼어요 |
+| HyperFrames | HTML과 GSAP를 프레임 단위로 MP4로 렌더링해요. 헤더와 검색 결과 동영상에 썼어요 |
 | ImageMagick | 상태 막대 정리, 크롭, 그린 스크린 키잉, 알파 없는 PNG로 합치기 |
 | App Store Connect API 키 | 저장소 밖 `~/.appstoreconnect/`에 둔 `.p8` 키예요. 작은 Node 스크립트가 수명 짧은 JWT로 서명해요 |
 
-![에이전트 하나, MCP 서버 세 개, CLI 몇 개를 보여 주는 다이어그램이에요. 가운데에 터미널 세션 하나에서 돌아가는 Claude Code가 있어요. 디자인은 Talk to Figma MCP(프레임, 텍스트, 이미지 채우기, 복제, 내보내기), 실제 화면은 Mirror Howl MCP(launch_app, tap_element, swipe, screenshot), AI 미디어는 Subclip MCP(이미지와 말하는 아바타용 generate_ai_media), 편집·렌더링·업로드는 셸 도구(ImageMagick, HyperFrames, App Store Connect API)로 해요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/three-mcps-claude-code-20261213.webp)
+![에이전트 하나, MCP 서버 세 개, CLI 몇 개를 보여 주는 다이어그램이에요. 가운데에 터미널 세션 하나에서 돌아가는 Claude Code가 있어요. 디자인은 Talk to Figma MCP(프레임, 텍스트, 이미지 채우기, 복제, 내보내기), 실제 화면은 Mirror Howl MCP(launch_app, tap_element, swipe, screenshot), AI 미디어는 Subclip MCP(이미지와 말하는 아바타용 generate_ai_media), 편집, 렌더링, 업로드는 셸 도구(ImageMagick, HyperFrames, App Store Connect API)로 해요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/three-mcps-claude-code-20261213.webp)
 
 ## 1단계: 레퍼런스 스타일 고르기
 
@@ -62,9 +62,9 @@ Claude Code에 일을 하나 맡겼어요. 제 iOS 앱 [Subclip](subclip:inline-
 
 ## 2단계: Talk to Figma MCP로 Figma에서 디자인하기
 
-Talk to Figma MCP를 쓰면 Claude Code가 실제 Figma 레이어를 만들고 고칠 수 있어요. 프레임, 사각형, 텍스트, 로컬 파일로 이미지 채우기, 복제, 부모 지정, 이동, 크기 조정, 채우기, 선, 모서리 반경, 이름 바꾸기, 삭제, 내보내기까지요. Claude는 플러그인 채널에 들어가 문서를 읽고, My Apps라는 페이지에 1290x2796 iPhone 슬라이드 6장과 2732x2048(가로) iPad 슬라이드 6장을 만들었어요. 설정 방법은 [AI 에이전트로 Figma에서 앱 목업 디자인하기](/blogs/design-app-mockups-figma-ai-agent-mcp)에, 데스크톱 없이 돌리는 방법은 [헤드리스 Linux VPS에서 Figma MCP 서버 돌리기](/blogs/figma-mcp-server-linux-vps-headless)에 정리해 뒀어요.
+Talk to Figma MCP를 쓰면 Claude Code가 실제 Figma 레이어를 만들고 고칠 수 있어요. 프레임, 사각형, 텍스트, 로컬 파일로 이미지 채우기, 복제, 부모 지정, 이동, 크기 조정, 채우기, 선, 모서리 반경, 이름 바꾸기, 삭제, 내보내기까지요. Claude는 플러그인 채널에 들어가 문서를 읽고, My Apps라는 페이지에 1290x2796 iPhone 슬라이드 6장과 2732x2048(가로) iPad 슬라이드 6장을 만들었어요. 그다음 나머지 앱 세 개도 같은 줄로 만들었어요. 설정 방법은 [AI 에이전트로 Figma에서 앱 목업 디자인하기](/blogs/design-app-mockups-figma-ai-agent-mcp)에, 데스크톱 없이 돌리는 방법은 [헤드리스 Linux VPS에서 Figma MCP 서버 돌리기](/blogs/figma-mcp-server-linux-vps-headless)에 정리해 뒀어요.
 
-![Claude Code가 작업을 마친 Figma My Apps 페이지예요. 위쪽에는 iPhone 슬라이드 6장이 한 줄로, 가운데에는 헤더 이미지와 검색 결과 디자인의 예전 정지 화면이, 아래에는 iPad 슬라이드 6장이 두 줄로 있어요. 슬라이드마다 헤드라인과 실제 Viral Captions 화면을 보여 주는 기기가 있어요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/figma-my-apps-board-20261213.webp)
+![앱 네 개가 앱마다 블록 하나씩 들어 있는 Figma My Apps 페이지예요. 맨 위는 Viral Captions로, iPhone 슬라이드 6장, 헤더와 예전 검색 결과 디자인, iPad 슬라이드 6장이 있어요. 그 아래로 AI Video Editor("Edit videos with AI, just say what you want", Edit on a timeline, Animated captions, Style captions, Motion graphics, Motion templates), Mirror Howl("Your iPhone on your Mac's screen", Share your screen, Your camera, Control it, Send files, Stays on your local network), Panda Stream(iPad 전용: "Your iPad is the streaming studio", Five scenes, Auto-zoom clicks, Magnify any detail, Any camera, Light on your Mac)이 이어져요. 블록마다 오른쪽에는 헤더와 검색 결과 동영상 포스터가 있고, 편집 가능한 프로젝트로 가는 링크가 달려 있어요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/figma-my-apps-four-apps-20261213.webp)
 
 ### 모든 요소를 편집 가능한 레이어로 두기
 
@@ -106,15 +106,18 @@ Slide 03 (1290x2796)
 
 ### 부딪힌 한계
 
-MCP는 강력하지만 한계도 있어요. 미리 알아 두면 재시도가 많이 줄어요.
+작업하는 동안 MCP에는 몇 가지 한계가 있었어요. 지금은 제가 포크한 Talk to Figma MCP에서 전부 고쳤고, 새 도구는 [최신 GitHub 릴리스](https://github.com/proSamik/claude-code-figma-free-mcp-server-plugin/releases/latest)에 들어 있어요. `set_rotation`, `set_text_style`, `set_text_range_fill`, `set_hyperlink`, 절대 좌표, 부모 안으로 복제, `pageId`, 이미지 축소예요. 한계마다 무엇이었고 이제 무엇을 쓰면 되는지 정리했어요.
 
-- **회전 도구가 없어요.** 기울어진 건 가져오기 전에 미리 회전해 둬야 해요.
-- **`create_text`는 Inter만 돼요.** 굵기는 되지만 다른 폰트는 안 돼요.
-- **이미지 채우기는 4096px까지예요.** 더 큰 이미지는 먼저 줄이세요.
-- **`move_node`와 `set_parent` 좌표는 페이지가 아니라 부모 기준이에요.**
-- **`clone_node`는 복제본을 원본의 부모 안에 둬요.** 템플릿 그룹 안이라면 복제본이 그룹 속으로 사라져요. 복제하자마자 `set_parent`로 꺼내세요.
-- **`parentId` 없이 `create_text`를 쓰면 지금 열려 있는 페이지에 생겨요.**
-- **텍스트 일부만 색을 바꿀 수 없어요.** 두 가지 색 워드마크(남색 #153591의 "Sub", 청록색 #26C9D5의 "clip")는 그룹 하나 안의 텍스트 레이어 두 개예요.
+- **회전 도구가 없었어요.** 이제 `nodeId`와 `degrees`를 넣은 `set_rotation`이 노드를 자기 중심으로 돌려요. 그래서 기울인 카드가 놓은 자리에 그대로 있어요.
+- **`create_text`는 Inter만 됐어요.** 이제 `create_text`가 `fontFamily`와 `fontStyle`(예: "Montserrat"와 "Bold")을 받고, `fontWeight`도 계속 돼요. `set_text_style`은 이미 있는 텍스트의 폰트, 크기, `lineHeight`, `letterSpacing`, `textAlign`을 바꿔요. 폰트가 없으면 가장 가까운 스타일이나 Inter로 대체하고, 결과에 그렇게 알려 줘요.
+- **이미지 채우기는 4096px까지예요.** Figma의 이 제한은 그대로지만, 이제 `set_image_fill`이 더 큰 PNG와 JPEG 파일을 서버에서 먼저 줄여요. 비율은 유지하고, 원래 크기와 보낸 크기를 알려 줘요. 4096px가 넘는 GIF와 WEBP는 여전히 먼저 줄여야 해요.
+- **`move_node`와 `set_parent` 좌표가 부모 기준이었어요.** `absolute: true`를 넣으면 중첩된 프레임 안에서도 x와 y가 페이지 좌표가 돼요.
+- **`clone_node`는 복제본을 원본의 부모 안에 뒀어요.** 템플릿 그룹 안이라면 복제본이 그룹 속으로 사라졌어요. 이제 `clone_node`가 `parentId`(프레임이나 페이지 ID)와 x, y를 받아서, 복제본이 원하는 자리에 바로 놓여요.
+- **`parentId` 없이 `create_text`를 쓰면 지금 열려 있는 페이지에 생겼어요.** 이제 `create_text`, `create_rectangle`, `create_frame`이 `pageId`를 받고, 결과에 노드가 놓인 페이지가 항상 나와요.
+- **텍스트 일부만 색을 바꿀 수 없었어요.** 두 가지 색 워드마크(남색 #153591의 "Sub", 청록색 #26C9D5의 "clip")는 그룹 하나 안의 텍스트 레이어 두 개였어요. 이제는 텍스트 레이어 하나에 `ranges` 목록을 넣은 `set_text_range_fill` 호출 한 번이면 돼요.
+- **텍스트에 링크를 걸 수 없었어요.** 이제 `set_hyperlink`가 텍스트 레이어(또는 그 일부)에 URL을 걸어요. 보드에서 앱마다 블록이 편집 가능한 동영상 프로젝트로 연결되는 게 이 방법이에요.
+
+이 변경은 [최신 릴리스](https://github.com/proSamik/claude-code-figma-free-mcp-server-plugin/releases/latest)의 업데이트된 MCP 서버와 Figma 플러그인이 있어야 돼요. 업데이트한 뒤에는 서버를 다시 시작하고 플러그인을 다시 실행하세요.
 
 ## 3단계: 앱의 실제 화면 얻기
 
@@ -155,7 +158,7 @@ if let panel = defaults.string(forKey: "debugEditor") { router.openEditorPanel(p
 
 ### Mirror Howl MCP 서버로 캡처하기
 
-스크린샷 자체를 찍을 때는 [Mirror Howl](https://github.com/proSamik/mirror-howl)을 추천해요. 실제 iPhone, iPad, Android 폰을 공유하고 제어하면서 MCP로 에이전트에게 열어 주는 제 오픈 소스 Mac 앱이에요. 연결해 두면 에이전트가 캡처 과정 전체를 혼자 해요.
+스크린샷 자체를 찍을 때는 [Mirror Howl](https://github.com/proSamik/mirror-howl)을 추천해요. 실제 iPhone, iPad, Android 폰을 공유하고 제어하면서 MCP로 에이전트에게 열어 주는 제 오픈 소스 Mac 앱이에요. Mac 앱은 [최신 GitHub 릴리스](https://github.com/proSamik/mirror-howl/releases/latest)에서, iPhone과 iPad 앱은 [TestFlight 공개 베타](https://testflight.apple.com/join/3zDd4t7f)에서 받으세요. 연결해 두면 에이전트가 캡처 과정 전체를 혼자 해요.
 
 1. `list_devices`로 iPhone이나 iPad를 골라요.
 2. `launch_app`으로 앱을 열어요. 실행 인자는 그 인자를 넘긴 실행(예: Xcode scheme)에만 적용돼요. 특정 패널이 필요하면 디버그 빌드를 그렇게 실행한 다음 에이전트에게 넘기세요.
@@ -275,74 +278,340 @@ magick hands-tablet.png \
 
 스토어 페이지 전체의 AI 미디어 비용은 약 45 Subclip 크레딧이었어요. 이미지가 2.36 + 3.53 + 3.53, 아바타가 35.65예요.
 
-## 6단계: 제품 페이지 헤더 이미지
+### 앱 세 개 더, 같은 파이프라인
 
-헤더는 iOS 27 제품 페이지 맨 위의 넓은 이미지예요. 제 헤더는 3840x1646, 알파 없는 PNG(유니버설 앱은 PNG만 돼요)이고, 중요한 내용은 App Store Connect가 안내하는 안전 영역 안에 있어요. x 1097, y 493에서 1646x661이에요. 그 밖은 기기에 따라 잘릴 수 있으니 텍스트와 로고는 가운데에 두세요.
+Viral Captions 다음에는 제 앱 세 개에 같은 단계를 돌렸어요. 같은 Figma 레이어 패턴, 실제 캡처, 9:41 정리, 표지의 AI 손까지요. 앱마다 색 테마와 헤드라인을 따로 정했고, 앱이 실제로 하는 것만 담았어요.
 
-들어간 요소예요.
+| 앱 | 기기 | 헤드라인(첫 줄 / 둘째 줄) |
+|---|---|---|
+| AI Video Editor | iPhone, iPad | Edit videos with AI / just say what you want; Edit on a timeline / trim, layer and arrange; Animated captions / pick a style, see it live; Style captions / fonts, colors and size; Motion graphics / add them to any video; Motion templates / product demos, titles and more |
+| Mirror Howl | iPhone, iPad | Your iPhone / on your Mac's screen; Share your screen / live on your Mac; Your camera / as your Mac's webcam; Control it / from your Mac; Send files / to and from your Mac; Stays on your / local network |
+| Panda Stream | iPad 전용 | Your iPad / is the streaming studio; Five scenes / one tap to switch; Auto-zoom clicks / or follow the cursor; Magnify any detail / with a lens on the cursor; Any camera / Mac, iPhone, webcam or iPad; Light on your Mac / the iPad mixes the show |
 
-- Subclip 로고와 두 가지 색 워드마크.
-- "Add viral captions in one tap" 헤드라인.
-- 실제 캡션 스타일 카드 7장. 가운데 카드는 너비 560px이에요.
-- 동심원 물결 두 개와 함께 "tap"이라는 단어를 누르는 3D 손가락 이모지(Microsoft의 Fluent Emoji, MIT 라이선스).
+![AI Video Editor의 iPhone App Store 스크린샷 6장이 흰색에서 파란색으로 이어지는 그라데이션 위에 한 줄로 있어요. iPhone을 든 손과 "Edit videos with AI, just say what you want"가 있는 표지, 타임라인이 튀어나온 "Edit on a timeline, trim, layer and arrange", 캡션 스타일 카드가 있는 "Animated captions, pick a style, see it live", 폰트 목록이 있는 "Style captions, fonts, colors and size", 모션 그래픽 패널이 있는 "Motion graphics, add them to any video", 템플릿 갤러리가 있는 "Motion templates, product demos, titles and more"예요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-iphone-set-20261213.webp)
 
-![3840x1646 헤더 이미지를 축소해 보여 줘요. 위쪽 가운데에 Subclip 로고와 워드마크, 그 아래 "Add viral captions in one tap", 동심원 물결 두 개와 함께 "tap"을 누르는 노란 3D 손가락, 그리고 크리에이터가 나오는 캡션 스타일 카드 7장이 있어요. 카드에는 "building with Subclip", "If your videos", "feel boring", 더 큰 가운데 카드의 "Dynamic Captions", "moments people REMEMBER", "right captions can", "that already look good feel native" 같은 캡션이 있어요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/header-asset-20261213.webp)
+![AI Video Editor의 iPad App Store 스크린샷 6장이 세 장씩 두 줄로 있어요. AI 아바타가 나오는 편집기를 보여 주는 iPad를 두 손으로 든 표지, 그다음 타임라인, 애니메이션 캡션, 캡션 스타일, 모션 그래픽, 모션 템플릿 슬라이드예요. 슬라이드마다 실제 iPad 화면 위에 두 줄 헤드라인이 있어요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-ipad-set-20261213.webp)
 
-## 7단계: 검색 결과 동영상
+![Mirror Howl의 iPhone App Store 스크린샷 6장이 밝은 회색 그라데이션 위에 한 줄로 있어요. iPhone을 든 손과 "Your iPhone on your Mac's screen"이 있는 표지, "Share your screen live on your Mac", "Your camera as your Mac's webcam", "Control it from your Mac", "Send files to and from your Mac", "Stays on your local network"이고, 슬라이드마다 실제 Mirror Howl 화면과 튀어나온 카드가 있어요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-iphone-set-20261213.webp)
 
-검색 결과 에셋은 App Store 검색에서 음소거로 재생되는 짧은 3:2 동영상이에요. 제한은 최소 1920x1280, 최대 3840x2560, 5~30초, 30 또는 60fps이고, 최대 크기 기준으로 x 836, y 765에서 2168x1030이 안전 영역이에요. 제 영상은 1920x1280, 30fps, 정확히 5.0초이고 오디오 트랙이 없어요.
+![Mirror Howl의 iPad App Store 스크린샷 6장이 밝은 회색 그라데이션 위에 다크 모드로 세 장씩 두 줄로 있어요. iPad를 두 손으로 든 "Your iPad on your Mac's screen" 표지, 미러링된 계산기가 튀어나온 화면 공유, 카메라, 제어, 파일 보내기, 로컬 네트워크 슬라이드예요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-ipad-set-20261213.webp)
 
-위쪽에 로고와 헤드라인이 있고, 아래에는 실제 캡션 스타일 카드 7열이 벽처럼 세로로 스크롤돼요. 열마다 번갈아 위아래로 움직여요. 카드 벽은 CSS 마스크로 텍스트 아래에서 서서히 나타나요. 여기까지 세 번을 고쳤어요. 처음엔 오른쪽에 메인 카드 하나, 다음엔 가로 캐러셀, 그다음 세로 스크롤이었고, 그 뒤에 "텍스트를 위로", "컬러 워드마크를 써 줘"가 이어졌어요.
+![Panda Stream의 iPad App Store 스크린샷 6장이 밝은 회색 그라데이션 위에 세 장씩 두 줄로 있어요. iPad를 두 손으로 든 "Your iPad is the streaming studio" 표지, 그다음 "Five scenes, one tap to switch", "Auto-zoom clicks or follow the cursor", "Magnify any detail with a lens on the cursor", "Any camera, Mac, iPhone, webcam or iPad", "Light on your Mac, the iPad mixes the show"예요. 모두 Mac 화면과 카메라 역할의 AI 아바타가 있는 Panda Stream 스튜디오를 보여 줘요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-ipad-set-20261213.webp)
 
-![검색 결과 동영상의 0초, 1.25초, 2.5초 프레임 세 장이에요. Subclip 로고와 "Add viral captions in one tap"은 위쪽에 고정돼 있고, 그 아래 캡션 스타일 카드 7열이 번갈아 위아래로 움직였어요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/search-video-frames-20261213.webp)
+Mirror Howl과 Panda Stream은 오픈 소스예요. 써 보려면 Mirror Howl은 [GitHub 릴리스](https://github.com/proSamik/mirror-howl/releases/latest)와 [TestFlight 베타](https://testflight.apple.com/join/3zDd4t7f)에서, Panda Stream은 [GitHub 릴리스](https://github.com/proSamik/panda-stream/releases/latest)와 [TestFlight 베타](https://testflight.apple.com/join/Yv1tAyzA)에서 받으세요.
 
-![1920x1280 검색 결과 동영상의 전체 프레임 하나예요. Subclip 로고와 컬러 워드마크, 크고 검은 글씨의 "Add viral captions in one tap", 그리고 그 아래 헤드라인 밑에서 서서히 나타나는 둥근 크리에이터 카드 7열이 있어요. 카드에는 "moments people REMEMBER", "Dynamic Captions", "building with Subclip", "right captions can", "normal talking video", "Ive been thinking", "should" 같은 캡션이 있어요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/search-video-frame-20261213.webp)
+## 6단계: 헤더와 검색 결과 동영상 기획하기
 
-### 루프가 끊김 없는 이유
+제품 페이지 헤더와 검색 결과 에셋은 정지 이미지일 수도, 짧은 동영상일 수도 있어요. 저는 앱 네 개 모두 동영상으로 만들었어요. 3840x1646의 6초짜리 헤더와 1920x1280의 5초짜리 검색 결과 동영상이고, 둘 다 반복 재생돼요. Viral Captions는 정지 헤더와 검색 동영상으로 먼저 나갔고, 나머지 앱 세 개는 둘 다 동영상이에요.
 
-각 열이 영상 길이와 정확히 같은 시간 동안 콘텐츠 한 주기만큼만 움직이기 때문이에요. 열마다 스타일 두 개를 한 쌍으로 반복해요. 카드 하나와 간격을 합치면 440px이라서 한 쌍은 880px이에요. 5초 동안 선형으로 모든 열이 880px씩 움직이니까, 5.0초 프레임에는 0초 프레임과 같은 카드가 같은 자리에 보여요. App Store가 반복 재생해도 튀는 부분이 없어요.
+### UI가 아니라 결과를 보여 주기
+
+이 영상들을 살린 규칙은 이거예요. **앱 화면이 아니라 앱이 만들어 내는 결과를 보여 주세요.** AI Video Editor, Mirror Howl, Panda Stream의 첫 버전은 "UI 카드"였어요. 앱 스크린샷에 프레임을 씌워 그라데이션 위에 띄운 거요. 세 개 다 퇴짜를 놨어요. UI는 두 번만 스크롤하면 스크린샷에서 이미 보여요. 헤더와 검색 타일은 사람들이 그 결과를 원하는지 정하는 곳이에요. 그래서 지금은 영상마다 완성된 결과를 보여 줘요. AI Video Editor는 캡션이 달린 클립과 모션 그래픽, Mirror Howl은 에이전트가 폰을 조작하는 Mac 데스크톱, Panda Stream은 라이브 스트림 화면, Viral Captions는 캡션 스타일이에요.
+
+### 크기와 형식
+
+| | 헤더 동영상 | 검색 결과 동영상 |
+|---|---|---|
+| 크기 | 3840x1646 | 1920x1280(3:2, 최대 3840x2560) |
+| 길이 | 약 6초 | 5초(5~30초 허용) |
+| 프레임 레이트 | 30 fps | 30 fps |
+| 코덱 | H.264, yuv420p | H.264, yuv420p |
+| 오디오 | 오디오 트랙 없음(`ffmpeg -an`) | 오디오 트랙 없음(`ffmpeg -an`) |
+| 꼭 보여야 하는 영역 | 안전 영역: x 1097~2743, y 493~1154 | 3840x2560 기준 x 836, y 765에서 2168x1030 안전 영역 |
+
+헤더는 좁은 화면에서 잘리니까, 앱 이름, 헤드라인, 꼭 보여야 하는 한 가지는 안전 영역(가운데 1646x661) 안에 두세요. 그 밖은 사라져도 되는 장식이에요. 두 영상 모두 음소거로 재생돼서, 무음을 넣는 대신 오디오 트랙을 아예 뺐어요.
+
+### 실제 콘텐츠만 쓰기
+
+이 영상들의 모든 픽셀은 실제에서 나왔어요. 실제 앱 캡처, AI Video Editor의 실제 템플릿 미리보기와 실제 내보내기 결과, Panda Stream의 실제 장면 레이아웃, 그리고 유일한 사람으로 5단계의 같은 AI 아바타요. 스톡 인물도, AI로 만든 앱 UI도, 앱에 없는 기능도, 가격도 없어요.
+
+### 네 가지 결과물
+
+Viral Captions는 예전 정지 헤더를 그대로 두고, 검색 동영상은 캡션 스타일 벽이에요.
+
+![Viral Captions 검색 결과 동영상 애니메이션이에요. Subclip 로고와 "Add viral captions in one tap"은 위쪽에 고정돼 있고, 그 아래로 실제 캡션 스타일 카드 7열이 번갈아 위아래로 스크롤되면서 5초 루프가 끊김 없이 이어져요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.webp)
+
+![3840x1646 Viral Captions 헤더 이미지를 축소해 보여 줘요. 위쪽 가운데에 Subclip 로고와 워드마크, 그 아래 "Add viral captions in one tap", 동심원 물결 두 개와 함께 "tap"을 누르는 노란 3D 손가락, 그리고 크리에이터가 나오는 캡션 스타일 카드 7장이 한 줄로 있어요. 카드에는 "building with Subclip", 더 큰 가운데 카드의 "Dynamic Captions", "moments people REMEMBER" 같은 캡션이 있어요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/header-asset-20261213.webp)
+
+AI Video Editor는 프롬프트가 입력되고 그 결과로 편집된 영상이 나오는 모습을 보여 줘요.
+
+![AI Video Editor 헤더 동영상 애니메이션이에요. 위쪽에 앱 아이콘, "AI Video Editor", "Edit videos with AI, just say what you want" 태그라인이 있고, 아래에 세로 카드 7장이 한 줄로 있어요(원형 차트, 캡션이 달린 머스터드색 스웨터의 AI 아바타 여자, 성장 차트, 훅 그림이 있는 "4 HOOK MISTAKES"와 번호가 매겨진 로드맵 같은 모션 그래픽). 프롬프트 바에 "Add captions and a punchy title"이 입력되면 가운데 카드에 "my little SECRET" 제목과 단어별 캡션이 생겨요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-header-video-20261213.webp)
+
+![AI Video Editor 검색 결과 동영상 애니메이션이에요. 왼쪽에 앱 아이콘과 "Edit videos with AI, just say what you want", 오른쪽에 차트 카드와 "4 HOOK MISTAKES" 카드 사이로 AI 아바타의 큰 카드가 있어요. 그 아래 프롬프트 바에 "Add captions and a punchy title"이 입력되고, 보내기 버튼이 체크 표시로 바뀌고, "my little SECRET" 제목과 "I add captions", "in one tap" 캡션이 나타나면서 아바타 카드가 살짝 확대돼요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-search-video-20261213.webp)
+
+Mirror Howl은 Mac 위의 에이전트가 실제 기기를 조작하는 모습을 보여 줘요.
+
+![Mirror Howl 헤더 동영상 애니메이션이에요. 왼쪽에 AI 아바타가 보이는 iPhone, 가운데에 Mirror Howl 아이콘과 "Your iPhone and iPad live on your Mac's screen", 오른쪽에 웹캠 창, 로그가 한 줄씩 입력되는 에이전트 패널, 미러링된 iPad 계산기가 있는 Mac 데스크톱이 있어요. 에이전트가 9, 곱하기, 8, 등호를 눌러 화면에 72가 나오고, 마우스 커서가 AC를 누르고, 사진 한 장이 iPhone에서 Mac의 Mirror Howl 폴더로 날아가요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-header-video-20261213.webp)
+
+![Mirror Howl 검색 결과 동영상 애니메이션이에요. 왼쪽에 AI 아바타가 보이는 iPhone, Mirror Howl 브랜드와 "Your iPhone and iPad live on your Mac's screen", 그리고 커서가 미러링된 계산기에서 9, 곱하기, 8, 등호를 눌러 72를 띄우고 AC를 누르는 Mac 데스크톱이 있어요. 그동안 사진 한 장이 iPhone에서 Mac의 Mirror Howl 폴더로 날아가요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-search-video-20261213.webp)
+
+Panda Stream은 iPad가 만들어 내는 라이브 스트림을 보여 줘요.
+
+![Panda Stream 헤더 동영상 애니메이션이에요. 위쪽에 Panda Stream 아이콘과 "Your iPad is the streaming studio"가 있고, 아래에 라이브 스트림 화면 5개가 한 줄로 있어요. AI 아바타의 카메라 샷, Mac 화면과 카메라를 나란히 놓은 장면, 클릭 자동 확대와 돋보기 렌즈를 쓰면서 화면 속 화면, 전체 화면, 카메라, "Be right back" 장면을 오가는 큰 가운데 스트림, 그리고 맨 오른쪽의 "Be right back" 카드예요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-header-video-20261213.webp)
+
+![Panda Stream 검색 결과 동영상 애니메이션이에요. 왼쪽에 Panda Stream 아이콘, 큰 글씨의 "Your iPad", "is the streaming studio"가 있고, 오른쪽에서 빨간 LIVE 배지가 달린 라이브 스트림 카드 두 열이 끝없이 위로 스크롤돼요. 구석에 카메라가 있는 Mac 화면, 나란히 놓은 장면, AI 아바타 클로즈업, Mac 화면 위의 돋보기 렌즈, "Be right back" 카드가 있어요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.webp)
+
+프레임 단위로 넘겨 보고 싶다면 각각 작은 MP4도 있어요. AI Video Editor [헤더](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-header-video-20261213.mp4)와 [검색](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-search-video-20261213.mp4), Mirror Howl [헤더](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-header-video-20261213.mp4)와 [검색](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-search-video-20261213.mp4), Panda Stream [헤더](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-header-video-20261213.mp4)와 [검색](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.mp4), Viral Captions [검색](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.mp4)이에요.
+
+### 편집 가능한 프로젝트로 열기
+
+앱마다 헤더와 검색 결과 동영상은 편집 가능한 [Subclip](subclip:inline-showcase-projects) 프로젝트로도 있어요. HyperFrames 컴포지션이 각각 별도 레이어라서, 하나를 열어 헤드라인을 바꾸거나 카드를 교체하고 내 영상으로 내보낼 수 있어요.
+
+- [Viral Captions](https://www.subclip.app/showcase/o66Hn37)
+- [AI Video Editor](https://www.subclip.app/showcase/1QjBf6T)
+- [Mirror Howl](https://www.subclip.app/showcase/A1PvV3N)
+- [Panda Stream](https://www.subclip.app/showcase/EhfTAfV)
+
+## 7단계: HyperFrames로 동영상 만들기
+
+HyperFrames는 일시 정지된 GSAP 타임라인이 있는 HTML 페이지를 동영상으로 바꿔요. 타임라인을 프레임마다 그 시점으로 옮기고, 스크린샷을 찍고, 프레임을 인코딩해요. 모든 프레임이 시간으로 계산되니까 렌더링 결과가 항상 같고, 같은 파일을 브라우저에서 열어 빠르게 확인할 수도 있어요.
+
+### 프로젝트 시작하기
+
+```bash
+npx hyperframes init search --example blank --non-interactive
+cd search
+# put your real captures, clips and icon in assets/, then edit index.html
+npx hyperframes preview        # optional: scrub it in the studio
+```
+
+### 컴포지션 뼈대
+
+1920x1280, 5초짜리 검색 결과 동영상용 `index.html`을 줄였지만 그대로 돌아가는 버전이에요. 타이밍 속성이 있는 컴포지션 루트 하나, 자체 타이밍이 있는 동영상 클립 하나, 그리고 `window.__timelines`에 등록한 일시 정지된 GSAP 타임라인이 있어요. 모든 트윈이 끝날 때 시작 상태로 돌아가서 반복돼요. 헤더라면 크기를 3840x1646으로, 길이를 6으로 바꾸세요.
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1280" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1280px; overflow: hidden; background: #fdfeff; }
+      #root { position: relative; width: 1920px; height: 1280px; overflow: hidden; font-family: "Inter", system-ui, sans-serif; }
+      #brand { position: absolute; left: 130px; top: 452px; font-size: 50px; font-weight: 600; color: #0b0b0d; }
+      #line1 { position: absolute; left: 130px; top: 590px; font-size: 74px; color: #0b0b0d; white-space: nowrap; }
+      .card { position: absolute; width: 330px; height: 587px; border-radius: 28px; overflow: hidden;
+        border: 3px solid rgba(255, 255, 255, 0.92); box-shadow: 0 28px 60px rgba(42, 63, 102, 0.26); }
+      .card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1280">
+      <div id="brand">My App</div>
+      <div id="line1">The result, in one line</div>
+      <div id="hero" class="card" style="left: 1150px; top: 300px">
+        <video id="hero-v" class="clip" src="assets/result.mp4" muted playsinline
+               data-start="0" data-duration="5" data-track-index="1"></video>
+      </div>
+    </div>
+    <script>
+      const D = 5;
+      const tl = gsap.timeline({ paused: true });
+      // drift down and back up: at t = D the card is exactly where it was at t = 0
+      tl.fromTo("#hero", { y: 0 }, { y: 14, duration: D / 2, ease: "sine.inOut", immediateRender: false }, 0)
+        .to("#hero", { y: 0, duration: D / 2, ease: "sine.inOut" }, D / 2);
+      tl.set({}, {}, D); // pin the timeline length to the composition length
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
+```
+
+HyperFrames가 기대는 부분은 이래요. 루트의 `data-composition-id`, `data-start`, `data-duration`, `data-width`, `data-height`, 그리고 `<video>` 클립마다 `data-start`, `data-duration`(필요하면 `data-media-start`)이에요. 클립은 HyperFrames가 직접 프레임 단위로 옮겨요(`<video>`마다 `id`가 있어야 해요. 없으면 멈춘 화면으로 렌더링돼요). 마지막으로 `paused`로 만들고 컴포지션 ID로 등록한 타임라인이에요. `tl.play()`를 부르지 말고, `setTimeout`이나 CSS 애니메이션도 쓰지 마세요. 타임라인이 움직이지 않는 건 렌더링에 들어가지 않아요.
+
+### 끊김 없이 반복되게 만들기
+
+App Store는 이 영상들을 반복 재생해서, 마지막 프레임이 첫 프레임으로 자연스럽게 이어져야 해요. 규칙 세 가지면 돼요.
+
+1. **모든 트윈은 끝날 때 시작 상태로 돌아와요.** 아래로 내려간 카드는 다시 올라오고, 확대된 화면은 다시 빠지고, 나타난 텍스트는 `D` 전에 다시 사라져요(또는 t = 0 상태로 돌아가요).
+2. **스크롤은 정확히 한 주기만큼 움직여요.** `P`픽셀마다 콘텐츠가 반복되는 열은 `ease: "none"`으로 `D`초 동안 정확히 `P`만큼 움직여요. 그러면 `D`의 프레임이 0의 프레임과 같아요. 아래 다이어그램은 Viral Captions 벽이에요. 카드 2장 한 세트가 5초에 880px이에요.
+3. **카드 속 동영상은 자기 첫 프레임으로 크로스페이드해요.** 클립은 5초에서 저절로 반복되지 않아요. 그래서 같은 클립을 하나 더 마지막 0.5초 동안 위에 올리고, 소스에서 0.5초 앞에서 시작하게 한 뒤 페이드 인해요. `D`에서 이 복사본은 메인 클립이 0에서 보여 준 프레임과 정확히 같은 프레임을 보여 줘요.
 
 ![5초 검색 동영상이 끊김 없이 반복되는 이유를 보여 주는 다이어그램이에요. t = 0초에 열은 y = 0에 있어요. t = 2.5초에는 선형으로 440px, 카드 하나만큼 움직였어요. t = 5.0초에는 880px, 카드 2장 한 세트만큼 움직였어요. 그래서 5.0초 프레임이 0초 프레임과 똑같아 보이고, 루프가 0초에서 다시 시작해요. 7개 열이 각각 캡션 스타일 2개를 반복하고, 카드 간격 440px, 세트 880px, 짝수 열은 위로, 홀수 열은 아래로, ease "none", 길이 5초예요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/seamless-loop-timing-20261213.webp)
 
-이걸 처리하는 HyperFrames 컴포지션 부분이에요.
+6초 헤더 속 클립에 쓴 크로스페이드 방법이에요.
 
 ```html
+<div id="c0" class="card">
+  <video id="c0-v" class="clip" src="assets/avatar.mp4" muted playsinline
+         data-start="0" data-duration="6" data-media-start="0.9"></video>
+  <!-- the same clip, 0.5 s earlier in the source, on top for the last 0.5 s -->
+  <div id="c0-xw" style="position: absolute; inset: 0; opacity: 0">
+    <video id="c0-x" class="clip" src="assets/avatar.mp4" muted playsinline
+           data-start="5.5" data-duration="0.5" data-media-start="0.4"></video>
+  </div>
+</div>
 <script>
-  // 7 columns, alternating up/down. Each column repeats a pair of styles;
-  // in 5 s it moves exactly one pair (SET px), so 5 s matches 0 s.
-  const PITCH = 440, SET = 2 * PITCH, COLW = 250, COLGAP = 34, CX = 960;
-  const offsets = [120, 300, 40, 220, 360, 80, 260];
-  const tl = gsap.timeline({ paused: true });
-  for (let i = 0; i < 7; i++) {
-    const col = document.getElementById("col" + i);
-    const a = col.dataset.a, b = col.dataset.b;
-    let html = "";
-    for (let k = 0; k < 7; k++) html += `<div class="card"><img src="assets/${k % 2 ? b : a}.jpg" alt="" /></div>`;
-    col.innerHTML = html;
-    const up = i % 2 === 0;
-    gsap.set(col, { left: CX - COLW / 2 + (i - 3) * (COLW + COLGAP), top: 400 - offsets[i] - (up ? 0 : SET) });
-    tl.fromTo(col, { y: 0 }, { y: up ? -SET : SET, duration: 5, ease: "none" }, 0);
-  }
-  window.__timelines = window.__timelines || {};
-  window.__timelines["main"] = tl;
+  // at t = 6 the copy shows source time 0.4 + 0.5 = 0.9 s, the frame the main clip shows at t = 0
+  tl.fromTo("#c0-xw", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none", immediateRender: false }, 5.5);
 </script>
 ```
 
-핵심은 두 가지예요. `ease: "none"`(이징이 조금이라도 있으면 끝에서 카드가 느려져서 이음매가 보여요), 그리고 열마다 카드 7장을 넣어서 한 세트를 다 움직인 뒤에도 열이 보이는 영역보다 항상 길게 유지하는 거예요. 아래로 움직이는 열이 한 세트만큼 더 위에서(`- SET`) 시작하는 것도 같은 이유예요.
+### 패턴 1: 프롬프트가 입력되고 편집 결과가 나타나기
 
-검사하고, 프레임을 보고, 렌더링해요.
+AI Video Editor의 핵심 메시지는 "원하는 걸 말하세요"라서, 검색 동영상도 딱 그걸 보여 줘요. 프롬프트 바에 "Add captions and a punchy title"이 입력되고, 보내기 버튼이 눌리고, 그 위 카드가 제목과 단어별 캡션이 붙은 편집된 영상으로 바뀌어요. 글자 하나하나가 별도 span이고 타임라인에 따라 나타나요. 결과는 보내기 뒤에 나와요.
 
-```bash
-npx hyperframes check --json
-npx hyperframes snapshot --at 0,2.5,4.97
-npx hyperframes render -q delivery -f 30 -o search-results-video-1920x1280.mp4
+```js
+// <div id="pp-typed"></div> sits inside the prompt bar
+const PROMPT = "Add captions and a punchy title";
+document.getElementById("pp-typed").innerHTML = [...PROMPT]
+  .map((c, i) => `<span id="pp-c${i}" style="opacity:0">${c === " " ? "&#160;" : c}</span>`).join("");
+
+const T0 = 0.25, T1 = 1.27, SEND = 1.42, BACK = 4.35;
+[...PROMPT].forEach((_, i) => tl.fromTo("#pp-c" + i, { opacity: 0 },
+  { opacity: 1, duration: 0.01, immediateRender: false }, T0 + (T1 - T0) * i / PROMPT.length));
+
+tl.fromTo("#pp-send", { scale: 1 }, { scale: 0.84, duration: 0.09, ease: "power2.in", immediateRender: false }, SEND)
+  .to("#pp-send", { scale: 1, duration: 0.25, ease: "back.out(3)" }, SEND + 0.09);
+
+// the result: the card pushes in a little and the title lands
+tl.fromTo("#hero-zoom", { scale: 1 }, { scale: 1.1, duration: 0.6, ease: "power3.out", immediateRender: false }, SEND + 0.13);
+tl.fromTo("#hero-title", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power3.out", immediateRender: false }, SEND + 0.33);
+
+// back to the empty prompt and the plain card before the loop ends
+tl.to("#hero-zoom", { scale: 1, duration: 0.6, ease: "power2.inOut" }, BACK);
+tl.to(["#pp-typed", "#hero-title"], { opacity: 0, duration: 0.25 }, BACK);
 ```
 
-검사에서 워드마크의 청록색 "clip"이 대비 부족(흰 배경에서 약 2:1)으로 걸렸어요. 브랜드 색이고 글자도 크니까 일부러 그대로 뒀어요. 이런 경고는 직접 판단하세요. 에이전트가 브랜드를 몰래 "고치게" 두면 안 돼요.
+헤더도 같은 흐름을 카드 7장 한 줄에 적용해요. 카드는 모두 실제 템플릿 미리보기나 실제 내보내기 결과예요. 차트, "4 HOOK MISTAKES", 로드맵, 아바타요.
+
+### 패턴 2: 캡션과 라벨이 얼굴을 가리지 않게 하기
+
+여기서는 캡션이 곧 제품이라서 앱이 실제로 만든 결과처럼 보여야 하고, 입 위에 캡션이 있으면 고장 난 것처럼 보여요. 소스 클립마다 얼굴 위치를 확인하고 그 둘레에 텍스트를 놓았어요. 캡션은 아래 3분의 1, 턱 밑에, 제목 태그는 머리 위에, 프롬프트 라벨은 카드 위가 아니라 아래에요.
+
+```css
+.cap   { position: absolute; left: 6%; right: 6%; top: 67%; text-align: center; } /* under the chin */
+.title { position: absolute; left: 7%; top: 4%; }                                   /* above the head */
+#pill  { position: absolute; left: 50%; top: calc(100% + 24px); transform: translateX(-50%); } /* under the card */
+```
+
+클립 안에서 얼굴이 움직이면 `npx hyperframes snapshot`으로 프레임 몇 개를 확인하고, 영상 전체에 위치 하나를 고르는 대신 그 클립에 맞게 텍스트를 옮기세요.
+
+### 패턴 3: 캡션 줄 사이는 하드 컷
+
+캡션 줄은 하드 컷으로 바뀌어요. 실제 내보내기 결과처럼, 나가는 줄이 다음 줄이 시작하는 바로 그 프레임에 사라져요. 캡션 두 줄을 크로스페이드하면 몇 프레임 동안 둘 다 읽을 수 없어요. 줄 안의 단어는 여전히 말하는 시점에 맞춰 나타나고, 그 시점은 아바타 클립의 전사에서 가져와요.
+
+```js
+const pages = [
+  { id: "#p0", start: 2.0, end: 3.45, words: [2.0, 2.0, 2.04, 2.76, 2.82, 3.0] }, // "I add captions to every video"
+  { id: "#p1", start: 3.45, end: 5.3, words: [3.45, 3.57, 3.81] },               // "in one tap"
+];
+pages.forEach((p, k) => {
+  tl.fromTo(p.id, { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, p.start);
+  p.words.forEach((t, j) => tl.fromTo(`${p.id}-w${j}`, { opacity: 0, y: 10 },
+    { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, t));
+  if (k < pages.length - 1) tl.set(p.id, { opacity: 0 }, p.end); // hard cut to the next line
+  else tl.to(p.id, { opacity: 0, duration: 0.25 }, p.end);       // the last line clears before the loop
+});
+```
+
+### 패턴 4: 결과 카드가 끝없이 세로로 스크롤되기
+
+Panda Stream 검색 동영상은 라이브 스트림 화면 두 열이 끝없이 위로 스크롤돼요. 열마다 3종류 카드 9장이 들어 있어서(한 열은 따라가는 확대가 있는 화면 속 화면, 나란히 놓은 장면, "Be right back", 다른 열은 돋보기 렌즈, 카메라, 클릭 확대가 있는 화면) 콘텐츠가 카드 3장마다 반복돼요. 스트림 화면은 모두 앱의 실제 장면 구조로 다시 만들었고, 실제 Mac 캡처와 카메라 역할의 아바타, 앱 자체의 확대 스프링과 300ms 크로스페이드까지 넣었어요. 컴포지션은 3840x2560으로 만들고 마지막에 1920x1280으로 줄여서, 화면 속 작은 글씨도 선명하게 유지돼요.
+
+```js
+// one card is 630 px tall plus a 56 px gap; the content repeats every 3 cards
+const CH = 630, GAP = 56, PITCH = CH + GAP, PERIOD = 3 * PITCH; // 2058 px
+const D = 5, yA = -120, yB = yA - PERIOD / 2;                    // column B runs half a period ahead
+tl.fromTo("#colA", { y: yA }, { y: yA - PERIOD, duration: D, ease: "none" }, 0);
+tl.fromTo("#colB", { y: yB }, { y: yB - PERIOD, duration: D, ease: "none" }, 0);
+```
+
+열마다 한 주기를 다 움직인 뒤에도 보이는 높이보다 카드가 많아야 해요(여기서는 3종류에 9장). 아니면 루프가 끝날 무렵 아래쪽에 빈틈이 생겨요. 위아래에서 열을 흐리게 하는 CSS 마스크로 카드가 들어오고 나가는 자리를 가려요.
+
+### 패턴 5: 에이전트가 기기를 조작하는 데스크톱 장면
+
+Mirror Howl의 핵심 메시지는 "iPhone과 iPad를 Mac 화면에서 실시간으로"이고, 가장 강한 결과는 에이전트가 그걸 쓰는 모습이에요. 헤더에는 iPhone과, 미러링된 iPad 계산기가 있는 Mac 데스크톱이 나와요. 에이전트 패널이 단계를 입력하는 동안 해당 키가 깜빡이고 화면이 9, 그다음 72가 돼요. 그다음 마우스가 넘겨받아 AC를 누르고, 사진 한 장이 iPhone에서 Mac의 Mirror Howl 폴더로 날아가요. 전부 앱 창의 실제 캡처로 만들었고, 타이밍만 짰어요.
+
+```js
+function press(flash, t, show, hide) {   // a key flashes; the display swaps digits
+  tl.fromTo(flash, { opacity: 0 }, { opacity: 0.38, duration: 0.06, immediateRender: false }, t)
+    .to(flash, { opacity: 0, duration: 0.3, ease: "power1.out" }, t + 0.1);
+  if (show) tl.set(show, { opacity: 1 }, t + 0.05);
+  if (hide) tl.set(hide, { opacity: 0 }, t + 0.05);
+}
+const line = (id, t) => tl.fromTo(id, { opacity: 0, x: -6 }, { opacity: 1, x: 0, duration: 0.25, immediateRender: false }, t);
+
+// the agent drives the iPad: 9 x 8 =
+line("#l2", 1.0); press("#f9", 1.08, "#d9", "#d0");
+line("#l3", 1.4); press("#fx", 1.48);
+line("#l4", 1.8); press("#f8", 1.88, "#d8", "#d9");
+line("#l5", 2.2); press("#feq", 2.28, "#d72", "#d8");
+
+// then you take over with the mouse: AC puts the display back to 0, the t = 0 state
+tl.to("#cursor", { x: 3041, y: 910, duration: 0.55, ease: "power2.inOut" }, 3.85);
+press("#fac", 4.45, "#d0", "#d72");
+tl.to("#cursor", { x: 3220, y: 1203, duration: 0.7, ease: "power2.inOut" }, 4.65);
+tl.to(["#l2", "#l3", "#l4", "#l5"], { opacity: 0, duration: 0.45 }, 4.9);
+```
+
+마지막에 AC를 누르는 건 보기 좋은 장면만이 아니에요. 화면을 첫 프레임 상태로 되돌려서 루프가 이어지게 하는 장치예요.
+
+### 피드백으로 고치기
+
+처음부터 맞은 건 하나도 없었어요. 피드백은 매번 한 줄이었어요.
+
+- "UI 카드": 퇴짜, 결과만 보여 주기(위에서 설명).
+- 카드를 더 크게.
+- 헤더에 앱 이름만이 아니라 태그라인도: "Edit videos with AI, just say what you want", "Your iPhone and iPad live on your Mac's screen", "Your iPad is the streaming studio".
+- 왼쪽에 빈 여백을 두지 않기. 빈 띠가 남는 레이아웃은 콘텐츠가 화면을 채우도록 다시 배치했어요.
+- Viral Captions: 오른쪽에 메인 카드, 다음엔 가로 캐러셀, 그다음 세로 스크롤, 그 뒤에 "텍스트를 위로", "컬러 워드마크를 써 줘".
+
+매번 전체를 렌더링하지 말고 프레임만 보세요(`npx hyperframes snapshot --at 0,1,2.5,4`).
+
+### 검사, 렌더링, 인코딩
+
+```bash
+npx hyperframes check --json                     # lint, runtime and layout checks in one gate
+npx hyperframes snapshot --at 0,1.5,3,4.5        # look at stills before rendering
+npx hyperframes render -q delivery -f 30 -o render.mp4
+
+# App Store file: H.264, yuv420p, no audio track
+ffmpeg -i render.mp4 -an -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p \
+  -movflags +faststart search-results-video-1920x1280.mp4
+
+# Built at 2x (Panda Stream's 3840x2560 search composition)? Scale it on the way
+ffmpeg -i render.mp4 -vf scale=1920:1280:flags=lanczos -an -c:v libx264 -preset slow -crf 16 \
+  -pix_fmt yuv420p -movflags +faststart search-results-video-1920x1280.mp4
+
+# Confirm what you ship
+ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt:format=duration \
+  -of compact search-results-video-1920x1280.mp4
+```
+
+`ffprobe` 줄은 동영상 스트림 하나(h264, 내 크기, 30/1, yuv420p), 오디오 스트림 없음, 길이 정확히 5.000000(헤더는 6.000000)을 출력해야 해요.
+
+검사에서 Subclip 워드마크의 청록색 "clip"이 대비 부족(흰 배경에서 약 2:1)으로 걸렸어요. 브랜드 색이고 글자도 크니까 일부러 그대로 뒀어요. 이런 경고는 직접 판단하세요. 에이전트가 브랜드를 몰래 "고치게" 두면 안 돼요.
+
+### 숫자로 루프 확인하기
+
+첫 프레임과 마지막 프레임을 나란히 보고, 수치로 재세요. 먼저 컴포지션 자체예요. 0의 프레임과 `D`의 프레임이 같은 그림이어야 해요.
+
+```bash
+npx hyperframes snapshot --at 0,5 --no-end -o loopchk
+ffmpeg -i loopchk/frame-00-at-0s.png -i loopchk/frame-01-at-5s.png \
+  -lavfi "[0]split[a][b];[1]split[c][d];[a][c]ssim;[b][d]psnr" -f null - 2>&1 | grep -E "SSIM|PSNR"
+```
+
+그다음 렌더링된 파일의 첫 프레임과 마지막 프레임을 비교해요.
+
+```bash
+F=search-results-video-1920x1280.mp4
+N=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 "$F")
+ffmpeg -v error -y -i "$F" -vf "select=eq(n\,0)" -frames:v 1 first.png
+ffmpeg -v error -y -i "$F" -vf "select=eq(n\,$((N-1)))" -frames:v 1 last.png
+ffmpeg -i first.png -i last.png \
+  -lavfi "[0]split[a][b];[1]split[c][d];[a][c]ssim;[b][d]psnr" -f null - 2>&1 | grep -E "SSIM|PSNR"
+```
+
+제 결과예요. Panda Stream의 0초와 5초 정지 화면은 SSIM 0.987, PSNR 38 dB였어요(차이는 카메라 타일 안에서 재생되는 아바타 클립뿐이었어요). 렌더링된 파일의 첫 프레임 대 마지막 프레임은 Mirror Howl 헤더가 0.997, 44 dB, 검색 동영상이 0.991, 39 dB였어요. 마지막 프레임은 루프 지점 한 프레임 전이라 절대 똑같지 않고, 빠른 스크롤은 루프가 완벽해도 두 번째 검사에서 점수가 낮게 나와요. 그럴 땐 스냅샷 검사를 믿고 두 장을 직접 보세요. 카드가 40px 어긋나서 끝나거나 텍스트가 사라지지 않는 것처럼 루프가 깨지면 점수가 확 떨어지고, 눈으로 봐도 바로 보여요.
 
 ## 8단계: UI나 API로 올리기
 
-이 파일들은 App Store Connect에 끌어다 놓거나 App Store Connect API로 올릴 수 있어요. 저는 에이전트가 할 수 있게 API를 썼지만, 두 방법 모두 소개할게요. 모든 요청이 담긴 전체 스크립트는 [스크린샷, 헤더, 검색 에셋용 App Store Connect API 가이드](/blogs/app-store-connect-api-screenshots-header-search-assets)에 있어요.
+이 파일들은 App Store Connect에 끌어다 놓거나 App Store Connect API로 올릴 수 있어요. 저는 에이전트가 앱 네 개 모두 처리할 수 있게 API를 썼지만, 두 방법 모두 소개할게요. 모든 요청이 담긴 전체 스크립트는 [스크린샷, 헤더, 검색 에셋용 App Store Connect API 가이드](/blogs/app-store-connect-api-screenshots-header-search-assets)에 있어요.
 
 ![두 가지 업로드 방법을 보여 주는 다이어그램이에요. 최종 파일은 PNG 스크린샷 6장과 6장, 헤더 PNG, 검색 MP4예요. 직접 하는 방법은 웹 UI에서 Previews and Screenshots에 디스플레이 크기별로 끌어다 놓고, 크리에이티브 에셋 섹션에 헤더와 검색 결과를 넣고 저장하면 버전에 붙어요. 스크립트 방법은 ES256으로 서명한 JWT로 API를 써서 스크린샷 세트, 예약, 파트 PUT, uploaded PATCH를 거치고, Asset Library 에셋과 localization의 placement를 만들면 ACTIVE로 돌아와요. 두 방법 모두 2.0 버전 초안으로 가고, 버전과 함께 심사를 받아요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/upload-paths-ui-vs-api-20261213.webp)
 
@@ -380,34 +649,128 @@ await api("PATCH", `/v1/appScreenshots/${sc.id}`, { data: { type: "appScreenshot
 
 2.0 초안에서 예전 6.5" 세트(버전 1.x의 스크린샷 4장)도 지워서 Apple이 새 6.9" 세트를 모든 iPhone에 맞게 줄여 쓰게 했고, 예전 iPad 스크린샷 4장도 교체했어요. 12장 모두 `COMPLETE`로 돌아왔어요.
 
+나머지 앱 세 개도 같은 방식으로 했어요. 나중에 슬라이드를 다시 만들었을 때는 스크립트가 해당 디스플레이 유형 세트의 스크린샷을 먼저 지우고, 폴더의 PNG를 이름 순서대로 올렸어요. 그래서 파일 이름(`01-cover.png`, `02-...`)이 스토어의 순서를 정해요.
+
 ### 웹 UI로 헤더와 검색 결과 동영상 올리기
 
 iOS 27 시기의 App Store Connect에는 같은 버전 페이지에 크리에이티브 에셋 섹션이 있고, 앱 사이드바에 Asset Library가 있어요. 거기에 헤더 이미지(또는 동영상)와 검색 결과 이미지나 동영상을 올리고 저장하세요. 버전과 함께 심사를 받아요.
 
 ### API로 헤더와 검색 결과 동영상 올리기
 
-이건 스크린샷 세트가 아니라 **App Asset Library**를 거쳐요. 엔드포인트는 App Store Connect OpenAPI 스펙(4.6.1 버전)에서 찾았어요. 문서 페이지가 JavaScript로 렌더링돼서 에이전트에게는 제목만 돌아왔거든요. 흐름은 이래요.
+이건 스크린샷 세트가 아니라 **App Asset Library**를 거쳐요. 엔드포인트는 App Store Connect OpenAPI 스펙(4.6.1 버전)에서 찾았어요. 문서 페이지가 JavaScript로 렌더링돼서 에이전트에게는 제목만 돌아왔거든요. 파일 하나의 흐름은 이래요.
 
-1. `GET /v1/apps/{id}/assetLibrary`로 라이브러리를 가져와요.
-2. `category: "CREATIVE_ASSETS"`, 파일 이름, 크기를 넣어 `POST /v1/appAssetLibraryImages`(또는 `/v1/appAssetLibraryVideos`)를 보내요.
-3. `uploadOperations`의 URL마다 바이트를 `PUT`하고, `uploaded: true`로 `PATCH`해요.
-4. 상태가 `AWAITING_UPLOAD`와 `UPLOAD_COMPLETE`를 벗어날 때까지 폴링해요(제 건 `PREPARE_FOR_SUBMISSION`이 됐어요).
-5. `POST /v1/appAssetLibraryPlacements`로 버전의 localization에 배치해요.
+1. `GET /v1/apps/{id}/assetLibrary`로 앱의 라이브러리를 가져와요.
+2. `category: "CREATIVE_ASSETS"`, 파일 이름, 크기, `referenceName`을 넣어 `POST /v1/appAssetLibraryVideos`(정지 이미지는 `/v1/appAssetLibraryImages`)를 보내요.
+3. 파트마다 `uploadOperations` URL로 `PUT`하고, 에셋을 `uploaded: true`로 `PATCH`해요.
+4. 상태가 `AWAITING_UPLOAD`와 `UPLOAD_COMPLETE`를 벗어날 때까지 폴링해요. 제 건 `PREPARE_FOR_SUBMISSION`이 됐어요. `FAILED`면 `stateDetails`가 같이 와요.
+5. 버전의 en-US `appStoreVersionLocalization`에 `placementType`을 `PRODUCT_PAGE_HEADER_ASSET`이나 `APP_STORE_SEARCH_RESULTS_ASSET`으로 넣어 `POST /v1/appAssetLibraryPlacements`를 보내요.
 
-새로운 부분은 placement 호출이에요.
+이미 배치한 헤더나 검색 동영상을 **교체**하려면 한 단계가 더 있어요. localization 하나에는 유형마다 placement가 하나뿐이라서, 먼저 placement 목록을 보고 같은 유형의 예전 것을 지워야 해요. `GET /v1/appStoreVersionLocalizations/{id}/placements`, 그다음 `DELETE /v1/appAssetLibraryPlacements/{id}`예요. 예전 에셋은 라이브러리에 남고, placement만 사라져요.
+
+**주의할 점 하나:** `referenceName`은 다시 쓸 수 없어요. 첫 번째와 같은 이름으로 올린 두 번째 업로드는 거부됐어요. 그러니 업로드마다 새 이름을 주세요. 예를 들어 버전과 날짜나 "v2"를 넣으면 돼요.
+
+앱 네 개 모두에 돌린 스크립트를 일반화한 버전이에요. 앱의 iOS 초안 버전을 찾고, en-US localization에 같은 유형의 placement가 있으면 교체하고, 파일을 올려 배치해요.
 
 ```js
-await api("POST", "/v1/appAssetLibraryPlacements", { data: {
-  type: "appAssetLibraryPlacements",
-  attributes: { placementType: "PRODUCT_PAGE_HEADER_ASSET" },   // or "APP_STORE_SEARCH_RESULTS_ASSET"
-  relationships: {
-    image: { data: { type: "appAssetLibraryImages", id: asset.id } },   // "video" for the MP4
-    appStoreVersionLocalization: { data: { type: "appStoreVersionLocalizations", id: "MY_LOCALIZATION_ID" } }
+// asc-asset.cjs: upload a header or search results video (or image) and place it on the draft version
+// usage: node asc-asset.cjs <bundleId> <file.mp4|png> <PRODUCT_PAGE_HEADER_ASSET|APP_STORE_SEARCH_RESULTS_ASSET> "<new reference name>"
+// env: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH (path to the AuthKey .p8, kept outside the repo)
+const crypto = require("crypto"), fs = require("fs"), path = require("path");
+
+function jwt() {
+  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  const now = Math.floor(Date.now() / 1000);
+  const head = b64({ alg: "ES256", kid: process.env.ASC_KEY_ID, typ: "JWT" });
+  const body = b64({ iss: process.env.ASC_ISSUER_ID, iat: now, exp: now + 1100, aud: "appstoreconnect-v1" });
+  const sig = crypto.sign("sha256", Buffer.from(head + "." + body),
+    { key: fs.readFileSync(process.env.ASC_KEY_PATH), dsaEncoding: "ieee-p1363" });
+  return `${head}.${body}.${sig.toString("base64url")}`;
+}
+const TOKEN = jwt();
+async function api(method, url, body) {
+  const res = await fetch("https://api.appstoreconnect.apple.com" + url, {
+    method, headers: { Authorization: "Bearer " + TOKEN, "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`${method} ${url} ${res.status} ${text.slice(0, 500)}`);
+  return text ? JSON.parse(text) : {};
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const [bundleId, file, placementType, referenceName] = process.argv.slice(2);
+
+(async () => {
+  // the draft iOS version and its en-US localization
+  const app = (await api("GET", `/v1/apps?filter[bundleId]=${bundleId}`)).data[0];
+  const version = (await api("GET", `/v1/apps/${app.id}/appStoreVersions?limit=10`)).data
+    .find((v) => v.attributes.platform === "IOS" && v.attributes.appStoreState === "PREPARE_FOR_SUBMISSION");
+  const loc = (await api("GET", `/v1/appStoreVersions/${version.id}/appStoreVersionLocalizations`)).data
+    .find((l) => l.attributes.locale === "en-US");
+  const lib = (await api("GET", `/v1/apps/${app.id}/assetLibrary`)).data;
+
+  // replace: remove this localization's existing placement of the same type
+  const old = (await api("GET", `/v1/appStoreVersionLocalizations/${loc.id}/placements?limit=50`)).data
+    .filter((p) => p.attributes.placementType === placementType);
+  for (const p of old) {
+    await api("DELETE", `/v1/appAssetLibraryPlacements/${p.id}`);
+    console.log("removed old placement", p.id);
   }
-}});
+
+  // create the asset (video or image) with a new reference name
+  const isVideo = /\.(mp4|mov)$/i.test(file);
+  const T = isVideo ? "appAssetLibraryVideos" : "appAssetLibraryImages";
+  const buf = fs.readFileSync(file);
+  const asset = (await api("POST", `/v1/${T}`, { data: {
+    type: T,
+    attributes: { category: "CREATIVE_ASSETS", fileName: path.basename(file), fileSize: buf.length, referenceName },
+    relationships: { assetLibrary: { data: { type: "appAssetLibraries", id: lib.id } } },
+  } })).data;
+
+  // upload the parts, then commit
+  for (const op of asset.attributes.uploadOperations || []) {
+    const res = await fetch(op.url, {
+      method: op.method,
+      headers: Object.fromEntries((op.requestHeaders || []).map((h) => [h.name, h.value])),
+      body: buf.subarray(op.offset, op.offset + op.length),
+    });
+    if (!res.ok) throw new Error("part " + res.status);
+  }
+  await api("PATCH", `/v1/${T}/${asset.id}`, { data: { type: T, id: asset.id, attributes: { uploaded: true } } });
+
+  // poll until Apple has processed it (up to 6 minutes)
+  let a;
+  for (let i = 0; i < 60; i++) {
+    await sleep(6000);
+    a = (await api("GET", `/v1/${T}/${asset.id}`)).data;
+    if (!["AWAITING_UPLOAD", "UPLOAD_COMPLETE"].includes(a.attributes.state)) break;
+  }
+  console.log(path.basename(file), "asset", a.attributes.state, JSON.stringify(a.attributes.stateDetails || []));
+  if (a.attributes.state === "FAILED") process.exit(2);
+
+  // place it on the localization
+  const p = (await api("POST", "/v1/appAssetLibraryPlacements", { data: {
+    type: "appAssetLibraryPlacements",
+    attributes: { placementType },
+    relationships: {
+      [isVideo ? "video" : "image"]: { data: { type: T, id: asset.id } },
+      appStoreVersionLocalization: { data: { type: "appStoreVersionLocalizations", id: loc.id } },
+    },
+  } })).data;
+  console.log("placement", p.attributes.placementType, p.attributes.state);
+})().catch((e) => { console.error(e.message); process.exit(1); });
 ```
 
-두 placement 모두 `ACTIVE`로 돌아왔어요. 스펙에 있는 다른 placement 유형으로는 `APP_SCREENSHOT`, `APP_PREVIEW`, `SEARCH_RESULTS_ADS_ASSET`, `TODAY_TAB_ADS_ASSET`, 인앱 이벤트 에셋 등이 있어요. 버전 전체를 API로 제출하는 방법은 [App Store Connect API와 에이전트로 iOS 앱 출시하기](/blogs/launch-ios-app-app-store-connect-api-agent)를 보세요.
+파일마다 한 번씩 실행해요.
+
+```bash
+export ASC_KEY_ID=MY_KEY_ID ASC_ISSUER_ID=MY_ISSUER_ID
+export ASC_KEY_PATH=~/.appstoreconnect/private_keys/AuthKey_MY_KEY_ID.p8
+node asc-asset.cjs com.example.myapp header-video-3840x1646.mp4 PRODUCT_PAGE_HEADER_ASSET "My App 1.0 header v2"
+node asc-asset.cjs com.example.myapp search-results-video-1920x1280.mp4 APP_STORE_SEARCH_RESULTS_ASSET "My App 1.0 search results v2"
+```
+
+모든 placement가 `ACTIVE`로 돌아왔고, 동영상은 버전이 심사에 들어갈 때까지 `PREPARE_FOR_SUBMISSION` 상태로 있었어요. 스펙에 있는 다른 placement 유형으로는 `APP_SCREENSHOT`, `APP_PREVIEW`, `SEARCH_RESULTS_ADS_ASSET`, `TODAY_TAB_ADS_ASSET`, 인앱 이벤트 에셋 등이 있어요. 자매 가이드인 [스크린샷, 헤더, 검색 에셋용 App Store Connect API 가이드](/blogs/app-store-connect-api-screenshots-header-search-assets)에서 더 깊이 다뤄요. 보게 될 상태값, 라이브러리의 나머지 기능, 스펙 읽는 법까지요. 버전 전체를 API로 제출하는 방법은 [App Store Connect API와 에이전트로 iOS 앱 출시하기](/blogs/launch-ios-app-app-store-connect-api-agent)를 보세요.
 
 이번 세션에서는 심사에 제출한 게 없어요. 전부 2.0 초안에서 제가 직접 제출할 때까지 기다려요.
 
@@ -426,6 +789,11 @@ await api("POST", "/v1/appAssetLibraryPlacements", { data: {
 | Subclip API 상태 호출이 타임아웃돼요 | 서버가 느렸어요(응답 8초) | 잠시 기다렸다가 다시 시도하세요. 작업 자체는 계속 돌아갔어요 |
 | 실행 인자로 언어 패널 열기가 한 번 실패했어요 | 앱이 아직 실행되지 않은 경쟁 상태였어요 | 기존 인스턴스를 먼저 종료하고 다시 실행하세요 |
 | App Store Connect 문서 페이지가 에이전트에게 제목만 돌려줘요 | 문서가 JavaScript로 렌더링돼요 | OpenAPI 스펙 zip을 내려받아 검색하세요 |
+| 같은 `referenceName`으로 올린 두 번째 헤더나 검색 업로드가 거부됐어요 | 에셋 라이브러리에서는 reference name을 다시 쓸 수 없어요 | 업로드마다 새 `referenceName`을 주세요("v2"나 날짜 추가) |
+| 새 헤더나 검색 동영상으로 이미 배치된 것을 교체해야 해요 | localization에 그 유형의 placement가 이미 있어요 | `GET /v1/appStoreVersionLocalizations/{id}/placements`, 같은 유형에 `DELETE /v1/appAssetLibraryPlacements/{id}`, 그다음 새 에셋을 배치하세요 |
+| 동영상이 반복될 때 튀는 게 보여요 | 트윈이 시작 상태로 돌아오지 않거나, 스크롤이 한 주기보다 많이 또는 적게 움직여요 | 모든 트윈을 시작한 자리에서 끝내고, 스크롤은 `ease: "none"`으로 정확히 한 주기만 움직이고, 0초와 끝 정지 화면을 비교하세요 |
+| 카드 속 클립이 루프 지점에서 튀어요 | 끝에서 클립이 첫 프레임에 있지 않아요 | 마지막 0.5초 동안 두 번째 복사본을 크로스페이드해서 첫 프레임에 맞추세요 |
+| 동영상 세 개의 첫 버전이 퇴짜를 맞았어요 | 앱이 만드는 결과가 아니라 앱 UI를 보여 줬어요 | 결과를 보여 주세요. 완성된 영상, 스트림, 조작되는 기기 같은 거요 |
 
 ## 보안
 
@@ -467,7 +835,7 @@ Stop there and show me the 6 PNGs. Do not upload anything to App Store Connect.
 
 ### App Store 스크린샷, 헤더, 검색 동영상은 어떤 크기여야 하나요?
 
-이번 작업 기준으로 iPhone 스크린샷은 1290x2796(6.9인치 세트), iPad 스크린샷은 13인치 세트용 2732x2048, 헤더는 가운데에 안전 영역이 있는 3840x1646 PNG, 검색 결과 동영상은 1920x1280에서 3840x2560 사이의 3:2예요. Apple이 바꾸기도 하니까, 내보내기 전에 App Store Connect에서 최신 목록을 확인하세요.
+이번 작업 기준으로 iPhone 스크린샷은 1290x2796(6.9인치 세트), iPad 스크린샷은 13인치 세트용 2732x2048, 헤더는 3840x1646(Viral Captions는 PNG, 나머지 앱 세 개는 6초 동영상)이고 핵심 내용은 x 1097~2743, y 493~1154 안전 영역 안에 둬요. 검색 결과 동영상은 1920x1280(최대 3840x2560)의 3:2예요. 동영상은 H.264, yuv420p, 30 fps이고 오디오 트랙이 없어요. Apple이 바꾸기도 하니까, 내보내기 전에 App Store Connect에서 최신 목록을 확인하세요.
 
 ### App Store 스크린샷에 AI로 만든 사람과 손을 써도 되나요?
 
@@ -479,11 +847,11 @@ Stop there and show me the 6 PNGs. Do not upload anything to App Store Connect.
 
 ### 검색 결과 동영상은 얼마나 길게 만들 수 있고, 소리가 필요한가요?
 
-5~30초, 30 또는 60fps예요. 검색에서는 음소거로 재생돼서, 제 영상은 오디오 트랙이 아예 없고 끊김 없이 반복되도록 정확히 5초로 만들었어요.
+5~30초, 30 또는 60fps예요. 음소거로 재생돼서, 제 영상은 오디오 트랙이 아예 없어요(`ffmpeg -an`). 검색 결과 동영상은 모두 정확히 5초, 헤더 동영상은 약 6초, 30 fps이고, 튀지 않고 반복되게 만들었어요.
 
 ### App Store Connect API로 헤더와 검색 결과 동영상을 올릴 수 있나요?
 
-네. App Asset Library를 거쳐요. 라이브러리에 이미지나 동영상 에셋을 만들고, 바이트를 올린 다음, 버전의 localization에 `PRODUCT_PAGE_HEADER_ASSET`이나 `APP_STORE_SEARCH_RESULTS_ASSET` 유형의 placement를 만들어요. 제 건 `ACTIVE`로 돌아왔어요.
+네. App Asset Library를 거쳐요. 라이브러리에 새 `referenceName`으로 이미지나 동영상 에셋을 만들고, 바이트를 올린 다음, 버전의 localization에 `PRODUCT_PAGE_HEADER_ASSET`이나 `APP_STORE_SEARCH_RESULTS_ASSET` 유형의 placement를 만들어요. 교체하려면 같은 유형의 예전 placement를 먼저 지우세요. 제 건 `ACTIVE`로 돌아왔어요.
 
 ### 스크린샷은 몇 장 올려야 하나요?
 
@@ -495,4 +863,4 @@ Stop there and show me the 6 PNGs. Do not upload anything to App Store Connect.
 
 ## 다음 단계
 
-에이전트 없이 스크린샷을 만들고 싶다면 [Figma에서 직접 App Store 스크린샷 만들기](/blogs/how-to-create-app-store-screenshots-figma)부터 시작하세요. 에이전트로 하려면 [Figma MCP 목업 가이드](/blogs/design-app-mockups-figma-ai-agent-mcp)로 Figma를 설정하고, 실제 화면용으로 [Mirror Howl](/projects/mirror-howl)을 설치하고, 업로드 스크립트는 [App Store Connect API 가이드](/blogs/app-store-connect-api-screenshots-header-search-assets)를 쓰세요. 제출할 준비가 되면 [App Store Connect API로 iOS 앱 출시하기](/blogs/launch-ios-app-app-store-connect-api-agent)에 출시의 나머지 과정이 있어요.
+에이전트 없이 스크린샷을 만들고 싶다면 [Figma에서 직접 App Store 스크린샷 만들기](/blogs/how-to-create-app-store-screenshots-figma)부터 시작하세요. 에이전트로 하려면 [Figma MCP 목업 가이드](/blogs/design-app-mockups-figma-ai-agent-mcp)로 Figma를 설정하고, 실제 화면용으로 [Mirror Howl](/projects/mirror-howl)을 설치하고([최신 릴리스](https://github.com/proSamik/mirror-howl/releases/latest), [TestFlight](https://testflight.apple.com/join/3zDd4t7f)), 동영상은 HyperFrames로 만들거나 [편집 가능한 쇼케이스 프로젝트](https://www.subclip.app/showcase/1QjBf6T) 중 하나에서 시작하고, 업로드 스크립트는 [App Store Connect API 가이드](/blogs/app-store-connect-api-screenshots-header-search-assets)를 쓰세요. 제출할 준비가 되면 [App Store Connect API로 iOS 앱 출시하기](/blogs/launch-ios-app-app-store-connect-api-agent)에 출시의 나머지 과정이 있어요.
