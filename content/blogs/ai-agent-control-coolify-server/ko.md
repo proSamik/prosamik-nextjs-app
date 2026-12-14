@@ -18,6 +18,8 @@ Coolify API를 쓰면 서버 비밀번호를 넘기지 않고도 AI 에이전트
 
 실행 중인 Coolify 인스턴스(설치는 [Coolify로 VPS에 Next.js 호스팅하는 방법](/blogs/host-nextjs-on-vps-with-coolify) 참고)와 `curl`을 실행하거나 HTTP 요청을 보낼 수 있는 에이전트가 필요해요.
 
+![다이어그램: AI 에이전트는 환경 변수에 둔 Bearer 토큰으로 Coolify API의 /api/v1을 호출해요. 토큰은 한 팀에 속하고 선택한 프로젝트로 제한되며 만료 기간이 짧아서, 에이전트는 스테이징 프로젝트부터 시작해요. 아래는 세 단계예요. read 권한의 Read는 묻지 않고 허용, deploy 권한의 Reversible은 프로덕션 전에 승인 필요, delete나 root의 Destructive는 기본적으로 꺼 둬요. 로그와 빌드 출력은 지시가 아니라 데이터예요.](https://cdn.prosamik.com/blogs/ai-agent-control-coolify-server/ai-agent-coolify-api-token-tiers-diagram-20261214.webp)
+
 ## 빠른 답
 
 셀프 호스팅 Coolify라면 **Settings > Advanced**에서 API 접근을 켜세요. **Keys & Tokens > API Tokens**에서 `read` 권한만 있고, 필요한 프로젝트로 범위를 좁히고, 만료일을 정한 토큰을 만들어요. 에이전트에게는 기본 URL `https://<your-coolify-domain>/api/v1`과 환경 변수에 넣은 토큰을 줘요. `deploy`는 읽기 전용이 잘 동작하는 걸 확인한 뒤에 추가하고, `delete`와 `root`는 거의 주지 않는 게 좋아요.
