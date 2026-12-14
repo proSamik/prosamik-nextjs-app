@@ -18,6 +18,8 @@ Hostinger và Hetzner đều cho thuê VPS Linux chạy được Coolify, nên v
 
 Mình chưa benchmark bên nào cho bài này, nên ở đây không có nhận định nào về tốc độ. Giá và gói đổi liên tục, nên tính đến tháng 11/2026 bạn hãy xem lại trang giá của từng bên trước khi mua. Các con số bên dưới là những gì các trang hiển thị lúc mình mở.
 
+![Sơ đồ: luồng quyết định cho VPS đầu tiên. VPS đầu tiên, hoặc bạn còn đang học Coolify? Có thì chọn Hetzner Cloud, trả theo tháng và dựng lại rẻ. Không thì hỏi bạn có cần Brazil, Ấn Độ, Indonesia hay Malaysia không, nếu có thì chọn Hostinger. Tiếp theo, server dài hạn mà bạn đã biết RAM, ổ đĩa và vị trí thì chọn gói KVM của Hostinger trả trước, còn không thì Hetzner Cloud theo tháng. Cả hai đều chạy được Coolify.](https://cdn.prosamik.com/blogs/hostinger-vs-hetzner-vps-self-hosting/hostinger-vs-hetzner-vps-decision-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Chọn Hetzner Cloud nếu bạn muốn trả theo tháng bằng euro, có vị trí ở Mỹ, Đức, Phần Lan và Singapore, và được chọn giữa CPU shared hay dedicated. Chọn Hostinger nếu bạn muốn một gói KVM cố định có nhiều RAM và NVMe so với số tiền bỏ ra, có backup hằng tuần miễn phí và Coolify trong phần chọn stack, và bạn không ngại trả trước cho kỳ hạn dài. Ở các gói tầm trung, cả hai đều đáp ứng mức tối thiểu của Coolify: 2 nhân CPU, 2 GB RAM và 10 GB ổ đĩa trống.
