@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz는 웹 앱, REST API, MCP로 키워드 순위와 AI 검색
 
 명령어는 Ubuntu와 xrdp 문서, 그리고 커뮤니티 글을 바탕으로 했고 2026-11-17에 확인했어요. 다만 이 구성을 Linux에서 직접 돌려 보지는 않았어요. 확인하지 못한 부분은 그렇다고 적어 뒀어요.
 
+![다이어그램: Mac의 Windows App이 <vm-ip>로 PC를 추가하고 TCP 3389의 RDP로 Ubuntu의 xrdp 서비스에 연결해요. xrdp는 xfce4-session이 적힌 ~/.xsession을 읽고 로그인마다 새 X11 XFCE 세션을 시작하고, 거기서 데스크톱 제어 MCP 서버를 실행할 수 있어요. 참고로 다른 네트워크에서는 ssh -N -L 3390:127.0.0.1:3389로 터널을 쓰고, 검은 화면이 나오면 GNOME 대신 XFCE를 쓰고 로컬 세션에서 로그아웃해요.](https://cdn.prosamik.com/blogs/rdp-from-mac-to-linux/rdp-mac-ubuntu-xrdp-xfce-diagram-20261214.webp)
+
 ## 빠른 요약
 
 1. Ubuntu에서 `sudo apt install -y xfce4 xfce4-goodies xrdp`를 실행해요.
