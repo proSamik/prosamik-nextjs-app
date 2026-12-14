@@ -18,6 +18,8 @@ O Coolify guarda os backups dos bancos de dados no mesmo servidor do banco, ent�
 
 Uso o Cloudflare R2 nos meus próprios apps para assets estáticos públicos atrás de um domínio próprio, e conto isso em [Next.js com Cloudflare R2 como CDN](/blogs/nextjs-cloudflare-r2-cdn-wrangler). O bucket de backup deste guia é um bucket privado à parte, e os passos do Coolify vêm da documentação oficial do Coolify e da Cloudflare. Não informo custos nem volumes dos meus próprios backups.
 
+![Diagrama: no servidor do Coolify, o banco de dados alimenta um agendamento de backup que mantém uma cópia local em /data/coolify/backups e envia por um storage S3 para um bucket privado do R2. Abaixo vêm quatro passos: criar o bucket e um token de API do R2 restrito a ele, adicionar o storage em Storage > New storage e validar, selecioná-lo no agendamento de backup e, por fim, rodar um backup, listar o bucket e restaurar um em um banco de teste.](https://cdn.prosamik.com/blogs/coolify-backups-s3-r2/coolify-backups-r2-offsite-diagram-20261214.webp)
+
 ## Resposta rápida
 
 Crie um bucket privado no R2 e um token de API do R2 com permissão Object Read e Write, restrito a esse bucket. No Coolify, abra **Storage**, clique em **New storage**, deixe **Type** em **S3**, preencha o bucket, as partes do endpoint e as chaves, e clique em **Validate Connection & Continue**. Depois, selecione esse storage na agenda de backup do banco de dados.
