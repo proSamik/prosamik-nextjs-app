@@ -18,6 +18,8 @@ Bài này hướng dẫn bạn xem và dùng desktop Ubuntu từ Mac qua RDP: c�
 
 Các lệnh lấy từ tài liệu Ubuntu, xrdp và các bài viết của cộng đồng, kiểm tra ngày 2026-11-17. Mình chưa tự chạy đúng bộ cài này trên Linux. Chỗ nào mình không kiểm chứng được thì có ghi chú rõ.
 
+![Sơ đồ: Windows App trên Mac thêm PC bằng <vm-ip> rồi kết nối qua RDP ở TCP 3389 tới dịch vụ xrdp trên Ubuntu. xrdp đọc ~/.xsession có xfce4-session và mở một phiên X11 XFCE mới cho mỗi lần đăng nhập, nơi có thể chạy một MCP server điều khiển desktop. Ghi chú: khác mạng thì dùng tunnel ssh -N -L 3390:127.0.0.1:3389, còn nếu bị màn hình đen thì dùng XFCE thay vì GNOME và đăng xuất phiên local.](https://cdn.prosamik.com/blogs/rdp-from-mac-to-linux/rdp-mac-ubuntu-xrdp-xfce-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Trên Ubuntu: `sudo apt install -y xfce4 xfce4-goodies xrdp`
