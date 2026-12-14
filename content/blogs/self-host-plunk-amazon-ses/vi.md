@@ -18,6 +18,8 @@ Plunk là nền tảng email mã nguồn mở cho email giao dịch, danh bạ, 
 
 Mình có dùng công cụ của Plunk và có một server Coolify, nhưng mình sẽ không nói là đã chạy Plunk self-host ở môi trường production. Mọi thứ bên dưới lấy từ tài liệu self-hosting chính thức của Plunk và tài liệu AWS SES, mình đọc vào tháng 11/2026. Plunk vẫn đang được phát triển liên tục, nên tên file và giá trị mặc định bạn nên kiểm tra lại với tài liệu mới nhất.
 
+![Sơ đồ: các subdomain app, api, docs và www trỏ về reverse proxy, proxy xử lý TLS rồi chuyển cổng 80 vào service plunk trong Docker Compose, cạnh Postgres 16, Redis 7, Minio và ntfy chỉ chạy nội bộ. Plunk gửi mail qua Amazon SES bằng IAM key, SES đẩy sự kiện qua các configuration set tới SNS topic, rồi SNS gọi lại /webhooks/sns. DNS của bạn giữ các bản ghi DKIM mà Plunk hiển thị để SES xác minh domain.](https://cdn.prosamik.com/blogs/self-host-plunk-amazon-ses/plunk-amazon-ses-architecture-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Tải `docker-compose.yml` từ nhánh `next` của repo Plunk, đặt các biến môi trường theo tài liệu, chạy `docker compose up -d` rồi gán cho mỗi service một subdomain (dashboard, API, docs, landing). Tạo một IAM user cho SES, một SNS topic với subscription HTTPS tới `/webhooks/sns` và hai configuration set. Thêm domain gửi mail trong dashboard Plunk và đăng các bản ghi DNS mà nó hiển thị. Gửi yêu cầu production access cho SES để thoát khỏi sandbox.
