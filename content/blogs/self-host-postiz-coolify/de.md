@@ -18,6 +18,8 @@ Postiz ist ein Open-Source-Tool, mit dem du Social-Media-Posts planst. Du kannst
 
 Ich habe Postiz für diesen Beitrag nicht selbst deployt. Alles zu Postiz stammt aus den offiziellen Docs, und ich sage dir jeweils, wo die Docs aufhören.
 
+![Diagramm: Ein Browser erreicht Postiz auf Coolify, deployt als One-Click-Service oder per Docker Compose aus postiz-docker-compose. Postiz besteht aus einem Frontend auf Port 4007 und einem Backend, verbunden über BACKEND_INTERNAL_URL, und nutzt PostgreSQL, Redis und Temporal mit UI auf Port 8080. Uploads landen auf einem persistenten lokalen Volume oder in Cloudflare R2, und nach dem Anlegen deines Accounts setzt du DISABLE_REGISTRATION=true.](https://cdn.prosamik.com/blogs/self-host-postiz-coolify/postiz-coolify-services-diagram-20261214.webp)
+
 ## Kurze Antwort
 
 Laut Postiz-Docs installierst du es über das Repository `postiz-docker-compose`: klonen, Variablen setzen, `docker compose up` ausführen, dann das Frontend auf Port 4007 und die Temporal-UI auf Port 8080 öffnen. Sechs Variablen werden beim Start geprüft: `DATABASE_URL`, `REDIS_URL`, `JWT_SECRET`, `FRONTEND_URL`, `NEXT_PUBLIC_BACKEND_URL` und `BACKEND_INTERNAL_URL`. Nachdem du deinen Account angelegt hast, setz `DISABLE_REGISTRATION=true`.
