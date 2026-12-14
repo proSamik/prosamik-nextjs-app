@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz は、リリースのたびにアプリのランディン�
 
 Apple は App Store Connect 用の公式 MCP サーバーを出していません。ただ、App Store Connect API は普通の REST API です。それで十分です。トークンを署名して必要なエンドポイントを呼ぶ短い `.mjs` スクリプトを AI エージェントに書いてもらい、手順は Markdown ファイルにまとめておけば、毎回のリリースで使い回せます。この記事では、安全に始めるための手順を紹介します。
 
+![図:AI エージェントが docs/app-store-connect.md のルールを読み、scripts/asc.mjs を実行します。スクリプトは MY_ASC_* の環境変数と、リポジトリの外に置いた .p8 キーファイルを読み、有効期限 10 分の ES256 JWT に署名して、Bearer JWT として App Store Connect REST API に送ります。API は JSON を返します。読み取り専用のコマンドは apps、builds、testflight-groups です。書き込みコマンドは確認フラグ付きで 1 つずつ追加します。](https://cdn.prosamik.com/blogs/launch-ios-app-app-store-connect-api-agent/app-store-connect-api-agent-script-diagram-20261214.webp)
+
 ## 先に結論
 
 App Store Connect でチーム用の API キーを作り、秘密鍵のファイルはリポジトリの外に置きます。エージェントには、短命の JWT を作って読み取り専用のエンドポイントだけを呼ぶスクリプトを書いてもらいましょう。書き込み系の操作は、確認フラグ付きで 1 つずつ足していきます。
