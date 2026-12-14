@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz отслеживает, как лендинг твоего
 
 ::youtube[RDbkDFaxaq4] Как сделать скриншоты для App Store: быстро и просто в Figma
 
+![Схема: проверь нужные размеры в App Store Connect, например 1320 x 2868, сними чистые экраны в симуляторе или на iPhone и вставь их в компонент Figma с фоном, заголовком и экраном устройства. Дублируй фрейм для каждого слота: Main benefit, Best features, Real proof и Call to action. Экспортируй PNG в 1x и загружай по порядку, потому что в этом порядке они и показываются.](https://cdn.prosamik.com/blogs/how-to-create-app-store-screenshots-figma/figma-app-store-screenshot-workflow-diagram-20261214.webp)
+
 ## Если коротко
 
 1. Узнай, какие размеры устройств просит App Store Connect.
