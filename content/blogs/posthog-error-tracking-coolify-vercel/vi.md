@@ -18,6 +18,8 @@ PostHog có thể làm công cụ theo dõi lỗi cho app Next.js của bạn, d
 
 Mình không lặp lại phần gửi server log. Phần đó ở đây: [How to Send Next.js Server Logs to PostHog](/blogs/posthog-server-logs-nextjs).
 
+![Sơ đồ: trong app Next.js chạy trên Coolify hoặc Vercel, trình duyệt gửi lỗi và event bằng posthog-js tới /yourpath trên domain của bạn, rồi rewrites trong next.config chuyển tiếp sang PostHog, nên trình chặn quảng cáo không chặn được. Server báo exception từ instrumentation.ts bằng onRequestError. PostHog Error tracking đặt chúng cạnh event và user của bạn, AI agent có thể truy vấn qua MCP server của PostHog, và giới hạn thanh toán giữ chi phí ở mức thấp.](https://cdn.prosamik.com/blogs/posthog-error-tracking-coolify-vercel/posthog-nextjs-error-tracking-proxy-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Cài `posthog-js`, khởi tạo nó trong `instrumentation-client.ts` với `capture_exceptions: true`, gọi `posthog.captureException(error)` trong các file `error.tsx` và `global-error.tsx`, rồi thêm server hook từ hướng dẫn Next.js của PostHog để bắt lỗi phía server. Thêm một rewrite trong `next.config` để trình duyệt gọi tới một path trên domain của bạn. Chỉ theo dõi lỗi cùng một danh sách ngắn các event quan trọng, và đặt giới hạn billing.
