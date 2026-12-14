@@ -1,12 +1,12 @@
 ---
 title: Cách mình làm screenshot App Store, header và video search results bằng Claude Code
 seoTitle: Screenshot, header và video App Store bằng Claude Code
-description: Claude Code làm 12 screenshot App Store, một header trang sản phẩm và một video search results bằng Figma và HyperFrames, rồi upload qua UI hoặc API.
+description: Claude Code làm screenshot App Store, video header và video search results cho bốn app bằng Figma và HyperFrames, rồi upload bằng API.
 category: Apple App Store
 publishedAt: 2026-12-13T23:30:00+05:30
-updatedAt: 2026-12-13T23:30:00+05:30
+updatedAt: 2026-12-14T13:00:00+05:30
 order: 177
-readTime: 22 min
+readTime: 32 min
 primaryKeyword: app store screenshot generator
 keywords: [app store screenshot generator, app store header image, app store search results video, app store screenshots claude code, figma mcp app store screenshots, app store connect api screenshots, ai app store screenshots, app store product page header, app store screenshot sizes 2026, tạo screenshot app store, kích thước screenshot app store 2026, làm screenshot app store bằng ai, ảnh header app store, video kết quả tìm kiếm app store]
 related: [app-store-connect-api-screenshots-header-search-assets, how-to-create-app-store-screenshots-figma, design-app-mockups-figma-ai-agent-mcp, ai-agent-test-app-real-iphone-android]
@@ -14,7 +14,7 @@ subclipBlurb: Subclip là AI video editor có app macOS và MCP tool, nên agent
 rankizzBlurb: Rankizz theo dõi thứ hạng keyword trên App Store và cách các bài hướng dẫn về app của bạn xếp hạng, được AI search trích dẫn, rất hợp để kiểm tra sau khi trang app mới lên sóng.
 ---
 
-Mình giao cho Claude Code đúng một việc: làm toàn bộ trang App Store cho version 2.0 của app iOS Viral Captions của [Subclip](subclip:inline-viral-captions). Tức là 6 screenshot iPhone, 6 screenshot iPad, ảnh header trang sản phẩm mới và một video search results dài 5 giây, tất cả upload lên bản nháp 2.0. Nó làm hết trong một phiên terminal, điều khiển Figma qua một MCP server, dùng màn hình thật từ app, ảnh AI và một avatar biết nói, ImageMagick, HyperFrames và App Store Connect API.
+Mình giao cho Claude Code đúng một việc: làm toàn bộ trang App Store cho version 2.0 của app iOS Viral Captions của [Subclip](subclip:inline-viral-captions). Tức là 6 screenshot iPhone, 6 screenshot iPad, ảnh header trang sản phẩm mới và một video search results dài 5 giây, tất cả upload lên bản nháp 2.0. Nó làm hết trong một phiên terminal, điều khiển Figma qua một MCP server, dùng màn hình thật từ app, ảnh AI và một avatar biết nói, ImageMagick, HyperFrames và App Store Connect API. Sau đó mình chạy cùng pipeline đó cho thêm ba app nữa, AI Video Editor, Mirror Howl và Panda Stream, lần này mỗi app có thêm một video header và một video search results.
 
 Bài này là toàn bộ lần chạy đó, theo đúng thứ tự, kể cả những chỗ bị hỏng. Bài dành cho các indie dev muốn một "app store screenshot generator" dùng chính app thật của mình thay vì template, và sẵn lòng để agent làm phần click chuột. Bạn cần một máy Mac, Figma, Claude Code (hoặc một agent khác hỗ trợ MCP) và một tài khoản App Store Connect.
 
@@ -26,10 +26,10 @@ Bài này là toàn bộ lần chạy đó, theo đúng thứ tự, kể cả nh
 
 1. Gom 5 đến 10 bộ screenshot của đối thủ vào một file Figma và chọn một phong cách để làm theo.
 2. Kết nối Claude Code với Figma bằng MCP server Talk to Figma và cho nó dựng từng slide thành các layer riêng: nền, màn hình, khung thiết bị, thẻ bật ra, tiêu đề.
-3. Lấy màn hình thật từ app trên thiết bị thật. Mình khuyên dùng MCP server của [Mirror Howl](/projects/mirror-howl) cho việc này: agent tự mở app, điều hướng và chụp màn hình. Các launch argument chỉ dùng khi debug để mở thẳng một màn hình sẽ làm mọi thứ nhanh hơn.
+3. Lấy màn hình thật từ app trên thiết bị thật. Mình khuyên dùng MCP server của [Mirror Howl](/projects/mirror-howl) cho việc này ([bản phát hành mới nhất](https://github.com/proSamik/mirror-howl/releases/latest), [bản beta TestFlight](https://testflight.apple.com/join/3zDd4t7f)): agent tự mở app, điều hướng và chụp màn hình. Các launch argument chỉ dùng khi debug để mở thẳng một màn hình sẽ làm mọi thứ nhanh hơn.
 4. Làm sạch mọi ảnh chụp: thanh trạng thái 9:41, và không có giá, gói hay credit.
 5. Tạo người và bàn tay bằng AI trên nền xanh lá thuần, rồi tách màu xanh đi để màn hình thật của bạn nằm vào trong.
-6. Dựng ảnh header 3840x1646 và video search results 1920x1280 (HyperFrames, 5 s, lặp liền mạch).
+6. Dựng header (3840x1646, khoảng 6 s) và video search results (1920x1280, 5 s) bằng HyperFrames: cho thấy thứ app tạo ra chứ không phải UI của nó, giữ chữ quan trọng trong vùng an toàn, và cho mọi chuyển động lặp liền mạch.
 7. Upload trong App Store Connect bằng cách kéo file vào, hoặc bằng App Store Connect API: screenshot set cho screenshot, App Asset Library cho header và video search.
 
 ## Bộ công cụ
@@ -37,10 +37,10 @@ Bài này là toàn bộ lần chạy đó, theo đúng thứ tự, kể cả nh
 | Công cụ | Nó làm gì trong lần chạy này |
 |---|---|
 | Claude Code | Agent. Điều khiển mọi thứ bên dưới từ một phiên terminal |
-| Talk to Figma MCP | Plugin Figma mã nguồn mở cộng một MCP server qua WebSocket. Dựng và sửa mọi slide trong Figma |
+| [Talk to Figma MCP](https://github.com/proSamik/claude-code-figma-free-mcp-server-plugin/releases/latest) | Plugin Figma mã nguồn mở cộng một MCP server qua WebSocket. Dựng và sửa mọi slide trong Figma |
 | Mirror Howl MCP | App Mac kiêm MCP server của mình cho màn hình iPhone, iPad và Android thật: mở app, chạm, vuốt, chụp màn hình. Cách được khuyên dùng để chụp màn hình thật |
 | [Subclip MCP](subclip:inline-tools-table) | `generate_ai_media` cho ảnh bàn tay và tablet, một chân dung creator và video avatar biết nói |
-| HyperFrames | HTML cộng GSAP render thành MP4, cho video search results |
+| HyperFrames | HTML cộng GSAP render từng frame thành MP4, cho video header và video search results |
 | ImageMagick | Làm sạch thanh trạng thái, crop, tách nền xanh, làm phẳng thành PNG không alpha |
 | API key App Store Connect | Một key `.p8`, để trong `~/.appstoreconnect/` ngoài repo, được một script Node nhỏ ký thành các JWT ngắn hạn |
 
@@ -62,9 +62,10 @@ Viết quy tắc kiểu này là cách kiểm soát chất lượng rẻ nhất 
 
 ## Bước 2: Thiết kế trong Figma bằng Talk to Figma MCP
 
-Talk to Figma MCP cho Claude Code tạo và sửa layer Figma thật: frame, hình chữ nhật, text, image fill từ file local, clone, đổi parent, di chuyển, đổi kích thước, fill, stroke, bo góc, đổi tên, xóa và export. Claude vào channel của plugin, đọc tài liệu, rồi dựng 6 slide iPhone 1290x2796 và 6 slide iPad 2732x2048 (nằm ngang) trên một trang tên My Apps. Phần thiết lập mình đã viết trong [thiết kế mockup app trong Figma bằng AI agent](/blogs/design-app-mockups-figma-ai-agent-mcp), còn cách chạy nó không cần desktop thì có trong [chạy Figma MCP server trên Linux VPS headless](/blogs/figma-mcp-server-linux-vps-headless).
+Talk to Figma MCP cho Claude Code tạo và sửa layer Figma thật: frame, hình chữ nhật, text, image fill từ file local, clone, đổi parent, di chuyển, đổi kích thước, fill, stroke, bo góc, đổi tên, xóa và export. Claude vào channel của plugin, đọc tài liệu, rồi dựng 6 slide iPhone 1290x2796 và 6 slide iPad 2732x2048 (nằm ngang) trên một trang tên My Apps, rồi làm các hàng tương tự cho ba app còn lại. Phần thiết lập mình đã viết trong [thiết kế mockup app trong Figma bằng AI agent](/blogs/design-app-mockups-figma-ai-agent-mcp), còn cách chạy nó không cần desktop thì có trong [chạy Figma MCP server trên Linux VPS headless](/blogs/figma-mcp-server-linux-vps-headless).
 
-![Trang My Apps trong Figma đúng như Claude Code để lại: sáu slide iPhone xếp hàng ở trên, ảnh header và một khung hình cũ của thiết kế search results ở giữa, sáu slide iPad xếp hai hàng bên dưới, mỗi slide có tiêu đề và một thiết bị hiện màn hình Viral Captions thật.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/figma-my-apps-board-20261213.webp)
+
+![Trang My Apps trong Figma với cả bốn app, mỗi app một khối. Viral Captions ở trên cùng: sáu slide iPhone, header và một thiết kế search results cũ, và sáu slide iPad. Tiếp theo là AI Video Editor ("Edit videos with AI, just say what you want", Edit on a timeline, Animated captions, Style captions, Motion graphics, Motion templates), Mirror Howl ("Your iPhone on your Mac's screen", Share your screen, Your camera, Control it, Send files, Stays on your local network) và Panda Stream (chỉ iPad: "Your iPad is the streaming studio", Five scenes, Auto-zoom clicks, Magnify any detail, Any camera, Light on your Mac). Bên phải mỗi khối là poster của video header và video search results, kèm link tới project sửa được.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/figma-my-apps-four-apps-20261213.webp)
 
 ### Giữ mọi thành phần là layer sửa được
 
@@ -106,15 +107,18 @@ Thẻ bật ra là một vùng crop từ screenshot thật, phóng to và đặt
 
 ### Những giới hạn mình gặp
 
-MCP này rất mạnh, nhưng cũng có giới hạn. Biết trước sẽ đỡ phải thử lại nhiều lần:
+MCP này có vài chỗ còn thiếu khi mình làm các slide này. Giờ tất cả đã được sửa trong bản fork Talk to Figma MCP của mình, và các tool mới có trong [bản phát hành mới nhất trên GitHub](https://github.com/proSamik/claude-code-figma-free-mcp-server-plugin/releases/latest): `set_rotation`, `set_text_style`, `set_text_range_fill`, `set_hyperlink`, tọa độ tuyệt đối, clone vào một parent, `pageId`, và tự thu nhỏ ảnh. Đây là từng giới hạn và thứ nên dùng thay thế:
 
-- **Không có tool xoay.** Thứ gì cần nghiêng phải xoay trước khi import.
-- **`create_text` chỉ có Inter.** Đổi độ đậm được, font khác thì không.
-- **Image fill tối đa 4096 px.** Ảnh lớn hơn phải thu nhỏ trước.
-- **Tọa độ của `move_node` và `set_parent` tính theo parent**, không theo trang.
-- **`clone_node` giữ bản clone trong parent của bản gốc**, nên nếu bản gốc nằm trong group template thì bản clone biến mất vào group đó. Hãy dùng `set_parent` đưa từng bản clone ra ngay.
-- **`create_text` không có `parentId` sẽ rơi vào trang nào đang mở.**
-- **Không đổi màu theo từng đoạn chữ.** Wordmark hai màu ("Sub" màu navy #153591, "clip" màu xanh ngọc #26C9D5) là hai layer text trong một group.
+- **Không có tool xoay.** Giờ `set_rotation` với `nodeId` và `degrees` xoay một node quanh tâm của chính nó, nên thẻ nghiêng vẫn nằm đúng chỗ bạn đặt.
+- **`create_text` từng chỉ có Inter.** Giờ `create_text` nhận `fontFamily` và `fontStyle` (ví dụ "Montserrat" và "Bold"), và `fontWeight` vẫn dùng được. `set_text_style` đổi font, cỡ chữ, `lineHeight`, `letterSpacing` và `textAlign` của một text có sẵn. Nếu font không có, nó dùng style gần nhất hoặc Inter và báo lại trong kết quả.
+- **Image fill tối đa 4096 px.** Figma vẫn giới hạn như vậy, nhưng giờ `set_image_fill` tự thu nhỏ file PNG và JPEG lớn hơn trên server trước, giữ nguyên tỉ lệ, và báo cả kích thước gốc lẫn kích thước đã gửi. GIF và WEBP trên 4096 px thì vẫn phải thu nhỏ trước.
+- **Tọa độ của `move_node` và `set_parent` từng tính theo parent.** Thêm `absolute: true` thì x và y là tọa độ trên trang, kể cả bên trong các frame lồng nhau.
+- **`clone_node` từng giữ bản clone trong parent của bản gốc**, nên nếu bản gốc nằm trong group template thì bản clone biến mất vào group đó. Giờ `clone_node` nhận `parentId` (một frame hoặc ID của một trang) cùng x và y, nên bản clone nằm ngay chỗ bạn muốn.
+- **`create_text` không có `parentId` từng rơi vào trang nào đang mở.** Giờ `create_text`, `create_rectangle` và `create_frame` nhận `pageId`, và kết quả luôn ghi rõ node nằm ở trang nào.
+- **Không đổi màu theo từng đoạn chữ.** Wordmark hai màu ("Sub" màu navy #153591, "clip" màu xanh ngọc #26C9D5) từng là hai layer text trong một group. Giờ nó là một layer text và một lệnh gọi `set_text_range_fill` với danh sách `ranges`.
+- **Không gắn link vào chữ được.** Giờ `set_hyperlink` gắn một URL vào layer text (hoặc một đoạn trong đó). Nhờ vậy khối của từng app trên bảng có link tới project video sửa được của nó.
+
+Các thay đổi này cần MCP server và plugin Figma mới từ [bản phát hành mới nhất](https://github.com/proSamik/claude-code-figma-free-mcp-server-plugin/releases/latest), nên hãy khởi động lại server và chạy lại plugin sau khi cập nhật.
 
 ## Bước 3: Lấy màn hình thật từ app
 
@@ -155,7 +159,7 @@ Trên một bản build iPad mới, app bắt mình đăng nhập trước khi c
 
 ### Chụp bằng MCP server của Mirror Howl
 
-Để chụp chính các screenshot, mình khuyên dùng [Mirror Howl](https://github.com/proSamik/mirror-howl), app Mac mã nguồn mở của mình để chia sẻ và điều khiển iPhone, iPad hoặc điện thoại Android thật, và mở nó cho agent qua MCP. Khi đã kết nối, agent tự làm được cả vòng chụp:
+Để chụp chính các screenshot, mình khuyên dùng [Mirror Howl](https://github.com/proSamik/mirror-howl), app Mac mã nguồn mở của mình để chia sẻ và điều khiển iPhone, iPad hoặc điện thoại Android thật, và mở nó cho agent qua MCP. Lấy app Mac từ [bản phát hành mới nhất trên GitHub](https://github.com/proSamik/mirror-howl/releases/latest) và app iPhone, iPad từ [bản beta công khai trên TestFlight](https://testflight.apple.com/join/3zDd4t7f). Khi đã kết nối, agent tự làm được cả vòng chụp:
 
 1. `list_devices` để chọn iPhone hoặc iPad.
 2. `launch_app` để mở app. Launch argument chỉ áp dụng cho lần mở có truyền chúng (ví dụ từ scheme của Xcode), nên khi cần một panel cụ thể thì hãy mở bản build debug theo cách đó, rồi để agent làm tiếp.
@@ -275,74 +279,341 @@ Có một chỗ vướng: tỉ lệ screenshot iPad (1.4515) không khớp với
 
 Media AI cho cả trang app tốn khoảng 45 credit Subclip: 2.36 + 3.53 + 3.53 cho ảnh và 35.65 cho avatar.
 
-## Bước 6: Ảnh header trang sản phẩm
+### Ba app nữa, cùng một pipeline
 
-Header là ảnh rộng ở đầu trang sản phẩm iOS 27. Ảnh của mình là 3840x1646, PNG không alpha (app universal thì chỉ dùng PNG), với nội dung quan trọng nằm trong vùng an toàn mà App Store Connect mô tả: 1646x661 tại x 1097, y 493. Thứ gì nằm ngoài vùng đó có thể bị cắt trên vài thiết bị, nên hãy giữ chữ và logo ở giữa.
+Sau Viral Captions, mình chạy đúng các bước đó cho thêm ba app nữa của mình: cùng kiểu layer trong Figma, ảnh chụp thật, làm sạch 9:41, và bàn tay AI ở slide bìa. Mỗi app có tông màu và tiêu đề riêng, và chỉ nói những gì app thật sự làm được.
 
-Trên đó có:
+| App | Thiết bị | Tiêu đề (dòng 1 / dòng 2) |
+|---|---|---|
+| AI Video Editor | iPhone, iPad | Edit videos with AI / just say what you want; Edit on a timeline / trim, layer and arrange; Animated captions / pick a style, see it live; Style captions / fonts, colors and size; Motion graphics / add them to any video; Motion templates / product demos, titles and more |
+| Mirror Howl | iPhone, iPad | Your iPhone / on your Mac's screen; Share your screen / live on your Mac; Your camera / as your Mac's webcam; Control it / from your Mac; Send files / to and from your Mac; Stays on your / local network |
+| Panda Stream | Chỉ iPad | Your iPad / is the streaming studio; Five scenes / one tap to switch; Auto-zoom clicks / or follow the cursor; Magnify any detail / with a lens on the cursor; Any camera / Mac, iPhone, webcam or iPad; Light on your Mac / the iPad mixes the show |
 
-- Logo Subclip và wordmark hai màu.
-- Tiêu đề "Add viral captions in one tap".
-- Một hàng 7 thẻ kiểu caption thật, thẻ giữa rộng 560 px.
-- Một emoji bàn tay chỉ 3D (Fluent Emoji của Microsoft, giấy phép MIT) chạm vào chữ "tap", với hai vòng sóng.
+![Sáu screenshot iPhone App Store của AI Video Editor xếp thành một hàng trên nền gradient từ trắng sang xanh: bìa với một bàn tay cầm iPhone và "Edit videos with AI, just say what you want"; "Edit on a timeline, trim, layer and arrange" với timeline bật ra; "Animated captions, pick a style, see it live" với các thẻ style caption; "Style captions, fonts, colors and size" với danh sách font; "Motion graphics, add them to any video" với panel motion graphics; và "Motion templates, product demos, titles and more" với thư viện template.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-iphone-set-20261213.webp)
 
-![Ảnh header 3840x1646, hiển thị thu nhỏ: logo Subclip và wordmark ở chính giữa phía trên, "Add viral captions in one tap" bên dưới, một bàn tay chỉ 3D màu vàng chạm vào chữ "tap" với hai vòng sóng, và một hàng bảy thẻ kiểu caption của các creator với các caption như "building with Subclip", "If your videos", "feel boring", "Dynamic Captions" ở thẻ giữa lớn hơn, "moments people REMEMBER", "right captions can" và "that already look good feel native".](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/header-asset-20261213.webp)
+![Sáu screenshot iPad App Store của AI Video Editor xếp hai hàng ba cái: bìa với hai bàn tay cầm iPad đang hiện trình sửa với avatar AI, rồi các slide timeline, animated captions, style caption, motion graphics và motion templates, mỗi slide có tiêu đề hai dòng phía trên một màn hình iPad thật.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-ipad-set-20261213.webp)
 
-## Bước 7: Video search results
+![Sáu screenshot iPhone App Store của Mirror Howl xếp thành một hàng trên nền gradient xám nhạt: bìa với một bàn tay cầm iPhone và "Your iPhone on your Mac's screen"; "Share your screen live on your Mac"; "Your camera as your Mac's webcam"; "Control it from your Mac"; "Send files to and from your Mac"; và "Stays on your local network", mỗi slide có một màn hình Mirror Howl thật và một thẻ bật ra.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-iphone-set-20261213.webp)
 
-Search results asset là một video ngắn tỉ lệ 3:2, phát không tiếng trong kết quả tìm kiếm App Store. Giới hạn: tối thiểu 1920x1280, tối đa 3840x2560, 5 đến 30 giây, 30 hoặc 60 fps, với vùng an toàn 2168x1030 tại x 836, y 765 ở kích thước tối đa. Video của mình là 1920x1280, 30 fps, dài đúng 5.0 giây, không có track âm thanh.
+![Sáu screenshot iPad App Store của Mirror Howl xếp hai hàng ba cái, ở dark mode trên nền gradient xám nhạt: bìa với hai bàn tay cầm iPad và "Your iPad on your Mac's screen", rồi chia sẻ màn hình với ứng dụng Calculator được mirror bật ra, camera, điều khiển, gửi file và chỉ chạy trong mạng nội bộ.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-ipad-set-20261213.webp)
 
-Nó hiện logo và tiêu đề ở trên, bên dưới là một bức tường 7 cột thẻ kiểu caption thật cuộn dọc, các cột xen kẽ chạy lên và xuống. Bức tường mờ dần vào dưới phần chữ bằng một CSS mask. Mất ba vòng mới ra được: đầu tiên là một thẻ hero ở bên phải, rồi một carousel ngang, rồi mới tới cuộn dọc; sau đó thêm "dời chữ lên" và "dùng wordmark nhiều màu".
+![Sáu screenshot iPad App Store của Panda Stream xếp hai hàng ba cái trên nền gradient xám nhạt: bìa với hai bàn tay cầm iPad và "Your iPad is the streaming studio", rồi "Five scenes, one tap to switch", "Auto-zoom clicks or follow the cursor", "Magnify any detail with a lens on the cursor", "Any camera, Mac, iPhone, webcam or iPad" và "Light on your Mac, the iPad mixes the show", mỗi slide hiện studio của Panda Stream với màn hình Mac và avatar AI làm camera.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-ipad-set-20261213.webp)
 
-![Ba frame của video search results tại 0 s, 1.25 s và 2.5 s: logo Subclip và "Add viral captions in one tap" đứng yên ở trên, còn bảy cột thẻ kiểu caption bên dưới đã dịch chuyển, các cột xen kẽ chạy lên và xuống.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/search-video-frames-20261213.webp)
+Mirror Howl và Panda Stream là mã nguồn mở. Muốn thử: Mirror Howl từ [GitHub releases](https://github.com/proSamik/mirror-howl/releases/latest) và [bản beta TestFlight](https://testflight.apple.com/join/3zDd4t7f), Panda Stream từ [GitHub releases](https://github.com/proSamik/panda-stream/releases/latest) và [bản beta TestFlight](https://testflight.apple.com/join/Yv1tAyzA).
 
-![Một frame đầy đủ của video search results 1920x1280: logo Subclip và wordmark nhiều màu, "Add viral captions in one tap" bằng chữ đen lớn, bên dưới là một bức tường bảy cột thẻ creator bo góc với các caption như "moments people REMEMBER", "Dynamic Captions", "building with Subclip", "right captions can", "normal talking video", "Ive been thinking" và "should", mờ dần vào dưới tiêu đề.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/search-video-frame-20261213.webp)
+## Bước 6: Lên kế hoạch cho video header và video search results
 
-### Vì sao vòng lặp liền mạch
+Header trang sản phẩm và search results asset có thể là ảnh tĩnh hoặc một video ngắn. Mình làm video cho cả bốn app: header 6 giây ở 3840x1646 và video search results 5 giây ở 1920x1280, cả hai đều lặp. Viral Captions lên trước với header ảnh tĩnh và một video search; ba app còn lại thì cả hai đều là video.
 
-Vòng lặp liền mạch vì mỗi cột di chuyển đúng một chu kỳ lặp nội dung của nó trong đúng độ dài của video. Mỗi cột lặp lại một cặp style. Một thẻ cộng khoảng cách là 440 px, nên một cặp là 880 px. Trong 5 s, với ease tuyến tính, cột nào cũng di chuyển 880 px, nên frame 5.0 s hiện đúng các thẻ đó ở đúng vị trí như frame 0. Khi App Store phát lặp lại, không có cú giật nào.
+### Cho thấy kết quả, không phải UI
+
+Quy tắc giúp mấy video này hiệu quả: **cho thấy thứ app tạo ra, không phải các màn hình của app.** Bản đầu tiên của mình cho AI Video Editor, Mirror Howl và Panda Stream là "thẻ UI", tức screenshot app đóng khung trôi trên nền gradient. Mình loại cả ba. Screenshot đã cho thấy UI ngay bên dưới, cách hai lần cuộn; header và ô search là chỗ người ta quyết định có muốn kết quả đó hay không. Vì vậy giờ mỗi video cho thấy kết quả đã hoàn thiện: clip có caption và motion graphics cho AI Video Editor, một desktop Mac nơi agent điều khiển điện thoại cho Mirror Howl, các khung hình livestream cho Panda Stream, và các style caption cho Viral Captions.
+
+### Kích thước và định dạng
+
+| | Video header | Video search results |
+|---|---|---|
+| Kích thước | 3840x1646 | 1920x1280 (3:2; tối đa 3840x2560) |
+| Độ dài | khoảng 6 s | 5 s (cho phép 5 đến 30 s) |
+| Frame rate | 30 fps | 30 fps |
+| Codec | H.264, yuv420p | H.264, yuv420p |
+| Âm thanh | Không có track âm thanh (`ffmpeg -an`) | Không có track âm thanh (`ffmpeg -an`) |
+| Phải luôn hiển thị | Vùng an toàn: x 1097 đến 2743, y 493 đến 1154 | Vùng an toàn 2168x1030 tại x 836, y 765 ở 3840x2560 |
+
+Header bị cắt trên màn hình hẹp, nên tên app, tiêu đề và thứ bạn muốn người ta thấy phải nằm trong vùng an toàn (1646x661 ở giữa). Mọi thứ bên ngoài là trang trí, có thể biến mất. Cả hai video đều phát không tiếng, nên mình bỏ hẳn track âm thanh thay vì gửi kèm một track im lặng.
+
+### Chỉ dùng nội dung thật
+
+Mọi pixel trong các video này đều đến từ thứ có thật: ảnh chụp app thật, preview template thật và bản export thật từ AI Video Editor, bố cục scene thật của Panda Stream, và cùng avatar AI ở Bước 5 là người duy nhất. Không có người từ kho ảnh, không có UI app do AI tạo, không có tính năng app không có, và không có giá.
+
+### Bốn kết quả
+
+Viral Captions giữ header ảnh tĩnh như trước, còn video search của nó là bức tường style caption:
+
+![Video search results của Viral Captions, dạng động: logo Subclip và "Add viral captions in one tap" đứng yên ở trên, còn bảy cột thẻ style caption thật cuộn bên dưới, các cột xen kẽ chạy lên và xuống, trong một vòng lặp 5 giây liền mạch.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.webp)
+
+![Ảnh header 3840x1646 của Viral Captions, hiển thị thu nhỏ: logo Subclip và wordmark ở chính giữa phía trên, "Add viral captions in one tap" bên dưới, một bàn tay chỉ 3D màu vàng chạm vào chữ "tap" với hai vòng sóng, và một hàng bảy thẻ kiểu caption của các creator với các caption như "building with Subclip", "Dynamic Captions" ở thẻ giữa lớn hơn và "moments people REMEMBER".](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/header-asset-20261213.webp)
+
+AI Video Editor cho thấy một prompt đang được gõ và video đã sửa mà nó tạo ra:
+
+![Video header của AI Video Editor, dạng động: icon app, "AI Video Editor" và tagline "Edit videos with AI, just say what you want" ở trên, bên dưới là một hàng bảy thẻ dọc (một biểu đồ tròn, người phụ nữ avatar AI mặc áo len màu mù tạt có caption, một biểu đồ tăng trưởng, các motion graphics như "4 HOOK MISTAKES" với hình vẽ cái móc và một lộ trình đánh số). Một thanh prompt gõ "Add captions and a punchy title", và thẻ ở giữa có thêm tiêu đề "my little SECRET" cùng caption hiện từng chữ.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-header-video-20261213.webp)
+
+![Video search results của AI Video Editor, dạng động: icon app và "Edit videos with AI, just say what you want" ở bên trái; bên phải là một thẻ lớn của avatar AI giữa một thẻ biểu đồ và một thẻ "4 HOOK MISTAKES". Bên dưới, một thanh prompt gõ "Add captions and a punchy title", nút gửi chuyển thành dấu tích, và thẻ avatar phóng to nhẹ khi tiêu đề "my little SECRET" cùng các caption "I add captions" và "in one tap" hiện ra.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-search-video-20261213.webp)
+
+Mirror Howl cho thấy một agent trên Mac điều khiển thiết bị thật:
+
+![Video header của Mirror Howl, dạng động: một iPhone bên trái hiện avatar AI, icon Mirror Howl cùng "Your iPhone and iPad live on your Mac's screen" ở giữa, và một desktop Mac bên phải với cửa sổ webcam, một panel agent có các dòng log tự gõ ra, và ứng dụng Calculator của iPad được mirror. Agent bấm 9, nhân, 8 và bằng để màn hình hiện 72, rồi con trỏ chuột bấm AC, và một tấm ảnh bay từ iPhone vào thư mục Mirror Howl trên Mac.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-header-video-20261213.webp)
+
+![Video search results của Mirror Howl, dạng động: iPhone với avatar AI bên trái, thương hiệu Mirror Howl và "Your iPhone and iPad live on your Mac's screen", và một desktop Mac nơi con trỏ bấm 9, nhân, 8 và bằng trên Calculator được mirror để hiện 72, rồi AC, trong khi một tấm ảnh bay từ iPhone vào thư mục Mirror Howl của Mac.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-search-video-20261213.webp)
+
+Panda Stream cho thấy các livestream mà iPad tạo ra:
+
+![Video header của Panda Stream, dạng động: icon Panda Stream và "Your iPad is the streaming studio" ở trên, bên dưới là một hàng năm khung hình livestream: một cảnh quay camera avatar AI, một scene đặt cạnh nhau màn hình Mac và camera, một stream lớn ở giữa chuyển qua lại giữa các scene picture-in-picture, toàn màn hình, camera và "Be right back" với auto-zoom khi click và một kính lúp, và một thẻ "Be right back" ở ngoài cùng bên phải.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-header-video-20261213.webp)
+
+![Video search results của Panda Stream, dạng động: icon Panda Stream, "Your iPad" chữ lớn và "is the streaming studio" bên trái; bên phải là hai cột thẻ livestream có huy hiệu LIVE màu đỏ cuộn lên không ngừng: màn hình Mac có camera ở góc, các scene đặt cạnh nhau, cận cảnh avatar AI, một kính lúp trên màn hình Mac và các thẻ "Be right back".](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.webp)
+
+Mỗi video cũng có bản MP4 nhỏ nếu bạn muốn xem từng frame: AI Video Editor [header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-header-video-20261213.mp4) và [search](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-search-video-20261213.mp4), Mirror Howl [header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-header-video-20261213.mp4) và [search](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-search-video-20261213.mp4), Panda Stream [header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-header-video-20261213.mp4) và [search](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.mp4), và Viral Captions [search](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.mp4).
+
+### Mở chúng dưới dạng project sửa được
+
+Video header và video search results của mỗi app cũng là một project [Subclip](subclip:inline-showcase-projects) sửa được, mỗi composition HyperFrames là một layer riêng, nên bạn có thể mở một project, đổi tiêu đề hoặc thay một thẻ, rồi export bản của riêng mình:
+
+- [Viral Captions](https://www.subclip.app/showcase/o66Hn37)
+- [AI Video Editor](https://www.subclip.app/showcase/1QjBf6T)
+- [Mirror Howl](https://www.subclip.app/showcase/A1PvV3N)
+- [Panda Stream](https://www.subclip.app/showcase/EhfTAfV)
+
+## Bước 7: Dựng video bằng HyperFrames
+
+HyperFrames biến một trang HTML có GSAP timeline đang tạm dừng thành video: nó tua timeline tới từng frame, chụp màn hình, rồi encode các frame lại. Vì frame nào cũng được tính từ thời gian, mỗi lần render đều cho kết quả giống hệt nhau, và cùng file đó mở được trong trình duyệt để xem nhanh.
+
+### Tạo project
+
+```bash
+npx hyperframes init search --example blank --non-interactive
+cd search
+# put your real captures, clips and icon in assets/, then edit index.html
+npx hyperframes preview        # optional: scrub it in the studio
+```
+
+### Khung sườn của composition
+
+Đây là một `index.html` đã cắt gọn nhưng chạy được cho video search results 1920x1280 dài 5 giây: một gốc composition với các thuộc tính thời gian, một video clip có thời gian riêng, và một GSAP timeline tạm dừng được đăng ký trên `window.__timelines`. Tween nào cũng quay về điểm xuất phát trước khi kết thúc, nên video lặp được. Với header, đổi kích thước thành 3840x1646 và thời lượng thành 6.
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1280" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1280px; overflow: hidden; background: #fdfeff; }
+      #root { position: relative; width: 1920px; height: 1280px; overflow: hidden; font-family: "Inter", system-ui, sans-serif; }
+      #brand { position: absolute; left: 130px; top: 452px; font-size: 50px; font-weight: 600; color: #0b0b0d; }
+      #line1 { position: absolute; left: 130px; top: 590px; font-size: 74px; color: #0b0b0d; white-space: nowrap; }
+      .card { position: absolute; width: 330px; height: 587px; border-radius: 28px; overflow: hidden;
+        border: 3px solid rgba(255, 255, 255, 0.92); box-shadow: 0 28px 60px rgba(42, 63, 102, 0.26); }
+      .card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1280">
+      <div id="brand">My App</div>
+      <div id="line1">The result, in one line</div>
+      <div id="hero" class="card" style="left: 1150px; top: 300px">
+        <video id="hero-v" class="clip" src="assets/result.mp4" muted playsinline
+               data-start="0" data-duration="5" data-track-index="1"></video>
+      </div>
+    </div>
+    <script>
+      const D = 5;
+      const tl = gsap.timeline({ paused: true });
+      // drift down and back up: at t = D the card is exactly where it was at t = 0
+      tl.fromTo("#hero", { y: 0 }, { y: 14, duration: D / 2, ease: "sine.inOut", immediateRender: false }, 0)
+        .to("#hero", { y: 0, duration: D / 2, ease: "sine.inOut" }, D / 2);
+      tl.set({}, {}, D); // pin the timeline length to the composition length
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
+```
+
+Những phần HyperFrames dựa vào: `data-composition-id`, `data-start`, `data-duration`, `data-width` và `data-height` trên gốc; `data-start`, `data-duration` (và tùy chọn `data-media-start`) trên mỗi clip `<video>`, thứ HyperFrames tự tua từng frame (mỗi `<video>` cần có `id`, nếu không nó sẽ render ra hình đứng yên); và một timeline được tạo ở trạng thái `paused` rồi đăng ký dưới ID của composition. Đừng gọi `tl.play()` và đừng dùng `setTimeout` hay CSS animation: thứ gì không do timeline điều khiển sẽ không có trong bản render.
+
+### Cho video lặp liền mạch
+
+App Store phát lặp các video này, nên frame cuối phải nối liền vào frame đầu. Ba quy tắc là đủ:
+
+1. **Tween nào cũng quay về điểm xuất phát trước khi kết thúc.** Thẻ trôi xuống thì trôi lên lại; zoom vào thì zoom ra; chữ đã hiện thì phải biến mất (hoặc về lại trạng thái t = 0) trước `D`.
+2. **Cuộn đúng một chu kỳ.** Một cột lặp nội dung sau mỗi `P` pixel thì di chuyển đúng `P` trong `D` giây với `ease: "none"`, nên frame ở `D` bằng frame ở 0. Sơ đồ bên dưới là bức tường của Viral Captions: một bộ 2 thẻ, 880 px mỗi 5 s.
+3. **Video trong thẻ crossfade về đúng frame đầu của nó.** Clip tự nó không lặp ở 5 s, nên mình đặt một bản sao đè lên trong 0.5 s cuối, bắt đầu sớm hơn 0.5 s trong nguồn, rồi cho nó hiện dần. Tại `D` bản sao hiện đúng frame mà clip chính hiện ở 0.
 
 ![Sơ đồ: vì sao video search 5 s lặp liền mạch. Tại t = 0 s một cột ở y = 0. Tại t = 2.5 s nó đã di chuyển 440 px, một thẻ, theo đường tuyến tính. Tại t = 5.0 s nó đã di chuyển 880 px, một bộ 2 thẻ. Vì vậy frame 5.0 s trông y hệt frame 0 s, và vòng lặp bắt đầu lại từ 0 s. Bảy cột, mỗi cột lặp 2 style caption; bước thẻ 440 px, một bộ 880 px; cột chẵn chạy lên, cột lẻ chạy xuống, ease "none", thời lượng 5 s.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/seamless-loop-timing-20261213.webp)
 
-Đây là phần trong composition HyperFrames làm việc đó:
+Mẹo crossfade cho một clip trong header 6 giây:
 
 ```html
+<div id="c0" class="card">
+  <video id="c0-v" class="clip" src="assets/avatar.mp4" muted playsinline
+         data-start="0" data-duration="6" data-media-start="0.9"></video>
+  <!-- the same clip, 0.5 s earlier in the source, on top for the last 0.5 s -->
+  <div id="c0-xw" style="position: absolute; inset: 0; opacity: 0">
+    <video id="c0-x" class="clip" src="assets/avatar.mp4" muted playsinline
+           data-start="5.5" data-duration="0.5" data-media-start="0.4"></video>
+  </div>
+</div>
 <script>
-  // 7 columns, alternating up/down. Each column repeats a pair of styles;
-  // in 5 s it moves exactly one pair (SET px), so 5 s matches 0 s.
-  const PITCH = 440, SET = 2 * PITCH, COLW = 250, COLGAP = 34, CX = 960;
-  const offsets = [120, 300, 40, 220, 360, 80, 260];
-  const tl = gsap.timeline({ paused: true });
-  for (let i = 0; i < 7; i++) {
-    const col = document.getElementById("col" + i);
-    const a = col.dataset.a, b = col.dataset.b;
-    let html = "";
-    for (let k = 0; k < 7; k++) html += `<div class="card"><img src="assets/${k % 2 ? b : a}.jpg" alt="" /></div>`;
-    col.innerHTML = html;
-    const up = i % 2 === 0;
-    gsap.set(col, { left: CX - COLW / 2 + (i - 3) * (COLW + COLGAP), top: 400 - offsets[i] - (up ? 0 : SET) });
-    tl.fromTo(col, { y: 0 }, { y: up ? -SET : SET, duration: 5, ease: "none" }, 0);
-  }
-  window.__timelines = window.__timelines || {};
-  window.__timelines["main"] = tl;
+  // at t = 6 the copy shows source time 0.4 + 0.5 = 0.9 s, the frame the main clip shows at t = 0
+  tl.fromTo("#c0-xw", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none", immediateRender: false }, 5.5);
 </script>
 ```
 
-Hai chi tiết làm nó chạy được: `ease: "none"` (bất kỳ easing nào cũng làm thẻ chậm lại ở hai đầu và lộ đường nối), và bảy thẻ mỗi cột để cột luôn cao hơn vùng nhìn thấy, kể cả sau khi đã di chuyển trọn một bộ. Các cột chạy xuống bắt đầu cao hơn một bộ (`- SET`) cũng vì lý do đó.
+### Mẫu 1: prompt được gõ, rồi kết quả đã sửa hiện ra
 
-Kiểm tra, xem các frame, render:
+Toàn bộ lời chào hàng của AI Video Editor là "cứ nói bạn muốn gì", nên video search cho thấy đúng điều đó: một thanh prompt gõ "Add captions and a punchy title", nút gửi được bấm, và thẻ phía trên biến thành video đã sửa, có tiêu đề và caption hiện từng chữ. Mỗi ký tự là một span riêng, hiện ra theo timeline; kết quả đến ngay sau lần gửi.
 
-```bash
-npx hyperframes check --json
-npx hyperframes snapshot --at 0,2.5,4.97
-npx hyperframes render -q delivery -f 30 -o search-results-video-1920x1280.mp4
+```js
+// <div id="pp-typed"></div> sits inside the prompt bar
+const PROMPT = "Add captions and a punchy title";
+document.getElementById("pp-typed").innerHTML = [...PROMPT]
+  .map((c, i) => `<span id="pp-c${i}" style="opacity:0">${c === " " ? "&#160;" : c}</span>`).join("");
+
+const T0 = 0.25, T1 = 1.27, SEND = 1.42, BACK = 4.35;
+[...PROMPT].forEach((_, i) => tl.fromTo("#pp-c" + i, { opacity: 0 },
+  { opacity: 1, duration: 0.01, immediateRender: false }, T0 + (T1 - T0) * i / PROMPT.length));
+
+tl.fromTo("#pp-send", { scale: 1 }, { scale: 0.84, duration: 0.09, ease: "power2.in", immediateRender: false }, SEND)
+  .to("#pp-send", { scale: 1, duration: 0.25, ease: "back.out(3)" }, SEND + 0.09);
+
+// the result: the card pushes in a little and the title lands
+tl.fromTo("#hero-zoom", { scale: 1 }, { scale: 1.1, duration: 0.6, ease: "power3.out", immediateRender: false }, SEND + 0.13);
+tl.fromTo("#hero-title", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power3.out", immediateRender: false }, SEND + 0.33);
+
+// back to the empty prompt and the plain card before the loop ends
+tl.to("#hero-zoom", { scale: 1, duration: 0.6, ease: "power2.inOut" }, BACK);
+tl.to(["#pp-typed", "#hero-title"], { opacity: 0, duration: 0.25 }, BACK);
 ```
 
-Bước check đánh dấu chữ "clip" màu xanh ngọc trong wordmark vì độ tương phản thấp (khoảng 2:1 trên nền trắng). Mình cố ý giữ nguyên vì đó là màu thương hiệu, và chữ cũng to. Cảnh báo kiểu này bạn nên tự quyết; đừng để agent lặng lẽ "sửa" thương hiệu của bạn.
+Header dùng cùng nhịp đó trên một hàng bảy thẻ, mỗi thẻ là một preview template thật hoặc một bản export thật: biểu đồ, "4 HOOK MISTAKES", một lộ trình và avatar.
+
+### Mẫu 2: caption và pill không bao giờ che mặt
+
+Ở đây caption chính là sản phẩm, nên chúng phải trông như output thật của app, và một caption đè lên miệng ai đó thì trông như bị lỗi. Mình kiểm tra khuôn mặt nằm ở đâu trong từng clip nguồn rồi đặt chữ xung quanh: caption ở một phần ba dưới, dưới cằm; nhãn tiêu đề phía trên đầu; pill prompt nằm dưới thẻ, không đè lên.
+
+```css
+.cap   { position: absolute; left: 6%; right: 6%; top: 67%; text-align: center; } /* under the chin */
+.title { position: absolute; left: 7%; top: 4%; }                                   /* above the head */
+#pill  { position: absolute; left: 50%; top: calc(100% + 24px); transform: translateX(-50%); } /* under the card */
+```
+
+Nếu khuôn mặt di chuyển trong một clip, hãy kiểm tra vài frame bằng `npx hyperframes snapshot` và dời chữ cho riêng clip đó, thay vì chọn một vị trí cho cả video.
+
+### Mẫu 3: cắt cứng giữa các dòng caption
+
+Các dòng caption chuyển bằng cắt cứng: dòng cũ biến mất đúng frame dòng tiếp theo bắt đầu, giống cách caption hoạt động trong một bản export thật. Crossfade hai dòng caption làm cả hai không đọc được trong vài frame. Các chữ trong một dòng vẫn bật ra đúng thời điểm được nói, lấy từ bản chép lời của clip avatar.
+
+```js
+const pages = [
+  { id: "#p0", start: 2.0, end: 3.45, words: [2.0, 2.0, 2.04, 2.76, 2.82, 3.0] }, // "I add captions to every video"
+  { id: "#p1", start: 3.45, end: 5.3, words: [3.45, 3.57, 3.81] },               // "in one tap"
+];
+pages.forEach((p, k) => {
+  tl.fromTo(p.id, { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, p.start);
+  p.words.forEach((t, j) => tl.fromTo(`${p.id}-w${j}`, { opacity: 0, y: 10 },
+    { opacity: 1, y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, t));
+  if (k < pages.length - 1) tl.set(p.id, { opacity: 0 }, p.end); // hard cut to the next line
+  else tl.to(p.id, { opacity: 0, duration: 0.25 }, p.end);       // the last line clears before the loop
+});
+```
+
+### Mẫu 4: cuộn dọc không dứt các thẻ kết quả
+
+Video search của Panda Stream là hai cột khung hình livestream cuộn lên mãi. Mỗi cột có 9 thẻ thuộc 3 loại (picture in picture có zoom bám theo, đặt cạnh nhau, "Be right back" ở một cột; kính lúp, camera, màn hình có zoom khi click ở cột kia), nên nội dung lặp lại sau mỗi 3 thẻ. Mỗi khung hình stream được dựng lại từ hình học scene thật của app với ảnh chụp Mac thật và avatar làm camera, kể cả hiệu ứng zoom lò xo và crossfade 300 ms của chính app. Composition được dựng ở 3840x2560 và thu về 1920x1280 ở cuối, nhờ vậy chữ nhỏ trong các khung hình vẫn sắc nét.
+
+```js
+// one card is 630 px tall plus a 56 px gap; the content repeats every 3 cards
+const CH = 630, GAP = 56, PITCH = CH + GAP, PERIOD = 3 * PITCH; // 2058 px
+const D = 5, yA = -120, yB = yA - PERIOD / 2;                    // column B runs half a period ahead
+tl.fromTo("#colA", { y: yA }, { y: yA - PERIOD, duration: D, ease: "none" }, 0);
+tl.fromTo("#colB", { y: yB }, { y: yB - PERIOD, duration: D, ease: "none" }, 0);
+```
+
+Cho mỗi cột nhiều thẻ hơn chiều cao hiển thị cần, kể cả sau khi đã di chuyển trọn một chu kỳ (ở đây là 9 thẻ cho 3 loại), nếu không sẽ hở một khoảng trống ở dưới gần cuối vòng lặp. Một CSS mask làm mờ các cột ở trên và dưới sẽ che chỗ thẻ đi vào và đi ra.
+
+### Mẫu 5: một cảnh desktop nơi agent điều khiển thiết bị
+
+Lời chào hàng của Mirror Howl là "iPhone và iPad của bạn hiện trực tiếp trên màn hình Mac", và kết quả thuyết phục nhất là một agent dùng chính điều đó. Header cho thấy một iPhone, và một desktop Mac với ứng dụng Calculator của iPad được mirror: một panel agent gõ ra từng bước trong khi các phím tương ứng nháy sáng và màn hình chuyển thành 9, rồi 72; sau đó chuột tiếp quản và bấm AC; và một tấm ảnh bay từ iPhone vào thư mục Mirror Howl trên Mac. Tất cả được dựng từ ảnh chụp thật của các cửa sổ app; chỉ có thời gian là được dàn dựng.
+
+```js
+function press(flash, t, show, hide) {   // a key flashes; the display swaps digits
+  tl.fromTo(flash, { opacity: 0 }, { opacity: 0.38, duration: 0.06, immediateRender: false }, t)
+    .to(flash, { opacity: 0, duration: 0.3, ease: "power1.out" }, t + 0.1);
+  if (show) tl.set(show, { opacity: 1 }, t + 0.05);
+  if (hide) tl.set(hide, { opacity: 0 }, t + 0.05);
+}
+const line = (id, t) => tl.fromTo(id, { opacity: 0, x: -6 }, { opacity: 1, x: 0, duration: 0.25, immediateRender: false }, t);
+
+// the agent drives the iPad: 9 x 8 =
+line("#l2", 1.0); press("#f9", 1.08, "#d9", "#d0");
+line("#l3", 1.4); press("#fx", 1.48);
+line("#l4", 1.8); press("#f8", 1.88, "#d8", "#d9");
+line("#l5", 2.2); press("#feq", 2.28, "#d72", "#d8");
+
+// then you take over with the mouse: AC puts the display back to 0, the t = 0 state
+tl.to("#cursor", { x: 3041, y: 910, duration: 0.55, ease: "power2.inOut" }, 3.85);
+press("#fac", 4.45, "#d0", "#d72");
+tl.to("#cursor", { x: 3220, y: 1203, duration: 0.7, ease: "power2.inOut" }, 4.65);
+tl.to(["#l2", "#l3", "#l4", "#l5"], { opacity: 0, duration: 0.45 }, 4.9);
+```
+
+Bấm AC ở cuối không chỉ là một nhịp đẹp: chính nó đưa màn hình về trạng thái của frame đầu, nên vòng lặp nối liền.
+
+### Lặp lại theo phản hồi
+
+Không cái nào đúng ngay từ lần đầu. Các vòng phản hồi, mỗi vòng chỉ một dòng:
+
+- "Thẻ UI": bị loại, chỉ dùng kết quả (ở trên).
+- Thẻ to hơn.
+- Một tagline trong header, không chỉ tên app: "Edit videos with AI, just say what you want", "Your iPhone and iPad live on your Mac's screen", "Your iPad is the streaming studio".
+- Không để khoảng trắng trống bên trái. Bố cục nào chừa một dải trống đều được cân lại để nội dung lấp đầy khung hình.
+- Với Viral Captions: đầu tiên là một thẻ hero ở bên phải, rồi một carousel ngang, rồi mới tới cuộn dọc; sau đó thêm "dời chữ lên" và "dùng wordmark nhiều màu".
+
+Xem các frame sau mỗi vòng (`npx hyperframes snapshot --at 0,1,2.5,4`) thay vì render cả video.
+
+### Kiểm tra, render và encode
+
+```bash
+npx hyperframes check --json                     # lint, runtime and layout checks in one gate
+npx hyperframes snapshot --at 0,1.5,3,4.5        # look at stills before rendering
+npx hyperframes render -q delivery -f 30 -o render.mp4
+
+# App Store file: H.264, yuv420p, no audio track
+ffmpeg -i render.mp4 -an -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p \
+  -movflags +faststart search-results-video-1920x1280.mp4
+
+# Built at 2x (Panda Stream's 3840x2560 search composition)? Scale it on the way
+ffmpeg -i render.mp4 -vf scale=1920:1280:flags=lanczos -an -c:v libx264 -preset slow -crf 16 \
+  -pix_fmt yuv420p -movflags +faststart search-results-video-1920x1280.mp4
+
+# Confirm what you ship
+ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt:format=duration \
+  -of compact search-results-video-1920x1280.mp4
+```
+
+Dòng `ffprobe` phải in ra một video stream (h264, đúng kích thước của bạn, 30/1, yuv420p), không có audio stream, và thời lượng đúng 5.000000 (hoặc 6.000000 với header).
+
+Bước check đánh dấu chữ "clip" màu xanh ngọc trong wordmark Subclip vì độ tương phản thấp (khoảng 2:1 trên nền trắng). Mình cố ý giữ nguyên vì đó là màu thương hiệu, và chữ cũng to. Cảnh báo kiểu này bạn nên tự quyết; đừng để agent lặng lẽ "sửa" thương hiệu của bạn.
+
+### Kiểm tra vòng lặp bằng con số
+
+Đặt frame đầu và frame cuối cạnh nhau, rồi đo. Trước hết là chính composition: frame ở 0 và frame ở `D` phải là cùng một hình.
+
+```bash
+npx hyperframes snapshot --at 0,5 --no-end -o loopchk
+ffmpeg -i loopchk/frame-00-at-0s.png -i loopchk/frame-01-at-5s.png \
+  -lavfi "[0]split[a][b];[1]split[c][d];[a][c]ssim;[b][d]psnr" -f null - 2>&1 | grep -E "SSIM|PSNR"
+```
+
+Sau đó là file đã render, frame đầu so với frame cuối:
+
+```bash
+F=search-results-video-1920x1280.mp4
+N=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 "$F")
+ffmpeg -v error -y -i "$F" -vf "select=eq(n\,0)" -frames:v 1 first.png
+ffmpeg -v error -y -i "$F" -vf "select=eq(n\,$((N-1)))" -frames:v 1 last.png
+ffmpeg -i first.png -i last.png \
+  -lavfi "[0]split[a][b];[1]split[c][d];[a][c]ssim;[b][d]psnr" -f null - 2>&1 | grep -E "SSIM|PSNR"
+```
+
+Kết quả của mình: ảnh tĩnh 0 s và 5 s của Panda Stream đạt SSIM 0.987 và PSNR 38 dB (khác biệt duy nhất là các clip avatar đang chạy trong ô camera). Với file đã render, frame đầu so với frame cuối: header của Mirror Howl 0.997 và 44 dB, video search của nó 0.991 và 39 dB. Frame cuối nằm trước điểm lặp một frame, nên không bao giờ giống hệt, và một đoạn cuộn nhanh sẽ cho điểm thấp hơn ở phép thử thứ hai này kể cả khi vòng lặp hoàn hảo; khi đó hãy tin phép thử bằng snapshot và tự nhìn cặp ảnh. Một vòng lặp bị lỗi, như một thẻ kết thúc lệch 40 px hay chữ không bao giờ biến mất, sẽ hiện ra thành một mức tụt rõ rệt và nhìn là thấy ngay.
 
 ## Bước 8: Upload qua UI hoặc qua API
 
-Bạn có thể upload tất cả bằng cách kéo file vào App Store Connect, hoặc bằng App Store Connect API. Mình dùng API để agent làm được, nhưng dưới đây có cả hai cách. Script đầy đủ, với từng request, nằm trong [hướng dẫn App Store Connect API cho screenshot, header và search asset](/blogs/app-store-connect-api-screenshots-header-search-assets).
+Bạn có thể upload tất cả bằng cách kéo file vào App Store Connect, hoặc bằng App Store Connect API. Mình dùng API để agent làm được cho cả bốn app, nhưng dưới đây có cả hai cách. Script đầy đủ, với từng request, nằm trong [hướng dẫn App Store Connect API cho screenshot, header và search asset](/blogs/app-store-connect-api-screenshots-header-search-assets).
+
 
 ![Sơ đồ: hai cách upload. File cuối cùng, 6 cộng 6 screenshot PNG, một PNG header và một MP4 search. Làm tay, qua web UI: Previews and Screenshots, kéo theo từng kích thước màn hình, rồi header và search results trong phần creative asset, lưu; gắn vào version. Bằng script, qua API với JWT ký ES256: screenshot set, đặt chỗ, PUT các phần, PATCH uploaded, rồi một asset trong Asset Library và một placement trên localization, trả về ACTIVE. Cả hai đều kết thúc ở bản nháp version 2.0, được duyệt cùng version.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/upload-paths-ui-vs-api-20261213.webp)
 
@@ -380,34 +651,128 @@ await api("PATCH", `/v1/appScreenshots/${sc.id}`, { data: { type: "appScreenshot
 
 Mình cũng xóa bộ 6.5" cũ (4 screenshot từ version 1.x) khỏi bản nháp 2.0, để Apple thu nhỏ bộ 6.9" mới cho mọi iPhone, và thay 4 screenshot iPad cũ. Cả 12 cái đều trả về `COMPLETE`.
 
+Ba app còn lại cũng làm y như vậy. Khi mình làm lại slide về sau, script xóa các screenshot trong set của display type đó trước, rồi upload các PNG trong thư mục theo thứ tự tên, nên tên file (`01-cover.png`, `02-...`) quyết định thứ tự trên store.
+
 ### Header và video search results trên web UI
 
 Trên cùng trang version trong App Store Connect thời iOS 27 có một phần creative asset, và một Asset Library ở thanh bên của app. Upload ảnh (hoặc video) header và ảnh hoặc video search results ở đó, rồi lưu. Chúng được duyệt cùng với version.
 
 ### Header và video search results bằng API
 
-Hai thứ này đi qua **App Asset Library**, không qua screenshot set. Mình tìm ra các endpoint trong OpenAPI spec của App Store Connect (phiên bản 4.6.1), vì các trang docs render bằng JavaScript và chỉ trả về tiêu đề cho agent. Luồng xử lý:
+Hai thứ này đi qua **App Asset Library**, không qua screenshot set. Mình tìm ra các endpoint trong OpenAPI spec của App Store Connect (phiên bản 4.6.1), vì các trang docs render bằng JavaScript và chỉ trả về tiêu đề cho agent. Luồng xử lý cho một file:
 
-1. `GET /v1/apps/{id}/assetLibrary` để lấy thư viện.
-2. `POST /v1/appAssetLibraryImages` (hoặc `/v1/appAssetLibraryVideos`) với `category: "CREATIVE_ASSETS"`, tên và kích thước file.
-3. `PUT` dữ liệu lên từng URL trong `uploadOperations`, rồi `PATCH` với `uploaded: true`.
-4. Poll cho đến khi trạng thái rời khỏi `AWAITING_UPLOAD` và `UPLOAD_COMPLETE` (của mình thành `PREPARE_FOR_SUBMISSION`).
-5. `POST /v1/appAssetLibraryPlacements` để gắn nó lên localization của version.
+1. `GET /v1/apps/{id}/assetLibrary` để lấy thư viện của app.
+2. `POST /v1/appAssetLibraryVideos` (hoặc `/v1/appAssetLibraryImages` cho ảnh tĩnh) với `category: "CREATIVE_ASSETS"`, tên file, kích thước và một `referenceName`.
+3. `PUT` từng phần lên URL tương ứng trong `uploadOperations`, rồi `PATCH` asset với `uploaded: true`.
+4. Poll cho đến khi trạng thái rời khỏi `AWAITING_UPLOAD` và `UPLOAD_COMPLETE`. Của mình thành `PREPARE_FOR_SUBMISSION`; `FAILED` thì đi kèm `stateDetails`.
+5. `POST /v1/appAssetLibraryPlacements` với `placementType` là `PRODUCT_PAGE_HEADER_ASSET` hoặc `APP_STORE_SEARCH_RESULTS_ASSET` trên `appStoreVersionLocalization` en-US của version.
 
-Lệnh gọi placement là phần mới:
+**Thay** một video header hoặc video search đã gắn trước đó cần thêm một bước. Mỗi localization chỉ giữ một placement cho mỗi loại, nên hãy liệt kê các placement của nó trước rồi xóa cái cũ cùng loại: `GET /v1/appStoreVersionLocalizations/{id}/placements`, rồi `DELETE /v1/appAssetLibraryPlacements/{id}`. Asset cũ vẫn nằm trong thư viện; chỉ placement của nó bị gỡ.
+
+**Một chỗ dễ vấp:** `referenceName` không dùng lại được. Lần upload thứ hai của mình trùng tên với lần đầu nên bị từ chối, vì vậy hãy đặt tên mới cho mỗi lần upload, ví dụ kèm version và ngày hoặc "v2".
+
+Đây là script mình đã chạy cho cả bốn app, viết lại cho dùng chung. Nó tìm version iOS nháp của app, thay mọi placement cùng loại đang có trên localization en-US, upload file và gắn nó vào:
 
 ```js
-await api("POST", "/v1/appAssetLibraryPlacements", { data: {
-  type: "appAssetLibraryPlacements",
-  attributes: { placementType: "PRODUCT_PAGE_HEADER_ASSET" },   // or "APP_STORE_SEARCH_RESULTS_ASSET"
-  relationships: {
-    image: { data: { type: "appAssetLibraryImages", id: asset.id } },   // "video" for the MP4
-    appStoreVersionLocalization: { data: { type: "appStoreVersionLocalizations", id: "MY_LOCALIZATION_ID" } }
+// asc-asset.cjs: upload a header or search results video (or image) and place it on the draft version
+// usage: node asc-asset.cjs <bundleId> <file.mp4|png> <PRODUCT_PAGE_HEADER_ASSET|APP_STORE_SEARCH_RESULTS_ASSET> "<new reference name>"
+// env: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH (path to the AuthKey .p8, kept outside the repo)
+const crypto = require("crypto"), fs = require("fs"), path = require("path");
+
+function jwt() {
+  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  const now = Math.floor(Date.now() / 1000);
+  const head = b64({ alg: "ES256", kid: process.env.ASC_KEY_ID, typ: "JWT" });
+  const body = b64({ iss: process.env.ASC_ISSUER_ID, iat: now, exp: now + 1100, aud: "appstoreconnect-v1" });
+  const sig = crypto.sign("sha256", Buffer.from(head + "." + body),
+    { key: fs.readFileSync(process.env.ASC_KEY_PATH), dsaEncoding: "ieee-p1363" });
+  return `${head}.${body}.${sig.toString("base64url")}`;
+}
+const TOKEN = jwt();
+async function api(method, url, body) {
+  const res = await fetch("https://api.appstoreconnect.apple.com" + url, {
+    method, headers: { Authorization: "Bearer " + TOKEN, "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`${method} ${url} ${res.status} ${text.slice(0, 500)}`);
+  return text ? JSON.parse(text) : {};
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const [bundleId, file, placementType, referenceName] = process.argv.slice(2);
+
+(async () => {
+  // the draft iOS version and its en-US localization
+  const app = (await api("GET", `/v1/apps?filter[bundleId]=${bundleId}`)).data[0];
+  const version = (await api("GET", `/v1/apps/${app.id}/appStoreVersions?limit=10`)).data
+    .find((v) => v.attributes.platform === "IOS" && v.attributes.appStoreState === "PREPARE_FOR_SUBMISSION");
+  const loc = (await api("GET", `/v1/appStoreVersions/${version.id}/appStoreVersionLocalizations`)).data
+    .find((l) => l.attributes.locale === "en-US");
+  const lib = (await api("GET", `/v1/apps/${app.id}/assetLibrary`)).data;
+
+  // replace: remove this localization's existing placement of the same type
+  const old = (await api("GET", `/v1/appStoreVersionLocalizations/${loc.id}/placements?limit=50`)).data
+    .filter((p) => p.attributes.placementType === placementType);
+  for (const p of old) {
+    await api("DELETE", `/v1/appAssetLibraryPlacements/${p.id}`);
+    console.log("removed old placement", p.id);
   }
-}});
+
+  // create the asset (video or image) with a new reference name
+  const isVideo = /\.(mp4|mov)$/i.test(file);
+  const T = isVideo ? "appAssetLibraryVideos" : "appAssetLibraryImages";
+  const buf = fs.readFileSync(file);
+  const asset = (await api("POST", `/v1/${T}`, { data: {
+    type: T,
+    attributes: { category: "CREATIVE_ASSETS", fileName: path.basename(file), fileSize: buf.length, referenceName },
+    relationships: { assetLibrary: { data: { type: "appAssetLibraries", id: lib.id } } },
+  } })).data;
+
+  // upload the parts, then commit
+  for (const op of asset.attributes.uploadOperations || []) {
+    const res = await fetch(op.url, {
+      method: op.method,
+      headers: Object.fromEntries((op.requestHeaders || []).map((h) => [h.name, h.value])),
+      body: buf.subarray(op.offset, op.offset + op.length),
+    });
+    if (!res.ok) throw new Error("part " + res.status);
+  }
+  await api("PATCH", `/v1/${T}/${asset.id}`, { data: { type: T, id: asset.id, attributes: { uploaded: true } } });
+
+  // poll until Apple has processed it (up to 6 minutes)
+  let a;
+  for (let i = 0; i < 60; i++) {
+    await sleep(6000);
+    a = (await api("GET", `/v1/${T}/${asset.id}`)).data;
+    if (!["AWAITING_UPLOAD", "UPLOAD_COMPLETE"].includes(a.attributes.state)) break;
+  }
+  console.log(path.basename(file), "asset", a.attributes.state, JSON.stringify(a.attributes.stateDetails || []));
+  if (a.attributes.state === "FAILED") process.exit(2);
+
+  // place it on the localization
+  const p = (await api("POST", "/v1/appAssetLibraryPlacements", { data: {
+    type: "appAssetLibraryPlacements",
+    attributes: { placementType },
+    relationships: {
+      [isVideo ? "video" : "image"]: { data: { type: T, id: asset.id } },
+      appStoreVersionLocalization: { data: { type: "appStoreVersionLocalizations", id: loc.id } },
+    },
+  } })).data;
+  console.log("placement", p.attributes.placementType, p.attributes.state);
+})().catch((e) => { console.error(e.message); process.exit(1); });
 ```
 
-Cả hai placement đều trả về `ACTIVE`. Các placement type khác trong spec gồm `APP_SCREENSHOT`, `APP_PREVIEW`, `SEARCH_RESULTS_ADS_ASSET`, `TODAY_TAB_ADS_ASSET` và các asset cho in-app event. Để gửi duyệt cả một version qua API, hãy xem [ra mắt app iOS bằng App Store Connect API và một agent](/blogs/launch-ios-app-app-store-connect-api-agent).
+Chạy một lần cho mỗi file:
+
+```bash
+export ASC_KEY_ID=MY_KEY_ID ASC_ISSUER_ID=MY_ISSUER_ID
+export ASC_KEY_PATH=~/.appstoreconnect/private_keys/AuthKey_MY_KEY_ID.p8
+node asc-asset.cjs com.example.myapp header-video-3840x1646.mp4 PRODUCT_PAGE_HEADER_ASSET "My App 1.0 header v2"
+node asc-asset.cjs com.example.myapp search-results-video-1920x1280.mp4 APP_STORE_SEARCH_RESULTS_ASSET "My App 1.0 search results v2"
+```
+
+Mọi placement đều trả về `ACTIVE`, và các video nằm ở `PREPARE_FOR_SUBMISSION` cho đến khi version được gửi duyệt. Các placement type khác trong spec gồm `APP_SCREENSHOT`, `APP_PREVIEW`, `SEARCH_RESULTS_ADS_ASSET`, `TODAY_TAB_ADS_ASSET` và các asset cho in-app event. Bài hướng dẫn đi kèm, [hướng dẫn App Store Connect API cho screenshot, header và search asset](/blogs/app-store-connect-api-screenshots-header-search-assets), đi sâu hơn: các trạng thái bạn sẽ gặp, phần còn lại của thư viện, và cách đọc spec. Để gửi duyệt cả một version qua API, hãy xem [ra mắt app iOS bằng App Store Connect API và một agent](/blogs/launch-ios-app-app-store-connect-api-agent).
 
 Trong phiên này không có gì được gửi duyệt. Mọi thứ nằm chờ trong bản nháp 2.0 cho đến khi mình tự gửi.
 
@@ -426,6 +791,11 @@ Trong phiên này không có gì được gửi duyệt. Mọi thứ nằm chờ
 | Lệnh gọi trạng thái Subclip API bị timeout | Server chậm (phản hồi 8 s) | Thử lại sau một lúc; bản thân job vẫn chạy tiếp |
 | Mở panel ngôn ngữ bằng launch argument có lần bị lỗi | App chưa được mở, bị race | Mở lại app và tắt instance đang chạy trước |
 | Trang docs App Store Connect chỉ trả về tiêu đề cho agent | Docs render bằng JavaScript | Tải file zip OpenAPI spec về và tìm trong đó |
+| Lần upload header hoặc search thứ hai với cùng `referenceName` bị từ chối | Reference name trong asset library không dùng lại được | Đặt `referenceName` mới cho mỗi lần upload (thêm "v2" hoặc ngày) |
+| Video header hoặc search mới cần thay cái đã gắn | Localization đã có một placement cùng loại | `GET /v1/appStoreVersionLocalizations/{id}/placements`, `DELETE /v1/appAssetLibraryPlacements/{id}` của placement cùng loại, rồi gắn asset mới |
+| Thấy giật khi video lặp lại | Có tween không quay về điểm xuất phát, hoặc đoạn cuộn di chuyển nhiều hơn hay ít hơn một chu kỳ | Kết thúc mọi tween ở chỗ nó bắt đầu, cuộn đúng một chu kỳ với `ease: "none"`, và so ảnh tĩnh ở 0 s với ở cuối |
+| Clip trong thẻ bị giật ở điểm lặp | Clip không ở frame đầu khi kết thúc | Crossfade một bản sao đè lên trong 0.5 s cuối để nó dừng đúng ở frame đầu |
+| Bản đầu tiên của ba video bị loại | Chúng cho thấy UI của app, không phải thứ app làm ra | Cho thấy kết quả: video hoàn chỉnh, livestream, một thiết bị đang được điều khiển |
 
 ## Bảo mật
 
@@ -467,7 +837,7 @@ Stop there and show me the 6 PNGs. Do not upload anything to App Store Connect.
 
 ### Screenshot App Store, header và video search cần kích thước bao nhiêu?
 
-Trong lần chạy này: screenshot iPhone 1290x2796 (bộ 6.9 inch), screenshot iPad 2732x2048 cho bộ 13 inch, header PNG 3840x1646 có vùng an toàn ở giữa, và video search results tỉ lệ 3:2 trong khoảng 1920x1280 đến 3840x2560. Hãy kiểm tra danh sách hiện tại trong App Store Connect trước khi export, vì Apple hay thay đổi nó.
+Trong lần chạy này: screenshot iPhone 1290x2796 (bộ 6.9 inch), screenshot iPad 2732x2048 cho bộ 13 inch, header 3840x1646 (PNG cho Viral Captions, video 6 giây cho ba app còn lại) với nội dung chính nằm trong vùng an toàn tại x 1097 đến 2743, y 493 đến 1154, và video search results tỉ lệ 3:2 ở 1920x1280 (tối đa 3840x2560). Các video là H.264, yuv420p, 30 fps, không có track âm thanh. Hãy kiểm tra danh sách hiện tại trong App Store Connect trước khi export, vì Apple hay thay đổi nó.
 
 ### Người và bàn tay do AI tạo có được phép dùng trong screenshot App Store không?
 
@@ -479,11 +849,11 @@ Header là ảnh (hoặc video) rộng ở đầu trang sản phẩm iOS 27, ở
 
 ### Video search results được dài bao lâu, và có cần âm thanh không?
 
-5 đến 30 giây, ở 30 hoặc 60 fps. Nó phát không tiếng trong kết quả tìm kiếm, nên video của mình hoàn toàn không có track âm thanh và dài đúng 5 giây, được dựng để lặp không bị giật.
+5 đến 30 giây, ở 30 hoặc 60 fps. Nó phát không tiếng, nên video của mình hoàn toàn không có track âm thanh (`ffmpeg -an`). Mỗi video search results dài đúng 5 giây và mỗi video header khoảng 6 giây, ở 30 fps, được dựng để lặp không bị giật.
 
 ### App Store Connect API có upload được header và video search results không?
 
-Được. Chúng đi qua App Asset Library: tạo một asset ảnh hoặc video trong thư viện, upload dữ liệu, rồi tạo một placement loại `PRODUCT_PAGE_HEADER_ASSET` hoặc `APP_STORE_SEARCH_RESULTS_ASSET` trên localization của version. Của mình trả về `ACTIVE`.
+Được. Chúng đi qua App Asset Library: tạo một asset ảnh hoặc video trong thư viện với một `referenceName` mới, upload dữ liệu, rồi tạo một placement loại `PRODUCT_PAGE_HEADER_ASSET` hoặc `APP_STORE_SEARCH_RESULTS_ASSET` trên localization của version. Muốn thay một cái, hãy xóa placement cũ cùng loại trước. Của mình trả về `ACTIVE`.
 
 ### Nên upload bao nhiêu screenshot?
 
@@ -495,4 +865,4 @@ Mình dùng 6 cái cho mỗi thiết bị: một slide bìa với lời hứa ch
 
 ## Bước tiếp theo
 
-Nếu bạn muốn làm screenshot mà không cần agent, hãy bắt đầu với [tạo screenshot App Store bằng tay trong Figma](/blogs/how-to-create-app-store-screenshots-figma). Còn nếu đi đường agent, hãy thiết lập Figma theo [hướng dẫn làm mockup bằng Figma MCP](/blogs/design-app-mockups-figma-ai-agent-mcp), cài [Mirror Howl](/projects/mirror-howl) để lấy màn hình thật, và dùng [hướng dẫn App Store Connect API](/blogs/app-store-connect-api-screenshots-header-search-assets) cho các script upload. Khi đã sẵn sàng gửi duyệt, [ra mắt app iOS bằng App Store Connect API](/blogs/launch-ios-app-app-store-connect-api-agent) lo phần còn lại của việc phát hành.
+Nếu bạn muốn làm screenshot mà không cần agent, hãy bắt đầu với [tạo screenshot App Store bằng tay trong Figma](/blogs/how-to-create-app-store-screenshots-figma). Còn nếu đi đường agent, hãy thiết lập Figma theo [hướng dẫn làm mockup bằng Figma MCP](/blogs/design-app-mockups-figma-ai-agent-mcp), cài [Mirror Howl](/projects/mirror-howl) để lấy màn hình thật ([bản phát hành mới nhất](https://github.com/proSamik/mirror-howl/releases/latest), [TestFlight](https://testflight.apple.com/join/3zDd4t7f)), dựng video bằng HyperFrames hoặc bắt đầu từ một trong các [project showcase sửa được](https://www.subclip.app/showcase/1QjBf6T), và dùng [hướng dẫn App Store Connect API](/blogs/app-store-connect-api-screenshots-header-search-assets) cho các script upload. Khi đã sẵn sàng gửi duyệt, [ra mắt app iOS bằng App Store Connect API](/blogs/launch-ios-app-app-store-connect-api-agent) lo phần còn lại của việc phát hành.
