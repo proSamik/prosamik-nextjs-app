@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz는 발행한 글의 검색 순위와 AI 검색 인용을 �
 
 Next.js 앱(App Router)과 HTTP로 이벤트를 받는 목적지가 필요해요.
 
+![다이어그램: 브라우저가 sendBeacon으로 POST /api/events에 이벤트를 보내요. app/api/events/route.ts 안에서 다섯 가지를 차례로 확인해요. Origin이 MY_PUBLIC_APP_URL과 같은지(아니면 403), rate limit 안인지(429), body가 2,000바이트 미만인지(413), 올바른 JSON인지(400), 허용된 이벤트 이름과 경로인지(422)예요. 통과한 이벤트만 서버에서 Bearer MY_INGEST_TOKEN으로 백엔드에 전달해요. PostHog 프록시만 필요하면 rewrites를 쓰세요.](https://cdn.prosamik.com/blogs/nextjs-trace-events-route/nextjs-events-route-checks-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 `app/api/events/route.ts`를 만들어서 POST만 받게 하세요. 본문 크기를 제한하고, 허용된 이벤트 이름과 필드 목록을 기준으로 JSON을 검증하고, 클라이언트별로 속도 제한을 걸어요. 그런 다음 서버 쪽 시크릿으로 정제한 이벤트를 백엔드에 전달하고, 본문 없는 `204`를 돌려주면 돼요. 원본 헤더, 쿠키, 자유 입력 텍스트는 절대 전달하면 안 돼요. 목적지가 PostHog이고 프록시만 필요하다면, 코드 대신 `next.config`의 `rewrites`를 쓰고 `skipTrailingSlashRedirect: true`를 설정하세요.
