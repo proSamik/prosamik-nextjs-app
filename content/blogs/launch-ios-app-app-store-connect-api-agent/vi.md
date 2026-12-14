@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz theo dõi landing page của app xếp hạng thế nào v
 
 Apple không có MCP server chính thức cho App Store Connect, nhưng App Store Connect API là một REST API bình thường. Vậy là đủ: nhờ AI agent viết một script `.mjs` ngắn để ký token và gọi các endpoint bạn cần, để phần hướng dẫn trong một file Markdown, rồi dùng lại cả hai cho mọi lần release. Bài này mình chỉ cách thiết lập sao cho an toàn.
 
+![Sơ đồ: một AI agent đọc quy tắc trong docs/app-store-connect.md rồi chạy scripts/asc.mjs. Script đọc các biến môi trường MY_ASC_* và file key .p8 để ngoài repo, ký một JWT ES256 có hạn 10 phút và gửi nó dưới dạng Bearer JWT tới App Store Connect REST API, API trả về JSON. Các lệnh chỉ đọc là apps, builds và testflight-groups. Lệnh ghi được thêm từng cái một, kèm cờ xác nhận.](https://cdn.prosamik.com/blogs/launch-ios-app-app-store-connect-api-agent/app-store-connect-api-agent-script-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Tạo API key cấp team trong App Store Connect, để file private key ngoài repo, nhờ agent viết script tạo JWT sống ngắn và chỉ gọi các endpoint chỉ đọc trước. Các thao tác ghi thì thêm từng cái một, kèm cờ xác nhận.
