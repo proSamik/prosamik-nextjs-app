@@ -18,6 +18,8 @@ Payload — это CMS, которая работает прямо внутри 
 
 Для этой статьи я Payload не деплоил. Факты про Payload взяты с официальной страницы про деплой. Детали про Coolify и Docker — из моих собственных деплоев Next.js на Coolify, описанных в общем виде.
 
+![Схема: Git-репозиторий проходит через Dockerfile build pack Coolify (output: standalone) и работает как контейнер Next.js + Payload в проекте Coolify, с node server.js на порту 3000. app.example.com/admin доходит до него по HTTPS через прокси Coolify. Runtime-переменные PAYLOAD_SECRET и DATABASE_URL идут в приложение, DATABASE_URL указывает на внутренний Postgres, а загрузки уходят в storage-плагин, чтобы пережить деплои.](https://cdn.prosamik.com/blogs/payload-cms-nextjs-coolify/payload-cms-coolify-deploy-diagram-20261214.webp)
+
 ## Если коротко
 
 Включи `output: 'standalone'` в `next.config`, собери образ многоэтапным Dockerfile, который работает от непривилегированного пользователя и запускает `node server.js` с `HOSTNAME=0.0.0.0`, и передай контейнеру `PAYLOAD_SECRET` и `DATABASE_URL` как runtime-переменные. Добавь в Coolify ресурс Postgres, включи healthcheck и подключи плагин облачного хранилища, если файловая система не постоянная.
