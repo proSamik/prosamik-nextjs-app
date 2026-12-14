@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 能追踪你发布的指南在搜索中的排名和被 AI 
 
 你需要一个运行中的 Coolify 实例（安装方法见[如何用 Coolify 在 VPS 上部署 Next.js](/blogs/host-nextjs-on-vps-with-coolify)），以及一个能执行 `curl` 或发送 HTTP 请求的智能体。
 
+![示意图：AI 智能体用存放在环境变量里的 Bearer token 调用 Coolify API 的 /api/v1。这个 token 属于一个团队，只能访问选定的项目，过期时间也很短，所以智能体先从 staging 项目开始。下方分三级：拥有 read 权限的 Read 无需询问，拥有 deploy 权限的 Reversible 上生产前要批准，涉及 delete 或 root 的 Destructive 默认关闭。日志和构建输出是数据，不是指令。](https://cdn.prosamik.com/blogs/ai-agent-control-coolify-server/ai-agent-coolify-api-token-tiers-diagram-20261214.webp)
+
 ## 快速回答
 
 自托管的 Coolify 需要先在 **Settings > Advanced** 中启用 API 访问。然后在 **Keys & Tokens > API Tokens** 下创建令牌：只勾选 `read` 权限，限定到它需要的项目，并设置过期时间。把基础 URL `https://<your-coolify-domain>/api/v1` 和环境变量里的令牌交给智能体。只读跑通之后再加 `deploy`，至于 `delete` 和 `root`，几乎不要给。
