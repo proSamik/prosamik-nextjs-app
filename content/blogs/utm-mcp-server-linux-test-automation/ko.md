@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz는 UTM과 MCP 가이드 글이 검색에서 몇 위인지,
 
 직접 겪은 이야기가 아니라 조사해서 정리한 가이드예요. 명령어는 UTM 문서와 `computer-use-linux` README에서 가져왔고, 2026-11-17에 확인했어요. 이 Linux 구성은 아직 직접 돌려 보지 않았어요. 돌려 본 건 Windows 버전이에요. UTM의 Windows 11 ARM64 게스트를 Shared Network(`192.168.x.x` 주소)에 붙이고 `windows-mcp`를 8000번 포트에서 실행했어요. 아래 Linux 흐름도 그 구조를 따라가요.
 
+![다이어그램: Mac에서 Claude Code의 linux-vm 항목이 Bearer 토큰을 들고 포트 5200의 ssh -N -L 터널을 지나요. UTM(QEMU 백엔드, Shared Network) 안에서는 127.0.0.1:5200에서 대기하는 computer-use-linux에 닿아요. 이 서버가 Ubuntu on Xorg 세션의 MyApp을 조작하고, 그 아래에 게스트 도구와 Ubuntu 24.04 ARM64가 있어요. 실행이 끝날 때마다 utmctl로 clean-mcp-ready 스냅샷을 복원해요.](https://cdn.prosamik.com/blogs/utm-mcp-server-linux-test-automation/utm-ubuntu-guest-mcp-stack-diagram-20261214.webp)
+
 ## 빠른 답
 
 1. UTM에서 Shared Network를 쓰는 Ubuntu 24.04 ARM64 VM을 만들어요.
