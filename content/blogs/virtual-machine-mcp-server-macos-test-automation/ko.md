@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz는 이 글 같은 가이드의 키워드 순위와 AI 검�
 
 아직 이 구성을 직접 돌려 보지는 않았어요. 명령어와 제품 정보는 업스트림 문서를 근거로 했고, 2026-11-17에 확인했어요. 자료에 언급이 없거나 서로 엇갈리는 부분은 그렇다고 적어 뒀어요.
 
+![다이어그램: 골든 VM에는 macOS, 일회용 사용자, 원격 로그인, macos-mcp가 있고 손쉬운 사용과 화면 기록 권한도 한 번 허용해 뒀어요. 실행할 때마다 tart clone으로 복사하고, tart run으로 부팅하고, tart ip로 IP를 얻고, 포트 8000으로 SSH 터널을 연 뒤 macos-vm 서버로 에이전트 테스트를 돌리고, tart stop과 tart delete로 클론을 지워요. 골든 VM은 그대로 둬요.](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-macos-test-automation/macos-vm-golden-clone-loop-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 1. Apple Silicon에서 macOS 게스트를 지원하는 하이퍼바이저를 골라요. 스크립트로 다루기 가장 편한 건 Tart고, GUI로 쓰기 가장 쉬운 건 UTM이에요.
