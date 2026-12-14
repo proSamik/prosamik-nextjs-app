@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz 可以追踪排名和 AI 引用，它的浏览器扩展能
 
 结构化数据是放在页面里的机器可读 JSON，用来说明这个页面是什么：一篇文章、一组问答，还是一条面包屑路径。搜索引擎靠它理解页面，结构清晰的页面也更容易让 AI 系统摘出干净的段落来引用。这篇文章讲怎么在 Next.js 里添加它，以及哪些坑要避开。
 
+![示意图：frontmatter 和页面上可见的 FAQ 用同一份数据生成三种 schema：Article 或 BlogPosting、BreadcrumbList，以及仅在 FAQ 可见时才加的 FAQPage。三者都放进一个在服务端渲染、类型为 application/ld+json 的 script 标签，并转义 <。Google 借此理解页面，虽然 FAQ 富媒体结果很有限；AI 解析器则能拿到清晰的问答对。先用 Rich Results Test，再用 Schema Markup Validator 验证，只标记读者能看到的内容。](https://cdn.prosamik.com/blogs/faq-schema-json-ld-nextjs-ai-citations/nextjs-json-ld-faq-schema-diagram-20261214.webp)
+
 ## 先说结论
 
 在页面组件里输出 `<script type="application/ld+json">` 标签，类型用 `Article`、`BreadcrumbList`，页面上有可见 FAQ 时再加 `FAQPage`。数据必须和读者看到的内容一致。验证用 Google 的富媒体搜索结果测试和 Schema Markup Validator。
