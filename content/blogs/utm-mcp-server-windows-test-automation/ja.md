@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz は、公開したガイドの検索順位と AI 検索で
 
 Windows 11 ARM のゲスト、共有ネットワーク、MCP サーバー周りは自分で動かして確かめました。以下の `utmctl` と AppleScript の部分は UTM のドキュメントをもとにしていて、そのままのコマンドは実行していません。大事なところでは、そのつど書いておきます。
 
+![図:Windows のテストを回す前に毎回 6 ステップのループを実行します。utmctl で VM を止め、スナップショット clean-with-mcp を復元して起動し直します。次に utmctl ip-address か arp -a でゲストの IP を調べ、curl でポート 8000 を 400 が返るまで確認してから、エージェントにテストプロンプトを実行させます。スナップショットは、Windows にログイン済みで MCP サーバーが動き、アプリは未操作の状態で一度だけ作ります。](https://cdn.prosamik.com/blogs/utm-mcp-server-windows-test-automation/utm-windows-snapshot-test-loop-diagram-20261214.webp)
+
 ## 先に結論
 
 1. 特別な理由がなければ共有ネットワーク(Shared Network)を使います。Mac からは `192.168.x.x` のようなアドレスでゲストに届きます。
