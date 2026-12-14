@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz 在你追踪的产品事件之外，再补上搜索和 AI 
 
 事件监控，说白了就是记录那么几件事，用来判断应用有没有正常运行、有没有人在用：注册、付款、报错、关键按钮的点击。不需要昂贵的平台。一个小封装函数，加上免费额度或自托管的工具，再配几条命名规则，大多数小产品就够用了。
 
+![示意图：浏览器调用 track('signup_completed')，向 /api/events 路由发送 POST。路由检查事件名是否在允许列表里，限制请求体大小，并按 IP 限流，然后用服务端密钥把事件转发到 PostHog 免费版或自托管实例、JSON 日志管道，或你自己的数据表。广告拦截器会丢掉浏览器事件，所以注册和支付 Webhook 的服务端处理器直接发送关键事件，更可靠。支付失败和错误激增的告警发到你真正会看的频道。用匿名 ID，不要放邮箱或姓名。](https://cdn.prosamik.com/blogs/free-event-observability-nextjs/nextjs-free-event-tracking-flow-diagram-20261214.webp)
+
 ## 先说结论
 
 写一个 `track(eventName, properties)` 函数，在服务端和客户端给 5 到 10 个关键事件调用它，发送到免费额度或自托管的工具里，不要带个人信息，再给付款失败这类故障设一个告警。
