@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz kết nối với IndexNow, tự gửi các URL mới phá
 
 IndexNow là một giao thức mở, cho phép bạn báo ngay cho các công cụ tìm kiếm tham gia khi một URL được thêm, cập nhật hoặc xóa, thay vì chờ chúng crawl lại. Bing và một số engine khác đã hỗ trợ. Google thì không dùng IndexNow, nên với Google bạn vẫn dùng Search Console. Bài này mình hướng dẫn cài nó trong Next.js.
 
+![Sơ đồ: mỗi lần deploy hoặc đăng bài mới sẽ chạy một script post-deploy, script chỉ gom các URL đã thay đổi và gửi POST gồm host, key và urlList tới endpoint IndexNow. Endpoint trả 200 hoặc 202 khi chấp nhận, 403 khi key sai và 422 khi host không khớp. Nó báo cho Bing và các công cụ tìm kiếm tham gia khác, các công cụ này tải public/<key>.txt trên site của bạn để xác minh host. Bạn cũng có thể để Rankizz gửi URL mới thay cho script. Google không dùng IndexNow, nên vẫn cần Search Console.](https://cdn.prosamik.com/blogs/indexnow-nextjs-fast-indexing/indexnow-nextjs-ping-flow-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Tạo một key ngẫu nhiên, đặt nó thành file text ở thư mục gốc của site, rồi mỗi khi nội dung thay đổi thì gửi một request `POST` gồm host, key và danh sách URL tới endpoint của IndexNow.
