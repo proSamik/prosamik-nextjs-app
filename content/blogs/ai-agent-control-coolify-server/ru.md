@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz показывает, как твои гайды ранж�
 
 Тебе понадобится работающий Coolify (см. [как захостить Next.js на VPS с Coolify](/blogs/host-nextjs-on-vps-with-coolify)) и агент, который умеет запускать `curl` или делать HTTP-запросы.
 
+![Схема: ИИ-агент обращается к Coolify API по адресу /api/v1 с Bearer-токеном из переменной окружения. Токен принадлежит одной команде, ограничен выбранными проектами и быстро истекает, поэтому агент начинает со staging-проекта. Ниже три уровня: Read с правом read разрешён без вопросов, Reversible с deploy требует подтверждения перед продакшеном, Destructive с delete или root по умолчанию выключен. Логи и вывод сборки считаются данными, а не инструкциями.](https://cdn.prosamik.com/blogs/ai-agent-control-coolify-server/ai-agent-coolify-api-token-tiers-diagram-20261214.webp)
+
 ## Если коротко
 
 В self-hosted Coolify включи доступ к API в **Settings > Advanced**. В **Keys & Tokens > API Tokens** создай токен только с правом `read`, ограниченный нужными проектами и со сроком действия. Дай агенту базовый URL `https://<your-coolify-domain>/api/v1`, а токен передай через переменную окружения. `deploy` добавляй только после того, как чтение заработало, а `delete` и `root` почти никогда.
