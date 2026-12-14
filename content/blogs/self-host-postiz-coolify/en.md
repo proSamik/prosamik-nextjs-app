@@ -18,6 +18,8 @@ Postiz is an open-source social media scheduling tool. You can run it on your ow
 
 I did not deploy Postiz for this post. Everything about Postiz comes from its official docs, and I say where the docs stopped short.
 
+![Diagram: a browser reaches Postiz on Coolify, deployed as a one-click service or with Docker Compose from postiz-docker-compose. Postiz has a frontend on port 4007 and a backend, linked by BACKEND_INTERNAL_URL, and uses PostgreSQL, Redis and Temporal with its UI on port 8080. Uploads go to a persistent local volume or Cloudflare R2, and after creating your account you set DISABLE_REGISTRATION=true.](https://cdn.prosamik.com/blogs/self-host-postiz-coolify/postiz-coolify-services-diagram-20261214.webp)
+
 ## Quick answer
 
 Postiz's docs install it with the `postiz-docker-compose` repository: clone it, set your variables, run `docker compose up`, and open the frontend on port 4007 and the Temporal UI on port 8080. Six variables are validated at boot: `DATABASE_URL`, `REDIS_URL`, `JWT_SECRET`, `FRONTEND_URL`, `NEXT_PUBLIC_BACKEND_URL` and `BACKEND_INTERNAL_URL`. After you create your account, set `DISABLE_REGISTRATION=true`.
