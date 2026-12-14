@@ -18,6 +18,8 @@ Hetzner나 Hostinger의 새 VPS에서 아무것도 없는 상태로 시작해 �
 
 전체 과정을 자세히 반복하지는 않아요. 이 다음에 Next.js 앱을 배포하려면 [Coolify로 VPS에 Next.js 호스팅하기](/blogs/host-nextjs-on-vps-with-coolify)를, 두 업체를 비교하고 싶다면 [셀프 호스팅용 Hostinger vs Hetzner](/blogs/hostinger-vs-hetzner-vps-self-hosting)를 읽어 보세요.
 
+![다이어그램: 14단계 체크리스트를 하나의 흐름으로 보여 줘요. Hetzner나 Hostinger를 고르고, SSH 키를 만들고, Ubuntu LTS 서버를 만든 뒤 로그인하고, 시스템을 업데이트하고, root가 아닌 사용자를 추가해요. 이어서 방화벽 두 겹을 설정하고, Cloudflare Tunnel을 붙이고, root로 Coolify를 설치하고, 바로 관리자 계정을 만들어요. 그다음 DNS, HTTPS, 작은 첫 앱, 서버 밖 백업 순서예요. 나중에 Coolify가 SSH로 서버를 더 추가해요.](https://cdn.prosamik.com/blogs/hetzner-hostinger-vps-coolify-install-checklist/vps-coolify-install-checklist-steps-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 내 SSH 키로 Ubuntu VPS를 만들고, 업데이트한 다음, root가 아닌 사용자를 만들어요. 업체 대시보드의 방화벽과 `ufw`를 함께 설정하고, 앞단에 Cloudflare Tunnel을 둔 뒤, root로 Coolify 공식 설치 스크립트를 실행해요. 대시보드는 8000번 포트로 열고, 바로 관리자 계정을 만드세요. 그다음 A 레코드로 도메인을 연결하고, HTTPS를 켜고, 앱을 하나 배포한 다음, 백업을 설정하면 끝이에요. Coolify 문서에 나온 공식 설치 명령어는 이거예요.
