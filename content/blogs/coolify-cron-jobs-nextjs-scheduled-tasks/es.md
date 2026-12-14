@@ -18,6 +18,8 @@ Un cron de Vercel no se ejecuta en Coolify. El reemplazo es una Scheduled Task: 
 
 Necesitas una app Next.js desplegada en Coolify, la ruta que quieres programar y un secreto para protegerla.
 
+![Diagrama: un Scheduled Task de Coolify con frecuencia 0 */4 * * * y timeout de 300 segundos se ejecuta dentro del contenedor de la app Next.js, sin docker exec. Ahí, un comando node -e "fetch(...)" de menos de 255 caracteres llama a /api/cron/<job> en 127.0.0.1:PORT con un bearer token, y la ruta lo comprueba con timingSafeEqual. Exit 0 es éxito y exit 1 una ejecución fallida. Quien llame desde internet sin el token recibe 401. Notas: los crons de vercel.json nunca corren en Coolify, y elige el contenedor de la app, no el de PostgreSQL.](https://cdn.prosamik.com/blogs/coolify-cron-jobs-nextjs-scheduled-tasks/coolify-scheduled-task-nextjs-cron-diagram-20261214.webp)
+
 ## La respuesta corta
 
 En Coolify, abre la aplicación, ve a Scheduled Tasks y crea una tarea. Pon como frecuencia una expresión cron, elige el contenedor de la aplicación (no el de la base de datos) y usa un comando que quepa en el límite de 255 caracteres de Coolify. El comando llama a tu ruta en `127.0.0.1` con un bearer token y termina con código distinto de cero si falla.
