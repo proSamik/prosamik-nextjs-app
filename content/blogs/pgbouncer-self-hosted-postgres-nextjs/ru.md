@@ -18,6 +18,8 @@ PgBouncer — это пулер соединений, который стоит 
 
 У меня самого сайт на Next.js в Coolify, Postgres стоит отдельным ресурсом Coolify, и я хожу в Postgres напрямую. Всё про PgBouncer ниже взято из официальной документации PgBouncer, Prisma, node-postgres и Coolify, а не из моего боевого опыта с PgBouncer. Где проверить не получилось, я так и пишу.
 
+![Схема: инстансы Next.js 1 и 2, у каждого pool max 5, и воркер или cron со своим пулом подключаются через MY_DB_URL к PgBouncer на порту 6432 с pool_mode = transaction, default_pool_size 20 и max_client_conn 200. PgBouncer открывает к Postgres на 5432 всего несколько серверных соединений. Миграции вроде Prisma Migrate идут в обход пулера через MY_DIRECT_DB_URL. В режиме transaction ломаются SET, LISTEN, advisory locks и PREPARE.](https://cdn.prosamik.com/blogs/pgbouncer-self-hosted-postgres-nextjs/pgbouncer-transaction-pooling-diagram-20261214.webp)
+
 ## Если коротко
 
 Запусти PgBouncer отдельным контейнером рядом с Postgres, поставь `pool_mode = transaction` и дай приложению адрес PgBouncer (порт 6432) для обычных запросов. Держи вторую, прямую ссылку на Postgres для миграций: инструменты миграций держат состояние сессии. В коде приложения избегай сессионных возможностей: `SET`, `LISTEN`, сессионные advisory-блокировки и SQL-`PREPARE`.
