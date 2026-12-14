@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz — рабочее пространство для SEO и 
 
 Тебе понадобятся приложение на Next.js, база Postgres, OAuth-провайдер под твоим контролем (я использую плагины OAuth provider и MCP из Better Auth) и сервер с Coolify и доменом. В моих прошлых постах про MCP ([macOS](/blogs/macos-mcp-server-computer-use), [Windows](/blogs/windows-mcp-server-for-mac-utm-vm), [Linux](/blogs/linux-mcp-server-ubuntu-desktop-control)) MCP-серверы работают локально. Здесь другой вариант: публичный HTTPS-эндпоинт.
 
+![Схема: Claude Code или Codex отправляет POST с tools/list по HTTPS в прокси Coolify (Traefik), а тот передаёт его в stateless route handler POST /api/mcp. Дальше запрос по очереди проходит три проверки: Origin совпадает с MY_PUBLIC_APP_URL, иначе 403 Forbidden; rate limit с окнами в Postgres, иначе 429; валидный bearer-токен, иначе 401 с WWW-Authenticate. Только после этого createMcpHandler запускает инструмент. На полях: OAuth discovery по /.well-known/* проходит через прокси и никогда не переписывается, 401 запускает вход через OAuth (/mcp в Claude Code), а healthcheck использует GET /api/health с ответом 200, а не /api/mcp.](https://cdn.prosamik.com/blogs/deploy-mcp-server-nextjs-coolify/nextjs-mcp-server-request-checks-diagram-20261214.webp)
+
 ## Если коротко
 
 1. Создай `app/api/mcp/route.ts` с `runtime = 'nodejs'`, `dynamic = 'force-dynamic'` и одним экспортом `POST`.
