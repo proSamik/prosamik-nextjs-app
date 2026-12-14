@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz도 MCP 서버와 REST API를 제공해서, 구독을 다�
 
 RevenueCat에는 공식 MCP 서버가 있어요. 연결해 두면 AI 에이전트가 프로젝트, 상품, 엔타이틀먼트, 오퍼링, 패키지를 만들어 주고, SwiftUI에 페이월을 붙이는 일까지 도와줘요. 대시보드를 하나하나 클릭할 필요가 없죠. 이 글에서는 설치 방법, 에이전트에게 시킬 일, 작업 순서, 그리고 에이전트가 실서비스 가격을 실수로 바꾸지 않게 하는 안전 규칙을 정리했어요. RevenueCat은 도구를 자주 업데이트해요. 사용하는 MCP 클라이언트의 도구 목록을 기준으로 삼고, 최신 RevenueCat 문서도 함께 확인하세요.
 
+![다이어그램: AI Toolkit 플러그인을 쓰거나 MCP 서버를 직접 추가한 AI 에이전트가 OAuth나 최소 권한 API v2 키로 mcp.revenuecat.ai/mcp의 RevenueCat MCP 서버에 연결하고, 서버가 내 RevenueCat 프로젝트에 도구 호출을 해요. 에이전트는 1. 먼저 읽고, 2. 변경을 계획하고, 3. 생성, 수정, 삭제마다 내가 승인해요. 쓰기는 의존 순서대로 진행돼요. iOS 앱, 상품, 엔타이틀먼트 pro, 패키지가 들어간 오퍼링 default, 마지막으로 게시하지 않은 페이월이에요. 그다음 공개 SDK 키를 SwiftUI에 넣고 샌드박스에서 테스트해요.](https://cdn.prosamik.com/blogs/revenuecat-mcp-server-setup-paywalls-swiftui/revenuecat-mcp-agent-approval-flow-diagram-20261214.webp)
+
 ## 빠른 답변
 
 1. 에이전트에 RevenueCat AI Toolkit 플러그인을 설치하거나, MCP 서버를 직접 추가해요.
