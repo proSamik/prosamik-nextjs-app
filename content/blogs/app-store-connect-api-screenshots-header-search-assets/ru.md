@@ -4,7 +4,7 @@ seoTitle: App Store Connect API: скриншоты, шапка и видео д
 description: Загружаем скриншоты для iPhone и iPad, шапку страницы из iOS 27 и видео для результатов поиска через App Store Connect API. С рабочими скриптами на Node.
 category: Apple App Store
 publishedAt: 2026-12-13T23:35:00+05:30
-updatedAt: 2026-12-13T23:35:00+05:30
+updatedAt: 2026-12-14T13:00:00+05:30
 order: 178
 readTime: 17 min
 primaryKeyword: app store header image
@@ -253,7 +253,7 @@ for (const r of set.relationships?.appScreenshots?.data || []) {
 ### Как это устроено
 
 1. `GET /v1/apps/{id}/assetLibrary` возвращает ID библиотеки (тип `appAssetLibraries`).
-2. `POST /v1/appAssetLibraryImages` или `POST /v1/appAssetLibraryVideos` с `category: "CREATIVE_ASSETS"`, `fileName`, `fileSize`, необязательным `referenceName` и связью `assetLibrary`. В ответе приходят `uploadOperations`.
+2. `POST /v1/appAssetLibraryImages` или `POST /v1/appAssetLibraryVideos` с `category: "CREATIVE_ASSETS"`, `fileName`, `fileSize`, `referenceName` и связью `assetLibrary`. В ответе приходят `uploadOperations`. `referenceName` нельзя использовать повторно, так что давай каждой загрузке новое имя.
 3. `PUT` для каждой части, ровно как со скриншотами.
 4. `PATCH /v1/appAssetLibraryImages/{id}` (или `Videos`) с `uploaded: true`. Поля для контрольной суммы у этих записей нет.
 5. Опрашивай ассет через `GET`, пока `state` не уйдёт с `AWAITING_UPLOAD` и `UPLOAD_COMPLETE`. У нас оба файла перешли в `PREPARE_FOR_SUBMISSION`. Вместе с `FAILED` приходит `stateDetails`.
@@ -295,7 +295,8 @@ const jobs = [
         category: 'CREATIVE_ASSETS',
         fileName: name,
         fileSize: buf.length,
-        referenceName: `My App 2.0 ${j.rel === 'image' ? 'header' : 'search results'}`,
+        // must be new for every upload: a reused reference name is rejected
+        referenceName: `My App 2.0 ${j.rel === 'image' ? 'header' : 'search results'} ${new Date().toISOString().slice(0, 10)}`,
       },
       relationships: { assetLibrary: { data: { type: 'appAssetLibraries', id: lib.id } } },
     } })).data;
@@ -351,6 +352,23 @@ const jobs = [
 Честно скажу: в спецификации 4.6.1 enum состояний размещения содержит `ASSET_PROCESSING`, `FAILED` и состояния `PARENT_*` (`PARENT_PREPARE_FOR_SUBMISSION`, `PARENT_READY_FOR_REVIEW`, `PARENT_WAITING_FOR_REVIEW`, `PARENT_IN_REVIEW`, `PARENT_APPROVED`), а `ACTIVE` там нет. Но в наших ответах всё равно было `ACTIVE`. Так что считай успехом любое состояние размещения, кроме `FAILED`, и пиши в лог сырое значение.
 
 Шапку и ассет для поиска проверяют вместе с версией. Отдельно отправлять их на проверку не нужно, и наши скрипты ничего не отправляли. Состояния ассета на поздних этапах (`READY_FOR_REVIEW`, `WAITING_FOR_REVIEW`, `IN_REVIEW`, `ACCEPTED`, `APPROVED`, `REJECTED`) идут следом за версией через проверку.
+
+### Замени уже размещённую шапку или ассет для поиска
+
+Чтобы поменять шапку или ассет для результатов поиска у версии, например после редизайна, удали старое размещение того же типа, прежде чем добавлять новое. Старый файл остаётся в библиотеке ассетов, удаляется только его размещение. Запусти это перед шагом 6 скрипта:
+
+```js
+// remove this localization's existing placement of the same type, then place the new asset
+const placementType = 'APP_STORE_SEARCH_RESULTS_ASSET'; // or 'PRODUCT_PAGE_HEADER_ASSET'
+const old = (await api('GET', `/v1/appStoreVersionLocalizations/${LOC}/placements?limit=50`)).data
+  .filter((p) => p.attributes.placementType === placementType);
+for (const p of old) {
+  await api('DELETE', `/v1/appAssetLibraryPlacements/${p.id}`);
+  console.log('removed old placement', p.id);
+}
+```
+
+Так мы заменили первые видео для поиска и для шапки у трёх приложений на новые версии. Загружай новый файл с новым `referenceName`: старое имя повторно не примут. Полный скрипт, который мы для этого запускали и который сам находит черновик версии и заменяет размещение за один проход, лежит в статье [как я сделал скриншоты App Store, шапку и видео для поиска с Claude Code](/blogs/app-store-screenshots-claude-code).
 
 ### Что ещё умеет тот же API
 
@@ -434,6 +452,8 @@ grep -o '"PRODUCT_PAGE_HEADER_ASSET"' openapi.oas.json | head -1
 | Скрипт останавливается с "set already has screenshots" | В черновик перешли скриншоты прошлой версии | Сначала удали старые скриншоты (шаг 4), потом загружай |
 | На iPhone поменьше всё ещё видны старые скриншоты 6,5 дюйма | Есть набор меньшего размера, поэтому Apple не уменьшает набор 6,9 дюйма | Удали меньший набор, если слайды 6,9 дюйма должны быть везде |
 | Страницы документации Apple приходят пустыми в fetch или агенту | Документация рендерится через JavaScript | Скачай zip со спецификацией OpenAPI и ищи по нему через grep |
+| Вторую загрузку с тем же `referenceName` отклоняют | В библиотеке ассетов имена нельзя использовать повторно | Давай каждой загрузке новый `referenceName`, например с датой или «v2» |
+| Новая шапка или новый ассет для поиска должны заменить уже размещённые | На локализации уже есть размещение этого типа | `GET /v1/appStoreVersionLocalizations/{id}/placements`, потом `DELETE /v1/appAssetLibraryPlacements/{id}` того же типа, потом размести новый ассет |
 | Сразу после подтверждения ассет всё ещё в AWAITING_UPLOAD или UPLOAD_COMPLETE | Обработка идёт на стороне Apple и занимает время | Опрашивай с паузой (у нас шаги по 6 с и до 40 попыток), а не проверяй один раз: работа продолжается |
 
 ## Безопасность
