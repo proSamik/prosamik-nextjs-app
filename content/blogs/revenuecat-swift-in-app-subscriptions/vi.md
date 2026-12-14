@@ -18,6 +18,8 @@ Với SDK của RevenueCat, bán subscription trong SwiftUI chỉ cần bốn l�
 
 ::youtube[8LA1O_ykskA] Cách tích hợp RevenueCat vào app iOS (với Supabase)
 
+![Sơ đồ: Khi app khởi động, Purchases.configure chạy với public SDK key. App tải offerings().current, paywall hiển thị các package kèm localizedPriceString. Khi người dùng chạm vào một gói, purchase(package:) chạy, bỏ qua nếu userCancelled, còn không thì trả về customerInfo. App kiểm tra entitlement pro có isActive không, nếu true thì mở khóa tính năng Pro. Khôi phục giao dịch bằng restorePurchases() cũng đi vào cùng bước kiểm tra entitlement.](https://cdn.prosamik.com/blogs/revenuecat-swift-in-app-subscriptions/revenuecat-swiftui-purchase-flow-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Thêm package bằng Swift Package Manager, gọi `Purchases.configure(withAPIKey:)` lúc khởi động với public SDK key của bạn, tải `Purchases.shared.offerings()`, mua một package, rồi mở khóa tính năng khi `customerInfo.entitlements["pro"]?.isActive == true`.
