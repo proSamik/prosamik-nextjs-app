@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz отслеживает, как твои гайды ран�
 
 В посте разберём оба уровня. Первый — простая схема, которой хватает большинству приложений. Второй — паттерн с `assetPrefix`: он сложнее и острее по краям. Тебе понадобятся аккаунт Cloudflare с DNS твоего домена на Cloudflare, Node.js и готовое приложение на Next.js.
 
+![Схема: первый уровень, картинки: wrangler r2 object put --remote загружает файл с версией в имени и заголовком кэша immutable в R2-бакет my-bucket, который отдаётся через свой домен cdn.example.com, разрешённый в remotePatterns для next/image. Без --remote файл попадает в локальный симулятор, и публичный URL отдаёт 404. Второй уровень, _next/static с assetPrefix: Docker-сборка пишет манифест с путём, SHA-256 и MIME, загружает в releases/<release>/_next/static, проверяет байты, MIME, CORS и cache HIT и только потом выкатывает образ с assetPrefix на префикс релиза. Если проверка падает, деплой падает, и старая версия продолжает работать. Старые релизы никогда не удаляются, поэтому откат это просто повторный деплой.](https://cdn.prosamik.com/blogs/nextjs-cloudflare-r2-cdn-wrangler/nextjs-cloudflare-r2-cdn-asset-prefix-diagram-20261214.webp)
+
 ## Если коротко
 
 1. Создай бакет и привяжи к нему кастомный домен.
