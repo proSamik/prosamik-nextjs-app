@@ -18,6 +18,8 @@ This guide shows you how to run macOS inside UTM on an Apple Silicon Mac, instal
 
 I have not run this exact setup yet. The UTM, Apple and MCP server details are from upstream docs, checked on 2026-11-17. I did test the Windows version of this workflow (macOS host, UTM, Windows 11 ARM64 guest), and the host-to-guest wiring is the same idea. That story is in [UTM MCP server for Windows test automation](/blogs/utm-mcp-server-windows-test-automation).
 
+![Diagram: Six steps take a macOS guest in UTM to an agent-ready VM. Create a Virtualization VM for macOS 12+, add a throwaway user with Remote Login, then start macos-mcp over SSH on localhost. Grant Accessibility and Screen Recording once in the guest GUI, because SSH cannot do it. Snapshot or clone the VM as the golden copy, then tunnel port 8000 from the host and add macos-vm to Claude Code.](https://cdn.prosamik.com/blogs/utm-mcp-server-macos-test-automation/utm-macos-guest-mcp-setup-diagram-20261214.webp)
+
 ## Quick answer
 
 1. Create a macOS VM in UTM (Virtualization, macOS 12+) and let it download the latest IPSW.
