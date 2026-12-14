@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz는 색인된 뒤의 순위를 추적해 주고, 사이트�
 
 Google Search Console은 내 사이트가 검색에서 어떻게 보이는지 확인하는 Google의 무료 도구예요. 사이트 소유권을 인증하고, 사이트맵을 제출해서 Google이 페이지를 찾게 하고, 보고서를 보면서 색인을 막는 문제를 고치면 돼요. 이 글에서는 Next.js 사이트 기준으로 전체 설정 과정을 차근차근 안내해요.
 
+![다이어그램: Next.js 앱에서 app/sitemap.ts는 /sitemap.xml을, app/robots.ts는 /robots.txt를 만들고, robots.txt의 Sitemap: 줄이 사이트맵을 가리켜요. Googlebot은 robots.txt를 먼저 읽고 사이트맵으로 페이지를 찾아요. Google Search Console에서는 1. DNS TXT 레코드로 도메인 속성을 인증하고, 2. sitemap.xml을 제출하고, 3. URL 검사로 색인 생성을 한 번만 요청하고, 4. 페이지 색인 생성 보고서에서 색인 안 됨, 중복, noindex 상태를 고쳐요. 내부 링크가 있으면 새 페이지가 더 빨리 발견돼요.](https://cdn.prosamik.com/blogs/google-search-console-sitemap-nextjs/search-console-sitemap-nextjs-setup-diagram-20261214.webp)
+
 ## 빠른 답변
 
 도메인 속성을 추가해서 DNS TXT 레코드로 인증하고, Next.js의 `sitemap.ts` 규칙으로 `sitemap.xml`을 만든 다음, 사이트맵 메뉴에 그 URL을 제출해요. 그리고 중요한 페이지는 URL 검사로 확인하세요. 색인되기까지는 며칠에서 몇 주 걸릴 수 있어요.
