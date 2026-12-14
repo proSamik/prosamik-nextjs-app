@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz 能在页面收录后追踪排名，还自带站点地图�
 
 Google Search Console 是 Google 提供的免费工具，用来查看你的网站在搜索中的表现。你先验证自己是网站所有者，再提交站点地图让 Google 找到你的页面，最后根据报告修复阻碍收录的问题。这篇文章会一步一步讲完 Next.js 站点的完整设置流程。
 
+![示意图：在 Next.js 应用中，app/sitemap.ts 生成 /sitemap.xml，app/robots.ts 生成 /robots.txt，其中的 Sitemap: 行指向站点地图。Googlebot 先读 robots.txt，再通过站点地图找到页面。在 Google Search Console 中，1. 用 DNS TXT 记录验证网域资源，2. 提交 sitemap.xml，3. 用网址检查请求一次编入索引，4. 在网页索引编制报告里处理未编入索引、重复和 noindex 等状态。内部链接能让新页面更快被发现。](https://cdn.prosamik.com/blogs/google-search-console-sitemap-nextjs/search-console-sitemap-nextjs-setup-diagram-20261214.webp)
+
 ## 简短回答
 
 添加一个“网域”资源，用 DNS TXT 记录验证；用 Next.js 的 `sitemap.ts` 约定生成 `sitemap.xml`，在“站点地图”里提交它的地址；然后对重要页面使用网址检查。收录一般需要几天到几周。
