@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz también ofrece un servidor MCP y una API REST, así que t
 
 RevenueCat tiene un servidor MCP oficial, así que un agente de IA puede crear tu proyecto, productos, entitlements, offerings y packages, y ayudarte a conectar un paywall en SwiftUI sin que tengas que hacer clic por el panel. En esta guía ves cómo instalarlo, qué pedirle, en qué orden hacer las cosas y las reglas de seguridad para que el agente no toque tus precios en producción por error. RevenueCat actualiza sus herramientas a menudo, así que usa la lista de herramientas de tu cliente MCP como fuente de verdad y revisa la documentación actual de RevenueCat.
 
+![Diagrama: un agente de IA con el plugin AI Toolkit, o con el servidor MCP añadido a mano, se conecta al RevenueCat MCP Server en mcp.revenuecat.ai/mcp con OAuth o con una key de API v2 de permisos mínimos, y el servidor hace llamadas a herramientas sobre tu proyecto de RevenueCat. El agente 1. lee primero, 2. planifica los cambios y 3. tú apruebas cada creación, cambio o borrado. Las escrituras siguen el orden de dependencias: app de iOS, productos, entitlement pro, offering default con sus packages y luego un paywall sin publicar. Después, la SDK key pública va a SwiftUI para una prueba en sandbox.](https://cdn.prosamik.com/blogs/revenuecat-mcp-server-setup-paywalls-swiftui/revenuecat-mcp-agent-approval-flow-diagram-20261214.webp)
+
 ## La respuesta corta
 
 1. Instala el plugin RevenueCat AI Toolkit en tu agente, o añade el servidor MCP a mano.
