@@ -18,6 +18,8 @@ Postiz là công cụ mã nguồn mở để lên lịch đăng bài lên mạng
 
 Mình chưa tự deploy Postiz cho bài này. Mọi thông tin về Postiz đều lấy từ tài liệu chính thức, và chỗ nào tài liệu không nói rõ thì mình sẽ nói thẳng.
 
+![Sơ đồ: trình duyệt truy cập Postiz trên Coolify, deploy bằng one-click service hoặc Docker Compose từ postiz-docker-compose. Postiz gồm frontend ở port 4007 và backend, nối với nhau qua BACKEND_INTERNAL_URL, và dùng PostgreSQL, Redis, Temporal với UI ở port 8080. File upload lưu trên volume cục bộ bền vững hoặc Cloudflare R2, và sau khi tạo tài khoản của mình, bạn đặt DISABLE_REGISTRATION=true.](https://cdn.prosamik.com/blogs/self-host-postiz-coolify/postiz-coolify-services-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Theo tài liệu của Postiz, bạn cài nó bằng repository `postiz-docker-compose`: clone về, đặt biến, chạy `docker compose up`, rồi mở frontend ở cổng 4007 và Temporal UI ở cổng 8080. Sáu biến được kiểm tra lúc khởi động: `DATABASE_URL`, `REDIS_URL`, `JWT_SECRET`, `FRONTEND_URL`, `NEXT_PUBLIC_BACKEND_URL` và `BACKEND_INTERNAL_URL`. Sau khi tạo xong tài khoản của mình, hãy đặt `DISABLE_REGISTRATION=true`.
