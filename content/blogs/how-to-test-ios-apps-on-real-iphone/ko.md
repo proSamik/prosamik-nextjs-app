@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz는 앱을 공유할 준비가 되면, 앱 랜딩 페이지
 
 ::youtube[uhiy6nbmLgU] iPhone 실기기에서 iOS 앱 테스트하는 방법 (입문자용 설정 가이드)
 
+![다이어그램: 여섯 단계를 순서대로 보여 줘요. Xcode Accounts에 Apple ID를 추가하고 팀을 고르고, 케이블을 연결해 Trust This Computer를 탭하고, Developer Mode를 켜고 재시작하고, iPhone을 실행 대상으로 골라 Run을 누르고, 필요하면 VPN and Device Management에서 프로필을 신뢰하고, 원하면 Connect via network를 켜요. 무료 Apple ID에는 제한이 있고, 빌드 공유는 TestFlight로 해요.](https://cdn.prosamik.com/blogs/how-to-test-ios-apps-on-real-iphone/xcode-real-iphone-setup-steps-diagram-20261214.webp)
+
 ## 먼저 요약부터
 
 1. Xcode에 Apple ID를 추가하고 서명 팀으로 선택해요.
