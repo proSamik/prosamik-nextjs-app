@@ -4,9 +4,9 @@ seoTitle: Claude Code で App Store のスクリーンショット、ヘッダ�
 description: Claude Code で 4 本のアプリの App Store スクリーンショット、ヘッダー動画、検索結果動画を Figma と HyperFrames で作り、API でアップロードするまでの記録です。
 category: Apple App Store
 publishedAt: 2026-12-13T23:30:00+05:30
-updatedAt: 2026-12-14T13:00:00+05:30
+updatedAt: 2026-12-14T20:00:00+05:30
 order: 177
-readTime: 32 min
+readTime: 36 min
 primaryKeyword: app store screenshot generator
 keywords: [app store screenshot generator, app store header image, app store search results video, app store screenshots claude code, figma mcp app store screenshots, app store connect api screenshots, ai app store screenshots, app store product page header, app store screenshot sizes 2026, app store スクリーンショット 作成, app store ヘッダー画像, app store 検索結果 動画, app store スクリーンショット claude code, figma mcp スクリーンショット, AI app store スクリーンショット, app store スクリーンショット サイズ 2026]
 related: [app-store-connect-api-screenshots-header-search-assets, how-to-create-app-store-screenshots-figma, design-app-mockups-figma-ai-agent-mcp, ai-agent-test-app-real-iphone-android]
@@ -801,6 +801,89 @@ node asc-asset.cjs com.example.myapp search-results-video-1920x1280.mp4 APP_STOR
 
 このセッションでは、何も審査に提出していません。すべて 2.0 の下書きで、私が自分で提出するのを待っています。
 
+## 提出時のつまずき
+
+ビジュアル作りは 1 日で終わりました。4 本のアプリ(Viral Captions、AI Video Editor、Mirror Howl、Panda Stream)を 2026 年 12 月 14 日に App Review に出せる状態にするのに、細かな修正でもう 1 日かかりました。それぞれのつまずきと、何で直したかをまとめます。裏で使った API の呼び出しとスクリプトは [App Store Connect API のガイド](/blogs/app-store-connect-api-screenshots-header-search-assets)にあります。
+
+### Media Manager は 6.1 インチの iPhone のセットも求める
+
+App Store Connect の新しい Media Manager では、6.7 インチのセット(`APP_IPHONE_67`)だけをアップロードしていると、"iPhone with Dynamic Island (medium display)" の枠が空と表示されます。同じスライドを 1179x2556 にリサイズし、`APP_IPHONE_61` としてアップロードしました。
+
+```bash
+mkdir -p iphone-61
+for f in iphone/*.png; do
+  magick "$f" -resize 1179x2556! -alpha off "iphone-61/$(basename "$f")"
+done
+```
+
+そのあと Asset Library には、`IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE`、`IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE`、`IPAD_13_PROFILE` の配置グループが出ます。新しいディスプレイタイプにはまだスクリーンショットセットがないので、差し替え用のスクリプトは、セットがある前提にせず、なければ作る必要があります。Panda Stream のような iPad 専用アプリ(`TARGETED_DEVICE_FAMILY = 2`)なら、iPhone のタブは空のままでかまいません。
+
+### TestFlight:ビルドごとにベータ版の審査が必要
+
+- ビルドごとに Beta App Review の承認が必要です。古いビルドが承認済みでも新しいビルドには引き継がれず、そもそも TestFlight のビルドは 90 日で期限切れになります。
+- `POST /v1/betaAppReviewSubmissions` が、理由なしで "Please try again later" とともに `422 ENTITY_UNPROCESSABLE` を返しました。よくある原因は確認しました。1 本のビルドで "What to Test" が空だったので埋め、フィードバック用のメールと連絡先も設定済み、`usesNonExemptEncryption` は false、ビルドはリリース版の Xcode で作っています。それでも拒否されました。
+- 新しい Web のレイアウトでは、TestFlight のグループページに提出ボタンがありません。まず未承認の契約のバナーが出ていないか確認し、それから App Store Connect で提出してください。素っ気ない 422 ではなく、本当の理由が表示されます。
+
+### サポート URL、マーケティング URL、新機能
+
+- **サポート URL には `mailto:` リンクを使えません。** PATCH が 409 を返しました。サポート用のメールアドレスを載せた Support セクションを実在するページに置き(私たちは各アプリの GitHub Pages サイトに `#support` を足しました)、サポート URL をそこに向けます。マーケティング URL は別のページでかまいません。私たちのものは prosamik.com のプロジェクトページです。
+- **最初のバージョン 1.0 には新機能(What's New)を設定できません。** `whatsNew` は `409 STATE_ERROR` を返しました。最初のアップデートまで空のままにしておきます。
+
+### Add for Review の前に埋める項目
+
+App Store Connect は Add for Review の前に次の項目をすべて求め、どれも API で設定できます。
+
+- App Store のバージョンの `copyright`。
+- アプリ情報のプライマリカテゴリとセカンダリカテゴリ。プライマリにしたいカテゴリがすでにセカンダリに入っていると "You may not select the same category twice" と言われるので、先にセカンダリを変えます。
+- アプリの `contentRightsDeclaration`。
+- 年齢制限の申告すべて。質問は約 26 個あり、新しいアプリではほとんどが未設定の状態から始まります。
+- 審査用の連絡先と App Review 向けのメモ。連絡先は、そのアプリの TestFlight のベータ版審査の情報からコピーしました。
+
+### App Privacy は Web 画面でしか設定できない
+
+App Privacy の回答は API で設定できないので、App Store Connect で入力します。
+
+- 分析ツールもサーバーもないアプリ:"Data Not Collected"。
+- PostHog を使うアプリ:"Analytics" の目的で Email、User ID、Product Interaction、Diagnostics に加え、Coarse Location(GeoIP から)と Device ID(分析用のインストール ID)。すべてユーザーに紐づき、トラッキングには使いません。
+- 各データの種類は、そのダイアログを終えた時点でそれぞれ公開されます。最後にまとめて公開する操作はありません。
+- 保存済みのデータの種類に目的を追加すると、私たちの場合 "Linked to user" が No に戻りました。最後にもう一度それぞれの種類を開いて確認してください。
+
+### 連携アプリが必要なアプリの審査メモ
+
+Mirror Howl には Mirror Howl for Mac が必要で、操作機能には iOS 27 のデベロッパモードが必要です。それを知らない審査担当者なら却下するので、App Review のメモに次のことを書きました。
+
+- Mac アプリの入手方法(GitHub のリリースへのリンク)
+- 手順を追ったテストの方法
+- iOS アプリは公開 API だけを使っていて、操作は Xcode と同じ macOS のデベロッパ向けデバイスサービスによるものであること
+- それ以外はすべてデベロッパモードなしで動くこと
+
+Panda Stream のメモでは、Mac 用の送信アプリをどこでダウンロードし、どうペアリングするかを説明し、ライブ配信はストリームキーが必要なので任意だと書いています。
+
+### 審査リスクのチェックリスト
+
+提出前に、アプリが却下されやすい点を 1 本ずつ確認しました。
+
+- **期限付きのパスを消耗型として売っていないか。** 期限が切れるアクセスは、サブスクリプションか自動更新しないサブスクリプションにします。
+- **キーワードに競合の商標がないか。** たとえば "tiktok editor"。削除します。
+- **App Store の説明に「ベータ」や TestFlight と書いていないか。** ストアの掲載情報はリリース版のアプリを説明するものです。
+- **App Store 用のビルドに GPL や AGPL のコードがないか。** 自分のライセンスと、すべての依存関係のライセンスを確認します。
+- **Google サインインがあるなら、Sign in with Apple もあるか。**
+- **アカウントがあるなら、アプリ内でアカウントを削除できるか。**
+- **何かを販売するなら、購入の復元(Restore Purchases)があるか。**
+
+### 自分たちのバグ 2 つ
+
+**Subclip の書き出しで HyperFrames の動画が止まっていました。** HyperFrames レイヤーの中の動画が、クリップのあいだずっと最初のフレームのままでした。レンダラーは公開された HTTPS のアドレスからしか動画のフレームを取得せず、プロジェクトの素材は `127.0.0.1` のアドレスとして渡されていました。セグメントの書き出しと `view_frame` の静止画に使う 2 つ目のキャプチャ経路は、そもそも動画のフレームを注入していませんでした。修正は AI Editor のコードに入っていて次のアプリのビルドで配布され、プロジェクトの動画をローカルファイルとしてレンダリング用フォルダにリンクし、HyperFrames エンジンの動画フレーム注入機能を使います。HyperFrames レイヤーの中では、プロジェクトの素材を次のように参照します。
+
+```html
+<video id="hero-v" class="clip" src="subclip-media://asset/<ASSET_ID>" muted playsinline
+       data-start="0" data-duration="5" data-track-index="1"></video>
+```
+
+共有した Subclip プロジェクトがショーケースページで動画を再生するのは、現在のバージョンの完全な書き出しが完了しているときだけです。編集したら、もう一度書き出して、ページに現在のバージョンの動画が載るようにしてください。
+
+**iOS エディターがプロジェクトの長さを秒単位に切り上げていました。** 12.03 秒で終わるクリップから 13 秒のプロジェクトができていました。今は長さが常に最後のアイテムの終わりと一致し、ドラッグ中はリアルタイムで伸び、ドラッグを終えると元に戻ります。何で動画を作ったにせよ、アップロード前に実際の長さを確認してください。ステップ 7 の `ffprobe` の行で表示できます。
+
 ## トラブルシューティング
 
 | 症状 | 原因 | 対処 |
@@ -821,6 +904,13 @@ node asc-asset.cjs com.example.myapp search-results-video-1920x1280.mp4 APP_STOR
 | ループ時に映像が飛んで見える | 開始位置に戻らないトゥイーンがある、またはスクロールが 1 周期より多いか少ない | どのトゥイーンも開始位置で終わらせ、スクロールは `ease: "none"` でちょうど 1 周期動かし、0 秒と最後の静止画を比べる |
 | カード内のクリップがループ地点で飛ぶ | 最後の時点でクリップが最初のフレームに戻っていない | 最後の 0.5 秒に 2 つ目のコピーをクロスフェードで重ね、最初のフレームに着地させる |
 | 3 本の動画の最初の版が没になった | アプリが生み出すものではなく、アプリの UI を見せていた | 成果を見せる:完成した動画、配信、操作されているデバイス |
+| Media Manager で 6.1 インチの iPhone の枠が空と表示される | 6.7 インチのセット(`APP_IPHONE_67`)しかアップロードしていない | 1179x2556 のコピーを `APP_IPHONE_61` としてアップロードし、セットがなければ作る |
+| `POST /v1/betaAppReviewSubmissions` が 422 "Please try again later" を返す | 理由は返らない。私たちの場合、空の What to Test、連絡先、暗号化の設定は原因ではなかった | 未承認の契約のバナーを確認してから、App Store Connect で提出して本当の理由を見る |
+| サポート URL を保存すると 409 が返る | `mailto:` リンクは受け付けられない | Support セクションのある実在するページに向ける |
+| 新機能(What's New)を設定すると `409 STATE_ERROR` が返る | そのバージョンがアプリの最初の 1.0 | 最初のアップデートまで What's New は設定しない |
+| "You may not select the same category twice" | プライマリにしたいカテゴリがすでにセカンダリに入っている | 先にセカンダリを変えてから、プライマリを変える |
+| App Privacy で "Linked to user" が No に戻っている | 保存済みのデータの種類に目的を追加するとリセットされた | 最後にそれぞれのデータの種類を開き直して、もう一度設定する |
+| Subclip の書き出しで、HyperFrames レイヤーの動画が最初のフレームで止まる | 古いアプリのビルドは、プロジェクトの素材を `127.0.0.1` のアドレスとしてレンダラーに渡していた | アプリを更新し、素材は `subclip-media://asset/<id>` で参照する |
 
 ## セキュリティ
 
@@ -882,7 +972,11 @@ Stop there and show me the 6 PNGs. Do not upload anything to App Store Connect.
 
 ### スクリーンショットは何枚アップロードすればいいですか?
 
-私はデバイスごとに 6 枚にしました。メインの約束を伝える表紙と、1 枚に 1 つの機能です。Apple はディスプレイサイズごとに最大 10 枚まで認めています。いちばん大きい iPhone のサイズをアップロードすれば、Apple が小さい iPhone 向けに縮小します。古い 6.5 インチのセットを削除したのはそのためです。
+私はデバイスごとに 6 枚にしました。メインの約束を伝える表紙と、1 枚に 1 つの機能です。Apple はディスプレイサイズごとに最大 10 枚まで認めています。いちばん大きい iPhone のサイズをアップロードすれば、Apple が小さい iPhone 向けに縮小します。古い 6.5 インチのセットを削除したのはそのためです。それでも新しい Media Manager では 6.1 インチの "iPhone with Dynamic Island (medium display)" の枠が空と表示されるので、1179x2556 のコピーも `APP_IPHONE_61` としてアップロードしました。
+
+### Add for Review を通すには、App Store Connect で何が必要ですか?
+
+スクリーンショットとビルドのほかに、著作権表示、プライマリとセカンダリのカテゴリ、コンテンツの権利の申告、年齢制限の質問すべて、メモ付きの審査用連絡先、実在する Web ページのサポート URL(`mailto:` は不可)、App Privacy の回答が必要です。App Privacy 以外はすべて App Store Connect API で設定できます。App Privacy は Web 画面でしか設定できません。
 
 ### Figma を使わずに、スライドを直接生成してもいいですか?
 
