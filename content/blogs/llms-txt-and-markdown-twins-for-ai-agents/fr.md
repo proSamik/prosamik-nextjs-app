@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz suit les citations et les positions dans l'IA, avec un exp
 
 Un fichier `llms.txt` est un index Markdown à la racine de ton site qui indique aux outils basés sur des modèles de langage quelles pages comptent. Un « jumeau Markdown » est une copie Markdown propre de chaque page, à une URL prévisible. Ensemble, ils donnent aux agents le contenu sans menus, sans pubs et sans scripts. Dans ce guide, je te montre le schéma pour un site Next.js avec l'App Router.
 
+![Schéma : tes articles, lus par le même loader que le sitemap, alimentent trois routes : /llms.txt avec un titre, un résumé et des liens vers les pages .md, le jumeau Markdown sur /blogs/slug.md servi en text/markdown, et la page HTML sur /blogs/slug. Les agents lisent d’abord l’index, récupèrent le .md ou envoient Accept: text/markdown, et les navigateurs et moteurs de recherche reçoivent le HTML. Le jumeau pointe vers la page HTML avec un en-tête Link canonical.](https://cdn.prosamik.com/blogs/llms-txt-and-markdown-twins-for-ai-agents/llms-txt-markdown-twin-routes-diagram-20261214.webp)
+
 ## La réponse courte
 
 - Ou laisse Dualmark tout générer (voir le raccourci plus bas).
