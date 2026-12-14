@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz te da los datos de SEO y de visibilidad en buscadores con 
 
 No hay una herramienta de analítica que sea la mejor para todo. La buena depende de qué quieres saber: cuánta gente entra, qué hace dentro de tu producto, en qué punto se va o cómo posicionan tus páginas en Google. En esta guía tienes un camino para decidir y una comparativa corta, para que elijas rápido y puedas cambiar más adelante.
 
+![Diagrama: Seis preguntas, cada una apunta a la herramienta que la responde. Cuántas visitas y de dónde: Plausible o Umami, o Google Analytics. Qué funciones usan, dónde abandonan el registro y qué hizo de verdad el usuario: PostHog con eventos, funnels y session replay. Qué búsquedas traen tráfico: Google Search Console. Qué respuestas de IA me citan: un tracker de visibilidad en IA.](https://cdn.prosamik.com/blogs/best-analytics-tool-for-developers-self-hosted/analytics-tool-decision-by-question-diagram-20261214.webp)
+
 ## La respuesta corta
 
 Si tienes un blog sencillo, usa algo ligero y respetuoso con la privacidad, como Plausible o Umami. Si tienes un producto con registro y funcionalidades, ve a por PostHog: eventos, embudos y replay. Quédate con Google Analytics solo si necesitas sus integraciones con Ads y Search. Y, uses la que uses, añade Google Search Console para los datos de búsqueda.
