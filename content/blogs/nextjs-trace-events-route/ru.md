@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz следит, как ранжируются твои оп�
 
 Тебе нужны приложение на Next.js (App Router) и получатель, который принимает события по HTTP.
 
+![Схема: браузер отправляет событие через sendBeacon на POST /api/events. В app/api/events/route.ts оно проходит пять проверок по порядку: Origin совпадает с MY_PUBLIC_APP_URL (иначе 403), лимит запросов не превышен (429), body меньше 2,000 байт (413), JSON валиден (400), имя события и путь разрешены (422). Потом очищенное событие уходит с сервера с Bearer MY_INGEST_TOKEN в твой бэкенд. Если нужен просто прокси для PostHog, используй rewrites.](https://cdn.prosamik.com/blogs/nextjs-trace-events-route/nextjs-events-route-checks-diagram-20261214.webp)
+
 ## Если коротко
 
 Создай `app/api/events/route.ts`. Он принимает только POST, ограничивает размер тела, проверяет JSON по белому списку имён событий и полей, ставит rate limit на каждого клиента и пересылает очищенное событие в бэкенд с серверным секретом. Верни `204` без тела. Никогда не пересылай сырые заголовки, cookie и произвольный текст. Если получатель — PostHog и нужен только прокси, используй вместо этого `rewrites` в `next.config` с `skipTrailingSlashRedirect: true`.
