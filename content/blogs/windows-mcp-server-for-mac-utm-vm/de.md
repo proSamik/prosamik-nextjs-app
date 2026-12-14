@@ -18,6 +18,8 @@ Am Ende dieser Anleitung kann ein Agent auf deinem Mac (ich nutze Claude Code) S
 
 Ein Windows-MCP-Server ist ein Programm, das in Windows läuft und Desktop-Aktionen als MCP-Tools bereitstellt. Der Agent fasst Windows nie direkt an. Er ruft Tools wie `Screenshot`, `Click` und `Type` übers Netzwerk auf, und der Server führt sie aus. Ich habe [Windows-MCP](https://github.com/CursorTouch/Windows-MCP) benutzt, ein Open-Source-Projekt.
 
+![Diagramm: Auf dem Mac schickt der Eintrag windows-vm in Claude Code HTTP an Port 8000 /mcp. In der Windows-11-ARM-VM in UTM passiert die Anfrage die Firewall-Regel für TCP 8000 und landet bei windows-mcp serve, das den Windows-Desktop steuert. Die geplante Aufgabe windows-mcp-server startet den Server bei der Anmeldung. Ein curl-Check mit 400 Missing session ID zeigt, dass der Mac ihn erreicht.](https://cdn.prosamik.com/blogs/windows-mcp-server-for-mac-utm-vm/windows-mcp-server-utm-vm-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 In der Windows-VM, in dieser Reihenfolge:
