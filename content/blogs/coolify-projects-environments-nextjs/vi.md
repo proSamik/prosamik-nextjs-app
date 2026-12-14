@@ -18,6 +18,8 @@ Trong Coolify, một server chứa các project, một project chứa các envir
 
 Nói trước một giới hạn: các trang docs của Coolify mà mình đọc được có phần khái niệm và shared variables, nhưng không có hết từng nút để clone hay di chuyển resource. Chỗ nào mình không kiểm chứng được chi tiết giao diện, mình sẽ nói rõ.
 
+![Sơ đồ: một server chứa project my-app với hai environment. Production có resource web cho app Next.js ở app.example.com và resource postgres mà app kết nối qua MY_DB_URL lúc runtime. Staging có resource web riêng chạy từ nhánh staging ở staging.example.com và một database postgres tách biệt. Cả hai resource web đều tham chiếu một shared variable của project.](https://cdn.prosamik.com/blogs/coolify-projects-environments-nextjs/coolify-project-environment-resource-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Dùng một project cho mỗi sản phẩm, bên trong tạo các environment như production và staging. Đặt app Next.js và database Postgres trong cùng một environment, làm hai resource riêng. Với giá trị nhiều resource cùng cần, dùng shared variables theo cú pháp `{{project.NAME}}`, còn secret thì chỉ để ở runtime.
