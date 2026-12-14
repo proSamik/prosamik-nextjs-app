@@ -18,6 +18,8 @@ App Store 페이지에서 사람들이 가장 먼저 보는 건 스크린샷이�
 
 ::youtube[RDbkDFaxaq4] Figma로 App Store 스크린샷을 빠르고 쉽게 만드는 방법
 
+![다이어그램: App Store Connect에서 필요한 크기(예: 1320 x 2868)를 확인하고, 시뮬레이터나 iPhone에서 깔끔한 화면을 캡처해 배경, 헤드라인, 기기 화면이 있는 Figma 컴포넌트에 넣어요. 슬롯마다 프레임을 복제해 Main benefit, Best features, Real proof, Call to action을 만들어요. PNG 1x로 내보내고 보여 줄 순서대로 업로드해요.](https://cdn.prosamik.com/blogs/how-to-create-app-store-screenshots-figma/figma-app-store-screenshot-workflow-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 1. App Store Connect가 요구하는 기기 크기를 확인해요.
