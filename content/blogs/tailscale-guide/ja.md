@@ -18,6 +18,8 @@ Tailscale は、手持ちのデバイスだけのプライベートネットワ�
 
 必要なものは、Tailscale アカウント(ID プロバイダでサインイン)、2 台以上のデバイス、サーバー部分を試すなら VPS です。
 
+![図:ノートPC、スマホ、3台のサーバーが1つのtailnetに入り、それぞれ100.x.y.zのアドレスとMagicDNSの名前を持っています。ノートPCはssh user@app-euを実行し、app-euはdb-euに接続します。db-euのデータベースポートはtailnet内だけで開いています。スマホはすべての通信をexit node経由で流すので、インターネットからはexit nodeのIPに見えます。インターネット上のボットには公開SSHポートが見つかりません。](https://cdn.prosamik.com/blogs/tailscale-guide/tailscale-tailnet-mesh-vpn-diagram-20261214.webp)
+
 ## 先に結論
 
 各デバイスに Tailscale を入れて同じアカウントでサインインすると、すべてのデバイスに `100.x.y.z` のプライベートアドレスと、そのまま使える名前(MagicDNS)が付きます。Linux サーバーでは次のとおりです。
