@@ -18,6 +18,8 @@ Codex로 매일 보내는 이메일은 예약 작업이 일을 하고, 짧은 �
 
 이 글을 쓰려고 이메일 자동화를 오래 돌려 본 건 아니에요. 스케줄링과 CLI 동작은 OpenAI 문서를 따랐고, 이메일 전달 방식은 제가 제안하는 설계예요. 그렇게 표시해 뒀어요.
 
+![다이어그램: 옵션 1에서는 앱의 예약 작업이 매일 실행되어 결과를 Scheduled에 남기고, 원하면 메일 커넥터로 초안을 만들어 직접 보내요. 옵션 2에서는 cron이 read-only 샌드박스와 --output-last-message로 codex exec을 실행해 latest.txt를 써요. 메일 인증 정보는 내 발송 스크립트만 갖고 있고, 다이제스트는 고정된 수신자 한 명에게만 가요.](https://cdn.prosamik.com/blogs/codex-daily-email-automation/codex-daily-digest-email-flow-diagram-20261214.webp)
+
 ## 빠른 답
 
 ChatGPT 데스크톱 앱이나 Codex에서 예약 작업을 만들고, 오래 쓸 수 있는 프롬프트와 동작하는 범위에서 가장 좁은 샌드박스를 설정한 다음, 요약을 받은편지함에 쓰게 해요. 이메일로 받고 싶다면 두 가지 방법이 있어요. 직접 관리하는 메일 커넥터로 작업이 초안을 만들게 하거나, cron에서 `codex exec`를 실행해서 `--output-last-message`로 마지막 메시지를 저장한 뒤 일반 메일 도구로 보내요. 앱 기반 예약은 컴퓨터를 켜 두고 앱도 계속 실행해야 해요.
