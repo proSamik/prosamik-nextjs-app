@@ -18,6 +18,8 @@ VPS を Mac から管理しているなら、サーバー側の Linux コマン�
 
 必要なのはターミナルアプリ(アプリケーション、ユーティリティ、ターミナル)が入った Mac だけです。特に断りがなければ、`sudo` は必要ありません。
 
+![図:このガイドで扱うmacOSのターミナルコマンドを、zshとBSD系のユーザーランドを中心にまとめたマップです。ファイルはls -laとcp -R、プロセスはtopとkill、ポートはlsof -i、ネットワーク確認はping、curl、dig、nc、sshはssh-keygenとssh-add、ディスク使用量はdf、du、ncdu、それにHomebrewのメンテナンスと、cronまたはlaunchdによる定期ジョブです。最初にxcode-select --installを実行し、次にHomebrewを入れます。](https://cdn.prosamik.com/blogs/macos-terminal-commands-for-developers/macos-terminal-command-groups-diagram-20261214.webp)
+
 ## 先に結論
 
 ファイルは `ls`、`cd`、`cp`、`mv`、`rm`、プロセスは `top` か `ps aux`、ポートを使っているものは `lsof -i :3000`、サーバーへの接続は `ssh`、ディスクは `df -h` と `du -sh`、パッケージ管理は `brew` を使います。Mac で定期実行したいときは、Apple が `cron` より `launchd` を推奨しています。
