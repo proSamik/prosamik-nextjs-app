@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz は、AI 検索での露出、順位、複数プロバイ�
 
 AEO(Answer Engine Optimization)とは、ChatGPT、Perplexity、Claude、Google の AI Overviews といった AI アシスタントがページを見つけ、引用し、出典としてサイト名を挙げてくれるように、ページの書き方と構造を整えることです。通常の SEO の上に乗るものなので、クロールされない、インデックスされない、内容が伝わらないページは引用されません。このガイドは短いチェックリストで、各ステップの詳しい手順は別記事にリンクしています。
 
+![図:AIに引用されるまでの流れです。検索インデックスがページを見つけ、クローラーが実際のHTMLを取得し、AIが質問にすっきり答える段落を引用し、回答があなたのサイトを出典として挙げます。各ステップの下には自分で手を打てることを並べています。サイトマップの送信と言及の獲得、AIクローラーの許可とMarkdown版やllms.txtの用意、答えを先に書く段落と本物のFAQ、構造化データ、そして毎月の引用チェックと改善の繰り返しです。](https://cdn.prosamik.com/blogs/aeo-ai-search-optimization-guide/aeo-ai-answer-citation-path-diagram-20261214.webp)
+
 ## 結論
 
 1. 見出しごとに、最初の 1〜2 文で答えを言い切る。
