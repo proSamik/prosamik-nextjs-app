@@ -18,6 +18,8 @@ Bạn có thể phục vụ ảnh và asset tĩnh của Next.js từ một bucke
 
 Bài này đi qua cả hai mức. Mức một là cách làm đơn giản mà đa số app cần. Mức hai là mẫu `assetPrefix`, tốn công hơn và dễ vấp hơn. Bạn cần có tài khoản Cloudflare với DNS của domain đặt ở Cloudflare, Node.js và một app Next.js có sẵn.
 
+![Sơ đồ: Mức một, ảnh: wrangler r2 object put --remote upload tên file có version kèm header cache immutable lên R2 bucket my-bucket, phục vụ qua domain riêng cdn.example.com, được next/image cho phép trong remotePatterns. Thiếu --remote thì file nằm trong simulator local và URL công khai trả 404. Mức hai, _next/static với assetPrefix: Docker build ghi manifest gồm path, SHA-256 và MIME, upload lên releases/<release>/_next/static, kiểm tra bytes, MIME, CORS và cache HIT, rồi mới ship image với assetPrefix là prefix của release. Nếu kiểm tra lỗi thì deploy lỗi và bản cũ vẫn chạy tiếp. Không bao giờ xóa release cũ, nên rollback chỉ là deploy lại.](https://cdn.prosamik.com/blogs/nextjs-cloudflare-r2-cdn-wrangler/nextjs-cloudflare-r2-cdn-asset-prefix-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Tạo bucket và gắn custom domain cho nó.
