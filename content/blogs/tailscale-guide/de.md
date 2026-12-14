@@ -18,6 +18,8 @@ Tailscale baut ein privates Netzwerk zwischen deinen eigenen Geräten. Laptop, H
 
 Du brauchst einen Tailscale-Account (Anmeldung über einen Identity Provider), mindestens zwei Geräte und einen VPS, wenn du die Server-Teile nachbauen willst.
 
+![Diagramm: Ein Laptop, ein Handy und drei Server liegen in einem Tailnet, jedes Gerät mit einer 100.x.y.z-Adresse und einem MagicDNS-Namen. Der Laptop führt ssh user@app-eu aus, app-eu erreicht db-eu, dessen Datenbank-Port nur im Tailnet offen ist, und das Handy schickt seinen ganzen Traffic über einen Exit Node, sodass das Internet dessen IP sieht. Bots im Internet finden keinen öffentlichen SSH-Port.](https://cdn.prosamik.com/blogs/tailscale-guide/tailscale-tailnet-mesh-vpn-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 Installiere Tailscale auf jedem Gerät und melde dich mit demselben Account an. Dann bekommt jedes Gerät eine private `100.x.y.z`-Adresse und einen Namen, den du direkt benutzen kannst (MagicDNS). Auf einem Linux-Server:
