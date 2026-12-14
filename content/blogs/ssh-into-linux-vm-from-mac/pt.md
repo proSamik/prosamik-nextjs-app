@@ -18,6 +18,8 @@ Este guia leva você de uma máquina Ubuntu recém-instalada até um `ssh linux-
 
 Os comandos vêm da documentação do OpenSSH no Ubuntu e das ferramentas padrão do OpenSSH, conferidos em 2026-11-17. Eu mesmo não rodei isso em uma VM Linux. O que eu fiz foi entrar por SSH no meu convidado Windows 11 no UTM, e isso está em [SSH em uma VM Windows a partir de um Mac](/blogs/ssh-into-windows-vm-from-mac).
 
+![Diagrama: no Mac, um cliente MCP ou o curl chama http://127.0.0.1:5200/mcp. O ssh -N -L encaminha a porta 5200 do Mac por SSH, na porta 22, até o ssh.service na VM Ubuntu, que só aceita chaves depois que PasswordAuthentication no entra num arquivo drop-in. O túnel termina no loopback da VM, 127.0.0.1:5200, onde o computer-use-linux escuta com um token bearer. Da rede, só a porta 22 é acessível.](https://cdn.prosamik.com/blogs/ssh-into-linux-vm-from-mac/ssh-linux-vm-localhost-tunnel-diagram-20261214.webp)
+
 ## Resposta rápida
 
 1. No Ubuntu: `sudo apt install -y openssh-server && sudo systemctl enable --now ssh`
