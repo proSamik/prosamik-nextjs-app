@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz는 페이지의 순위와 인용을 추적해요. 리뷰�
 
 ::youtube[SfOeUJ6q3H4] iOS 앱 리뷰: 사용자에게 알맞은 타이밍에 요청하는 법
 
+![다이어그램: 사용자가 무료 도구를 써요. 오류나 빈 출력처럼 결과를 다운로드, 복사, 확인하지 못했다면 아무것도 보여주지 않아요. 결과가 있었다면 이 브라우저에서 이미 물어봤는지 확인하고, 물어봤다면 다시 묻지 않아요. 아직이라면 잠깐 기다렸다가 한 번에 누르는 Leave a review와 Not now가 있는 작은 리뷰 모달을 띄워요. 만족한 사용자만이 아니라 성공한 모두에게 물어보세요. Trustpilot과 Google은 리뷰 게이팅을 경고해요.](https://cdn.prosamik.com/blogs/get-five-star-reviews-with-free-tools/review-prompt-after-success-diagram-20261214.webp)
+
 ## 빠른 답변
 
 1. 한 단계로 결과가 나오는 무료 도구를 만들어요.
