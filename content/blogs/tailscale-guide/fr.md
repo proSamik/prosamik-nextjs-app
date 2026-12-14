@@ -18,6 +18,8 @@ Tailscale crée un réseau privé entre tes propres appareils. Un portable, un t
 
 Il te faut un compte Tailscale (tu te connectes via un fournisseur d'identité), au moins deux appareils, et un VPS si tu veux tester la partie serveurs.
 
+![Schéma : un portable, un téléphone et trois serveurs sont dans le même tailnet, chacun avec une adresse 100.x.y.z et un nom MagicDNS. Le portable lance ssh user@app-eu, app-eu joint db-eu, dont le port de base de données n'existe que sur le tailnet, et le téléphone fait passer tout son trafic par un exit node, donc internet voit l'IP de l'exit node. Les bots d'internet ne trouvent aucun port SSH public.](https://cdn.prosamik.com/blogs/tailscale-guide/tailscale-tailnet-mesh-vpn-diagram-20261214.webp)
+
 ## La réponse courte
 
 Installe Tailscale sur chaque appareil, connecte-toi avec le même compte, et chacun reçoit une adresse privée `100.x.y.z` et un nom utilisable (MagicDNS). Sur un serveur Linux :
