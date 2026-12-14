@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz は、アプリのランディングページの検索順�
 
 ::youtube[uhiy6nbmLgU] iOS アプリを iPhone 実機でテストする方法(初心者向けセットアップ完全ガイド)
 
+![図:6つの手順を順番に示しています。Xcode AccountsでApple IDを追加してチームを選び、ケーブルでつないでTrust This Computerをタップし、Developer Modeをオンにして再起動、iPhoneを実行先に選んでRun、必要ならVPN and Device Managementでプロファイルを信頼し、任意でConnect via networkを有効にします。無料のApple IDには制限があり、ビルドの共有にはTestFlightを使います。](https://cdn.prosamik.com/blogs/how-to-test-ios-apps-on-real-iphone/xcode-real-iphone-setup-steps-diagram-20261214.webp)
+
 ## 先に結論
 
 1. Xcode に Apple ID を追加して、署名のチームとして選びます。
