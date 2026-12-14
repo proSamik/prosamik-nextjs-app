@@ -18,6 +18,8 @@ En Coolify un servidor aloja proyectos, un proyecto contiene entornos y un entor
 
 Una limitación por delante: las páginas de la documentación de Coolify que pude consultar explican los conceptos y las variables compartidas, pero no cada botón para clonar o mover recursos. Donde no pude comprobar un detalle de la interfaz, lo digo.
 
+![Diagrama: un servidor contiene el proyecto my-app, con dos entornos. Production tiene un recurso web para la app de Next.js en app.example.com y un recurso postgres al que llega con MY_DB_URL en runtime. Staging tiene su propio recurso web en la rama de staging, en staging.example.com, y una base de datos postgres aparte. Los dos recursos web referencian una variable compartida del proyecto.](https://cdn.prosamik.com/blogs/coolify-projects-environments-nextjs/coolify-project-environment-resource-diagram-20261214.webp)
+
 ## Respuesta rápida
 
 Usa un proyecto por producto y, dentro, entornos como production y staging. Pon la app Next.js y su base de datos Postgres en el mismo entorno, como recursos distintos. Usa variables compartidas, referenciadas como `{{project.NAME}}`, para los valores que necesitan varios recursos, y deja los secretos solo en tiempo de ejecución.
