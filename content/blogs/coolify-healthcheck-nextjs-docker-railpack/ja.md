@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz は、デプロイしたページが検索にインデッ�
 
 この記事では、Dockerfile ビルドと Railpack ビルドの両方を扱います。Coolify で運用している2つのアプリの設定がベースです。Railpack を使う小さなサイトと、Dockerfile を使う大きめのアプリです。
 
+![図:ローリングアップデートでは新しいコンテナが起動し、start period (失敗を数え始めるまでの猶予) を待ってから、コンテナの中で curl か wget が GET localhost:3000/api/health を実行します。200 が返れば新しいコンテナがトラフィックを受け、古いコンテナは削除されます。リトライ後も healthy にならなければ新しいコンテナが削除され、古いバージョンが配信を続けます。赤いメモ:チェックは失敗するのにサイトは動く場合、イメージに curl も wget もないので RAILPACK_DEPLOY_APT_PACKAGES=curl で直します。connection refused なら HOSTNAME=0.0.0.0 を設定します。灰色のメモは、ダッシュボードのヘルスチェックを有効にすると Dockerfile の HEALTHCHECK は無視されることを示しています。](https://cdn.prosamik.com/blogs/coolify-healthcheck-nextjs-docker-railpack/coolify-healthcheck-rolling-update-diagram-20261214.webp)
+
 ## 先に結論
 
 `200 {"status":"ok"}` を返すルートを作り、Coolify でヘルスチェックを有効にします。設定は、メソッドが GET、ホストが `localhost`、アプリのポート、パスが `/api/health` です。Coolify はコンテナの中でチェックを実行するので、イメージに `curl` か `wget` が入っている必要があります。どちらも入れられない場合は、Dockerfile に Node ベースの `HEALTHCHECK` を書いて、Coolify ダッシュボード側のチェックは無効のままにします。
