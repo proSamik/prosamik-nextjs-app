@@ -18,6 +18,8 @@ Una app de iPad suele ser el mismo proyecto que tu app de iPhone, con un layout 
 
 ::youtube[Cfjh_jeP_zQ] Mac Catalyst vs Designed for iPad
 
+![Diagrama: cinco pasos para lanzar una app de iPhone en iPad como una sola app universal. 1. Activa iPad en General, Supported Destinations. 2. Adapta el layout con NavigationSplitView, horizontalSizeClass y grids flexibles. 3. Prueba cada modo: vertical, horizontal, Split View, Slide Over, iPads pequeños y grandes. 4. Sube las capturas de iPad necesarias, hechas con pantallas reales. 5. Envía el mismo registro de app y revisa precio, compras in-app y el paywall en iPad. App Review prueba en iPad, así que un crash ahí puede bloquear todo el lanzamiento.](https://cdn.prosamik.com/blogs/ipad-app-app-store-guide/universal-ipad-app-launch-steps-diagram-20261214.webp)
+
 ## Respuesta rápida
 
 Añade iPad a los destinos compatibles del target, usa layouts adaptables de SwiftUI (`NavigationSplitView`, size classes, grids flexibles), prueba en simuladores de iPad en vertical, horizontal y Split View, sube las capturas de iPad en App Store Connect y envía la app como siempre.
