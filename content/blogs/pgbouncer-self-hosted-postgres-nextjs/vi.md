@@ -18,6 +18,8 @@ PgBouncer là một connection pooler nằm giữa app và Postgres. Nhiều con
 
 Setup của mình là một site Next.js trên Coolify, Postgres là một resource riêng trong Coolify, và mình kết nối thẳng tới Postgres. Mọi thứ về PgBouncer bên dưới đều lấy từ tài liệu chính thức của PgBouncer, Prisma, node-postgres và Coolify, chứ không phải từ việc mình chạy PgBouncer ngoài production. Chỗ nào mình chưa kiểm chứng được thì mình nói rõ.
 
+![Sơ đồ: Next.js instance 1 và 2, mỗi cái pool max 5, cùng worker hoặc cron có pool riêng, kết nối qua MY_DB_URL tới PgBouncer ở cổng 6432 với pool_mode = transaction, default_pool_size 20 và max_client_conn 200. PgBouncer chỉ mở vài kết nối server tới Postgres ở cổng 5432. Migration như Prisma Migrate đi thẳng qua MY_DIRECT_DB_URL, bỏ qua pooler. Ở chế độ transaction, SET, LISTEN, advisory lock và PREPARE sẽ hỏng.](https://cdn.prosamik.com/blogs/pgbouncer-self-hosted-postgres-nextjs/pgbouncer-transaction-pooling-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Chạy PgBouncer thành một container riêng cạnh Postgres, đặt `pool_mode = transaction`, và cho app dùng URL của PgBouncer (cổng 6432) cho các query lúc runtime. Giữ thêm một URL Postgres trực tiếp cho migration, vì công cụ migration giữ session state. Tránh các tính năng theo session trong code app: `SET`, `LISTEN`, session advisory lock và `PREPARE` ở mức SQL.
