@@ -18,6 +18,8 @@ Une appli iPad, c'est en général le même projet que ton appli iPhone, avec un
 
 ::youtube[Cfjh_jeP_zQ] Mac Catalyst vs Designed for iPad
 
+![Schéma : cinq étapes pour lancer une app iPhone sur iPad sous forme d'une seule app universelle. 1. Ajouter l'iPad dans General, Supported Destinations. 2. Adapter la mise en page avec NavigationSplitView, horizontalSizeClass et des grilles flexibles. 3. Tester chaque mode : portrait, paysage, Split View, Slide Over, petits et grands iPad. 4. Envoyer les captures iPad demandées, prises sur de vrais écrans. 5. Soumettre la même fiche d'app et vérifier le prix, les achats intégrés et le paywall sur iPad. App Review teste sur iPad, donc un crash à ce niveau peut bloquer toute la sortie.](https://cdn.prosamik.com/blogs/ipad-app-app-store-guide/universal-ipad-app-launch-steps-diagram-20261214.webp)
+
 ## Réponse rapide
 
 Ajoute l'iPad aux destinations prises en charge de la cible, utilise les layouts adaptatifs de SwiftUI (`NavigationSplitView`, size classes, grilles flexibles), teste sur les simulateurs iPad en portrait, en paysage et en Split View, envoie les captures iPad dans App Store Connect et soumets l'appli comme d'habitude.
