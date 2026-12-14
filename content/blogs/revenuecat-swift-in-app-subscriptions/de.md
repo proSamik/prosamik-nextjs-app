@@ -18,6 +18,8 @@ Mit dem SDK von RevenueCat brauchst du für ein Abo in SwiftUI vier Aufrufe: kon
 
 ::youtube[8LA1O_ykskA] So implementierst du RevenueCat in iOS-Apps (mit Supabase)
 
+![Diagramm: Beim App-Start läuft Purchases.configure mit dem öffentlichen SDK-Key. Die App lädt offerings().current, und die Paywall zeigt die Pakete mit localizedPriceString. Tippt der Nutzer auf einen Plan, läuft purchase(package:), bei userCancelled passiert nichts, sonst kommt customerInfo zurück. Die App prüft, ob das Entitlement pro isActive ist, und schaltet dann die Pro-Funktionen frei. Kauf wiederherstellen mit restorePurchases() führt zur selben Entitlement-Prüfung.](https://cdn.prosamik.com/blogs/revenuecat-swift-in-app-subscriptions/revenuecat-swiftui-purchase-flow-diagram-20261214.webp)
+
 ## Kurze Antwort
 
 Füge das Paket per Swift Package Manager hinzu, rufe beim Start `Purchases.configure(withAPIKey:)` mit deinem öffentlichen SDK-Key auf, lade `Purchases.shared.offerings()`, kaufe ein Paket und schalte Features frei, sobald `customerInfo.entitlements["pro"]?.isActive == true` gilt.
