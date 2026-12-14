@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz는 순위와 AI 인용을 추적해요. 브라우저 확�
 
 구조화 데이터는 이 페이지가 무엇인지(글인지, 질문과 답변 목록인지, 브레드크럼 경로인지) 기계가 읽을 수 있는 JSON으로 페이지에 넣어 두는 거예요. 검색 엔진은 이걸로 페이지를 이해하고, 구조가 깔끔한 페이지는 AI 시스템에도 인용하기 좋은 문단을 건네줘요. 이 글에서는 Next.js에서 추가하는 방법과 피해야 할 점을 알려 드려요.
 
+![다이어그램: 프런트매터와 화면에 보이는 FAQ에서 같은 데이터로 세 가지 스키마를 만들어요. Article 또는 BlogPosting, BreadcrumbList, 그리고 FAQ가 보일 때만 FAQPage예요. 세 가지 모두 <를 이스케이프해서 서버에서 렌더링하는 application/ld+json script 태그에 넣어요. FAQ 리치 결과는 제한적이지만 Google은 이걸로 페이지를 이해하고, AI 파서는 명확한 질문과 답변 쌍을 얻어요. Rich Results Test로, 그다음 Schema Markup Validator로 검증하고, 독자가 볼 수 있는 내용만 마크업해요.](https://cdn.prosamik.com/blogs/faq-schema-json-ld-nextjs-ai-citations/nextjs-json-ld-faq-schema-diagram-20261214.webp)
+
 ## 먼저 결론부터
 
 페이지 컴포넌트에서 `Article`, `BreadcrumbList`, 그리고 화면에 FAQ가 보이는 페이지라면 `FAQPage`용 `<script type="application/ld+json">` 태그를 렌더링하세요. 데이터는 독자가 보는 내용과 일치해야 해요. 검증은 Google의 리치 결과 테스트와 Schema Markup Validator로 하면 돼요.
