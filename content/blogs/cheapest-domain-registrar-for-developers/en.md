@@ -18,6 +18,8 @@ The cheapest domain registrar is the one with the lowest total cost over several
 
 I am not quoting current prices. They differ per extension and change often, so as of November 2026 check each registrar's pricing page for the exact TLD you want. What I verified is how each one structures its pricing.
 
+![Diagram: first compare the renewal price for your exact TLD, adding year 1, renewals and WHOIS privacy over the years you keep the domain. Then choose Cloudflare if your DNS is on Cloudflare and you want at-cost pricing, Porkbun for free privacy, free DNS and a renewal year with a transfer, or Namecheap if you already have domains there. Either way, point the nameservers to Cloudflare.](https://cdn.prosamik.com/blogs/cheapest-domain-registrar-for-developers/domain-registrar-choice-diagram-20261214.webp)
+
 ## Quick answer
 
 My ranking as a developer is #1 Spaceship, #2 Cloudflare, #3 Porkbun, #4 Namecheap. This is my personal ranking, not a price benchmark. Cloudflare ranks high for DNS, nameservers and R2, not because it is always the cheapest to register with. The rule that matters more than the ranking: the registrar and the DNS host can be different, so you can buy anywhere and point the nameservers to Cloudflare.
