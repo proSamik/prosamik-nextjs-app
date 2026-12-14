@@ -18,6 +18,8 @@ Cloudflare Tunnel を使うと、インバウンドのポートを一つも開�
 
 用意するものは、ネームサーバーが Cloudflare になっているドメイン、無料の Cloudflare アカウント、アウトバウンド接続ができるマシンです。
 
+![図:ノートPC、自宅のPC、VPSなど自分のマシンでcloudflaredをサービスとして動かし、ポート7844でCloudflareのネットワークへ外向きの接続を張ります。訪問者がapp.example.comを開くと、CloudflareがHTTPS、DNSレコード、Accessポリシーを処理し、トンネルを通してhttp://localhost:3000のローカルサービスへ通信を戻します。ファイアウォールは受信通信をすべてブロックします。](https://cdn.prosamik.com/blogs/cloudflare-tunnel-guide/cloudflare-tunnel-outbound-connection-diagram-20261214.webp)
+
 ## 先に結論
 
 Cloudflare のダッシュボードで Networking、Tunnels の順に開いてトンネルを作成します。表示されるインストールコマンドを手元のマシンで実行したら、Published application のルートで、ホスト名を `http://localhost:3000` のようなローカルアドレスに紐付けます。接続できるとトンネルが Healthy と表示されます。ルーターや VPS のファイアウォールで開けるものは何もありません。
