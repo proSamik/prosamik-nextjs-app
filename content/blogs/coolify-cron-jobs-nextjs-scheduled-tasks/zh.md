@@ -18,6 +18,8 @@ Vercel 的 cron 在 Coolify 上不会运行。替代方案是 Scheduled Task：�
 
 你需要准备三样东西：一个已经部署在 Coolify 上的 Next.js 应用、要定时执行的路由，以及保护这个路由的密钥。
 
+![示意图：频率为 0 */4 * * *、超时 300 秒的 Coolify Scheduled Task 在 Next.js 应用容器内运行，不用 docker exec。在容器里，一条不到 255 个字符的 node -e "fetch(...)" 命令带着 bearer token 调用 127.0.0.1:PORT 上的 /api/cron/<job>，路由用 timingSafeEqual 校验。exit 0 表示成功，exit 1 表示运行失败。没有 token 的互联网请求得到 401。提示：vercel.json 里的 crons 在 Coolify 上永远不会运行；要选应用容器，不要选 PostgreSQL。](https://cdn.prosamik.com/blogs/coolify-cron-jobs-nextjs-scheduled-tasks/coolify-scheduled-task-nextjs-cron-diagram-20261214.webp)
+
 ## 快速回答
 
 在 Coolify 中打开应用，进入 Scheduled Tasks 并新建任务。频率填 cron 表达式，容器选应用容器（不要选数据库），命令要控制在 Coolify 的 255 字符限制以内。命令通过 `127.0.0.1` 带上 Bearer 令牌调用你的路由，失败时以非零状态码退出。
