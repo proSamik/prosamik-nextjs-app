@@ -18,6 +18,8 @@ Healthcheck говорит Coolify, когда новый контейнер г�
 
 Гайд охватывает сборку через Dockerfile и через Railpack. Он основан на двух приложениях, которые я сам запускаю на Coolify: небольшой сайт на Railpack и приложение побольше на Dockerfile.
 
+![Схема: при rolling update новый контейнер стартует, ждёт start period (паузу, пока ошибки не считаются), затем внутри контейнера curl или wget выполняет GET localhost:3000/api/health. Если ответ 200, новый контейнер получает трафик, а старый удаляется. Если после всех повторов он так и не стал healthy, удаляется новый, и старая версия продолжает работать. Красные заметки: если проверка падает, а сайт работает, в образе нет curl или wget, это лечится через RAILPACK_DEPLOY_APT_PACKAGES=curl; при connection refused задай HOSTNAME=0.0.0.0. Серая заметка: если healthcheck в дашборде включён, HEALTHCHECK из Dockerfile игнорируется.](https://cdn.prosamik.com/blogs/coolify-healthcheck-nextjs-docker-railpack/coolify-healthcheck-rolling-update-diagram-20261214.webp)
+
 ## Если коротко
 
 Добавь маршрут, который возвращает `200 {"status":"ok"}`, и включи healthcheck в Coolify: метод GET, хост `localhost`, порт твоего приложения и путь `/api/health`. Убедись, что в образе есть `curl` или `wget`: Coolify запускает проверку внутри контейнера. Если поставить ни то ни другое нельзя, используй `HEALTHCHECK` на Node в Dockerfile, а проверку в дашборде Coolify оставь выключенной.
