@@ -18,6 +18,8 @@ Mình đang chạy hai app Next.js trên Coolify. Một là site cá nhân nhỏ
 
 Bạn cần có một instance Coolify đã gắn server, một Git repo và một app Next.js build được ở máy local. Phần việc riêng cho host thì ít. Phần lớn công sức nằm ở chỗ thay thế những thứ Vercel âm thầm làm giúp bạn: cron, build hook, preview và việc chia scope cho env var.
 
+![Sơ đồ: năm việc Vercel từng làm hộ bạn, mỗi việc có mũi tên tới thứ thay thế trên Coolify. crons trong vercel.json thành một Scheduled Task cho mỗi cron, script vercel-build thành migration trong Dockerfile build hoặc một bước trước deploy, phạm vi env var thành NEXT_PUBLIC_* lúc build và secret chỉ ở runtime, health và rollback tự động thành healthcheck GET /api/health và deploy lại commit trước, còn preview deploy cho mỗi PR thành một app thứ hai cho nhánh staging. Bên phải là chọn build pack: Railpack cho app Next.js đơn giản, không cần config, chạy next start, hoặc Dockerfile khi cần migration trong build, user không phải root, output standalone và thư viện native.](https://cdn.prosamik.com/blogs/move-nextjs-from-vercel-to-coolify/vercel-to-coolify-replacements-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Tạo một application mới trong Coolify từ Git repo của bạn rồi chọn build pack. Với app Next.js thông thường, chọn Railpack và deploy mà không cần thêm file nào. Nếu cần thư viện native, migration trong lúc build, user không phải root hoặc standalone output thì dùng Dockerfile. Cả hai cách đều như nhau: đặt biến `NEXT_PUBLIC_*` ở build-time, để secret chỉ có ở runtime, thêm healthcheck và tạo lại từng cron của Vercel thành một Scheduled Task trong Coolify.
