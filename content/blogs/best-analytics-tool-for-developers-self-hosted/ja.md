@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz は、アクセス解析だけでは見えない SEO と A
 
 「これを入れておけば間違いない」というアクセス解析ツールはありません。どれが合うかは、何を知りたいかで決まります。どれくらいの人が来ているのか、プロダクトの中で何をしているのか、どこで離脱しているのか、検索でページがどう評価されているのか。この記事では、選び方の手順と簡単な比較表をまとめました。さっと決めて、合わなければあとで乗り換えれば大丈夫です。
 
+![図:6 つの質問から、それに答えるツールへ矢印が伸びています。訪問数と流入元は Plausible か Umami、または Google Analytics。使われている機能、サインアップでの離脱、ユーザーが実際にしたことは PostHog のイベント、ファネル、セッションリプレイ。検索流入をもたらすクエリは Google Search Console。自分を引用する AI の回答は AI 可視性トラッカーです。](https://cdn.prosamik.com/blogs/best-analytics-tool-for-developers-self-hosted/analytics-tool-decision-by-question-diagram-20261214.webp)
+
 ## 先に結論
 
 シンプルなブログなら、Plausible や Umami のような軽くてプライバシーに配慮したツールで十分です。サインアップや機能があるプロダクトなら、イベント、ファネル、セッションリプレイがひととおりそろった PostHog を選びましょう。Google Analytics は、広告や Google 検索との連携が必要な場合だけ残せば OK です。どれを選んだ場合でも、検索データは Google Search Console で見るのがおすすめです。
