@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz tracks rankings and AI citations, and its browser extensio
 
 Structured data is machine-readable JSON placed in your page that describes what the page is: an article, a list of questions and answers, a breadcrumb trail. Search engines use it to understand pages, and well-structured pages give AI systems clean passages to quote. This guide shows how to add it in Next.js and what to avoid.
 
+![Diagram: the frontmatter and the visible FAQ generate three schemas from the same data: Article or BlogPosting, BreadcrumbList, and FAQPage only if the FAQ is visible. All three go into a server-rendered script tag of type application/ld+json with < escaped. Google uses it to understand the page, though FAQ rich results are limited, and AI parsers get clear question and answer pairs. Validate with the Rich Results Test, then the Schema Markup Validator, and mark up only what readers can see.](https://cdn.prosamik.com/blogs/faq-schema-json-ld-nextjs-ai-citations/nextjs-json-ld-faq-schema-diagram-20261214.webp)
+
 ## Quick answer
 
 Render a `<script type="application/ld+json">` tag in your page component for `Article`, `BreadcrumbList` and, where the page has a visible FAQ, `FAQPage`. The data must match what readers see. Validate it with Google's Rich Results Test and the Schema Markup Validator.
