@@ -18,6 +18,8 @@ A daily email from Codex is a scheduled task that does some work, writes a short
 
 I did not run a long-lived email automation for this post. Scheduling and CLI behaviour come from OpenAI's docs, and the email delivery options are design suggestions, labelled as such.
 
+![Diagram: in option 1, a scheduled task in the app runs daily and puts its result in Scheduled, optionally as a draft through a mail connector that you send yourself. In option 2, cron runs codex exec with a read-only sandbox and --output-last-message, which writes latest.txt. Your own send script holds the mail credentials and sends the digest to one hard-coded recipient.](https://cdn.prosamik.com/blogs/codex-daily-email-automation/codex-daily-digest-email-flow-diagram-20261214.webp)
+
 ## Quick answer
 
 Create a scheduled task in the ChatGPT desktop app or Codex, give it a durable prompt and the narrowest sandbox that works, and have it write the digest into its inbox. For email, either let the task create a draft through a mail connector you control, or run `codex exec` from cron, save the final message with `--output-last-message`, and send it with a normal mail tool. Keep the computer on and the app running for app-based schedules.
