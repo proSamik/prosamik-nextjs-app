@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 会追踪你已发布页面的搜索排名和 AI 搜索引
 
 我就是这样跑的：一个 Next.js 16 的小站用 Railpack 构建，仓库里没有 Dockerfile；另一个规模更大的应用用 Dockerfile 构建。下面的命令和界面路径，除非我特别说明是自己的配置，都来自 Coolify 官方文档。
 
+![示意图：点击 Deploy 后，Coolify 拉取 Git 仓库，用 Railpack 或 Dockerfile 构建成 Docker 镜像，再以 Next.js 容器的形式运行在 3000 端口。浏览器访问 app.example.com 的请求沿 A 记录到达 Linux VPS，经过服务商防火墙和 ufw，到达在 80 和 443 端口处理 HTTPS 的 Coolify 代理，再转发到容器。](https://cdn.prosamik.com/blogs/host-nextjs-on-vps-with-coolify/nextjs-vps-coolify-build-request-path-diagram-20261214.webp)
+
 ## 先说结论
 
 准备一台全新的 Linux 服务器，至少 2 核 CPU、2 GB 内存、10 GB 可用磁盘。用 root 运行 Coolify 的安装脚本，通过 8000 端口打开控制台，并马上创建管理员账号。然后新建项目，把 Git 仓库添加为资源，选择构建方式，设置端口和域名，点部署。
