@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz bổ sung độ hiển thị trên tìm kiếm và AI sear
 
 Event observability nghĩa là ghi lại vài thứ cho bạn biết app có chạy ổn không và người dùng có dùng không: đăng ký, thanh toán, lỗi, những lần bấm nút quan trọng. Bạn không cần một nền tảng đắt tiền. Một helper nhỏ, gói miễn phí hoặc công cụ self-host, cộng với vài quy tắc đặt tên là đủ cho hầu hết sản phẩm nhỏ.
 
+![Sơ đồ: trình duyệt gọi track('signup_completed'), hàm này gửi POST tới route /api/events. Route kiểm tra tên sự kiện có nằm trong danh sách cho phép, giới hạn kích thước body và rate-limit theo IP, rồi chuyển sự kiện bằng key phía server tới PostHog bản free hoặc self-host, một log drain JSON hoặc bảng của riêng bạn. Các handler phía server cho đăng ký và webhook thanh toán gửi trực tiếp các sự kiện quan trọng một cách đáng tin cậy, vì trình chặn quảng cáo làm rơi sự kiện từ trình duyệt. Cảnh báo về thanh toán lỗi và lỗi tăng đột biến được gửi tới kênh bạn thật sự đọc. Dùng ID ẩn danh thay cho email hay tên.](https://cdn.prosamik.com/blogs/free-event-observability-nextjs/nextjs-free-event-tracking-flow-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Viết một hàm `track(eventName, properties)`, gọi nó cho năm đến mười event quan trọng ở cả server lẫn client, gửi đến một công cụ có gói miễn phí hoặc tự host, tránh dữ liệu cá nhân, và đặt cảnh báo cho các lỗi như thanh toán thất bại.
