@@ -18,6 +18,8 @@ PostHog может хранить серверные логи Next.js рядом
 
 Я использую PostHog для аналитики на своём сайте. PostHog Logs в собственных приложениях я не гонял, так что всё, что ниже о нём, взято из документации PostHog. Перед тем как на это полагаться, сверься с актуальной докой.
 
+![Схема: у маршрута Next.js в рантайме Node.js есть два пути в PostHog Logs. Вариант A, нативный логгер, вызывает posthog.logger.info() в posthog-node 5.65 и новее, и настройки тут меньше всего. Вариант B использует твой OpenTelemetry SDK, который instrumentation.ts запускает, когда NEXT_RUNTIME равен nodejs, а logger.emit() уходит через OTLP-экспортёр логов на /i/v1/logs. Оба используют хост us или eu и токен проекта. Никогда не логируй токены, cookies, заголовки и персональные данные.](https://cdn.prosamik.com/blogs/posthog-server-logs-nextjs/posthog-logs-nextjs-two-paths-diagram-20261214.webp)
+
 ## Если коротко
 
 Поставь `posthog-node` версии 5.65.0 или новее, создай клиент с `logs: { serviceName: 'my-app' }` и вызывай `posthog.logger.info('message', { attributes })`. Если больше нравится OpenTelemetry, поставь OTLP-экспортёр логов и отправляй на `https://us.i.posthog.com/i/v1/logs` (или на EU-хост) с заголовком `Authorization: Bearer <project token>`. Запускай любой из вариантов из `instrumentation.ts` за проверкой Node.js-рантайма. Используй project token, а не персональный API-ключ.
