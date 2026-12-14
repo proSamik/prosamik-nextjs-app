@@ -402,7 +402,7 @@ This is a trimmed but working `index.html` for a 1920x1280, 5-second search resu
       <div id="brand">My App</div>
       <div id="line1">The result, in one line</div>
       <div id="hero" class="card" style="left: 1150px; top: 300px">
-        <video class="clip" src="assets/result.mp4" muted playsinline
+        <video id="hero-v" class="clip" src="assets/result.mp4" muted playsinline
                data-start="0" data-duration="5" data-track-index="1"></video>
       </div>
     </div>
@@ -420,7 +420,7 @@ This is a trimmed but working `index.html` for a 1920x1280, 5-second search resu
 </html>
 ```
 
-The parts HyperFrames relies on: `data-composition-id`, `data-start`, `data-duration`, `data-width` and `data-height` on the root; `data-start`, `data-duration` (and optionally `data-media-start`) on each `<video>` clip, which HyperFrames seeks frame by frame itself; and a timeline that is created `paused` and registered under the composition's ID. Don't call `tl.play()` and don't use `setTimeout` or CSS animations: anything not driven by the timeline won't be in the render.
+The parts HyperFrames relies on: `data-composition-id`, `data-start`, `data-duration`, `data-width` and `data-height` on the root; `data-start`, `data-duration` (and optionally `data-media-start`) on each `<video>` clip, which HyperFrames seeks frame by frame itself (every `<video>` needs an `id`, or it renders frozen); and a timeline that is created `paused` and registered under the composition's ID. Don't call `tl.play()` and don't use `setTimeout` or CSS animations: anything not driven by the timeline won't be in the render.
 
 ### Make it loop seamlessly
 
@@ -436,11 +436,11 @@ The crossfade trick for a clip in a 6-second header:
 
 ```html
 <div id="c0" class="card">
-  <video class="clip" src="assets/avatar.mp4" muted playsinline
+  <video id="c0-v" class="clip" src="assets/avatar.mp4" muted playsinline
          data-start="0" data-duration="6" data-media-start="0.9"></video>
   <!-- the same clip, 0.5 s earlier in the source, on top for the last 0.5 s -->
   <div id="c0-xw" style="position: absolute; inset: 0; opacity: 0">
-    <video class="clip" src="assets/avatar.mp4" muted playsinline
+    <video id="c0-x" class="clip" src="assets/avatar.mp4" muted playsinline
            data-start="5.5" data-duration="0.5" data-media-start="0.4"></video>
   </div>
 </div>
