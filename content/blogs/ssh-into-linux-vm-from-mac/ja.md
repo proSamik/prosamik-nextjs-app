@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz は検索順位と AI 検索での引用を、Web アプ�
 
 コマンドは Ubuntu の OpenSSH ドキュメントと標準的な OpenSSH ツールに基づいていて、2026-11-17 に確認しました。Linux VM では自分で実行していません。実際に試したのは Windows 11 の UTM ゲストへの SSH で、その内容は [MacからWindows VMにSSHで接続する方法](/blogs/ssh-into-windows-vm-from-mac) にまとめています。
 
+![図:Mac では MCP クライアントか curl が http://127.0.0.1:5200/mcp を呼びます。ssh -N -L が Mac のポート 5200 を、ポート 22 の SSH 経由で Ubuntu VM の ssh.service へ転送します。ssh.service はドロップインファイルで PasswordAuthentication no を設定したあと鍵だけを受け付けます。トンネルの先は VM のループバック 127.0.0.1:5200 で、そこで computer-use-linux が Bearer トークン付きで待ち受けます。ネットワークから届くのはポート 22 だけです。](https://cdn.prosamik.com/blogs/ssh-into-linux-vm-from-mac/ssh-linux-vm-localhost-tunnel-diagram-20261214.webp)
+
 ## 結論
 
 1. Ubuntu 側で `sudo apt install -y openssh-server && sudo systemctl enable --now ssh` を実行する
