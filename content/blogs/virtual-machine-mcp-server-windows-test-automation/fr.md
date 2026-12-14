@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz suit si tes guides publiés se positionnent et sont cités
 
 Ce guide parle de la conception du banc de test, pas de l'installation d'un outil précis. Tu obtiens une architecture qui marche avec n'importe quel hyperviseur : l'agent tourne sur un hôte, parle MCP en HTTP à un serveur dans une VM Windows, restaure une image saine avant chaque run et sort un rapport pass/fail avec des captures comme preuves. La seule installation que j'ai vraiment faite, c'est Windows-MCP dans UTM sur un Mac. Pour celle-là, voir [le guide d'installation](/blogs/windows-mcp-server-for-mac-utm-vm). Les commandes propres à UTM sont dans [l'article sur UTM](/blogs/utm-mcp-server-windows-test-automation). Ici je reste à un niveau qui vaut aussi pour Parallels, VMware Fusion, Hyper-V ou une VM dans le cloud.
 
+![Schéma : l'hôte de l'agent, un Mac ou un runner de CI, garde l'agent et les identifiants du modèle, les prompts de test et les résultats attendus, les rapports et le contrôle de l'hyperviseur. Il parle MCP en HTTP au serveur Windows-MCP de la VM Windows, qui pilote l'appli testée et ses fichiers d'entrée et renvoie des captures. Avant chaque passage, l'hôte restaure l'image de référence, avec connexion automatique, serveur lancé à l'ouverture de session, mises à jour en pause et aucun secret.](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-windows-test-automation/windows-vm-mcp-host-guest-split-diagram-20261214.webp)
+
 ## La réponse courte
 
 1. Choisis un hyperviseur avec une CLI pour démarrer, arrêter et faire des snapshots, et un réseau que l'hôte peut joindre.
