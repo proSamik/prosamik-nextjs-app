@@ -18,6 +18,8 @@ Plunk — open-source платформа для email: транзакционн�
 
 Я пользуюсь инструментами Plunk и у меня есть сервер с Coolify, но выдавать за свой опыт боевой self-hosted Plunk в продакшене не буду. Всё ниже взято из официальной документации Plunk по self-hosting и документации AWS SES, которую я открывал в ноябре 2026. Plunk активно развивается, так что имена файлов и значения по умолчанию лучше перепроверить по актуальной документации.
 
+![Схема: поддомены app, api, docs и www указывают на reverse proxy, который завершает TLS и передаёт порт 80 сервису plunk в Docker Compose. Рядом только внутри сети работают Postgres 16, Redis 7, Minio и ntfy. Plunk отправляет письма через Amazon SES с ключами IAM, SES передаёт события через configuration sets в топик SNS, а SNS вызывает /webhooks/sns. В твоём DNS лежат DKIM-записи из Plunk, чтобы SES проверил домен.](https://cdn.prosamik.com/blogs/self-host-plunk-amazon-ses/plunk-amazon-ses-architecture-diagram-20261214.webp)
+
 ## Короткий ответ
 
 Скачай `docker-compose.yml` из ветки `next` репозитория Plunk, задай переменные окружения из документации, запусти `docker compose up -d` и дай каждому сервису свой поддомен (дашборд, API, docs, лендинг). Создай IAM-пользователя для SES, топик SNS с HTTPS-подпиской на `/webhooks/sns` и два configuration set. Добавь домен для отправки в дашборде Plunk и опубликуй DNS-записи, которые он покажет. Чтобы выйти из sandbox, запроси production-доступ в SES.
