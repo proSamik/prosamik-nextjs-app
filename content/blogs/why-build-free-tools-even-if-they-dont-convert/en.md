@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz tracks how your free tool pages rank and get cited, so you
 
 A free tool is a small, useful utility on your site that solves one task without sign-up: converting a file, checking a setting, generating a snippet. Most visitors will never pay you, and that is fine, because the tool pays you back in other ways. This post explains the value, the limits and how to run the experiment cheaply.
 
+![Diagram: A visitor searches convert X to Y and lands on a free tool with one input, one output and no sign-up. Most visitors leave after the task, which is normal. The tool still pays back in search traffic, backlinks, trust, reviews after a successful result and learning from queries and usage. All of these feed into measuring assisted outcomes, with a review after 90 days.](https://cdn.prosamik.com/blogs/why-build-free-tools-even-if-they-dont-convert/free-tool-value-loop-diagram-20261214.webp)
+
 ## Quick answer
 
 Build free tools for search traffic, links, trust and reviews, not for direct sales. Measure sessions, backlinks, review count and assisted signups, and keep each tool small enough to build in a few days.
