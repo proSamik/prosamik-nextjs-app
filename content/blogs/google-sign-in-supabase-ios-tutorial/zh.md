@@ -18,6 +18,8 @@ rankizzBlurb: 接入登录并开始推广之后，可以用 Rankizz 跟踪你的
 
 ::youtube[8QGghYtaX04] 用 Supabase 实现 Google 登录：iOS 教程
 
+![示意图：iOS app 用 GoogleSignIn SDK 打开 Google 账号选择器，拿到 ID token 后通过 signInWithIdToken 交给 Supabase Auth，由它验证并返回会话。下方，配置了 OAuth 同意屏幕的 Google Cloud 项目创建 iOS 客户端 ID（在 Xcode 中配合反转的 URL scheme 使用），以及填在 Supabase Google provider 里的 Web 客户端 ID 和密钥。](https://cdn.prosamik.com/blogs/google-sign-in-supabase-ios-tutorial/google-sign-in-supabase-token-flow-diagram-20261214.webp)
+
 ## 先说结论
 
 1. 在 Google Cloud 里配置 OAuth 同意屏幕，创建一个 **iOS** 客户端 ID 和一个 **Web** 客户端 ID。
