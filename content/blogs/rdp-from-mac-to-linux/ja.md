@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz は、キーワード順位と AI 検索での引用を We
 
 コマンドは Ubuntu と xrdp の公式ドキュメントやコミュニティの解説を元にしていて、2026-11-17 に確認しました。ただし、この構成を Linux で実際に動かしたわけではありません。確認できていない項目は、その旨を書いています。
 
+![図:Mac の Windows App が <vm-ip> で PC を追加し、TCP 3389 の RDP で Ubuntu の xrdp サービスに接続します。xrdp は xfce4-session を書いた ~/.xsession を読み、ログインごとに新しい X11 の XFCE セッションを起動します。そこでデスクトップ操作用の MCP サーバーを動かせます。補足として、別のネットワークからは ssh -N -L 3390:127.0.0.1:3389 でトンネルし、黒い画面になったら GNOME ではなく XFCE を使い、ローカルのセッションからログアウトします。](https://cdn.prosamik.com/blogs/rdp-from-mac-to-linux/rdp-mac-ubuntu-xrdp-xfce-diagram-20261214.webp)
+
 ## 先に結論
 
 1. Ubuntu 側で `sudo apt install -y xfce4 xfce4-goodies xrdp` を実行します。
