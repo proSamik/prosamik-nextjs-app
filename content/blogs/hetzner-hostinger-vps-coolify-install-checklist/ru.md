@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz показывает, как твои опубликова
 
 Полное руководство я здесь не повторяю. Как деплоить Next.js после этого, читай в [хостинг Next.js на VPS с Coolify](/blogs/host-nextjs-on-vps-with-coolify). Сравнение провайдеров ищи в [Hostinger vs Hetzner для self-hosting](/blogs/hostinger-vs-hetzner-vps-self-hosting).
 
+![Схема: чек-лист из 14 шагов в виде одного маршрута. Выбери Hetzner или Hostinger, создай SSH-ключ, создай сервер на Ubuntu LTS, зайди на него, обнови систему, добавь пользователя без root, настрой два файрвола, подключи Cloudflare Tunnel, установи Coolify от root, сразу создай аккаунт админа, затем DNS, HTTPS, первое небольшое приложение и бэкапы за пределами сервера. Позже Coolify добавляет новые серверы по SSH.](https://cdn.prosamik.com/blogs/hetzner-hostinger-vps-coolify-install-checklist/vps-coolify-install-checklist-steps-diagram-20261214.webp)
+
 ## Короткий ответ
 
 Создай VPS с Ubuntu и своим SSH-ключом, обнови систему, заведи пользователя без root, настрой файрвол в панели провайдера плюс `ufw`, поставь перед сервером Cloudflare Tunnel, потом запусти официальный скрипт установки Coolify от root. Открой дашборд на порту 8000, сразу создай аккаунт админа, привяжи домен через A-запись, включи HTTPS, задеплой одно приложение и настрой бэкапы. Официальная команда установки из документации Coolify:
