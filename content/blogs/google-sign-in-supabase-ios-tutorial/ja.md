@@ -18,6 +18,8 @@ Googleサインインは、Appleでサインインと並んで、多くのアプ
 
 ::youtube[8QGghYtaX04] SupabaseでGoogleサインイン:iOSチュートリアル
 
+![図:iOSアプリはGoogleSignIn SDKでGoogleのアカウント選択画面を開き、IDトークンを受け取ってsignInWithIdTokenでSupabase Authに渡します。Supabaseが検証してセッションを返します。下段では、OAuth同意画面を設定したGoogle Cloudプロジェクトが、Xcodeで逆順のURLスキームと一緒に設定するiOSクライアントIDと、SupabaseのGoogleプロバイダーに入れるWebクライアントIDとシークレットを作ります。](https://cdn.prosamik.com/blogs/google-sign-in-supabase-ios-tutorial/google-sign-in-supabase-token-flow-diagram-20261214.webp)
+
 ## 先に結論
 
 1. Google Cloudで OAuth 同意画面を設定し、**iOS** のクライアントIDと **Web** のクライアントIDを作ります。
