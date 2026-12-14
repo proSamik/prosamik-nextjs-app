@@ -18,6 +18,8 @@ Coolify quản lý các server khác qua SSH. Để thêm một remote server, b
 
 Bạn cần một Coolify đang chạy và một server Linux thứ hai có thể truy cập qua SSH.
 
+![Sơ đồ: dashboard Coolify trên server Localhost giữ một key ED25519 và kết nối qua SSH, với key nằm trong authorized_keys, tới một deployment server chạy app, database và proxy riêng, và tới một build server có role Builds only, không host gì cả. Build server push image lên container registry, có docker login trên cả hai server, còn deployment server pull về và chạy. Trỏ DNS của domain app vào deployment server. Validate connection kiểm tra SSH và host key, OS và công cụ, Docker và Compose, rồi khởi động proxy.](https://cdn.prosamik.com/blogs/add-multiple-servers-coolify/coolify-remote-build-servers-ssh-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Trong Coolify, tạo một key ED25519 ở mục Keys & Tokens, dán public key vào `~/.ssh/authorized_keys` trên server mới, sau đó vào Servers, New server rồi nhập địa chỉ IP, port, user và key. Bấm Validate connection. Bước validate sẽ kiểm tra SSH, hệ điều hành và các công cụ cần thiết, cài hoặc xác nhận Docker và Docker Compose, rồi khởi động proxy.
