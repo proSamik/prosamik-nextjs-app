@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz は、技術ガイドが「utm macos vm」などのキー�
 
 この構成そのものは、まだ実際には試していません。UTM、Apple、MCP サーバーについての内容は上流のドキュメントによるもので、2026-11-17 に確認しました。一方、Windows 版(macOS ホスト、UTM、Windows 11 ARM64 ゲスト)は実際に試していて、ホストとゲストをつなぐ考え方は同じです。その話は [UTM MCP server for Windows test automation](/blogs/utm-mcp-server-windows-test-automation) にまとめています。
 
+![図:UTM の macOS ゲストを、エージェントが使える VM にするまでの 6 ステップです。Virtualization で macOS 12+ の VM を作り、使い捨てユーザーを用意してリモートログイン（Remote Login）をオンにし、SSH から localhost で macos-mcp を起動します。アクセシビリティ（Accessibility）と画面収録（Screen Recording）は SSH では許可できないので、ゲストの GUI で一度だけ許可します。VM をスナップショットかクローンでゴールデンコピーにし、ホストからポート 8000 をトンネルして Claude Code に macos-vm を追加します。](https://cdn.prosamik.com/blogs/utm-mcp-server-macos-test-automation/utm-macos-guest-mcp-setup-diagram-20261214.webp)
+
 ## 先に結論
 
 1. UTM で macOS の VM を作ります(Virtualization、macOS 12+)。最新の IPSW は自動でダウンロードされます。
