@@ -18,6 +18,8 @@ On Vercel you open a deployment and read the function logs. On Coolify the same 
 
 You need a Next.js app deployed on Coolify and permission to update the application in Coolify, because the Coolify docs say viewing container logs requires that permission.
 
+![Diagram: a deploy, redeploy or restart runs the build, image pull and healthcheck rollout, and that output goes to Deployment Logs, where build failures show up. The rollout starts a new running container. The Next.js app writes console.log and console.error as JSON lines to the container's stdout and stderr, which Runtime Logs shows as Time, Type and Message. docker logs over SSH is the fallback, and a log drain to Axiom, New Relic, CloudWatch or Fluent Bit adds search and alerts.](https://cdn.prosamik.com/blogs/nextjs-logs-in-coolify/nextjs-coolify-logs-where-diagram-20261214.webp)
+
 ## Quick answer
 
 Build and deploy output is under **Deployment Logs**. What your running app prints to stdout and stderr is under **Runtime Logs**. In Next.js, `console.log` and `console.error` go to stdout and stderr, so they show up in Runtime Logs. For search, retention and alerts, enable a Coolify log drain (Axiom, New Relic, Amazon CloudWatch Logs, or a custom Fluent Bit config), because Coolify's docs say retention and alerting are handled by the external provider.
