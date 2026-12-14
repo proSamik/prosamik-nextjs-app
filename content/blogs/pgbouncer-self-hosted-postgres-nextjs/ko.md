@@ -18,6 +18,8 @@ PgBouncer는 앱과 Postgres 사이에 들어가는 커넥션 풀러예요. 앱 
 
 제 환경은 Coolify에 올린 Next.js 사이트와, 별도 Coolify 리소스로 띄운 Postgres이고, 앱은 Postgres에 직접 연결해요. 아래 PgBouncer 내용은 모두 PgBouncer, Prisma, node-postgres, Coolify 공식 문서를 바탕으로 한 것이고, 제가 프로덕션에서 PgBouncer를 운영해 본 경험은 아니에요. 확인하지 못한 부분은 그렇다고 적어 둘게요.
 
+![다이어그램: 각각 pool max 5인 Next.js 인스턴스 1, 2와 자체 풀을 가진 worker나 cron이 MY_DB_URL로 포트 6432의 PgBouncer에 연결돼요. 설정은 pool_mode = transaction, default_pool_size 20, max_client_conn 200이에요. PgBouncer는 5432의 Postgres에 적은 수의 서버 연결만 열어요. Prisma Migrate 같은 마이그레이션은 풀러를 거치지 않고 MY_DIRECT_DB_URL을 써요. transaction 모드에서는 SET, LISTEN, advisory lock, PREPARE가 깨져요.](https://cdn.prosamik.com/blogs/pgbouncer-self-hosted-postgres-nextjs/pgbouncer-transaction-pooling-diagram-20261214.webp)
+
 ## 빠른 답
 
 Postgres 옆에 PgBouncer를 별도 컨테이너로 띄우고, `pool_mode = transaction`으로 설정한 뒤, 런타임 쿼리에는 PgBouncer URL(포트 6432)을 쓰세요. 마이그레이션 도구는 세션 상태를 잡고 있으니, 마이그레이션용으로 Postgres에 직접 연결하는 URL을 하나 더 두세요. 앱 코드에서는 `SET`, `LISTEN`, 세션 어드바이저리 락, SQL 수준의 `PREPARE` 같은 세션 기능을 피하세요.
