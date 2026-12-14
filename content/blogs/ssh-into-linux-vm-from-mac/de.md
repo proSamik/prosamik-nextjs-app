@@ -18,6 +18,8 @@ Hier kommst du von einer frischen Ubuntu-Maschine zu einem funktionierenden `ssh
 
 Die Befehle stammen aus der OpenSSH-Dokumentation von Ubuntu und aus den üblichen OpenSSH-Tools, geprüft am 2026-11-17. Ich habe das selbst nicht auf einer Linux-VM durchgespielt. Per SSH war ich auf meinem Windows-11-UTM-Gast, das steht in [SSH auf eine Windows-VM vom Mac](/blogs/ssh-into-windows-vm-from-mac).
 
+![Diagramm: Auf dem Mac ruft ein MCP-Client oder curl http://127.0.0.1:5200/mcp auf. ssh -N -L leitet Mac-Port 5200 per SSH über Port 22 an ssh.service in der Ubuntu-VM weiter, das nur noch Keys annimmt, sobald PasswordAuthentication no in einer Drop-in-Datei steht. Der Tunnel endet am Loopback der VM, 127.0.0.1:5200, wo computer-use-linux mit Bearer-Token lauscht. Aus dem Netz ist nur Port 22 erreichbar.](https://cdn.prosamik.com/blogs/ssh-into-linux-vm-from-mac/ssh-linux-vm-localhost-tunnel-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 1. Auf Ubuntu: `sudo apt install -y openssh-server && sudo systemctl enable --now ssh`
