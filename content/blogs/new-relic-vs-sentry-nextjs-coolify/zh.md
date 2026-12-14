@@ -18,6 +18,8 @@ New Relic 和 Sentry 解决的不是同一类问题。New Relic 是通用的可�
 
 这是一篇选型指南，依据是我自己的使用经验，以及厂商和 Coolify 的文档，没有做任何基准测试。
 
+![示意图：部署在 Coolify 上的 Next.js 应用通过 Coolify 内置的 log drain 把容器日志发给 New Relic，不用改应用代码。异常则经由应用代码里的 Sentry SDK 发到 Sentry，因为 Coolify 没有 Sentry 目标。下方：要汇总多个应用的日志、更在意每 GB 成本，选 New Relic；要一个带发布版本和堆栈信息的错误收件箱，选 Sentry；如果已经在用 PostHog，先看看它。](https://cdn.prosamik.com/blogs/new-relic-vs-sentry-nextjs-coolify/new-relic-vs-sentry-coolify-decision-diagram-20261214.webp)
+
 ## 先说结论
 
 想几乎不写代码就能搜索 Coolify 容器日志，并且能接受界面难用一点，选 New Relic。主要想知道“哪个用户、哪个版本、碰到了哪个异常”，并且愿意接入 SDK、盯着账单，选 Sentry。如果你只需要错误追踪，又已经在用 PostHog，加第三个工具之前，先看看 [PostHog 错误追踪指南](/blogs/posthog-error-tracking-coolify-vercel)。
