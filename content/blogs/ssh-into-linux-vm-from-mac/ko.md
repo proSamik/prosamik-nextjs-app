@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz는 웹 앱, REST API, MCP로 키워드 순위와 AI 검색
 
 명령어는 Ubuntu의 OpenSSH 문서와 표준 OpenSSH 도구를 기준으로 했고, 2026-11-17에 확인했어요. Linux VM에서 직접 실행해 보지는 않았어요. 제가 실제로 해본 건 Windows 11 UTM 게스트에 SSH로 접속하는 거였고, 그 내용은 [Mac에서 Windows VM으로 SSH 접속하는 방법](/blogs/ssh-into-windows-vm-from-mac)에 있어요.
 
+![다이어그램: Mac에서 MCP 클라이언트나 curl이 http://127.0.0.1:5200/mcp를 호출해요. ssh -N -L이 Mac의 포트 5200을 포트 22의 SSH로 Ubuntu VM의 ssh.service에 넘기고, ssh.service는 드롭인 파일에 PasswordAuthentication no를 넣은 뒤로 키만 받아요. 터널은 VM 루프백 127.0.0.1:5200에서 끝나고, 거기서 computer-use-linux가 Bearer 토큰과 함께 대기해요. 네트워크에서 닿는 건 포트 22뿐이에요.](https://cdn.prosamik.com/blogs/ssh-into-linux-vm-from-mac/ssh-linux-vm-localhost-tunnel-diagram-20261214.webp)
+
 ## 빠른 답변
 
 1. Ubuntu에서: `sudo apt install -y openssh-server && sudo systemctl enable --now ssh`
