@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz sigue si tus guías publicadas posicionan y se citan en la
 
 Con esta guía pasas de la Terminal de tu Mac a una VM de Windows 11 por SSH, con login por clave, para reiniciar el servidor MCP de Windows y leer sus logs sin abrir la ventana de la VM. Necesitas una VM de Windows 11 a la que llegue tu Mac (la mía es una VM de UTM en la red compartida por defecto, `192.168.x.x`) y un PowerShell de administrador dentro de ella. Te digo claro dónde me quedé: en mi VM la instalación de OpenSSH Server se colgó y mis notas no muestran que terminara. Por eso la sección de instalación recoge los pasos de la documentación, y después hay una sección de solución de problemas para ese atasco exacto. Los comandos salen de la documentación de OpenSSH de Microsoft.
 
+![Diagrama: en el Mac, una clave ed25519 y una entrada winvm en ~/.ssh/config hacen que ssh winvm conecte por el puerto 22. En la VM de Windows 11, la regla de firewall OpenSSH-Server-In-TCP deja pasar la conexión al servicio sshd, que abre PowerShell como shell por defecto para reiniciar la tarea windows-mcp-server y leer server.log. La clave pública va en administrators_authorized_keys si la cuenta es de administrador y, si no, en el authorized_keys del usuario.](https://cdn.prosamik.com/blogs/ssh-into-windows-vm-from-mac/ssh-windows-vm-openssh-keys-diagram-20261214.webp)
+
 ## Respuesta corta
 
 1. En PowerShell de administrador en Windows: `Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0`
