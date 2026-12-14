@@ -4,7 +4,7 @@ seoTitle: Upload header và screenshot App Store bằng API
 description: Upload screenshot iPhone, iPad, header trang sản phẩm iOS 27 và video search results bằng App Store Connect API, kèm các script Node mình dùng thật.
 category: Apple App Store
 publishedAt: 2026-12-13T23:35:00+05:30
-updatedAt: 2026-12-13T23:35:00+05:30
+updatedAt: 2026-12-14T13:00:00+05:30
 order: 178
 readTime: 17 min
 primaryKeyword: app store header image
@@ -253,7 +253,7 @@ Header và search results asset không dùng screenshot set. Chúng nằm trong 
 ### Luồng xử lý
 
 1. `GET /v1/apps/{id}/assetLibrary` trả về ID của thư viện (type `appAssetLibraries`).
-2. `POST /v1/appAssetLibraryImages` hoặc `POST /v1/appAssetLibraryVideos` với `category: "CREATIVE_ASSETS"`, `fileName`, `fileSize`, `referenceName` tùy chọn, và relationship `assetLibrary`. Phản hồi có kèm `uploadOperations`.
+2. `POST /v1/appAssetLibraryImages` hoặc `POST /v1/appAssetLibraryVideos` với `category: "CREATIVE_ASSETS"`, `fileName`, `fileSize`, một `referenceName`, và relationship `assetLibrary`. Phản hồi có kèm `uploadOperations`. Mỗi `referenceName` chỉ dùng được một lần, nên lần upload nào cũng cần một tên mới.
 3. `PUT` từng phần, y như với screenshot.
 4. `PATCH /v1/appAssetLibraryImages/{id}` (hoặc `Videos`) với `uploaded: true`. Các bản ghi này không có trường checksum.
 5. Poll `GET` trên asset cho đến khi `state` rời khỏi `AWAITING_UPLOAD` và `UPLOAD_COMPLETE`. Cả hai file của mình đều thành `PREPARE_FOR_SUBMISSION`. `FAILED` thì có kèm `stateDetails`.
@@ -295,7 +295,8 @@ const jobs = [
         category: 'CREATIVE_ASSETS',
         fileName: name,
         fileSize: buf.length,
-        referenceName: `My App 2.0 ${j.rel === 'image' ? 'header' : 'search results'}`,
+        // must be new for every upload: a reused reference name is rejected
+        referenceName: `My App 2.0 ${j.rel === 'image' ? 'header' : 'search results'} ${new Date().toISOString().slice(0, 10)}`,
       },
       relationships: { assetLibrary: { data: { type: 'appAssetLibraries', id: lib.id } } },
     } })).data;
@@ -351,6 +352,23 @@ const jobs = [
 Nói thật một điều: enum trạng thái placement trong spec 4.6.1 liệt kê `ASSET_PROCESSING`, `FAILED` và các trạng thái `PARENT_*` (`PARENT_PREPARE_FOR_SUBMISSION`, `PARENT_READY_FOR_REVIEW`, `PARENT_WAITING_FOR_REVIEW`, `PARENT_IN_REVIEW`, `PARENT_APPROVED`), chứ không có `ACTIVE`. Vậy mà phản hồi mình nhận được vẫn ghi `ACTIVE`, nên hãy coi mọi trạng thái placement không phải `FAILED` là thành công và log lại giá trị gốc.
 
 Header và search results asset được duyệt cùng với version. Không có lần gửi duyệt riêng cho chúng, và script của mình không gửi gì cả. Các trạng thái asset ở giai đoạn sau (`READY_FOR_REVIEW`, `WAITING_FOR_REVIEW`, `IN_REVIEW`, `ACCEPTED`, `APPROVED`, `REJECTED`) đi theo version trong quá trình duyệt.
+
+### Thay header hoặc search asset đã gắn trước đó
+
+Muốn đổi header hoặc search results asset của một version, ví dụ sau khi thiết kế lại, bạn xóa placement cũ cùng loại trước khi thêm cái mới. File cũ vẫn nằm trong asset library; chỉ placement của nó bị gỡ. Chạy đoạn này trước bước 6 của script:
+
+```js
+// remove this localization's existing placement of the same type, then place the new asset
+const placementType = 'APP_STORE_SEARCH_RESULTS_ASSET'; // or 'PRODUCT_PAGE_HEADER_ASSET'
+const old = (await api('GET', `/v1/appStoreVersionLocalizations/${LOC}/placements?limit=50`)).data
+  .filter((p) => p.attributes.placementType === placementType);
+for (const p of old) {
+  await api('DELETE', `/v1/appAssetLibraryPlacements/${p.id}`);
+  console.log('removed old placement', p.id);
+}
+```
+
+Mình đã dùng cách này để thay video search results và video header đầu tiên của ba app bằng bản mới. Upload file mới với một `referenceName` mới: dùng lại tên cũ sẽ bị từ chối. Script đầy đủ mình chạy cho việc đó, tự tìm version nháp và thay placement trong một lượt, nằm trong bài [cách mình làm screenshot App Store, header và video search bằng Claude Code](/blogs/app-store-screenshots-claude-code).
 
 ### Cùng API này còn làm được gì
 
@@ -435,6 +453,8 @@ Screenshot nên cho thấy app thật, nên hãy chụp và kiểm tra các màn
 | Screenshot 6.5 inch cũ vẫn hiện trên iPhone nhỏ hơn | Có một set nhỏ hơn, nên Apple không thu nhỏ set 6.9 inch | Xóa set nhỏ hơn nếu muốn slide 6.9 inch hiện ở mọi nơi |
 | Trang docs của Apple trả về trống khi fetch hoặc khi agent đọc | Docs render bằng JavaScript | Tải file zip OpenAPI spec về và grep |
 | Asset vẫn báo AWAITING_UPLOAD hoặc UPLOAD_COMPLETE ngay sau khi commit | Việc xử lý chạy phía Apple và cần chút thời gian | Poll có chờ (mình dùng bước 6 s và tối đa 40 lần) thay vì kiểm tra một lần; việc xử lý vẫn đang tiếp tục |
+| Lần upload thứ hai với cùng `referenceName` bị từ chối | Reference name trong asset library không dùng lại được | Dùng một `referenceName` mới cho mỗi lần upload, ví dụ thêm ngày hoặc "v2" |
+| Header hoặc search asset mới cần thay cái đã gắn | Localization đã có một placement cùng loại | `GET /v1/appStoreVersionLocalizations/{id}/placements`, rồi `DELETE /v1/appAssetLibraryPlacements/{id}` của placement cùng loại, rồi gắn asset mới |
 
 ## Bảo mật
 
