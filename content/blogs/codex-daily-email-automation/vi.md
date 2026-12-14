@@ -18,6 +18,8 @@ Email hằng ngày từ Codex thực chất là một tác vụ theo lịch: nó
 
 Mình chưa chạy một automation gửi email lâu dài nào cho bài này. Phần lịch chạy và hành vi của CLI lấy từ tài liệu OpenAI, còn các cách gửi mail là gợi ý thiết kế của mình và có ghi rõ như vậy.
 
+![Sơ đồ: ở cách 1, một scheduled task trong app chạy mỗi ngày và để kết quả trong Scheduled, có thể kèm bản nháp qua mail connector để bạn tự gửi. Ở cách 2, cron chạy codex exec với sandbox read-only và --output-last-message, ghi ra latest.txt. Script gửi của riêng bạn giữ thông tin đăng nhập mail và gửi bản tóm tắt tới đúng một người nhận cố định.](https://cdn.prosamik.com/blogs/codex-daily-email-automation/codex-daily-digest-email-flow-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Tạo một scheduled task trong app ChatGPT trên desktop hoặc Codex, viết prompt đủ bền và chọn sandbox hẹp nhất mà vẫn chạy được, rồi cho nó ghi bản tóm tắt vào inbox của chính nó. Với email có hai hướng: hoặc để tác vụ tạo bản nháp qua một mail connector do bạn kiểm soát, hoặc chạy `codex exec` từ cron, lưu tin nhắn cuối bằng `--output-last-message` rồi gửi bằng một công cụ mail thông thường. Với lịch trong app, máy phải bật và app phải đang mở.
