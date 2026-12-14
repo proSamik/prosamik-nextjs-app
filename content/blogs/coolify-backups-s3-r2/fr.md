@@ -18,6 +18,8 @@ Coolify range les sauvegardes des bases de données sur le même serveur que la 
 
 J'utilise Cloudflare R2 sur mes propres apps pour des assets statiques publics derrière un domaine perso, j'en parle dans [Next.js avec Cloudflare R2 comme CDN](/blogs/nextjs-cloudflare-r2-cdn-wrangler). Le bucket de sauvegarde de ce guide est un bucket privé à part, et les étapes Coolify viennent de la documentation officielle de Coolify et de Cloudflare. Je ne donne ni mes coûts ni mes volumes de sauvegarde.
 
+![Schéma : sur le serveur Coolify, la base de données alimente une planification de sauvegarde qui garde une copie locale dans /data/coolify/backups et l'envoie via un stockage S3 vers un bucket R2 privé. En dessous, quatre étapes. Créer le bucket et un token d'API R2 limité à ce bucket, ajouter le stockage dans Storage > New storage et le valider, le sélectionner dans la planification, puis lancer une sauvegarde, lister le bucket et en restaurer une dans une base de test.](https://cdn.prosamik.com/blogs/coolify-backups-s3-r2/coolify-backups-r2-offsite-diagram-20261214.webp)
+
 ## La réponse courte
 
 Crée un bucket R2 privé et un token d'API R2 avec la permission Object Read et Write, limité à ce bucket. Dans Coolify, ouvre **Storage**, clique sur **New storage**, laisse **Type** sur **S3**, renseigne le bucket, les morceaux de l'endpoint et les clés, puis clique sur **Validate Connection & Continue**. Ensuite, sélectionne ce storage dans la planification de sauvegarde de ta base.
