@@ -4,7 +4,7 @@ seoTitle: API で App Store のヘッダーとスクリーンショットをア�
 description: App Store Connect API で、iPhone と iPad のスクリーンショット、iOS 27 のプロダクトページのヘッダー、検索結果の動画をアップロードする方法を、実際に使った Node スクリプトで解説します。
 category: Apple App Store
 publishedAt: 2026-12-13T23:35:00+05:30
-updatedAt: 2026-12-13T23:35:00+05:30
+updatedAt: 2026-12-14T13:00:00+05:30
 order: 178
 readTime: 17 min
 primaryKeyword: app store header image
@@ -253,7 +253,7 @@ for (const r of set.relationships?.appScreenshots?.data || []) {
 ### 流れ
 
 1. `GET /v1/apps/{id}/assetLibrary` がライブラリの ID(タイプ `appAssetLibraries`)を返します。
-2. `POST /v1/appAssetLibraryImages` または `POST /v1/appAssetLibraryVideos` を、`category: "CREATIVE_ASSETS"`、`fileName`、`fileSize`、任意の `referenceName`、`assetLibrary` リレーション付きで送ります。レスポンスに `uploadOperations` が入っています。
+2. `POST /v1/appAssetLibraryImages` または `POST /v1/appAssetLibraryVideos` を、`category: "CREATIVE_ASSETS"`、`fileName`、`fileSize`、`referenceName`、`assetLibrary` リレーション付きで送ります。レスポンスに `uploadOperations` が入っています。`referenceName` は使い回せないので、アップロードのたびに新しい名前を付けてください。
 3. スクリーンショットとまったく同じように、各パーツを `PUT` します。
 4. `uploaded: true` で `PATCH /v1/appAssetLibraryImages/{id}`(または `Videos`)を送ります。これらのレコードにチェックサムのフィールドはありません。
 5. `state` が `AWAITING_UPLOAD` と `UPLOAD_COMPLETE` を抜けるまで、素材を `GET` でポーリングします。私たちの場合、どちらのファイルも `PREPARE_FOR_SUBMISSION` になりました。`FAILED` のときは `stateDetails` が付いてきます。
@@ -295,7 +295,8 @@ const jobs = [
         category: 'CREATIVE_ASSETS',
         fileName: name,
         fileSize: buf.length,
-        referenceName: `My App 2.0 ${j.rel === 'image' ? 'header' : 'search results'}`,
+        // must be new for every upload: a reused reference name is rejected
+        referenceName: `My App 2.0 ${j.rel === 'image' ? 'header' : 'search results'} ${new Date().toISOString().slice(0, 10)}`,
       },
       relationships: { assetLibrary: { data: { type: 'appAssetLibraries', id: lib.id } } },
     } })).data;
@@ -351,6 +352,23 @@ const jobs = [
 正直に書いておくと、仕様 4.6.1 の配置の状態の enum には `ASSET_PROCESSING`、`FAILED`、`PARENT_*` 系の状態(`PARENT_PREPARE_FOR_SUBMISSION`、`PARENT_READY_FOR_REVIEW`、`PARENT_WAITING_FOR_REVIEW`、`PARENT_IN_REVIEW`、`PARENT_APPROVED`)が並んでいて、`ACTIVE` はありません。それでもレスポンスは `ACTIVE` でした。`FAILED` 以外の配置の状態は成功と見なし、生の値をログに残しておきましょう。
 
 ヘッダーと検索結果素材は、バージョンと一緒に審査されます。別に提出する必要はなく、私たちのスクリプトも何も提出していません。ライフサイクル後半の素材の状態(`READY_FOR_REVIEW`、`WAITING_FOR_REVIEW`、`IN_REVIEW`、`ACCEPTED`、`APPROVED`、`REJECTED`)は、審査中のバージョンに合わせて変わります。
+
+### 配置済みのヘッダーや検索素材を差し替える
+
+デザインを変えたあとなど、バージョンのヘッダーや検索結果素材を入れ替えるときは、新しい素材を配置する前に同じ種類の古い配置を削除します。古いファイルは Asset Library に残り、消えるのは配置だけです。スクリプトのステップ 6 の前にこれを実行してください。
+
+```js
+// remove this localization's existing placement of the same type, then place the new asset
+const placementType = 'APP_STORE_SEARCH_RESULTS_ASSET'; // or 'PRODUCT_PAGE_HEADER_ASSET'
+const old = (await api('GET', `/v1/appStoreVersionLocalizations/${LOC}/placements?limit=50`)).data
+  .filter((p) => p.attributes.placementType === placementType);
+for (const p of old) {
+  await api('DELETE', `/v1/appAssetLibraryPlacements/${p.id}`);
+  console.log('removed old placement', p.id);
+}
+```
+
+私たちはこの方法で、3 本のアプリの最初の検索結果動画とヘッダー動画を新しいバージョンに差し替えました。新しいファイルは新しい `referenceName` でアップロードしてください。古い名前を使い回すと拒否されます。下書きのバージョンを探して配置を一度に差し替える、実際に使ったスクリプト全体は [Claude Code で App Store のスクリーンショット、ヘッダー、検索動画を作った方法](/blogs/app-store-screenshots-claude-code)にあります。
 
 ### 同じ API でできるほかのこと
 
@@ -435,6 +453,8 @@ grep -o '"PRODUCT_PAGE_HEADER_ASSET"' openapi.oas.json | head -1
 | 小さい iPhone に古い 6.5 インチのスクリーンショットが出たまま | 小さいセットがあるので、Apple が 6.9 インチのセットを縮小しない | 6.9 インチのスライドをすべてに出したいなら、小さいセットを削除する |
 | Apple のドキュメントページを取得すると空になる(ツールやエージェント) | ドキュメントが JavaScript で描画されている | OpenAPI 仕様の zip をダウンロードして grep する |
 | 確定した直後も素材が AWAITING_UPLOAD や UPLOAD_COMPLETE のまま | 処理は Apple 側で行われ、少し時間がかかる | 1 回だけ確認せず、待ちながらポーリングする(私たちは 6 秒間隔で最大 40 回)。処理は続いている |
+| 同じ `referenceName` での 2 回目のアップロードが拒否される | Asset Library では参照名を使い回せない | アップロードごとに新しい `referenceName` を使う(日付や "v2" を付けるなど) |
+| すでに配置済みのヘッダーや検索素材を新しいものに差し替えたい | ローカライズにその種類の配置がすでにある | `GET /v1/appStoreVersionLocalizations/{id}/placements` のあと、同じ種類の `DELETE /v1/appAssetLibraryPlacements/{id}` を実行してから新しい素材を配置する |
 
 ## セキュリティ
 
