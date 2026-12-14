@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz는 AI 노출도, 순위, 여러 제공사(Ahrefs, Semrush,
 
 AEO(Answer Engine Optimization)는 ChatGPT, Perplexity, Claude, Google AI Overviews 같은 AI 어시스턴트가 내 페이지를 찾고, 인용하고, 출처로 사이트 이름을 밝히도록 페이지를 쓰고 구조화하는 일이에요. 일반 SEO 위에 쌓는 작업이라서, 크롤링되지 않고 색인되지 않고 이해되지 않는 페이지는 인용도 안 돼요. 이 가이드는 짧은 체크리스트이고, 단계마다 더 자세한 글로 연결해 뒀어요.
 
+![다이어그램: AI 인용까지 가는 경로예요. 검색 인덱스가 페이지를 찾고, 크롤러가 실제 HTML을 가져오고, AI가 질문에 깔끔하게 답하는 문단을 인용하고, 답변이 내 사이트를 출처로 밝혀요. 각 단계 아래에는 내가 할 수 있는 일이 있어요. 사이트맵 제출과 언급 확보, AI 크롤러 허용과 Markdown 버전 및 llms.txt 제공, 답을 먼저 쓰는 문단과 진짜 FAQ, 구조화 데이터, 그리고 매달 인용을 확인하고 반복하기예요.](https://cdn.prosamik.com/blogs/aeo-ai-search-optimization-guide/aeo-ai-answer-citation-path-diagram-20261214.webp)
+
 ## 핵심 요약
 
 1. 모든 제목 아래 첫 한두 문장에 바로 답을 써요.
