@@ -18,6 +18,8 @@ Eine iPad-App ist meistens dasselbe Projekt wie deine iPhone-App, nur mit einem 
 
 ::youtube[Cfjh_jeP_zQ] Mac Catalyst vs. Designed for iPad
 
+![Diagramm: fünf Schritte, um eine iPhone-App als universelle App auf das iPad zu bringen. 1. iPad unter General, Supported Destinations hinzufügen. 2. Das Layout mit NavigationSplitView, horizontalSizeClass und flexiblen Grids anpassen. 3. Jeden Modus testen: Hochformat, Querformat, Split View, Slide Over, kleine und große iPads. 4. Die nötigen iPad-Screenshots von echten Bildschirmen hochladen. 5. Denselben App-Eintrag einreichen und Preis, In-App-Käufe und Paywall auf dem iPad prüfen. App Review testet auf dem iPad, ein Absturz dort kann das ganze Release blockieren.](https://cdn.prosamik.com/blogs/ipad-app-app-store-guide/universal-ipad-app-launch-steps-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 Füge iPad zu den Supported Destinations des Targets hinzu, nutze adaptive SwiftUI-Layouts (`NavigationSplitView`, Size Classes, flexible Grids), teste im iPad-Simulator im Hoch- und Querformat sowie in Split View, lade iPad-Screenshots in App Store Connect hoch und reiche wie gewohnt ein.
