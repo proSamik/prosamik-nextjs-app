@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz chạy kiểm tra AI visibility và theo dõi thứ hạng
 
 AI visibility là mức độ thường xuyên một trợ lý AI nhắc đến thương hiệu hoặc trích dẫn các trang của bạn khi người dùng hỏi về chủ đề của bạn. Khác với thứ hạng tìm kiếm, không có báo cáo công khai nào cho việc này. Vì vậy bạn tự đo bằng cách tự đặt câu hỏi và xem traffic đến từ các sản phẩm AI. Bài này mình chia sẻ một cách làm thủ công vẫn chạy được, và chỉ ra chỗ nào nên tự động hóa.
 
+![Sơ đồ: Một vòng lặp năm bước. 1, danh sách 20 đến 50 câu hỏi thật của khách hàng. 2, chạy chúng trên các trợ lý AI khi đã đăng xuất, chạy nhiều lần. 3, ghi lại mỗi câu trả lời: được nhắc tới, có link, hay trang khác được trích dẫn thay mình. 4, đọc các nguồn được trích dẫn và xem traffic giới thiệu từ AI. 5, sửa trang, lặp lại theo lịch và so sánh tỷ lệ của mình, rồi bắt đầu lại hằng tháng. Bên dưới, Rankizz tự động hóa các lượt chạy và ChatGPT Business Hub hiển thị lượt nhắc, lượt click và chủ đề, chỉ cho ChatGPT.](https://cdn.prosamik.com/blogs/track-ai-citations-and-ai-visibility/ai-citation-tracking-loop-diagram-20261214.webp)
+
 ## Quick answer
 
 1. Viết 20 đến 50 câu hỏi thật mà khách hàng của bạn hay hỏi.
