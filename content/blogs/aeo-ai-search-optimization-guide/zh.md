@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz 把 AI 可见度、排名、多家数据源（Ahrefs、Sem
 
 AEO（Answer Engine Optimization，答案引擎优化）指的是写好、组织好页面，让 ChatGPT、Perplexity、Claude 和 Google AI Overviews 这类 AI 助手能找到它、引用它，并把你的网站列为来源。它建立在常规 SEO 之上：一个无法被抓取、收录和理解的页面，同样不会被引用。这篇指南是一份简短的清单，每一步都附了更详细的教程链接。
 
+![示意图：页面被 AI 引用的路径。搜索索引发现页面，爬虫抓取真实的 HTML，AI 引用一段干净利落回答问题的文字，答案把你的网站列为来源。每一步下面是你能掌控的事：提交站点地图并争取提及，放行 AI 爬虫并提供 Markdown 版本和 llms.txt，写先给答案的段落、真实的 FAQ 和结构化数据，每月检查引用情况，然后循环改进。](https://cdn.prosamik.com/blogs/aeo-ai-search-optimization-guide/aeo-ai-answer-citation-path-diagram-20261214.webp)
+
 ## 快速回答
 
 1. 每个标题下面，第一两句话就直接给出答案。
