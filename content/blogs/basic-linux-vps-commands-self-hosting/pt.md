@@ -20,6 +20,8 @@ Este post é sobre o servidor Linux. Se o seu notebook roda macOS ou Windows, os
 
 Uso esses comandos no servidor que roda meus apps Next.js hospedados com Coolify. Os detalhes de firewall e de Docker vêm da documentação do Ubuntu e do Docker e da página de firewall do Coolify.
 
+![Diagrama: comandos de uma VPS Linux na ordem em que você usa. 1. Entrar com ssh root@<server-ip>. 2. Atualizar com apt update e apt upgrade -y. 3. Checar recursos com df -h, free -h e htop. 4. Docker com docker ps, docker logs e docker system df. 5. Firewall com ufw allow 22 e ufw enable, mais o firewall do provedor, porque portas publicadas passam por fora do ufw. 6. Um cron semanal de limpeza com image e builder prune, until=168h e flock -n. Uma caixa vermelha avisa para nunca fazer prune de volumes, que podem guardar os dados do seu banco, e uma caixa cinza resume a limpeza nativa do Coolify: diária, limite de disco de 80% e volumes desligados por padrão.](https://cdn.prosamik.com/blogs/basic-linux-vps-commands-self-hosting/linux-vps-commands-docker-cleanup-diagram-20261214.webp)
+
 ## Resposta rápida
 
 Entre com `ssh root@<server-ip>`, rode `apt update && apt upgrade -y`, veja o espaço com `df -h` e a memória com `free -h`, acompanhe os processos com `htop`, liste os contêineres com `docker ps`, leia os logs com `docker logs`, abra só as portas de que você precisa com `ufw` (lembrando que portas publicadas pelo Docker podem passar por cima do ufw) e agende `docker image prune` e uma limpeza do cache de build com cron (nunca limpe volumes no escuro).
