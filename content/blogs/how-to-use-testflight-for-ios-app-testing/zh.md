@@ -18,6 +18,8 @@ TestFlight 是 Apple 官方的测试版分发工具。你把构建版本上传�
 
 ::youtube[NDiRMxNdEX8] TestFlight 使用教程：iOS App 测试完整指南
 
+![示意图：Xcode 把 build 上传到 App Store Connect，处理完成后回答出口合规问题。build 可以不经审核直接发给团队里的内部测试员，也可以在首个 build 通过 Beta App Review 后，通过邮件或公开链接发给外部测试员。大家都在 TestFlight app 里安装，提交反馈和崩溃报告，你修复后再上传一个更高的 build 号。](https://cdn.prosamik.com/blogs/how-to-use-testflight-for-ios-app-testing/testflight-beta-testing-flow-diagram-20261214.webp)
+
 ## 快速回答
 
 1. 从 Xcode 把构建版本上传到 App Store Connect，等待处理完成。
