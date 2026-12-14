@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 会追踪你发布的指南在搜索里的排名和被 AI 
 
 完整的操作细节这里不再重复。装完之后想部署 Next.js 应用，请看[用 Coolify 在 VPS 上托管 Next.js](/blogs/host-nextjs-on-vps-with-coolify)；想对比两家服务商，请看 [Hostinger 与 Hetzner 自托管对比](/blogs/hostinger-vs-hetzner-vps-self-hosting)。
 
+![示意图：把 14 步清单画成一条路线。选择 Hetzner 或 Hostinger，创建 SSH 密钥，创建 Ubuntu LTS 服务器，登录，更新系统，添加非 root 用户，配置两层防火墙，接入 Cloudflare Tunnel，以 root 安装 Coolify，马上创建管理员账号，然后是 DNS、HTTPS、第一个小应用和存到服务器之外的备份。之后 Coolify 可以通过 SSH 添加更多服务器。](https://cdn.prosamik.com/blogs/hetzner-hostinger-vps-coolify-install-checklist/vps-coolify-install-checklist-steps-diagram-20261214.webp)
+
 ## 先说结论
 
 用你的 SSH 密钥创建一台 Ubuntu VPS，更新系统，新建一个非 root 用户，同时配置服务商控制台的防火墙和 `ufw`，前面再套一层 Cloudflare Tunnel，然后以 root 身份运行 Coolify 的官方安装脚本。在 8000 端口打开控制台，马上创建管理员账号，再用 A 记录绑定域名、开启 HTTPS，部署一个应用，最后配好备份。Coolify 文档里的官方安装命令如下：
