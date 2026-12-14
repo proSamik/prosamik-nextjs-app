@@ -18,6 +18,8 @@ Cloudflare Tunnel을 쓰면 인바운드 포트를 하나도 열지 않고 웹 �
 
 준비물은 네임서버가 Cloudflare로 되어 있는 도메인, 무료 Cloudflare 계정, 그리고 아웃바운드 연결이 가능한 컴퓨터예요.
 
+![다이어그램: 노트북, 집 PC, VPS 같은 내 머신에서 cloudflared가 서비스로 돌면서 포트 7844로 Cloudflare 네트워크에 아웃바운드 연결을 열어요. 방문자가 app.example.com을 열면 Cloudflare가 HTTPS, DNS 레코드, Access 정책을 처리하고, 트래픽을 터널로 되돌려 http://localhost:3000의 로컬 서비스로 보내요. 방화벽은 인바운드 트래픽을 전부 막아요.](https://cdn.prosamik.com/blogs/cloudflare-tunnel-guide/cloudflare-tunnel-outbound-connection-diagram-20261214.webp)
+
 ## 먼저 결론부터
 
 Cloudflare 대시보드에서 Networking, Tunnels 순서로 들어가 터널을 만들고, 화면에 나오는 설치 명령을 내 컴퓨터에서 실행해요. 그다음 Published application 경로를 추가해서 호스트명을 `http://localhost:3000` 같은 로컬 주소에 연결하면 돼요. 연결되면 터널이 Healthy로 표시돼요. 공유기나 VPS 방화벽에서 따로 열어야 할 건 없어요.
