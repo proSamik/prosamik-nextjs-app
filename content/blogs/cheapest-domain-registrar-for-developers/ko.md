@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz는 비교 글이 검색에서 몇 위인지, AI 검색에 
 
 현재 가격은 적지 않았어요. 가격은 확장자마다 다르고 자주 바뀌거든요. 2026년 11월 기준으로, 원하는 TLD의 정확한 가격은 각 업체의 가격 페이지에서 확인하세요. 제가 확인한 건 각 업체가 가격을 어떤 구조로 매기는지예요.
 
+![다이어그램: 먼저 내 TLD의 갱신 가격을 비교하고, 첫해 가격과 갱신 비용, WHOIS 프라이버시를 도메인을 보유할 기간만큼 더해요. 그다음 DNS가 Cloudflare에 있고 원가로 사고 싶다면 Cloudflare, 무료 프라이버시와 무료 DNS, 이전 시 1년 갱신을 원하면 Porkbun, 이미 도메인이 있다면 Namecheap을 골라요. 어느 쪽이든 네임서버는 Cloudflare로 지정해요.](https://cdn.prosamik.com/blogs/cheapest-domain-registrar-for-developers/domain-registrar-choice-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 개발자로서 제 순위는 1위 Spaceship, 2위 Cloudflare, 3위 Porkbun, 4위 Namecheap이에요. 어디까지나 제 개인 순위이고, 가격 벤치마크는 아니에요. Cloudflare가 높은 건 DNS, 네임서버, R2가 좋아서지, 등록이 항상 가장 싸서가 아니에요. 순위보다 중요한 규칙이 하나 있어요. 등록 업체와 DNS 호스트는 달라도 되니까, 어디서 사든 네임서버만 Cloudflare로 돌리면 돼요.
