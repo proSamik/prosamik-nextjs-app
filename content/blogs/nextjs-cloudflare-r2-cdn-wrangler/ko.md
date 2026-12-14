@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz는 가이드 글의 검색 순위와 AI 검색에서의 �
 
 이 글에서는 두 단계를 모두 다뤄요. 1단계는 대부분의 앱에 필요한 단순한 구성이에요. 2단계는 `assetPrefix` 패턴인데, 손이 더 가고 걸리는 부분도 더 날카로워요. 준비물은 DNS를 Cloudflare에서 관리하는 도메인이 있는 Cloudflare 계정, Node.js, 그리고 이미 만들어 둔 Next.js 앱이에요.
 
+![다이어그램: 레벨 1은 이미지예요. wrangler r2 object put --remote가 버전이 붙은 파일 이름과 immutable 캐시 헤더로 R2 버킷 my-bucket에 업로드하고, 커스텀 도메인 cdn.example.com으로 서빙해요. 이 호스트는 next/image의 remotePatterns에서 허용해요. --remote가 없으면 파일이 로컬 시뮬레이터에 들어가고 공개 URL은 404를 돌려줘요. 레벨 2는 assetPrefix를 쓰는 _next/static이에요. Docker 빌드가 경로, SHA-256, MIME이 담긴 매니페스트를 만들고, releases/<release>/_next/static에 업로드한 뒤 바이트, MIME, CORS, 캐시 HIT를 검증하고, assetPrefix를 릴리스 프리픽스로 둔 이미지를 배포해요. 검증이 실패하면 배포도 실패하고 이전 버전이 계속 서빙해요. 오래된 릴리스는 지우지 않으니 롤백은 재배포로 끝나요.](https://cdn.prosamik.com/blogs/nextjs-cloudflare-r2-cdn-wrangler/nextjs-cloudflare-r2-cdn-asset-prefix-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 1. 버킷을 만들고 커스텀 도메인을 연결해요.
