@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 通过网页应用、REST API 和 MCP 追踪关键词排�
 
 命令来自 Ubuntu 的 OpenSSH 文档和标准的 OpenSSH 工具，我在 2026-11-17 核对过。我自己没有在 Linux 虚拟机上跑过这套流程，实际操作过的是用 SSH 连接 Windows 11 的 UTM 虚拟机，详见 [如何从 Mac 通过 SSH 连接 Windows 虚拟机](/blogs/ssh-into-windows-vm-from-mac)。
 
+![示意图：在 Mac 上，MCP 客户端或 curl 访问 http://127.0.0.1:5200/mcp。ssh -N -L 把 Mac 的 5200 端口通过 22 端口的 SSH 转发到 Ubuntu 虚拟机的 ssh.service，在 drop-in 文件里设好 PasswordAuthentication no 之后它只接受密钥。隧道的终点是虚拟机回环地址 127.0.0.1:5200，computer-use-linux 在那里带着 bearer token 监听。网络上只能访问到 22 端口。](https://cdn.prosamik.com/blogs/ssh-into-linux-vm-from-mac/ssh-linux-vm-localhost-tunnel-diagram-20261214.webp)
+
 ## 快速回答
 
 1. 在 Ubuntu 上：`sudo apt install -y openssh-server && sudo systemctl enable --now ssh`
