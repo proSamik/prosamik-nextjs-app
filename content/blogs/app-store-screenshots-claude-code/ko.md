@@ -302,7 +302,7 @@ Mirror Howl과 Panda Stream은 오픈 소스예요. 써 보려면 Mirror Howl은
 
 ## 6단계: 헤더와 검색 결과 동영상 기획하기
 
-제품 페이지 헤더와 검색 결과 에셋은 정지 이미지일 수도, 짧은 동영상일 수도 있어요. 저는 앱 네 개 모두 동영상으로 만들었어요. 3840x1646의 6초짜리 헤더와 1920x1280의 5초짜리 검색 결과 동영상이고, 둘 다 반복 재생돼요. Viral Captions는 정지 헤더와 검색 동영상으로 먼저 나갔고, 나머지 앱 세 개는 둘 다 동영상이에요.
+제품 페이지 헤더와 검색 결과 에셋은 정지 이미지일 수도, 짧은 동영상일 수도 있어요. 저는 앱 네 개 모두 동영상으로 만들었어요. 3840x1646의 6초짜리 헤더와 1920x1280의 5초짜리 검색 결과 동영상이에요. Viral Captions는 정지 헤더와 검색 동영상으로 먼저 나갔고, 나머지 앱 세 개에 헤더 동영상이 생긴 뒤 Viral Captions의 정지 헤더도 동영상으로 바꿨어요.
 
 ### UI가 아니라 결과를 보여 주기
 
@@ -327,11 +327,11 @@ Mirror Howl과 Panda Stream은 오픈 소스예요. 써 보려면 Mirror Howl은
 
 ### 네 가지 결과물
 
-Viral Captions는 예전 정지 헤더를 그대로 두고, 검색 동영상은 캡션 스타일 벽이에요.
+Viral Captions는 "tap"을 누르고 나서 캡션 스타일이 차례로 나타나고, 검색 동영상은 캡션 스타일 벽이에요.
+
+![Viral Captions 헤더 동영상 애니메이션이에요. Subclip 로고와 "Add viral captions in one tap"이 가운데에서 시작하고, 노란 3D 손가락이 물결과 함께 "tap"이라는 단어를 눌러요. 텍스트가 위쪽으로 미끄러지듯 올라가고, 크리에이터가 나오는 세로형 캡션 스타일 동영상 7개가 왼쪽에서 오른쪽으로 하나씩 나타나요("building with Subclip", "If your videos", "feel boring", 더 큰 가운데 카드의 "Dynamic Captions", "moments people REMEMBER", "right captions can", "that already look good feel native"). 마지막에는 모든 카드가 살짝 커졌다 돌아오면서 함께 반짝여요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-header-video-20261213.webp)
 
 ![Viral Captions 검색 결과 동영상 애니메이션이에요. Subclip 로고와 "Add viral captions in one tap"은 위쪽에 고정돼 있고, 그 아래로 실제 캡션 스타일 카드 7열이 번갈아 위아래로 스크롤되면서 5초 루프가 끊김 없이 이어져요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.webp)
-
-![3840x1646 Viral Captions 헤더 이미지를 축소해 보여 줘요. 위쪽 가운데에 Subclip 로고와 워드마크, 그 아래 "Add viral captions in one tap", 동심원 물결 두 개와 함께 "tap"을 누르는 노란 3D 손가락, 그리고 크리에이터가 나오는 캡션 스타일 카드 7장이 한 줄로 있어요. 카드에는 "building with Subclip", 더 큰 가운데 카드의 "Dynamic Captions", "moments people REMEMBER" 같은 캡션이 있어요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/header-asset-20261213.webp)
 
 AI Video Editor는 프롬프트가 입력되고 그 결과로 편집된 영상이 나오는 모습을 보여 줘요.
 
@@ -351,7 +351,7 @@ Panda Stream은 iPad가 만들어 내는 라이브 스트림을 보여 줘요.
 
 ![Panda Stream 검색 결과 동영상 애니메이션이에요. 왼쪽에 Panda Stream 아이콘, 큰 글씨의 "Your iPad", "is the streaming studio"가 있고, 오른쪽에서 빨간 LIVE 배지가 달린 라이브 스트림 카드 두 열이 끝없이 위로 스크롤돼요. 구석에 카메라가 있는 Mac 화면, 나란히 놓은 장면, AI 아바타 클로즈업, Mac 화면 위의 돋보기 렌즈, "Be right back" 카드가 있어요.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.webp)
 
-프레임 단위로 넘겨 보고 싶다면 각각 작은 MP4도 있어요. AI Video Editor [헤더](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-header-video-20261213.mp4)와 [검색](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-search-video-20261213.mp4), Mirror Howl [헤더](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-header-video-20261213.mp4)와 [검색](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-search-video-20261213.mp4), Panda Stream [헤더](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-header-video-20261213.mp4)와 [검색](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.mp4), Viral Captions [검색](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.mp4)이에요.
+프레임 단위로 넘겨 보고 싶다면 각각 작은 MP4도 있어요. AI Video Editor [헤더](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-header-video-20261213.mp4)와 [검색](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-search-video-20261213.mp4), Mirror Howl [헤더](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-header-video-20261213.mp4)와 [검색](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-search-video-20261213.mp4), Panda Stream [헤더](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-header-video-20261213.mp4)와 [검색](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.mp4), Viral Captions [헤더](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-header-video-20261213.mp4)와 [검색](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.mp4)이에요.
 
 ### 편집 가능한 프로젝트로 열기
 
@@ -549,6 +549,33 @@ tl.to(["#l2", "#l3", "#l4", "#l5"], { opacity: 0, duration: 0.45 }, 4.9);
 ```
 
 마지막에 AC를 누르는 건 보기 좋은 장면만이 아니에요. 화면을 첫 프레임 상태로 되돌려서 루프가 이어지게 하는 장치예요.
+
+### 패턴 6: 탭, 카드가 하나씩 도착, 그리고 반짝임
+
+Viral Captions 헤더는 "in one tap"을 짧은 이야기로 보여 줘요. 첫 1초 동안 로고와 헤드라인이 가운데에 있고, 손이 물결과 함께 "tap"이라는 단어를 눌러요. 그다음 텍스트가 위쪽으로 미끄러지듯 올라가고, 캡션 동영상 7개가 왼쪽에서 오른쪽으로 하나씩 들어오고, 마지막에 모든 카드가 살짝 커졌다 돌아오면서 함께 반짝여요. 끊김 없는 루프가 아니라 이야기라서, App Store가 다시 재생하면 탭부터 새로 시작해요.
+
+타임라인을 줄인 스케치예요(실제 레이어 소스 그대로는 아니에요).
+
+```js
+const CARDS = ["#c0", "#c1", "#c2", "#c3", "#c4", "#c5", "#c6"]; // left to right
+tl.fromTo("#hand", { scale: 1 }, { scale: 0.9, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, 0.5);
+tl.fromTo("#ripple", { scale: 0.6, opacity: 0.8 }, { scale: 1.6, opacity: 0, duration: 0.5, immediateRender: false }, 0.6);
+tl.to("#hand", { opacity: 0, duration: 0.2 }, 1.0);
+tl.to("#title", { y: -340, duration: 0.6, ease: "power3.inOut" }, 1.0);             // text glides to the top
+CARDS.forEach((c, i) => tl.fromTo(c, { opacity: 0, y: 60, scale: 0.92 },           // cards arrive one by one
+  { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, 1.5 + i * 0.25));
+tl.to(CARDS, { scale: 1.04, duration: 0.3, ease: "sine.out" }, 4.9)                 // shine together
+  .to(CARDS, { scale: 1, duration: 0.4, ease: "sine.inOut" }, 5.2);
+tl.fromTo(CARDS.map((c) => c + " .sheen"), { x: "-120%" }, { x: "220%", duration: 0.7, ease: "power2.inOut", immediateRender: false }, 4.9);
+tl.set({}, {}, 6);
+```
+
+공유한 [Viral Captions 프로젝트](https://www.subclip.app/showcase/o66Hn37)(3840x2160) 안의 HyperFrames 레이어를 고쳐서 만들었고, 4K로 렌더링한 다음 가운데에서 헤더 띠를 잘라 냈어요.
+
+```bash
+ffmpeg -i render-4k.mp4 -vf crop=3840:1646:0:257 -an -c:v libx264 -preset slow -crf 16 \
+  -pix_fmt yuv420p -movflags +faststart header-video-3840x1646.mp4
+```
 
 ### 피드백으로 고치기
 
@@ -835,7 +862,7 @@ Stop there and show me the 6 PNGs. Do not upload anything to App Store Connect.
 
 ### App Store 스크린샷, 헤더, 검색 동영상은 어떤 크기여야 하나요?
 
-이번 작업 기준으로 iPhone 스크린샷은 1290x2796(6.9인치 세트), iPad 스크린샷은 13인치 세트용 2732x2048, 헤더는 3840x1646(Viral Captions는 PNG, 나머지 앱 세 개는 6초 동영상)이고 핵심 내용은 x 1097~2743, y 493~1154 안전 영역 안에 둬요. 검색 결과 동영상은 1920x1280(최대 3840x2560)의 3:2예요. 동영상은 H.264, yuv420p, 30 fps이고 오디오 트랙이 없어요. Apple이 바꾸기도 하니까, 내보내기 전에 App Store Connect에서 최신 목록을 확인하세요.
+이번 작업 기준으로 iPhone 스크린샷은 1290x2796(6.9인치 세트), iPad 스크린샷은 13인치 세트용 2732x2048, 헤더는 3840x1646(앱 네 개 모두 6초 동영상, Viral Captions는 처음엔 PNG였어요)이고 핵심 내용은 x 1097~2743, y 493~1154 안전 영역 안에 둬요. 검색 결과 동영상은 1920x1280(최대 3840x2560)의 3:2예요. 동영상은 H.264, yuv420p, 30 fps이고 오디오 트랙이 없어요. Apple이 바꾸기도 하니까, 내보내기 전에 App Store Connect에서 최신 목록을 확인하세요.
 
 ### App Store 스크린샷에 AI로 만든 사람과 손을 써도 되나요?
 
