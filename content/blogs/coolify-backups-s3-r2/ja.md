@@ -18,6 +18,8 @@ Coolify はデータベースのバックアップを、データベースと同
 
 私は自分のアプリで、公開用の静的アセットを独自ドメインで配信するために Cloudflare R2 を使っています。詳しくは [Next.js と Cloudflare R2 で作る CDN](/blogs/nextjs-cloudflare-r2-cdn-wrangler) にまとめました。この記事で使うバックアップ用バケットは、それとは別のプライベートなバケットを想定しています。Coolify の手順は、Coolify と Cloudflare の公式ドキュメントに沿っています。自分のバックアップの費用や容量については触れていません。
 
+![図:Coolifyサーバー上で、データベースからバックアップスケジュールが動き、/data/coolify/backupsにローカルコピーを残しつつ、S3ストレージ経由でプライベートなR2バケットへアップロードします。下段は4つの手順です。バケットとそのバケット限定のR2 APIトークンを作る、Storage > New storageでストレージを追加して検証する、バックアップスケジュールで選ぶ、そしてバックアップを実行し、バケットを確認し、検証用データベースに1つ復元します。](https://cdn.prosamik.com/blogs/coolify-backups-s3-r2/coolify-backups-r2-offsite-diagram-20261214.webp)
+
 ## 先に結論
 
 プライベートな R2 バケットを作り、そのバケットだけに範囲を絞った Object Read and Write 権限の R2 API トークンを発行します。Coolify で **Storage** を開き、**New storage** を選んで **Type** は **S3** のままにし、バケット・エンドポイント・キーを入力して **Validate Connection & Continue** を押します。そのあと、データベースのバックアップスケジュールでそのストレージを選べば完了です。
