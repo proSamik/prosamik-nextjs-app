@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz는 웹 분석 도구만으로는 안 보이는 SEO와 AI �
 
 누구에게나 맞는 최고의 분석 도구는 없어요. 결국 무엇을 알고 싶은지에 달려 있거든요. 방문자가 몇 명인지, 제품 안에서 뭘 하는지, 어디서 빠져나가는지, 검색에서 페이지가 얼마나 잘 나오는지에 따라 답이 달라져요. 이 글에서는 빠르게 고르고 나중에 갈아탈 수도 있도록, 고르는 순서와 짧은 비교표를 정리했어요.
 
+![다이어그램: 질문 여섯 개가 각각 답을 주는 도구로 이어져요. 방문 수와 유입 경로는 Plausible이나 Umami, 또는 Google Analytics. 어떤 기능을 쓰는지, 가입 중 어디서 이탈하는지, 사용자가 실제로 무엇을 했는지는 PostHog의 이벤트, 퍼널, 세션 리플레이. 검색 유입을 만드는 검색어는 Google Search Console, 나를 인용하는 AI 답변은 AI 가시성 트래커가 맡아요.](https://cdn.prosamik.com/blogs/best-analytics-tool-for-developers-self-hosted/analytics-tool-decision-by-question-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 단순한 블로그라면 Plausible이나 Umami처럼 가볍고 개인정보를 덜 건드리는 도구면 충분해요. 회원 가입과 기능이 있는 제품이라면 이벤트, 퍼널, 리플레이가 되는 PostHog를 쓰세요. Google Analytics는 광고나 Search 연동이 꼭 필요할 때만 남겨 두세요. 어떤 도구를 쓰든 검색 데이터는 Google Search Console에서 같이 보세요.
