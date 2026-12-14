@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz показывает, как твои гайды ранж�
 
 Из моего опыта: управление DNS и nameserver у Cloudflare — лучшее из всего, что я пробовал. Купив домен у любого регистратора, можно бесплатно направить nameserver на Cloudflare, а он тебе всё равно понадобится для R2-бакетов. См. [сравнение регистраторов](/blogs/cheapest-domain-registrar-for-developers) и [R2 с Wrangler для Next.js](/blogs/nextjs-cloudflare-r2-cdn-wrangler).
 
+![Схема: ИИ-агент работает с ограниченным API-токеном CLOUDFLARE_API_TOKEN, который действует на одну зону и имеет срок действия. Через него агент использует Wrangler CLI для R2 buckets и Workers и Cloudflare API для DNS records. Ниже каждая команда относится к одному уровню: Read без подтверждения, Reversible с подтверждением для продакшена, Destructive ждёт явного «да».](https://cdn.prosamik.com/blogs/ai-agent-control-cloudflare-wrangler/ai-agent-cloudflare-wrangler-token-tiers-diagram-20261214.webp)
+
 ## Если коротко
 
 Создай Cloudflare API-токен только с теми правами, которые нужны для задачи, экспортируй его как `CLOUDFLARE_API_TOKEN` в оболочке агента и проверь командой `npx wrangler whoami`. Начни с команд на чтение (`r2 bucket list`, `versions list`, `secret list`). `deploy`, `secret put` и правки DNS считай обратимыми, но всё равно спрашивай. Команды `delete` разрушительные: нужно твоё явное разрешение.
