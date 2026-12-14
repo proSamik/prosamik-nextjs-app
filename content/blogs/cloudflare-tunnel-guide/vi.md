@@ -18,6 +18,8 @@ Cloudflare Tunnel cho phép một máy public web app, SSH server hay remote des
 
 Bạn cần một domain đã trỏ nameserver về Cloudflare, một tài khoản Cloudflare miễn phí và một máy có thể tạo kết nối outbound.
 
+![Sơ đồ: trên máy của bạn, dù là laptop, PC ở nhà hay VPS, cloudflared chạy như một service và mở kết nối đi ra qua port 7844 tới mạng Cloudflare. Khách truy cập app.example.com, Cloudflare lo HTTPS, bản ghi DNS và chính sách Access, rồi gửi traffic ngược qua tunnel tới service local ở http://localhost:3000. Firewall chặn toàn bộ traffic đi vào.](https://cdn.prosamik.com/blogs/cloudflare-tunnel-guide/cloudflare-tunnel-outbound-connection-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Trong dashboard Cloudflare, vào Networking, Tunnels, tạo tunnel, chạy lệnh cài đặt mà dashboard hiện ra trên máy của bạn, rồi thêm một route Published application để map hostname tới một địa chỉ local như `http://localhost:3000`. Khi kết nối xong, tunnel sẽ hiện Healthy. Bạn không cần mở gì trên router hay firewall của VPS.
