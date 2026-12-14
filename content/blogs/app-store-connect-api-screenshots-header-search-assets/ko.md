@@ -1,16 +1,16 @@
 ---
 title: App Store Connect API로 App Store 스크린샷, 헤더, 검색 결과 에셋 올리는 법
 seoTitle: API로 App Store 헤더와 스크린샷 올리는 법
-description: App Store Connect API로 iPhone·iPad 스크린샷, iOS 27 제품 페이지 헤더, 검색 결과 동영상을 올리는 방법을 실제로 쓴 Node 스크립트와 함께 정리했어요.
+description: App Store Connect API로 iPhone, iPad 스크린샷, iOS 27 제품 페이지 헤더, 검색 결과 동영상을 올리는 방법을 실제로 쓴 Node 스크립트와 함께 정리했어요.
 category: Apple App Store
 publishedAt: 2026-12-13T23:35:00+05:30
-updatedAt: 2026-12-13T23:35:00+05:30
+updatedAt: 2026-12-14T13:00:00+05:30
 order: 178
 readTime: 17 min
 primaryKeyword: app store header image
 keywords: [app store header image, app store connect api screenshots, upload screenshots app store connect api, app store search results asset, appAssetLibraryPlacements, product page header asset, app store connect asset library api, appScreenshotSets api, ios 27 product page header, app store search results video, APP_IPHONE_67 display type, app store connect openapi spec, app store 헤더 이미지, app store connect api 스크린샷, app store connect api 스크린샷 업로드, app store 검색 결과 에셋, ios 27 제품 페이지 헤더, app store 검색 결과 동영상]
 related: [app-store-screenshots-claude-code, launch-ios-app-app-store-connect-api-agent, app-store-connect-api-automation-use-cases, how-to-create-app-store-screenshots-figma]
-subclipBlurb: 이 가이드의 앱은 Subclip의 iPhone·iPad용 Viral Captions예요. Subclip으로 짧은 화면 영상을 녹화하고 편집해서 검색 결과 에셋으로 만들 수도 있어요.
+subclipBlurb: 이 가이드의 앱은 Subclip의 iPhone, iPad용 Viral Captions예요. Subclip으로 짧은 화면 영상을 녹화하고 편집해서 검색 결과 에셋으로 만들 수도 있어요.
 rankizzBlurb: Rankizz는 새 스크린샷과 헤더를 출시한 뒤 앱 랜딩 페이지와 스토어 관련 가이드가 Google에서 어떤 순위에 오르고 AI 검색에 인용되는지 추적해요.
 ---
 
@@ -46,7 +46,7 @@ iOS 27은 App Store에 앱을 보여 주는 크리에이티브 에셋을 두 개
 
 저희 헤더에는 Subclip 로고와 워드마크, "Add viral captions in one tap" 문구, 캡션 스타일 카드 7장, 그리고 "tap"이라는 단어를 누르는 손가락이 들어갔어요. 중요한 건 전부 가운데 1646x661 안전 영역 안에 있어요.
 
-![Viral Captions의 3840x1646 App Store 제품 페이지 헤더를 축소해 보여 줘요. 위쪽에 Subclip 로고와 파란색·청록색 워드마크, "Add viral captions in one tap" 헤드라인이 있고, 크리에이터가 말하는 세로형 캡션 스타일 카드 7장이 한 줄로 놓여 있어요. 가운데 카드의 "Dynamic Captions"를 비롯해 "moments people REMEMBER", "right captions can", "If your videos", "building with Subclip", "that already look good feel native"가 보이고, 노란 3D 손가락이 "tap"이라는 단어를 누르고 있어요](https://cdn.prosamik.com/blogs/app-store-connect-api-screenshots-header-search-assets/header-asset-20261213.webp)
+![Viral Captions의 3840x1646 App Store 제품 페이지 헤더를 축소해 보여 줘요. 위쪽에 Subclip 로고와 파란색과 청록색 워드마크, "Add viral captions in one tap" 헤드라인이 있고, 크리에이터가 말하는 세로형 캡션 스타일 카드 7장이 한 줄로 놓여 있어요. 가운데 카드의 "Dynamic Captions"를 비롯해 "moments people REMEMBER", "right captions can", "If your videos", "building with Subclip", "that already look good feel native"가 보이고, 노란 3D 손가락이 "tap"이라는 단어를 누르고 있어요](https://cdn.prosamik.com/blogs/app-store-connect-api-screenshots-header-search-assets/header-asset-20261213.webp)
 
 검색 결과 에셋은 1920x1280, 30fps, 정확히 5.0초짜리 동영상이고 오디오 트랙이 없어요. 위에는 로고와 헤드라인이 있고, 아래에는 캡션 카드 7열이 벽처럼 세로로 스크롤돼요. 열마다 번갈아 위아래로 움직여요. 각 열은 5초 동안 정확히 한 주기만큼 움직여서, 마지막 프레임이 첫 프레임과 같아지고 루프가 끊김 없이 이어져요.
 
@@ -138,7 +138,7 @@ for (const l of locs.data) {
 
 ### 디스플레이 유형과 크기
 
-디스플레이 유형에 따라 Apple이 받아 주는 픽셀 크기가 정해져요. 요즘 iPhone·iPad 앱이라면 이 두 개면 충분해요.
+디스플레이 유형에 따라 Apple이 받아 주는 픽셀 크기가 정해져요. 요즘 iPhone, iPad 앱이라면 이 두 개면 충분해요.
 
 | 기기 | 디스플레이 유형 | 올린 크기 |
 | --- | --- | --- |
@@ -253,7 +253,7 @@ for (const r of set.relationships?.appScreenshots?.data || []) {
 ### 흐름
 
 1. `GET /v1/apps/{id}/assetLibrary`가 라이브러리 ID(유형 `appAssetLibraries`)를 돌려줘요.
-2. `category: "CREATIVE_ASSETS"`, `fileName`, `fileSize`, 선택 사항인 `referenceName`, 그리고 `assetLibrary` 관계를 넣어 `POST /v1/appAssetLibraryImages`나 `POST /v1/appAssetLibraryVideos`를 보내요. 응답에 `uploadOperations`가 들어 있어요.
+2. `category: "CREATIVE_ASSETS"`, `fileName`, `fileSize`, `referenceName`, 그리고 `assetLibrary` 관계를 넣어 `POST /v1/appAssetLibraryImages`나 `POST /v1/appAssetLibraryVideos`를 보내요. 응답에 `uploadOperations`가 들어 있어요. `referenceName`은 다시 쓸 수 없으니, 업로드마다 새 이름을 주세요.
 3. 스크린샷과 똑같이 파트마다 `PUT`해요.
 4. `uploaded: true`로 `PATCH /v1/appAssetLibraryImages/{id}`(또는 `Videos`)를 보내요. 이 레코드에는 체크섬 필드가 없어요.
 5. `state`가 `AWAITING_UPLOAD`와 `UPLOAD_COMPLETE`를 벗어날 때까지 에셋에 `GET`을 보내 폴링해요. 저희는 두 파일 모두 `PREPARE_FOR_SUBMISSION`이 됐어요. `FAILED`에는 `stateDetails`가 같이 와요.
@@ -295,7 +295,8 @@ const jobs = [
         category: 'CREATIVE_ASSETS',
         fileName: name,
         fileSize: buf.length,
-        referenceName: `My App 2.0 ${j.rel === 'image' ? 'header' : 'search results'}`,
+        // must be new for every upload: a reused reference name is rejected
+        referenceName: `My App 2.0 ${j.rel === 'image' ? 'header' : 'search results'} ${new Date().toISOString().slice(0, 10)}`,
       },
       relationships: { assetLibrary: { data: { type: 'appAssetLibraries', id: lib.id } } },
     } })).data;
@@ -345,12 +346,29 @@ const jobs = [
 
 | 레코드 | 본 상태 | 의미 |
 | --- | --- | --- |
-| 업로드 후 이미지·동영상 에셋 | `PREPARE_FOR_SUBMISSION` | 처리가 끝나 준비된 상태로, 버전을 기다려요 |
+| 업로드 후 이미지와 동영상 에셋 | `PREPARE_FOR_SUBMISSION` | 처리가 끝나 준비된 상태로, 버전을 기다려요 |
 | 두 placement | `ACTIVE` | localization에 붙었어요 |
 
 솔직하게 짚고 갈 점이 하나 있어요. 스펙 4.6.1의 placement 상태 enum에는 `ASSET_PROCESSING`, `FAILED`, 그리고 `PARENT_*` 상태(`PARENT_PREPARE_FOR_SUBMISSION`, `PARENT_READY_FOR_REVIEW`, `PARENT_WAITING_FOR_REVIEW`, `PARENT_IN_REVIEW`, `PARENT_APPROVED`)만 있고 `ACTIVE`는 없어요. 그런데도 저희 응답에는 `ACTIVE`라고 나왔어요. 그러니 `FAILED`가 아닌 placement 상태는 성공으로 보고, 원래 값을 로그로 남겨 두세요.
 
 헤더와 검색 결과 에셋은 버전과 함께 심사를 받아요. 따로 제출하는 절차는 없고, 저희 스크립트도 아무것도 제출하지 않았어요. 이후 단계의 에셋 상태(`READY_FOR_REVIEW`, `WAITING_FOR_REVIEW`, `IN_REVIEW`, `ACCEPTED`, `APPROVED`, `REJECTED`)는 심사 중인 버전을 따라가요.
+
+### 이미 배치한 헤더나 검색 에셋 교체하기
+
+버전의 헤더나 검색 결과 에셋을 바꾸려면(예: 디자인을 새로 한 뒤), 새 것을 추가하기 전에 같은 유형의 예전 placement를 지우세요. 예전 파일은 에셋 라이브러리에 남고, placement만 사라져요. 스크립트의 6단계 전에 이걸 실행하세요.
+
+```js
+// remove this localization's existing placement of the same type, then place the new asset
+const placementType = 'APP_STORE_SEARCH_RESULTS_ASSET'; // or 'PRODUCT_PAGE_HEADER_ASSET'
+const old = (await api('GET', `/v1/appStoreVersionLocalizations/${LOC}/placements?limit=50`)).data
+  .filter((p) => p.attributes.placementType === placementType);
+for (const p of old) {
+  await api('DELETE', `/v1/appAssetLibraryPlacements/${p.id}`);
+  console.log('removed old placement', p.id);
+}
+```
+
+저희는 이 방법으로 앱 세 개의 첫 검색 결과 동영상과 헤더 동영상을 새 버전으로 바꿨어요. 새 파일은 새 `referenceName`으로 올리세요. 예전 이름을 다시 쓰면 거부돼요. 초안 버전을 찾고 placement 교체까지 한 번에 하는, 실제로 돌린 전체 스크립트는 [Claude Code로 App Store 스크린샷, 헤더, 검색 동영상을 만든 방법](/blogs/app-store-screenshots-claude-code)에 있어요.
 
 ### 같은 API로 할 수 있는 다른 것들
 
@@ -423,7 +441,7 @@ grep -o '"PRODUCT_PAGE_HEADER_ASSET"' openapi.oas.json | head -1
 
 ## 올리기 전에 실기기 화면 확인하기
 
-스크린샷은 실제 앱을 보여 줘야 해요. 그러니 화면을 중심으로 디자인하기 전에 실제 iPhone이나 iPad에서 캡처하고 확인하세요. [Mirror Howl](/projects/mirror-howl)(https://github.com/proSamik/mirror-howl 에서 오픈 소스로 공개)은 실제 iPhone이나 iPad 화면을 Mac에 띄우는 저희 Mac 앱이자 MCP 서버예요. 에이전트가 앱을 열고, 탭·스와이프·입력으로 이동하고, 화면 텍스트를 읽고, 스크린샷을 찍을 수 있어요. 깔끔한 최신 캡처를 얻고, UI 버그가 스토어에 올라가기 전에 잡을 때 저희가 추천하는 방법이에요. 저희 iPad 내보내기 화면에는 아직 "On this iPhone"이라고 적혀 있었는데, 이건 이미지가 아니라 코드에서 고칠 문제예요.
+스크린샷은 실제 앱을 보여 줘야 해요. 그러니 화면을 중심으로 디자인하기 전에 실제 iPhone이나 iPad에서 캡처하고 확인하세요. [Mirror Howl](/projects/mirror-howl)(https://github.com/proSamik/mirror-howl 에서 오픈 소스로 공개)은 실제 iPhone이나 iPad 화면을 Mac에 띄우는 저희 Mac 앱이자 MCP 서버예요. 에이전트가 앱을 열고, 탭, 스와이프, 입력으로 이동하고, 화면 텍스트를 읽고, 스크린샷을 찍을 수 있어요. 깔끔한 최신 캡처를 얻고, UI 버그가 스토어에 올라가기 전에 잡을 때 저희가 추천하는 방법이에요. 저희 iPad 내보내기 화면에는 아직 "On this iPhone"이라고 적혀 있었는데, 이건 이미지가 아니라 코드에서 고칠 문제예요.
 
 ## 문제 해결
 
@@ -435,6 +453,8 @@ grep -o '"PRODUCT_PAGE_HEADER_ASSET"' openapi.oas.json | head -1
 | 작은 iPhone에 예전 6.5인치 스크린샷이 계속 보여요 | 더 작은 세트가 있어서 Apple이 6.9인치 세트를 줄여 쓰지 않아요 | 6.9인치 슬라이드를 모든 기기에 보이게 하려면 작은 세트를 지우세요 |
 | Apple 문서 페이지를 fetch 도구나 에이전트로 가져오면 비어 있어요 | 문서가 JavaScript로 렌더링돼요 | OpenAPI 스펙 zip을 내려받아 grep하세요 |
 | 커밋 직후에도 에셋이 AWAITING_UPLOAD나 UPLOAD_COMPLETE로 나와요 | Apple 쪽에서 처리하는 데 시간이 조금 걸려요 | 한 번만 확인하지 말고 기다리면서 폴링하세요(저희는 6초 간격으로 최대 40번). 처리는 계속 진행돼요 |
+| 같은 `referenceName`으로 올린 두 번째 업로드가 거부돼요 | 에셋 라이브러리에서는 reference name을 다시 쓸 수 없어요 | 업로드마다 새 `referenceName`을 쓰세요. 예를 들어 날짜나 "v2"를 넣어요 |
+| 새 헤더나 검색 에셋으로 이미 배치된 것을 교체해야 해요 | localization에 그 유형의 placement가 이미 있어요 | `GET /v1/appStoreVersionLocalizations/{id}/placements`, 그다음 같은 유형에 `DELETE /v1/appAssetLibraryPlacements/{id}`, 그다음 새 에셋을 배치하세요 |
 
 ## 보안
 
