@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz trackt Rankings und KI-Zitate. Die Browser-Erweiterungen z
 
 Strukturierte Daten sind maschinenlesbares JSON in deiner Seite, das beschreibt, was die Seite ist: ein Artikel, eine Liste mit Fragen und Antworten, ein Breadcrumb-Pfad. Suchmaschinen verstehen damit deine Seiten besser, und gut strukturierte Seiten geben KI-Systemen saubere Passagen zum Zitieren. Hier zeige ich dir, wie du es in Next.js einbaust und was du lassen solltest.
 
+![Diagramm: Aus dem Frontmatter und der sichtbaren FAQ entstehen drei Schemas aus denselben Daten: Article oder BlogPosting, BreadcrumbList und FAQPage, aber nur, wenn die FAQ sichtbar ist. Alle drei landen in einem serverseitig gerenderten script-Tag vom Typ application/ld+json, mit escaptem <. Google versteht damit die Seite, auch wenn FAQ-Rich-Results eingeschränkt sind, und KI-Parser bekommen klare Frage-Antwort-Paare. Prüfe mit dem Rich Results Test und danach dem Schema Markup Validator, und markiere nur auf, was Leser sehen.](https://cdn.prosamik.com/blogs/faq-schema-json-ld-nextjs-ai-citations/nextjs-json-ld-faq-schema-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 Rendere in deiner Seitenkomponente ein `<script type="application/ld+json">`-Tag für `Article`, `BreadcrumbList` und, wenn die Seite ein sichtbares FAQ hat, `FAQPage`. Die Daten müssen zu dem passen, was Leser sehen. Validiere sie mit Googles Rich-Results-Test und dem Schema Markup Validator.
