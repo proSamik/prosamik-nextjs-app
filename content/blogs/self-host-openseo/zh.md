@@ -18,6 +18,8 @@ OpenSEO 是一个开源的 SEO 平台，采用 MIT 许可证，可以自己部�
 
 这篇文章讲的是项目官方自托管文档里的 Docker Compose 方案。我自己没有实际跑过这套安装，下面的内容全部来自官方仓库文档，没能验证的地方我都会标出来。
 
+![示意图：浏览器或 MCP 客户端通过支持 HTTPS 和 WebSockets 的反向代理登录，代理转发到 Docker Compose 里监听 127.0.0.1:3001 的 Nginx。Nginx 把请求交给 web 和 crawl-gateway，它们要等 init 跑完迁移，旁边是 runtime 和保存密钥的 config 卷。web 用你的密钥从 DataForSEO API 拉取 SEO 数据。第一个注册的账号成为管理员。](https://cdn.prosamik.com/blogs/self-host-openseo/openseo-docker-compose-setup-diagram-20261214.webp)
+
 ## 快速回答
 
 克隆仓库，把 `COMPOSE_FILE` 指向 `deploy/standalone/compose.yaml`，复制示例 env 文件，填好 `STORAGE_SECRET_KEY` 和 `DATAFORSEO_API_KEY`，然后执行 `docker compose pull` 和 `docker compose up -d`。等 `init` 日志里出现 `OpenSEO initialized and ready.`，再打开 3001 端口。第一个注册的账号就是管理员。
