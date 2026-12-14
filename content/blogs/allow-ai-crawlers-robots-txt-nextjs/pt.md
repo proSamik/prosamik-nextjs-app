@@ -16,6 +16,8 @@ rankizzBlurb: O Rankizz acompanha rankings e citações em IA, e suas extensões
 
 As empresas de IA rodam crawlers com seus próprios user agents, e o seu `robots.txt` decide quais deles podem ler suas páginas. Muitos sites bloqueiam esses crawlers sem querer, por causa de um template copiado ou de uma opção de "proteção contra bots" do CDN. Este guia mostra como escolher de propósito, escrever o arquivo no Next.js e verificar o resultado.
 
+![Diagrama: Um crawler de IA como GPTBot, ClaudeBot ou PerplexityBot manda uma requisição que passa primeiro pela CDN e pelo firewall, onde a proteção contra bots, uma regra do WAF ou um rate limit podem devolver um 403 ou uma página de desafio. Depois vem o robots.txt gerado em app/robots.ts, onde um grupo nomeado com disallow barra o bot. Se ele for permitido, recebe a página renderizada no servidor com HTML de verdade e um 200, que você confere com curl -A PerplexityBot.](https://cdn.prosamik.com/blogs/allow-ai-crawlers-robots-txt-nextjs/ai-crawler-robots-txt-request-path-diagram-20261214.webp)
+
 ## Resposta rápida
 
 Liste em `app/robots.ts` cada crawler que você quer permitir ou bloquear, mantenha os de busca liberados, aponte para o seu sitemap e depois teste com `curl` usando o user agent do bot para confirmar que você recebe HTML de verdade e não uma página de bloqueio.
