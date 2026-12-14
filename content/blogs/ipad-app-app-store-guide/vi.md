@@ -18,6 +18,8 @@ App iPad thường chỉ là cùng một project với app iPhone, thêm layout 
 
 ::youtube[Cfjh_jeP_zQ] Mac Catalyst vs Designed for iPad
 
+![Sơ đồ: năm bước để đưa app iPhone lên iPad dưới dạng một app universal. 1. Bật iPad trong General, Supported Destinations. 2. Chỉnh layout với NavigationSplitView, horizontalSizeClass và grid linh hoạt. 3. Test mọi chế độ: dọc, ngang, Split View, Slide Over, iPad nhỏ và lớn. 4. Tải lên bộ ảnh chụp màn hình iPad bắt buộc, chụp từ màn hình thật. 5. Nộp cùng một bản ghi app và kiểm tra giá, mua trong app và paywall trên iPad. App Review có test trên iPad, nên crash ở đó có thể chặn cả bản phát hành.](https://cdn.prosamik.com/blogs/ipad-app-app-store-guide/universal-ipad-app-launch-steps-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Thêm iPad vào Supported Destinations của target, dùng layout SwiftUI thích ứng (`NavigationSplitView`, size class, grid linh hoạt), test trên simulator iPad ở chế độ dọc, ngang và split view, upload screenshot iPad lên App Store Connect rồi gửi duyệt như bình thường.
