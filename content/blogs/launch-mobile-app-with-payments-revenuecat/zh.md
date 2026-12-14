@@ -18,6 +18,8 @@ rankizzBlurb: 支付上线之后，Rankizz 可以追踪你的应用落地页在�
 
 ::youtube[dKrKa27ECQg] 如何把 RevenueCat 连接到 App Store Connect：完整配置教程
 
+![示意图：在 App Store Connect 中，填好银行和税务信息并接受 Paid Apps Agreement，创建包含 pro_monthly 等产品的订阅组，再生成 App 内购买密钥。在 RevenueCat 中，把 .p8 上传到添加了 App Store 应用的项目，把产品关联到权益 pro，并用月度和年度套餐组成 offering。应用用公开 SDK 密钥加载它，接着做沙盒测试。秘密 API 密钥只放在服务器上。](https://cdn.prosamik.com/blogs/launch-mobile-app-with-payments-revenuecat/revenuecat-app-store-connect-setup-order-diagram-20261214.webp)
+
 ## 先说结论
 
 1. 在 App Store Connect 里接受付费 App 协议（Paid Apps Agreement），并填写银行账户和税务信息。
