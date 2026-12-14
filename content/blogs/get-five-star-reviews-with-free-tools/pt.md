@@ -18,6 +18,8 @@ O jeito mais fácil de juntar boas avaliações é pedir no momento em que a pes
 
 ::youtube[SfOeUJ6q3H4] Avaliações de apps no iOS: como pedir aos usuários na hora certa
 
+![Diagrama: alguém usa a sua ferramenta grátis. Se nenhum resultado foi baixado, copiado ou visto, por exemplo depois de um erro ou de uma saída vazia, não mostre nada. Se foi, veja se você já perguntou neste navegador e, nesse caso, não pergunte de novo. Se não, espere um pouco e mostre um modal pequeno de avaliação com Leave a review em um clique e Not now. Pergunte a todos que tiveram sucesso, não só aos satisfeitos, porque Trustpilot e Google alertam contra review gating.](https://cdn.prosamik.com/blogs/get-five-star-reviews-with-free-tools/review-prompt-after-success-diagram-20261214.webp)
+
 ## Resposta rápida
 
 1. Crie uma ferramenta grátis que entregue um resultado em um único passo.
