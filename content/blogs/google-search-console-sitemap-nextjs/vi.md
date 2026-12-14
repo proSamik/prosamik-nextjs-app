@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz theo dõi thứ hạng sau khi index và có sitemap explo
 
 Google Search Console là công cụ miễn phí của Google để bạn xem site của mình hiển thị trên tìm kiếm như thế nào. Bạn xác minh mình là chủ site, submit sitemap để Google tìm thấy các trang, rồi dùng các báo cáo để sửa những gì đang chặn indexing. Trong bài này mình đi qua toàn bộ quy trình thiết lập cho một site Next.js, từng bước một.
 
+![Sơ đồ: trong app Next.js, app/sitemap.ts tạo /sitemap.xml và app/robots.ts tạo /robots.txt, dòng Sitemap: trong đó trỏ tới sitemap. Googlebot đọc robots.txt trước rồi tìm các trang qua sitemap. Trong Google Search Console, bạn 1. xác minh thuộc tính Domain bằng bản ghi DNS TXT, 2. gửi sitemap.xml, 3. dùng URL Inspection để yêu cầu lập chỉ mục một lần và 4. sửa các trạng thái chưa lập chỉ mục, trùng lặp và noindex trong báo cáo lập chỉ mục trang. Liên kết nội bộ giúp trang mới được tìm thấy nhanh hơn.](https://cdn.prosamik.com/blogs/google-search-console-sitemap-nextjs/search-console-sitemap-nextjs-setup-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Thêm một property kiểu Domain và xác minh bằng bản ghi DNS TXT, tạo `sitemap.xml` bằng convention `sitemap.ts` của Next.js, submit URL của nó trong mục Sitemaps, rồi dùng URL Inspection cho các trang quan trọng. Indexing thường mất từ vài ngày đến vài tuần.
