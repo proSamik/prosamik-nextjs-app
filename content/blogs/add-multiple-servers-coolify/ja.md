@@ -18,6 +18,8 @@ Coolify は SSH でほかのサーバーを管理します。リモートサー�
 
 用意するものは、動いている Coolify と、SSH でつなげる 2 台目の Linux サーバーです。
 
+![図:Localhost サーバー上の Coolify ダッシュボードが ED25519 キーを持ち、authorized_keys に登録したキーを使って SSH で2台に接続します。1台はアプリ、データベース、専用のプロキシを動かすデプロイサーバー、もう1台は何もホストしない Builds only ロールのビルドサーバーです。ビルドサーバーはイメージをコンテナレジストリに push し (両方のサーバーで docker login)、デプロイサーバーがそれを pull して実行します。アプリのドメインの DNS はデプロイサーバーに向けます。Validate connection は SSH とホストキー、OS とツール、Docker と Compose を確認し、プロキシを起動します。](https://cdn.prosamik.com/blogs/add-multiple-servers-coolify/coolify-remote-build-servers-ssh-diagram-20261214.webp)
+
 ## 先に結論
 
 Coolify の Keys & Tokens で ED25519 キーを生成し、公開鍵を新しいサーバーの `~/.ssh/authorized_keys` に貼り付けます。次に Servers、New server と進み、IP アドレス、ポート、ユーザー、キーを入力して Validate connection を選びます。検証では SSH、OS とツールを確認し、Docker と Docker Compose をインストール(または確認)して、プロキシを起動します。
