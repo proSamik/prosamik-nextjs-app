@@ -18,6 +18,8 @@ O Sign in with Apple deixa a pessoa criar uma conta com um toque, sem senha, e a
 
 ::youtube[E1j70_Up6aU] Sign in with Apple com Supabase no iOS: tutorial
 
+![Diagrama: o app gera um nonce bruto e guarda, enquanto a folha da Apple recebe o hash SHA-256 dele. A Apple devolve um identity token, e o nome só no primeiro login. O app chama signInWithIdToken com o token e o nonce bruto, o provedor Apple do Supabase confere o bundle ID e se o hash bate, e a sessão é criada. Salve credential.fullName na hora.](https://cdn.prosamik.com/blogs/apple-sign-in-supabase-ios-tutorial/apple-sign-in-supabase-nonce-flow-diagram-20261214.webp)
+
 ## Resposta rápida
 
 1. Ative a capability **Sign in with Apple** no seu App ID e no Xcode.
