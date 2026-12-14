@@ -18,6 +18,8 @@ Làm xong bài này, agent trên Mac của bạn (mình dùng Claude Code) sẽ 
 
 Windows MCP server là một chương trình chạy bên trong Windows và đưa các thao tác trên desktop ra thành MCP tool. Agent không bao giờ đụng trực tiếp vào Windows. Nó gọi các tool như `Screenshot`, `Click` và `Type` qua mạng, rồi server thực hiện. Server mình dùng là [Windows-MCP](https://github.com/CursorTouch/Windows-MCP), một dự án mã nguồn mở.
 
+![Sơ đồ: trên Mac, mục windows-vm trong Claude Code gửi HTTP tới cổng 8000 /mcp. Trong VM Windows 11 ARM chạy bằng UTM, request đi qua rule của Windows Firewall cho TCP 8000 rồi tới windows-mcp serve, thứ điều khiển desktop Windows. Scheduled task windows-mcp-server khởi động server khi đăng nhập. Lệnh curl trả về 400 Missing session ID chứng tỏ Mac đã kết nối được.](https://cdn.prosamik.com/blogs/windows-mcp-server-for-mac-utm-vm/windows-mcp-server-utm-vm-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Trên máy ảo Windows, theo thứ tự:
