@@ -18,6 +18,8 @@ Bạn có thể host app Next.js trên một VPS Linux giá rẻ bằng cách c�
 
 Mình chạy một site Next.js 16 nhỏ theo cách này, build bằng Railpack và không có Dockerfile trong repo, cùng một app lớn hơn build từ Dockerfile. Các lệnh và đường dẫn trong giao diện bên dưới lấy từ tài liệu của Coolify, trừ khi mình nói rõ là lấy từ setup của mình.
 
+![Sơ đồ: khi bấm Deploy, Coolify lấy Git repository, build bằng Railpack hoặc Dockerfile thành Docker image rồi chạy thành container Next.js ở port 3000. Request từ trình duyệt tới app.example.com đi theo A record tới VPS Linux, qua firewall của nhà cung cấp và ufw, tới proxy của Coolify lo HTTPS ở port 80 và 443, rồi vào container.](https://cdn.prosamik.com/blogs/host-nextjs-on-vps-with-coolify/nextjs-vps-coolify-build-request-path-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Thuê một server Linux mới tinh, tối thiểu 2 nhân CPU, 2 GB RAM và 10 GB ổ đĩa trống. Chạy script cài đặt Coolify bằng quyền root, mở dashboard ở cổng 8000 và tạo tài khoản admin ngay. Sau đó tạo project, thêm repo Git làm resource, chọn build pack, đặt cổng và domain rồi deploy.
