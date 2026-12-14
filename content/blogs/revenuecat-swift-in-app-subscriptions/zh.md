@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 帮你追踪上线后应用页面在搜索中的排名，�
 
 ::youtube[8LA1O_ykskA] 如何在 iOS 应用中接入 RevenueCat（搭配 Supabase）
 
+![示意图：应用启动时用公开 SDK 密钥调用 Purchases.configure。应用获取 offerings().current，付费墙用 localizedPriceString 展示各个套餐。用户点选方案后执行 purchase(package:)，若 userCancelled 则不做处理，否则返回 customerInfo。应用检查权益 pro 的 isActive，为 true 时解锁 Pro 功能。通过 restorePurchases() 恢复购买，也走同一个权益检查。](https://cdn.prosamik.com/blogs/revenuecat-swift-in-app-subscriptions/revenuecat-swiftui-purchase-flow-diagram-20261214.webp)
+
 ## 快速回答
 
 用 Swift Package Manager 添加依赖包，启动时用公开 SDK 密钥调用 `Purchases.configure(withAPIKey:)`，再加载 `Purchases.shared.offerings()`，购买对应的 package。等到 `customerInfo.entitlements["pro"]?.isActive == true`，就解锁功能。
