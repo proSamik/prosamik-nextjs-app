@@ -18,6 +18,8 @@ Una base de datos Postgres en Coolify no tiene backup hasta que programas uno, e
 
 Mi setup es un sitio Next.js en Coolify con Postgres como recurso aparte. Lo que cuento de Coolify sale de su documentación oficial de backups, y los comandos de restauración, de la documentación de PostgreSQL. No publico cifras de tamaños ni tiempos de mis propios backups, porque no tengo datos verificados que compartir.
 
+![Diagrama: con + Add schedule se añade una programación (cron, daily, hourly o weekly) al recurso Postgres en Coolify, que escribe un dump programado en /data/coolify/backups en el mismo servidor, donde defines la retención. Una subida deja una copia fuera del servidor en S3, SFTP, FTPS o WebDAV. pg_restore -O la carga en restore_test, una base de datos desechable, y compruebas los datos con \dt, count(*) y una app de staging.](https://cdn.prosamik.com/blogs/postgres-backups-coolify/coolify-postgres-backup-restore-diagram-20261214.webp)
+
 ## Respuesta rápida
 
 Abre el recurso de Postgres en Coolify, entra en **Backups**, pulsa **+ Add**, escribe una expresión cron o una frecuencia con nombre como `daily` y pulsa **Add schedule**. Define la retención, añade un destino fuera del servidor y restaura una copia en una base desechable para revisar las tablas de tu app. Un backup que nunca has restaurado es solo un archivo.
