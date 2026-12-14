@@ -18,6 +18,8 @@ iOS アプリでデジタル機能を有料にするには、Apple のアプリ�
 
 ::youtube[dKrKa27ECQg] RevenueCat を App Store Connect に接続する方法 - セットアップ完全ガイド
 
+![図:App Store Connect では、銀行と税務の情報を入れて Paid Apps Agreement に同意し、pro_monthly などのプロダクトを含むサブスクリプショングループを作り、App 内課金キーを発行します。RevenueCat では、App Store アプリを追加したプロジェクトに .p8 をアップロードし、プロダクトをエンタイトルメント pro に紐づけ、月額と年額のパッケージでオファリングを組みます。アプリは公開 SDK キーでそれを読み込み、続いてサンドボックスでテストします。シークレット API キーはサーバーだけに置きます。](https://cdn.prosamik.com/blogs/launch-mobile-app-with-payments-revenuecat/revenuecat-app-store-connect-setup-order-diagram-20261214.webp)
+
 ## 先に結論
 
 1. App Store Connect で有料アプリ契約(Paid Apps Agreement)に同意し、銀行口座と税務情報を登録する。
