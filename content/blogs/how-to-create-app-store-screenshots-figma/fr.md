@@ -18,6 +18,8 @@ Les captures d'écran sont la première chose que les gens voient sur la page de
 
 ::youtube[RDbkDFaxaq4] Créer des captures d'écran pour l'App Store : vite et facilement avec Figma
 
+![Schéma : vérifie les tailles demandées dans App Store Connect, par exemple 1320 x 2868, capture des écrans propres depuis le simulateur ou un iPhone, puis place-les dans un composant Figma avec fond, titre et écran de l'appareil. Duplique le frame pour chaque slot, Main benefit, Best features, Real proof et Call to action. Exporte en PNG à 1x et envoie-les dans l'ordre, car c'est l'ordre affiché.](https://cdn.prosamik.com/blogs/how-to-create-app-store-screenshots-figma/figma-app-store-screenshot-workflow-diagram-20261214.webp)
+
 ## Réponse rapide
 
 1. Regarde quelles tailles d'appareil App Store Connect te demande.
