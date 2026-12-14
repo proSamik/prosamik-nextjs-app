@@ -18,6 +18,8 @@ Vercel Cronは、Coolifyでは動きません。代わりに使うのがSchedule
 
 必要なものは、Coolifyにデプロイ済みのNext.jsアプリ、定期実行したいルート、そのルートを守るシークレットの3つです。
 
+![図:頻度 0 */4 * * *、タイムアウト 300 秒の Coolify Scheduled Task が、docker exec なしで Next.js アプリのコンテナ内で動きます。そこで 255 文字未満の node -e "fetch(...)" コマンドが bearer トークン付きで 127.0.0.1:PORT の /api/cron/<job> を呼び、ルートは timingSafeEqual でトークンを確かめます。exit 0 は成功、exit 1 は失敗した実行です。トークンなしでインターネットから呼ぶと 401 になります。メモ:vercel.json の crons は Coolify では動きません。また PostgreSQL ではなくアプリのコンテナを選びます。](https://cdn.prosamik.com/blogs/coolify-cron-jobs-nextjs-scheduled-tasks/coolify-scheduled-task-nextjs-cron-diagram-20261214.webp)
+
 ## 結論
 
 Coolifyでアプリケーションを開き、Scheduled Tasksからタスクを作成します。頻度にcron式を指定し、コンテナはアプリのコンテナ(データベースではありません)を選びます。コマンドはCoolifyの255文字制限に収まる長さにします。コマンドは`127.0.0.1`上のルートをBearerトークン付きで呼び出し、失敗したら非ゼロで終了します。
