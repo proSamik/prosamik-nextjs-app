@@ -18,6 +18,8 @@ Mac 앱을 파는 방법은 크게 두 가지예요. Apple의 앱 내 구입과 
 
 ::youtube[GL1Q9ZC_7tQ] SwiftUI로 iOS 앱을 macOS로 변환하기
 
+![다이어그램: Mac 앱 판매는 두 갈래로 나뉘어요. A 경로인 Mac App Store는 스토어 노출과 기본 결제를 주고, App Sandbox, StoreKit이나 RevenueCat을 통한 인앱 구매, 매 릴리스마다 Apple 심사, 스토어 업데이트로 이어져요. B 경로인 Developer ID 직접 판매는 통제권과 고객 이메일을 주고, Developer ID 인증서와 Hardened Runtime, 공증과 스테이플, 서명된 .dmg나 .zip, 결제 대행사나 Merchant of Record, 라이선스 키와 Sparkle 같은 업데이터로 이어져요.](https://cdn.prosamik.com/blogs/launch-mac-app-with-payments/mac-app-store-vs-direct-sales-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 사람들이 쉽게 찾아 주고, 결제와 자동 업데이트가 기본으로 되는 쪽이 좋다면 Mac App Store를 고르세요. 대신 Apple의 수수료와 샌드박스 규칙을 받아들여야 해요. 더 많은 자유와 다른 수수료 구조를 원한다면 직접 배포가 맞아요. 대신 라이선스, 결제, 업데이트, 공증을 전부 직접 챙겨야 해요. 둘 다 하는 개발자도 많아요.
