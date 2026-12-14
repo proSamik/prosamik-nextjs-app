@@ -18,6 +18,8 @@ OpenSEO es una plataforma de SEO open source con licencia MIT que puedes ejecuta
 
 Esta guía cubre la vía de Docker Compose de la documentación oficial de autoalojamiento del proyecto. No he hecho esta instalación yo mismo, así que todo lo que sigue sale de la documentación oficial del repositorio, y marco las partes que no pude verificar.
 
+![Diagrama: un navegador o cliente MCP inicia sesión a través de un reverse proxy con HTTPS y WebSockets, que reenvía a Nginx en 127.0.0.1:3001 dentro de Docker Compose. Nginx pasa las peticiones a web y crawl-gateway, que esperan a que init termine las migraciones, junto a runtime y el volumen config con los secretos. web pide los datos SEO a la API de DataForSEO con tu clave. La primera cuenta será la de admin.](https://cdn.prosamik.com/blogs/self-host-openseo/openseo-docker-compose-setup-diagram-20261214.webp)
+
 ## Respuesta rápida
 
 Clona el repositorio, apunta `COMPOSE_FILE` a `deploy/standalone/compose.yaml`, copia el archivo de entorno de ejemplo, define `STORAGE_SECRET_KEY` y `DATAFORSEO_API_KEY`, y ejecuta `docker compose pull` y `docker compose up -d`. Espera a ver `OpenSEO initialized and ready.` en los logs de `init` y abre el puerto 3001. La primera cuenta que crees será la del administrador.
