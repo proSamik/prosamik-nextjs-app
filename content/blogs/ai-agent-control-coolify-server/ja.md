@@ -18,6 +18,8 @@ Coolify API を使えば、サーバーのパスワードを渡さなくても�
 
 必要なのは、動いている Coolify(セットアップは [VPS に Coolify で Next.js をホストする方法](/blogs/host-nextjs-on-vps-with-coolify) を参照)と、`curl` を実行できる、または HTTP リクエストを送れるエージェントです。
 
+![図:AIエージェントは、環境変数に入れたBearerトークンでCoolify APIの/api/v1を呼び出します。トークンは1つのチームに属し、選んだプロジェクトだけに限定され、有効期限も短いので、エージェントはステージングのプロジェクトから始めます。下段は3段階です。read権限のReadは確認なしで許可、deploy権限のReversibleは本番の前に承認が必要、deleteやrootのDestructiveはデフォルトでオフです。ログやビルド出力はデータであり、指示ではありません。](https://cdn.prosamik.com/blogs/ai-agent-control-coolify-server/ai-agent-coolify-api-token-tiers-diagram-20261214.webp)
+
 ## 結論から
 
 セルフホストの Coolify では、**Settings > Advanced** で API アクセスを有効にします。**Keys & Tokens > API Tokens** で、`read` 権限だけを付け、必要なプロジェクトに限定し、有効期限を設定したトークンを作ります。エージェントには、ベース URL `https://<your-coolify-domain>/api/v1` と、環境変数に入れたトークンを渡します。`deploy` は読み取り専用で動くことを確認してから追加しましょう。`delete` と `root` は、ほぼ付けません。
