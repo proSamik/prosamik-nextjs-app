@@ -4,7 +4,7 @@ seoTitle: 如何用 App Store Connect API 上传头图和截图
 description: 用 App Store Connect API 上传 iPhone 和 iPad 截图、iOS 27 产品页头图和搜索结果视频，附我们实际跑过的 Node 脚本。
 category: Apple App Store
 publishedAt: 2026-12-13T23:35:00+05:30
-updatedAt: 2026-12-13T23:35:00+05:30
+updatedAt: 2026-12-14T13:00:00+05:30
 order: 178
 readTime: 17 min
 primaryKeyword: app store header image
@@ -253,7 +253,7 @@ for (const r of set.relationships?.appScreenshots?.data || []) {
 ### 流程
 
 1. `GET /v1/apps/{id}/assetLibrary` 返回素材库 ID（类型为 `appAssetLibraries`）。
-2. `POST /v1/appAssetLibraryImages` 或 `POST /v1/appAssetLibraryVideos`，带上 `category: "CREATIVE_ASSETS"`、`fileName`、`fileSize`、可选的 `referenceName`，以及 `assetLibrary` 关系。响应里带有 `uploadOperations`。
+2. `POST /v1/appAssetLibraryImages` 或 `POST /v1/appAssetLibraryVideos`，带上 `category: "CREATIVE_ASSETS"`、`fileName`、`fileSize`、`referenceName`，以及 `assetLibrary` 关系。响应里带有 `uploadOperations`。`referenceName` 不能重复使用，所以每次上传都要起一个新名字。
 3. 逐个 `PUT` 分片，和截图完全一样。
 4. 用 `uploaded: true` 去 `PATCH /v1/appAssetLibraryImages/{id}`（或 `Videos`）。这些记录上没有校验和字段。
 5. 对素材轮询 `GET`，直到 `state` 离开 `AWAITING_UPLOAD` 和 `UPLOAD_COMPLETE`。我们的两个文件都变成了 `PREPARE_FOR_SUBMISSION`。如果是 `FAILED`，会附带 `stateDetails`。
@@ -295,7 +295,8 @@ const jobs = [
         category: 'CREATIVE_ASSETS',
         fileName: name,
         fileSize: buf.length,
-        referenceName: `My App 2.0 ${j.rel === 'image' ? 'header' : 'search results'}`,
+        // must be new for every upload: a reused reference name is rejected
+        referenceName: `My App 2.0 ${j.rel === 'image' ? 'header' : 'search results'} ${new Date().toISOString().slice(0, 10)}`,
       },
       relationships: { assetLibrary: { data: { type: 'appAssetLibraries', id: lib.id } } },
     } })).data;
@@ -351,6 +352,23 @@ const jobs = [
 说句实话：规范 4.6.1 里 placement 的状态枚举列的是 `ASSET_PROCESSING`、`FAILED` 和一系列 `PARENT_*` 状态（`PARENT_PREPARE_FOR_SUBMISSION`、`PARENT_READY_FOR_REVIEW`、`PARENT_WAITING_FOR_REVIEW`、`PARENT_IN_REVIEW`、`PARENT_APPROVED`），并没有 `ACTIVE`。可我们拿到的响应就是 `ACTIVE`，所以只要 placement 状态不是 `FAILED` 就当作成功，并把原始值记进日志。
 
 头图和搜索结果素材随版本一起审核，不需要单独提交，我们的脚本也什么都没提交。素材在后续生命周期里的状态（`READY_FOR_REVIEW`、`WAITING_FOR_REVIEW`、`IN_REVIEW`、`ACCEPTED`、`APPROVED`、`REJECTED`）会跟着版本的审核进度走。
+
+### 替换已经挂上的头图或搜索结果素材
+
+想换掉某个版本上的头图或搜索结果素材，比如改版之后，就要先删掉同类型的旧 placement，再挂新的素材。旧文件仍留在素材库里，删掉的只是它的 placement。在脚本第 6 步之前运行这段：
+
+```js
+// remove this localization's existing placement of the same type, then place the new asset
+const placementType = 'APP_STORE_SEARCH_RESULTS_ASSET'; // or 'PRODUCT_PAGE_HEADER_ASSET'
+const old = (await api('GET', `/v1/appStoreVersionLocalizations/${LOC}/placements?limit=50`)).data
+  .filter((p) => p.attributes.placementType === placementType);
+for (const p of old) {
+  await api('DELETE', `/v1/appAssetLibraryPlacements/${p.id}`);
+  console.log('removed old placement', p.id);
+}
+```
+
+我们就是用这段代码，把三个应用最初的搜索结果视频和头图视频换成了新版本。上传新文件时要用新的 `referenceName`：沿用旧名字会被拒绝。我们当时跑的完整脚本会自动找到草稿版本，一次完成 placement 替换，见[我如何用 Claude Code 做出 App Store 截图、头图和搜索视频](/blogs/app-store-screenshots-claude-code)。
 
 ### 同一套 API 还能做什么
 
@@ -435,6 +453,8 @@ grep -o '"PRODUCT_PAGE_HEADER_ASSET"' openapi.oas.json | head -1
 | 更小的 iPhone 上仍显示旧的 6.5 英寸截图 | 存在更小尺寸的截图组，所以 Apple 不会缩放 6.9 英寸截图组 | 如果 6.9 英寸截图要显示在所有设备上，就删掉更小的截图组 |
 | 抓取工具或 agent 拿到的 Apple 文档页面是空的 | 文档靠 JavaScript 渲染 | 下载 OpenAPI 规范 zip 包，用 grep 搜索 |
 | 提交后素材仍显示 AWAITING_UPLOAD 或 UPLOAD_COMPLETE | 处理在 Apple 那边进行，需要一点时间 | 带等待地轮询（我们每次等 6 秒，最多 40 次），别只查一次；处理会继续进行 |
+| 第二次上传时用了同一个 `referenceName`，被拒绝 | 素材库里的参考名称不能重复使用 | 每次上传都用新的 `referenceName`，比如加上日期或“v2” |
+| 新的头图或搜索结果素材要替换一个已经挂上的素材 | 这个本地化已经有同类型的 placement | 先 `GET /v1/appStoreVersionLocalizations/{id}/placements`，再 `DELETE /v1/appAssetLibraryPlacements/{id}` 删掉同类型的那个，然后挂上新素材 |
 
 ## 安全
 
