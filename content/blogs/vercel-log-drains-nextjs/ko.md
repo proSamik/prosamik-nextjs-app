@@ -18,6 +18,8 @@ Vercel Log Drain은 배포 로그를 내가 정한 HTTP 엔드포인트로 보�
 
 필요한 건 Pro나 Enterprise 플랜의 Vercel 팀, 프로젝트 하나, 그리고 로그를 받을 수 있는 공개 HTTPS 엔드포인트예요.
 
+![다이어그램: Vercel 배포가 Team Settings > Drains에서 만든 drain으로 로그를 보내요. drain에는 샘플링 규칙, 필터, NDJSON 형식을 설정해요. drain은 x-vercel-signature 헤더가 붙은 배치를 Next.js 라우트 /api/vercel-logs로 POST하고, 라우트는 원본 body를 읽어 MY_DRAIN_SECRET으로 HMAC SHA-1을 검증해요. 서명이 맞으면 200을 돌려주고 레코드를 걸러 저장하며, 틀리면 403을 돌려줘요.](https://cdn.prosamik.com/blogs/vercel-log-drains-nextjs/vercel-log-drain-signed-endpoint-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 Vercel 대시보드에서 **Team Settings > Drains**로 가서 **Add Drain**을 누르세요. **Logs**를 고르고 프로젝트를 선택한 다음, **Custom Endpoint**를 골라 HTTPS URL을 입력해요. 형식은 NDJSON으로 하고, 서명 시크릿은 따로 잘 보관하세요. 엔드포인트에서는 `x-vercel-signature` 헤더를 검증한 뒤 `200 OK`로 응답하면 돼요. Vercel은 페이로드를 최대 1 MB 단위로 묶어서 보내요. 로그 양이나 비용이 걱정되면 샘플링 규칙을 추가하세요.
