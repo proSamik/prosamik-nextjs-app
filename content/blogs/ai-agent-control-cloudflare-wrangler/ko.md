@@ -18,6 +18,8 @@ AI 에이전트는 Wrangler CLI로 R2 버킷 목록을 보고, Workers를 점검
 
 제 경험상 Cloudflare의 DNS 관리와 네임서버는 지금까지 써 본 것 중 가장 좋아요. 어느 등록 대행사에서 도메인을 샀든 네임서버만 Cloudflare로 돌리면 DNS를 무료로 관리할 수 있고, R2 버킷을 쓰려면 어차피 Cloudflare가 필요하거든요. [도메인 등록 대행사 비교](/blogs/cheapest-domain-registrar-for-developers)와 [Next.js에서 Wrangler로 R2 쓰기](/blogs/nextjs-cloudflare-r2-cdn-wrangler)도 같이 보세요.
 
+![다이어그램: AI 에이전트는 하나의 존으로 제한하고 만료일을 둔 스코프 API 토큰 CLOUDFLARE_API_TOKEN을 써요. 이 토큰으로 R2 buckets와 Workers는 Wrangler CLI로, DNS records는 Cloudflare API로 다뤄요. 아래에서는 모든 명령이 한 단계에 속해요. Read는 승인이 필요 없고, Reversible은 프로덕션에서 승인이 필요하며, Destructive는 명시적인 yes를 기다려요.](https://cdn.prosamik.com/blogs/ai-agent-control-cloudflare-wrangler/ai-agent-cloudflare-wrangler-token-tiers-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 작업에 필요한 권한만 가진 Cloudflare API 토큰을 만들고, 에이전트의 셸에서 `CLOUDFLARE_API_TOKEN`으로 export한 다음 `npx wrangler whoami`로 확인하세요. 처음에는 읽기 명령(`r2 bucket list`, `versions list`, `secret list`)부터 시작해요. `deploy`, `secret put`, DNS 수정은 되돌릴 수 있는 작업으로 보고 실행 전에 먼저 물어보게 하세요. `delete` 명령은 되돌릴 수 없으니 반드시 명시적으로 승인해야 해요.
