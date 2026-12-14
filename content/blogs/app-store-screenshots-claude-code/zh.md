@@ -302,7 +302,7 @@ Mirror Howl 和 Panda Stream 都是开源的。想试试的话：Mirror Howl 见
 
 ## 第 6 步：规划头图视频和搜索结果视频
 
-产品页头图和搜索结果素材既可以是静态图片，也可以是短视频。四个应用我都做了视频：6 秒、3840x1646 的头图，以及 5 秒、1920x1280 的搜索结果视频，都能循环播放。Viral Captions 最先上线，用的是静态头图加搜索视频；另外三个应用两样都是视频。
+产品页头图和搜索结果素材既可以是静态图片，也可以是短视频。四个应用我都做了视频：6 秒、3840x1646 的头图，以及 5 秒、1920x1280 的搜索结果视频。Viral Captions 最先上线，用的是静态头图加搜索视频；等另外三个应用都有了头图视频，它的静态头图也换成了视频。
 
 ### 展示成果，而不是界面
 
@@ -327,11 +327,11 @@ Mirror Howl 和 Panda Stream 都是开源的。想试试的话：Mirror Howl 见
 
 ### 四个应用的成品
 
-Viral Captions 保留了之前的静态头图，搜索视频是一面字幕样式墙：
+Viral Captions 的头图先点一下“tap”，字幕样式随后登场；搜索视频是一面字幕样式墙：
+
+![Viral Captions 头图视频（动图）：Subclip 标志和“Add viral captions in one tap”先在画面中央，一只黄色的 3D 指向手势点一下“tap”这个词，泛起一圈波纹；随后文字滑到顶部，七段竖版创作者字幕样式视频从左到右逐个出现（“building with Subclip”“If your videos”“feel boring”、中间较大卡片里的“Dynamic Captions”、“moments people REMEMBER”“right captions can”“that already look good feel native”），最后所有卡片一起闪光，轻轻放大再复原。](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-header-video-20261213.webp)
 
 ![Viral Captions 搜索结果视频（动图）：Subclip 标志和“Add viral captions in one tap”固定在顶部，下面七列真实的字幕样式卡片在滚动，各列交替上下移动，5 秒无缝循环。](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.webp)
-
-![3840x1646 的 Viral Captions 头图（缩小展示）：顶部居中是 Subclip 标志和文字标识，下面是“Add viral captions in one tap”，一只黄色的 3D 指向手势点着“tap”这个词，周围两圈波纹，再下面一排七张创作者字幕样式卡片，字幕有“building with Subclip”、中间较大卡片里的“Dynamic Captions”和“moments people REMEMBER”。](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/header-asset-20261213.webp)
 
 AI Video Editor 展示的是输入一句提示词，以及它生成的剪辑成品：
 
@@ -351,7 +351,7 @@ Panda Stream 展示的是 iPad 产出的直播画面：
 
 ![Panda Stream 搜索结果视频（动图）：左边是 Panda Stream 图标、大字“Your iPad”和“is the streaming studio”；右边两列带红色 LIVE 标记的直播卡片不停向上滚动：角落带摄像头画面的 Mac 屏幕、并排场景、AI 数字人特写、Mac 屏幕上的放大镜，以及“Be right back”卡片。](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.webp)
 
-想逐帧查看的话，每段也都有一个小 MP4：AI Video Editor 的[头图](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-header-video-20261213.mp4)和[搜索视频](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-search-video-20261213.mp4)，Mirror Howl 的[头图](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-header-video-20261213.mp4)和[搜索视频](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-search-video-20261213.mp4)，Panda Stream 的[头图](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-header-video-20261213.mp4)和[搜索视频](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.mp4)，以及 Viral Captions 的[搜索视频](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.mp4)。
+想逐帧查看的话，每段也都有一个小 MP4：AI Video Editor 的[头图](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-header-video-20261213.mp4)和[搜索视频](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-search-video-20261213.mp4)，Mirror Howl 的[头图](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-header-video-20261213.mp4)和[搜索视频](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-search-video-20261213.mp4)，Panda Stream 的[头图](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-header-video-20261213.mp4)和[搜索视频](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.mp4)，以及 Viral Captions 的[头图](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-header-video-20261213.mp4)和[搜索视频](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.mp4)。
 
 ### 作为可编辑项目打开
 
@@ -549,6 +549,33 @@ tl.to(["#l2", "#l3", "#l4", "#l5"], { opacity: 0, duration: 0.45 }, 4.9);
 ```
 
 最后按 AC 不只是一个好看的节拍：正是它把显示屏重置回第一帧的状态，循环才能接上。
+
+### 模式 6：先点一下，卡片逐个登场，最后一起闪光
+
+Viral Captions 的头图把“in one tap”讲成一个小故事。第一秒，标志和标题停在画面中央，一只手点一下“tap”这个词，泛起一圈波纹。接着文字滑到顶部，七段字幕视频从左到右逐个进场，最后所有卡片一起闪光，轻轻放大再复原。它是一个故事，而不是无缝循环：App Store 再次播放时，会从点击那一下重新开始。
+
+时间轴的精简示意（不是图层的原始代码）：
+
+```js
+const CARDS = ["#c0", "#c1", "#c2", "#c3", "#c4", "#c5", "#c6"]; // left to right
+tl.fromTo("#hand", { scale: 1 }, { scale: 0.9, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, 0.5);
+tl.fromTo("#ripple", { scale: 0.6, opacity: 0.8 }, { scale: 1.6, opacity: 0, duration: 0.5, immediateRender: false }, 0.6);
+tl.to("#hand", { opacity: 0, duration: 0.2 }, 1.0);
+tl.to("#title", { y: -340, duration: 0.6, ease: "power3.inOut" }, 1.0);             // text glides to the top
+CARDS.forEach((c, i) => tl.fromTo(c, { opacity: 0, y: 60, scale: 0.92 },           // cards arrive one by one
+  { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, 1.5 + i * 0.25));
+tl.to(CARDS, { scale: 1.04, duration: 0.3, ease: "sine.out" }, 4.9)                 // shine together
+  .to(CARDS, { scale: 1, duration: 0.4, ease: "sine.inOut" }, 5.2);
+tl.fromTo(CARDS.map((c) => c + " .sheen"), { x: "-120%" }, { x: "220%", duration: 0.7, ease: "power2.inOut", immediateRender: false }, 4.9);
+tl.set({}, {}, 6);
+```
+
+我是在共享的 [Viral Captions 项目](https://www.subclip.app/showcase/o66Hn37)里直接编辑 HyperFrames 图层做出来的。项目是 3840x2160，按 4K 渲染后，再从中间裁出头图那一条：
+
+```bash
+ffmpeg -i render-4k.mp4 -vf crop=3840:1646:0:257 -an -c:v libx264 -preset slow -crf 16 \
+  -pix_fmt yuv420p -movflags +faststart header-video-3840x1646.mp4
+```
 
 ### 根据反馈迭代
 
@@ -835,7 +862,7 @@ Stop there and show me the 6 PNGs. Do not upload anything to App Store Connect.
 
 ### App Store 截图、头图和搜索视频分别需要什么尺寸？
 
-这次用的是：iPhone 截图 1290x2796（6.9 英寸截图组），iPad 截图 2732x2048（13 英寸截图组），头图是 3840x1646（Viral Captions 用 PNG，另外三个应用用 6 秒视频），关键内容放在安全框里（x 1097 到 2743，y 493 到 1154），搜索结果视频是 3:2，1920x1280（最大 3840x2560）。视频都是 H.264、yuv420p、30 fps，没有音轨。导出前先在 App Store Connect 里确认最新要求，因为 Apple 会调整。
+这次用的是：iPhone 截图 1290x2796（6.9 英寸截图组），iPad 截图 2732x2048（13 英寸截图组），头图是 3840x1646（四个应用都用 6 秒视频；Viral Captions 最初用的是 PNG），关键内容放在安全框里（x 1097 到 2743，y 493 到 1154），搜索结果视频是 3:2，1920x1280（最大 3840x2560）。视频都是 H.264、yuv420p、30 fps，没有音轨。导出前先在 App Store Connect 里确认最新要求，因为 Apple 会调整。
 
 ### App Store 截图里可以用 AI 生成的人物和手吗？
 
