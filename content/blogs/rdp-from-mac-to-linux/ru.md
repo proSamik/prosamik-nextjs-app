@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz отслеживает позиции по ключевы�
 
 Команды взяты из документации Ubuntu и xrdp и из статей сообщества, проверено 2026-11-17. Именно эту связку на Linux я сам не гонял. Всё, что проверить не вышло, я отметил.
 
+![Схема: Windows App на Mac добавляет ПК по его <vm-ip> и подключается по RDP на TCP 3389 к службе xrdp в Ubuntu. xrdp читает ~/.xsession с xfce4-session и на каждый вход запускает новую сессию X11 с XFCE, где может работать MCP-сервер для управления рабочим столом. Заметки: между сетями используй туннель ssh -N -L 3390:127.0.0.1:3389, а при чёрном экране бери XFCE вместо GNOME и выйди из локальной сессии.](https://cdn.prosamik.com/blogs/rdp-from-mac-to-linux/rdp-mac-ubuntu-xrdp-xfce-diagram-20261214.webp)
+
 ## Короткий ответ
 
 1. На Ubuntu: `sudo apt install -y xfce4 xfce4-goodies xrdp`
