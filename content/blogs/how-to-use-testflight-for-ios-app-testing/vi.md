@@ -18,6 +18,8 @@ TestFlight là công cụ của Apple để phát hành các bản beta. Bạn u
 
 ::youtube[NDiRMxNdEX8] Cách dùng TestFlight để test app iOS (hướng dẫn đầy đủ)
 
+![Sơ đồ: Xcode tải build lên App Store Connect, build được xử lý, rồi bạn trả lời phần export compliance. Build đến tester nội bộ trong team mà không cần review, hoặc qua Beta App Review (build đầu tiên) đến tester bên ngoài bằng email hay public link. Ai cũng cài qua app TestFlight, gửi feedback và crash, còn bạn sửa rồi tải lên build có số lớn hơn.](https://cdn.prosamik.com/blogs/how-to-use-testflight-for-ios-app-testing/testflight-beta-testing-flow-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Upload build từ Xcode lên App Store Connect và chờ xử lý xong.
