@@ -18,6 +18,8 @@ Codex умеет писать и чинить код iOS-приложения, �
 
 Для этого поста я не выпускал приложение с Codex, так что личной истории запуска здесь нет. Шаги Apple взяты из официальной документации Apple, шаги Codex — из документации OpenAI по CLI. Если я не смог проверить флаг или название кнопки, я так и пишу.
 
+![Схема: Codex работает в песочнице над кодом, тестами, исправлением сборки и release notes. Шаги Apple ты делаешь сам в Xcode и App Store Connect: AGENTS.md и /permissions, Developer Program и запись приложения, Product > Archive, когда код готов, загрузка через Distribute App, TestFlight с внутренними тестировщиками (что сломалось, уходит обратно в Codex), затем Submit for review в App Review. Ключи подписи, Apple ID, загрузку и отправку агенту не отдавай.](https://cdn.prosamik.com/blogs/launch-ios-app-app-store-with-codex/ios-app-store-launch-codex-diagram-20261214.webp)
+
 ## Коротко
 
 Вступи в Apple Developer Program, создай запись приложения в App Store Connect, собери архив в Xcode (Product > Archive), загрузи его через Distribute App, протестируй в TestFlight и отправь сборку на ревью. Codex подключай для правок кода, починки сборки и чек-листов, причём в песочнице, откуда не добраться до ключей подписи и аккаунта.
