@@ -16,6 +16,8 @@ rankizzBlurb: O Rankizz acompanha seu ranking depois da indexação e tem um exp
 
 O Google Search Console é a ferramenta gratuita do Google para ver como seu site aparece na busca. Você verifica que o site é seu, envia um sitemap para o Google encontrar suas páginas e usa os relatórios para corrigir o que bloqueia a indexação. Este guia mostra a configuração completa para um site em Next.js, passo a passo.
 
+![Diagrama: no seu app Next.js, app/sitemap.ts gera /sitemap.xml e app/robots.ts gera /robots.txt, cuja linha Sitemap: aponta para o sitemap. O Googlebot lê o robots.txt primeiro e encontra as páginas pelo sitemap. No Google Search Console você 1. verifica uma propriedade de domínio com um registro DNS TXT, 2. envia o sitemap.xml, 3. usa a inspeção de URL para pedir a indexação uma vez e 4. corrige no relatório de indexação os status não indexada, duplicada e noindex. Links internos fazem páginas novas serem encontradas mais rápido.](https://cdn.prosamik.com/blogs/google-search-console-sitemap-nextjs/search-console-sitemap-nextjs-setup-diagram-20261214.webp)
+
 ## Resposta rápida
 
 Adicione uma propriedade de Domínio e verifique com um registro TXT de DNS, gere o `sitemap.xml` com a convenção `sitemap.ts` do Next.js, envie a URL dele em Sitemaps e use a Inspeção de URL nas suas páginas principais. A indexação pode levar de dias a semanas.
