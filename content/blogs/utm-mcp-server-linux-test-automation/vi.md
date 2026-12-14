@@ -18,6 +18,8 @@ Sau bài này, bạn có thể khởi động một máy ảo Ubuntu trong UTM t
 
 Đây là bài hướng dẫn dựa trên tài liệu, không phải câu chuyện thực chiến. Các lệnh lấy từ tài liệu của UTM và README của `computer-use-linux`, mình kiểm tra ngày 17/11/2026. Mình chưa chạy thử bản Linux này. Mình đã chạy bản Windows: máy ảo Windows 11 ARM64 trong UTM dùng Shared Network (địa chỉ `192.168.x.x`), với `windows-mcp` ở cổng 8000. Quy trình Linux bên dưới theo đúng khuôn đó.
 
+![Sơ đồ: trên Mac, mục linux-vm trong Claude Code kèm bearer token đi qua tunnel ssh -N -L ở cổng 5200. Trong UTM, với backend QEMU và Shared Network, nó tới computer-use-linux đang lắng nghe ở 127.0.0.1:5200. Server này điều khiển MyApp trong phiên Ubuntu on Xorg, bên dưới là guest tools và Ubuntu 24.04 ARM64. Sau mỗi lần chạy, utmctl khôi phục snapshot clean-mcp-ready.](https://cdn.prosamik.com/blogs/utm-mcp-server-linux-test-automation/utm-ubuntu-guest-mcp-stack-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Tạo máy ảo Ubuntu 24.04 ARM64 trong UTM với Shared Network.
