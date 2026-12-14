@@ -18,6 +18,8 @@ Coolify 通过 SSH 管理其他服务器。添加远程服务器分三步：给 
 
 你需要一个正在运行的 Coolify，以及一台能通过 SSH 连上的第二台 Linux 服务器。
 
+![示意图：Localhost 服务器上的 Coolify 控制台持有一把 ED25519 密钥，把公钥放进 authorized_keys 后通过 SSH 连接两台机器：一台是运行应用、数据库和自带代理的部署服务器，另一台是角色为 Builds only、不托管任何东西的构建服务器。构建服务器把镜像推送到容器镜像仓库（两台服务器都要 docker login），部署服务器再拉取并运行。把应用域名的 DNS 指向部署服务器。Validate connection 会检查 SSH 和主机密钥、操作系统和工具、Docker 和 Compose，并启动代理。](https://cdn.prosamik.com/blogs/add-multiple-servers-coolify/coolify-remote-build-servers-ssh-diagram-20261214.webp)
+
 ## 快速回答
 
 在 Coolify 的 Keys & Tokens 里生成一把 ED25519 密钥，把公钥粘贴到新服务器的 `~/.ssh/authorized_keys`。然后依次进入 Servers、New server，填入 IP 地址、端口、用户和密钥，点击 Validate connection。验证会检查 SSH、操作系统和工具，安装或确认 Docker 和 Docker Compose，并启动代理。
