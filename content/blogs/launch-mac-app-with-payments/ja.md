@@ -18,6 +18,8 @@ Mac アプリの売り方は大きく2つあります。Apple のアプリ内課
 
 ::youtube[GL1Q9ZC_7tQ] SwiftUI で iOS アプリを macOS に変換する方法
 
+![図:Mac アプリの販売は 2 つの道に分かれます。道 A の Mac App Store は、ストアでの露出と組み込みの決済が利点で、App Sandbox、StoreKit か RevenueCat によるアプリ内課金、リリースごとの Apple の審査、ストア経由のアップデートが並びます。道 B の Developer ID による直販は、コントロールと顧客のメールアドレスが得られ、Developer ID 証明書と Hardened Runtime、公証とステープル、署名済みの .dmg か .zip、決済プロバイダーか Merchant of Record、ライセンスキーと Sparkle などのアップデーターが並びます。](https://cdn.prosamik.com/blogs/launch-mac-app-with-payments/mac-app-store-vs-direct-sales-diagram-20261214.webp)
+
 ## 先に結論
 
 見つけてもらいやすさ、組み込みの決済、自動アップデートがほしいなら Mac App Store です。そのかわり Apple の手数料とサンドボックスのルールを受け入れることになります。自由度の高さや手数料の違いを取るなら直接配布です。ただしライセンス、決済、アップデート、公証は自分で面倒を見ます。両方出している開発者も多いです。
