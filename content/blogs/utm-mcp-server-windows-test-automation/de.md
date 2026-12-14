@@ -18,6 +18,8 @@ In dieser Anleitung machst du aus einer UTM-Windows-VM eine reproduzierbare Test
 
 Den Windows-11-ARM-Gast, Shared Network und die MCP-Server-Teile habe ich selbst ausprobiert. Die Teile zu `utmctl` und AppleScript stammen aus der UTM-Doku, genau diese Befehle habe ich nicht ausgeführt. Wo es darauf ankommt, sage ich das dazu.
 
+![Diagramm: Vor jedem Windows-Test läuft eine Schleife aus sechs Schritten. utmctl stoppt die VM, stellt den Snapshot clean-with-mcp wieder her und startet sie neu. Dann findest du die Gast-IP mit utmctl ip-address oder arp -a, fragst per curl Port 8000 ab, bis 400 kommt, und lässt den Agenten den Test-Prompt ausführen. Der Snapshot entsteht einmal: Windows angemeldet, MCP-Server läuft, App unberührt.](https://cdn.prosamik.com/blogs/utm-mcp-server-windows-test-automation/utm-windows-snapshot-test-loop-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 1. Nimm Shared Network, außer du hast einen Grund dagegen. Der Mac erreicht den Gast dann unter einer Adresse wie `192.168.x.x`.
