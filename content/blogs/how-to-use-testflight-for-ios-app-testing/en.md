@@ -18,6 +18,8 @@ TestFlight is Apple's tool for distributing beta builds. You upload a build to A
 
 ::youtube[NDiRMxNdEX8] How to Use TestFlight for iOS App Testing (Complete Guide)
 
+![Diagram: Xcode uploads the build to App Store Connect, which processes it, then export compliance is answered. The build goes to internal testers on your team with no review, or through Beta App Review (first build) to external testers by email or public link. Both install it in the TestFlight app, send feedback and crashes, and you fix it and upload a higher build number.](https://cdn.prosamik.com/blogs/how-to-use-testflight-for-ios-app-testing/testflight-beta-testing-flow-diagram-20261214.webp)
+
 ## Quick answer
 
 1. Upload a build from Xcode to App Store Connect and wait for processing.
