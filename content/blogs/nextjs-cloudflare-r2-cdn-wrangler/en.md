@@ -18,6 +18,8 @@ You can serve Next.js images and static assets from a Cloudflare R2 bucket on yo
 
 This post covers both levels. Level one is the simple setup most apps need. Level two is the `assetPrefix` pattern, which is more work and has sharper edges. You need a Cloudflare account with the domain's DNS on Cloudflare, Node.js, and an existing Next.js app.
 
+![Diagram: Level one, images: wrangler r2 object put --remote uploads a versioned name with an immutable cache header to the R2 bucket my-bucket, served on the custom domain cdn.example.com, which next/image allows in remotePatterns. Without --remote the file lands in the local simulator and the public URL returns 404. Level two, _next/static with assetPrefix: the Docker build writes a manifest with path, SHA-256 and MIME, uploads to releases/<release>/_next/static, verifies bytes, MIME, CORS and a cache HIT, then ships the image with assetPrefix set to the release prefix. If verify fails, the deploy fails and the old version keeps serving, and old releases are never deleted so rollback is a redeploy.](https://cdn.prosamik.com/blogs/nextjs-cloudflare-r2-cdn-wrangler/nextjs-cloudflare-r2-cdn-asset-prefix-diagram-20261214.webp)
+
 ## Quick answer
 
 1. Create a bucket and attach a custom domain to it.
