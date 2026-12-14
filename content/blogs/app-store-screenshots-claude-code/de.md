@@ -302,7 +302,7 @@ Mirror Howl und Panda Stream sind Open Source. Zum Ausprobieren: Mirror Howl üb
 
 ## Schritt 6: Header- und Suchergebnis-Videos planen
 
-Der Header der Produktseite und das Suchergebnis-Asset können ein Standbild oder ein kurzes Video sein. Ich habe für alle vier Apps Videos gemacht: einen 6 Sekunden langen Header mit 3840x1646 und ein 5 Sekunden langes Suchergebnis-Video mit 1920x1280, beide als Schleife. Viral Captions ging zuerst mit einem Header als Standbild und einem Suchvideo raus; die drei anderen Apps bekamen beides als Video.
+Der Header der Produktseite und das Suchergebnis-Asset können ein Standbild oder ein kurzes Video sein. Ich habe für alle vier Apps Videos gemacht: einen 6 Sekunden langen Header mit 3840x1646 und ein 5 Sekunden langes Suchergebnis-Video mit 1920x1280. Viral Captions ging zuerst mit einem Header als Standbild und einem Suchvideo raus; sobald die anderen drei Apps Header-Videos hatten, wurde auch sein Standbild durch ein Video ersetzt.
 
 ### Zeig das Ergebnis, nicht die UI
 
@@ -327,11 +327,11 @@ Jeder Pixel in diesen Videos stammt aus etwas Echtem: Aufnahmen der echten Apps,
 
 ### Die vier Ergebnisse
 
-Viral Captions behält den Header als Standbild von vorher, und sein Suchvideo ist die Wand aus Untertitel-Stilen:
+Bei Viral Captions tippt eine Hand auf "tap", dann kommen die Untertitel-Stile; sein Suchvideo ist die Wand aus Untertitel-Stilen:
+
+![Das Header-Video von Viral Captions, animiert: Das Subclip-Logo und "Add viral captions in one tap" starten in der Mitte, während eine gelbe 3D-Hand mit einer Welle auf das Wort "tap" tippt; der Text gleitet nach oben, sieben hochkant laufende Videos mit Untertitel-Stilen und Creatorn kommen nacheinander von links nach rechts herein ("building with Subclip", "If your videos", "feel boring", "Dynamic Captions" auf der größeren mittleren Karte, "moments people REMEMBER", "right captions can", "that already look good feel native"), und am Ende glänzen alle Karten gemeinsam mit einem kleinen Hochskalieren und zurück.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-header-video-20261213.webp)
 
 ![Das Suchergebnis-Video von Viral Captions, animiert: Das Subclip-Logo und "Add viral captions in one tap" bleiben oben fest, während darunter sieben Spalten mit echten Karten mit Untertitel-Stilen scrollen, abwechselnd nach oben und nach unten, in einer nahtlosen Schleife von 5 Sekunden.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.webp)
-
-![Das Header-Bild von Viral Captions mit 3840x1646, verkleinert: oben mittig das Subclip-Logo und der Schriftzug, darunter "Add viral captions in one tap", eine gelbe 3D-Hand, die mit zwei Wellenringen auf das Wort "tap" tippt, und eine Reihe aus sieben Karten mit Untertitel-Stilen und Creatorn mit Untertiteln wie "building with Subclip", "Dynamic Captions" auf der größeren mittleren Karte und "moments people REMEMBER".](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/header-asset-20261213.webp)
 
 AI Video Editor zeigt, wie ein Prompt getippt wird, und das bearbeitete Video, das dabei herauskommt:
 
@@ -351,7 +351,7 @@ Panda Stream zeigt die Live-Streams, die das iPad erzeugt:
 
 ![Das Suchergebnis-Video von Panda Stream, animiert: links das Panda-Stream-Icon, "Your iPad" in großer Schrift und "is the streaming studio"; rechts scrollen zwei Spalten mit Live-Stream-Karten mit roten LIVE-Badges endlos nach oben: Mac-Screens mit der Kamera in einer Ecke, Szenen nebeneinander, Nahaufnahmen des KI-Avatars, eine Lupe über einem Mac-Screen und Karten "Be right back".](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.webp)
 
-Jedes gibt es auch als kleines MP4, wenn du Frame für Frame durchgehen willst: AI Video Editor [Header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-header-video-20261213.mp4) und [Suche](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-search-video-20261213.mp4), Mirror Howl [Header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-header-video-20261213.mp4) und [Suche](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-search-video-20261213.mp4), Panda Stream [Header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-header-video-20261213.mp4) und [Suche](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.mp4) sowie Viral Captions [Suche](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.mp4).
+Jedes gibt es auch als kleines MP4, wenn du Frame für Frame durchgehen willst: AI Video Editor [Header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-header-video-20261213.mp4) und [Suche](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/ai-video-editor-search-video-20261213.mp4), Mirror Howl [Header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-header-video-20261213.mp4) und [Suche](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/mirror-howl-search-video-20261213.mp4), Panda Stream [Header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-header-video-20261213.mp4) und [Suche](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/panda-stream-search-video-20261213.mp4) sowie Viral Captions [Header](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-header-video-20261213.mp4) und [Suche](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-search-video-20261213.mp4).
 
 ### Als bearbeitbare Projekte öffnen
 
@@ -549,6 +549,33 @@ tl.to(["#l2", "#l3", "#l4", "#l5"], { opacity: 0, duration: 0.45 }, 4.9);
 ```
 
 AC am Ende zu drücken ist nicht nur ein netter Moment: Es setzt die Anzeige auf ihren Zustand im ersten Frame zurück, damit die Schleife schließt.
+
+### Muster 6: Tippen, dann kommen die Karten nacheinander, dann glänzen sie
+
+Der Header von Viral Captions erzählt "in one tap" als kleine Geschichte. In der ersten Sekunde stehen Logo und Überschrift in der Mitte, und eine Hand tippt mit einer Welle auf das Wort "tap". Dann gleitet der Text nach oben, die sieben Untertitel-Videos kommen nacheinander von links nach rechts herein, und am Ende glänzen alle Karten gemeinsam mit einem kleinen Hochskalieren und zurück. Das ist eher eine Geschichte als eine nahtlose Schleife: Wenn der App Store es nochmal abspielt, beginnt es wieder beim Tippen.
+
+Eine gekürzte Skizze der Timeline (nicht der exakte Code der Ebene):
+
+```js
+const CARDS = ["#c0", "#c1", "#c2", "#c3", "#c4", "#c5", "#c6"]; // left to right
+tl.fromTo("#hand", { scale: 1 }, { scale: 0.9, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, 0.5);
+tl.fromTo("#ripple", { scale: 0.6, opacity: 0.8 }, { scale: 1.6, opacity: 0, duration: 0.5, immediateRender: false }, 0.6);
+tl.to("#hand", { opacity: 0, duration: 0.2 }, 1.0);
+tl.to("#title", { y: -340, duration: 0.6, ease: "power3.inOut" }, 1.0);             // text glides to the top
+CARDS.forEach((c, i) => tl.fromTo(c, { opacity: 0, y: 60, scale: 0.92 },           // cards arrive one by one
+  { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, 1.5 + i * 0.25));
+tl.to(CARDS, { scale: 1.04, duration: 0.3, ease: "sine.out" }, 4.9)                 // shine together
+  .to(CARDS, { scale: 1, duration: 0.4, ease: "sine.inOut" }, 5.2);
+tl.fromTo(CARDS.map((c) => c + " .sheen"), { x: "-120%" }, { x: "220%", duration: 0.7, ease: "power2.inOut", immediateRender: false }, 4.9);
+tl.set({}, {}, 6);
+```
+
+Gebaut habe ich es, indem ich die HyperFrames-Ebene im geteilten [Viral-Captions-Projekt](https://www.subclip.app/showcase/o66Hn37) bearbeitet habe. Das hat 3840x2160, also habe ich es in 4K gerendert und den Header-Streifen aus der Mitte ausgeschnitten:
+
+```bash
+ffmpeg -i render-4k.mp4 -vf crop=3840:1646:0:257 -an -c:v libx264 -preset slow -crf 16 \
+  -pix_fmt yuv420p -movflags +faststart header-video-3840x1646.mp4
+```
 
 ### Mit Feedback iterieren
 
@@ -835,7 +862,7 @@ Stop there and show me the 6 PNGs. Do not upload anything to App Store Connect.
 
 ### Welche Größen brauchen App-Store-Screenshots, der Header und das Suchvideo?
 
-In diesem Lauf: iPhone-Screenshots mit 1290x2796 (das 6,9-Zoll-Set), iPad-Screenshots mit 2732x2048 für das 13-Zoll-Set, ein Header mit 3840x1646 (ein PNG bei Viral Captions, ein 6 Sekunden langes Video bei den anderen drei Apps) mit dem wichtigen Inhalt in der Safe Box bei x 1097 bis 2743, y 493 bis 1154, und ein Suchergebnis-Video im Format 3:2 mit 1920x1280 (bis 3840x2560). Die Videos sind H.264, yuv420p, 30 fps, ohne Tonspur. Prüf vor dem Export die aktuelle Liste in App Store Connect, denn Apple ändert sie.
+In diesem Lauf: iPhone-Screenshots mit 1290x2796 (das 6,9-Zoll-Set), iPad-Screenshots mit 2732x2048 für das 13-Zoll-Set, ein Header mit 3840x1646 (ein 6 Sekunden langes Video bei allen vier Apps; Viral Captions hat mit einem PNG angefangen) mit dem wichtigen Inhalt in der Safe Box bei x 1097 bis 2743, y 493 bis 1154, und ein Suchergebnis-Video im Format 3:2 mit 1920x1280 (bis 3840x2560). Die Videos sind H.264, yuv420p, 30 fps, ohne Tonspur. Prüf vor dem Export die aktuelle Liste in App Store Connect, denn Apple ändert sie.
 
 ### Sind KI-generierte Menschen und Hände in App-Store-Screenshots erlaubt?
 
