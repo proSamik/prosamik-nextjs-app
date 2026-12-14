@@ -18,6 +18,8 @@ Eine Postgres-Datenbank in Coolify ist erst gesichert, wenn du ein Backup geplan
 
 Mein Setup ist eine Next.js-Seite auf Coolify, Postgres läuft als eigene Coolify-Ressource. Das Coolify-Verhalten unten stammt aus der offiziellen Coolify-Backup-Dokumentation, die Restore-Befehle aus der PostgreSQL-Dokumentation. Zahlen zu Größe oder Dauer meiner eigenen Backups veröffentliche ich nicht, weil ich keine geprüften habe.
 
+![Diagramm: Mit + Add schedule bekommt die Postgres-Ressource in Coolify einen Zeitplan (cron, daily, hourly oder weekly). Sie schreibt einen geplanten Dump nach /data/coolify/backups auf demselben Server, wo du die Aufbewahrung festlegst. Ein Upload legt eine Kopie außerhalb des Servers ab, auf S3, SFTP, FTPS oder WebDAV. pg_restore -O spielt sie in restore_test ein, eine Wegwerf-Datenbank, und du prüfst die Daten mit \dt, count(*) und einer Staging-App.](https://cdn.prosamik.com/blogs/postgres-backups-coolify/coolify-postgres-backup-restore-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 Öffne die Postgres-Ressource in Coolify, wähle **Backups**, dann **+ Add**, gib einen Cron-Ausdruck oder eine benannte Frequenz wie `daily` ein und wähle **Add schedule**. Leg die Aufbewahrung fest, füge ein Ziel außerhalb des Servers hinzu, spiel dann eine Kopie in eine Wegwerf-Datenbank ein und prüf die Tabellen deiner App. Ein Backup, das du nie zurückgespielt hast, ist nur eine Datei.
