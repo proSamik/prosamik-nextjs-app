@@ -18,6 +18,8 @@ Screenshots are the first thing people see on your App Store page, and most visi
 
 ::youtube[RDbkDFaxaq4] How to Create App Store Screenshots - Fast & Easy using Figma
 
+![Diagram: check the required sizes in App Store Connect, such as 1320 x 2868, capture clean screens from the simulator or an iPhone, and place them in a Figma component with background, headline and device screen. Duplicate the frame for each slot: main benefit, best features, real proof and call to action. Export PNG at 1x and upload in order, because upload order is the order shown.](https://cdn.prosamik.com/blogs/how-to-create-app-store-screenshots-figma/figma-app-store-screenshot-workflow-diagram-20261214.webp)
+
 ## Quick answer
 
 1. Check which device sizes App Store Connect asks for.
