@@ -18,6 +18,8 @@ Nhà đăng ký tên miền rẻ nhất là nơi có tổng chi phí thấp nh�
 
 Mình không nêu giá hiện tại. Giá khác nhau theo từng đuôi tên miền và đổi liên tục, nên tính đến tháng 11/2026 bạn hãy xem trang giá của từng nhà đăng ký cho đúng đuôi bạn muốn. Thứ mình đã kiểm tra là cách mỗi bên cấu trúc giá.
 
+![Sơ đồ: trước hết so sánh giá gia hạn cho đúng TLD của bạn, cộng năm đầu, các lần gia hạn và WHOIS privacy trong số năm bạn giữ domain. Sau đó chọn Cloudflare nếu DNS đã ở Cloudflare và bạn muốn giá gốc, Porkbun nếu muốn privacy và DNS miễn phí cùng một năm gia hạn khi transfer, hoặc Namecheap nếu domain của bạn đã ở đó. Dù chọn bên nào, nameserver vẫn trỏ về Cloudflare.](https://cdn.prosamik.com/blogs/cheapest-domain-registrar-for-developers/domain-registrar-choice-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Thứ hạng của mình với tư cách developer là #1 Spaceship, #2 Cloudflare, #3 Porkbun, #4 Namecheap. Đây là xếp hạng cá nhân, không phải benchmark về giá. Cloudflare đứng cao vì DNS, nameserver và R2, chứ không phải vì lúc nào đăng ký ở đó cũng rẻ nhất. Có một quy tắc quan trọng hơn bảng xếp hạng: nhà đăng ký và nơi host DNS có thể khác nhau, nên bạn cứ mua ở đâu cũng được rồi trỏ nameserver về Cloudflare.
