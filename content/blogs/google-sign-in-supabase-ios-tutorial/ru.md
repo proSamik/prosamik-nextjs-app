@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz следит, как сайт твоего приложе�
 
 ::youtube[8QGghYtaX04] Вход через Google в Supabase: туториал для iOS
 
+![Схема: iOS-приложение через GoogleSignIn SDK открывает выбор аккаунта Google, получает ID token и передает его в Supabase Auth через signInWithIdToken, а Supabase проверяет его и возвращает сессию. Ниже проект Google Cloud с экраном согласия OAuth создает iOS client ID, который в Xcode задается вместе с обратной URL-схемой, и web client ID с секретом для Google-провайдера в Supabase.](https://cdn.prosamik.com/blogs/google-sign-in-supabase-ios-tutorial/google-sign-in-supabase-token-flow-diagram-20261214.webp)
+
 ## Если коротко
 
 1. В Google Cloud настрой экран согласия OAuth и создай **iOS** client ID и **Web** client ID.
