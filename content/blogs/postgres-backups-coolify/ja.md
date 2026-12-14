@@ -18,6 +18,8 @@ CoolifyのPostgresは、バックアップを予定に入れて、サーバー�
 
 僕の環境は、Coolify 上の Next.js サイトと、別の Coolify リソースとして動かしている Postgres です。Coolify まわりの挙動は公式のバックアップドキュメント、リストアのコマンドは PostgreSQL のドキュメントに基づいています。自分のバックアップのサイズや所要時間の数字は、検証したものがないので載せていません。
 
+![図:+ Add scheduleでCoolifyのPostgresリソースにスケジュール(cron、daily、hourly、weekly)を追加すると、同じサーバーの/data/coolify/backupsに定期ダンプが書き出され、そこで保持期間を設定します。アップロードでS3、SFTP、FTPS、WebDAVのサーバー外コピーへ送ります。pg_restore -Oで使い捨てデータベースのrestore_testに戻し、\dt、count(*)、ステージングアプリでデータを確認します。](https://cdn.prosamik.com/blogs/postgres-backups-coolify/coolify-postgres-backup-restore-diagram-20261214.webp)
+
 ## 先に結論
 
 Coolify で Postgres のリソースを開き、**Backups** を選び、**+ Add** を選びます。cron 式か `daily` のような名前付きの頻度を入力して、**Add schedule** を選びます。そのあと保持期間を設定し、サーバーの外の保存先を追加します。最後に、使い捨てのデータベースにコピーを復元して、アプリのテーブルを確認してください。一度も復元していないバックアップは、ただのファイルです。
