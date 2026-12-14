@@ -18,6 +18,8 @@ Un agent IA peut utiliser la CLI Wrangler pour lister les buckets R2, vérifier 
 
 Mon expérience : la gestion du DNS et des nameservers de Cloudflare est la meilleure que j'aie utilisée. Après avoir acheté un domaine chez n'importe quel registrar, tu peux pointer les nameservers vers Cloudflare et gérer ton DNS gratuitement, et il te faut de toute façon Cloudflare pour les buckets R2. Vois [le comparatif des registrars](/blogs/cheapest-domain-registrar-for-developers) et [R2 avec Wrangler pour Next.js](/blogs/nextjs-cloudflare-r2-cdn-wrangler).
 
+![Schéma : un agent IA utilise un token API restreint, CLOUDFLARE_API_TOKEN, limité à une zone et avec une date d'expiration. Le token donne accès à Wrangler CLI, qui gère les R2 buckets et les Workers, et à la Cloudflare API, qui gère les DNS records. En bas, chaque commande appartient à un niveau : Read sans validation, Reversible avec validation pour la prod, Destructive qui attend un oui explicite.](https://cdn.prosamik.com/blogs/ai-agent-control-cloudflare-wrangler/ai-agent-cloudflare-wrangler-token-tiers-diagram-20261214.webp)
+
 ## Réponse rapide
 
 Crée un token d'API Cloudflare avec uniquement les permissions dont la tâche a besoin, exporte-le en `CLOUDFLARE_API_TOKEN` dans le shell de l'agent, puis lance `npx wrangler whoami` pour confirmer. Commence par des commandes de lecture (`r2 bucket list`, `versions list`, `secret list`). Considère `deploy`, `secret put` et les modifs DNS comme réversibles, mais demande d'abord. Considère les commandes `delete` comme destructrices et exige une approbation explicite.
