@@ -18,6 +18,8 @@ PgBouncer は、アプリと Postgres の間に入るコネクションプーラ
 
 私の環境は、Coolify 上の Next.js サイトと、別の Coolify リソースとして動かしている Postgres で、アプリからは Postgres に直接つないでいます。以下の PgBouncer に関する内容は、PgBouncer、Prisma、node-postgres、Coolify の公式ドキュメントをもとにしたもので、私自身が本番で PgBouncer を運用した経験からではありません。確認できなかった点は、そう書いておきます。
 
+![図:pool max 5のNext.jsインスタンス1と2、そして独自のプールを持つworkerやcronが、MY_DB_URLでポート6432のPgBouncerに接続します。設定はpool_mode = transaction、default_pool_size 20、max_client_conn 200です。PgBouncerは5432のPostgresへ少数のサーバー接続だけを張ります。Prisma Migrateなどのマイグレーションはプーラーを通さずMY_DIRECT_DB_URLを使います。transactionモードではSET、LISTEN、advisory lock、PREPAREが壊れます。](https://cdn.prosamik.com/blogs/pgbouncer-self-hosted-postgres-nextjs/pgbouncer-transaction-pooling-diagram-20261214.webp)
+
 ## 先に結論
 
 PgBouncer を Postgres の隣に専用コンテナとして置き、`pool_mode = transaction` を設定して、実行時のクエリには PgBouncer の URL（ポート 6432）を渡します。マイグレーションツールはセッション状態を持つので、マイグレーション用に Postgres への直接 URL をもう 1 つ用意してください。アプリのコードでは、`SET`、`LISTEN`、セッションアドバイザリロック、SQL レベルの `PREPARE` といったセッション機能は避けます。
