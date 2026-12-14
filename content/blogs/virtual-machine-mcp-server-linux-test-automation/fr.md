@@ -18,6 +18,8 @@ Ce guide t'explique comment préparer une machine Linux, virtuelle ou physique, 
 
 C'est un guide documenté, vérifié par rapport à la doc officielle le 2026-11-17. Je n'ai pas encore testé cette configuration sous Linux. J'ai en revanche testé son équivalent Windows (un invité Windows 11 ARM64 sous UTM en Shared Network, une adresse `192.168.x.x`, avec `windows-mcp` sur le port 8000), et l'architecture ci-dessous est la même.
 
+![Schéma : quelle que soit la cible, une VM, une machine Ubuntu dédiée ou une instance cloud, vérifie d'abord si $DISPLAY est défini. Si oui, utilise la session X11 existante. Sinon, installe XFCE avec xrdp, ou teste Xvfb avec un gestionnaire de fenêtres et dbus-run-session. computer-use-linux tourne dans cette session sur 127.0.0.1:5200 avec un jeton, et l'agent du Mac le joint par un tunnel SSH.](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-linux-test-automation/linux-mcp-target-desktop-choice-diagram-20261214.webp)
+
 ## Réponse rapide
 
 1. Choisis une cible : une VM sur ton Mac ou une machine Ubuntu dédiée.
