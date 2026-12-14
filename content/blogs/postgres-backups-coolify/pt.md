@@ -18,6 +18,8 @@ Um banco Postgres no Coolify só tem backup de verdade depois que você agenda u
 
 Meu setup é um site Next.js no Coolify, com o Postgres como um recurso separado. O comportamento do Coolify descrito aqui vem da documentação oficial de backup, e os comandos de restauração vêm da documentação do PostgreSQL. Não publico números sobre tamanho ou tempo dos meus próprios backups, porque não tenho nenhum verificado para compartilhar.
 
+![Diagrama: com + Add schedule, o recurso Postgres no Coolify ganha um agendamento (cron, daily, hourly ou weekly) e grava um dump agendado em /data/coolify/backups no mesmo servidor, onde você define a retenção. Um upload envia uma cópia para fora do servidor, em S3, SFTP, FTPS ou WebDAV. O pg_restore -O carrega essa cópia no restore_test, um banco descartável, e você confere os dados com \dt, count(*) e um app de staging.](https://cdn.prosamik.com/blogs/postgres-backups-coolify/coolify-postgres-backup-restore-diagram-20261214.webp)
+
 ## Resposta rápida
 
 Abra o recurso Postgres no Coolify, entre em **Backups**, clique em **+ Add**, informe uma expressão cron ou uma frequência nomeada como `daily` e clique em **Add schedule**. Defina a retenção, adicione um destino fora do servidor e restaure uma cópia num banco descartável para conferir as tabelas do seu app. Backup que você nunca restaurou é só um arquivo.
