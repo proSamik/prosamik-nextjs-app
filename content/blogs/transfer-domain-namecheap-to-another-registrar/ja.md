@@ -18,6 +18,8 @@ Namecheap からドメインを移管するには、まずドメインの登録�
 
 以下の手順と画面上の表記は、Namecheap と Cloudflare の公式ドキュメントに基づいています。レジストラは画面をよく変更するので、操作する前に最新のページを確認してください。
 
+![図:7つの手順を順番に進めます。移管できるか確認する(取得から60日超、最近の移管や登録者情報の変更がない)、DNSレコードをすべて記録する、移管先でDNSを準備する、NamecheapのTransfer Outでドメインのロックを解除してAuth Codeを取得する、新しいレジストラでコードを入力する、承認して最大5日待つ、最後に確認する。DNSレコードはずっと同じなので、サイトは止まりません。](https://cdn.prosamik.com/blogs/transfer-domain-namecheap-to-another-registrar/namecheap-domain-transfer-out-steps-diagram-20261214.webp)
+
 ## 結論
 
 Namecheap で Domain List から Manage をクリックし、Sharing & Transfer タブを開きます。Transfer Out でドメインのロックを解除して Auth Code を取得します。コードは Registrant のメールアドレスに届きます。これはアカウントのメールアドレスと違う場合があります。新しいレジストラで移管を開始してコードを貼り付け、解放確認のメールが届いたら承認します。その間も DNS は動かしたままにしておきます。
