@@ -18,6 +18,8 @@ AI 智能体可以用 Wrangler 命令行列出 R2 存储桶、检查 Workers、�
 
 我的使用感受是：Cloudflare 的 DNS 管理和域名服务器（nameserver）是我用过最好的。不管域名在哪家注册商买的，都可以把域名服务器指向 Cloudflare，免费管理 DNS，而用 R2 存储桶本来就离不开 Cloudflare。可以看看[注册商对比](/blogs/cheapest-domain-registrar-for-developers)和[在 Next.js 里用 Wrangler 配置 R2](/blogs/nextjs-cloudflare-r2-cdn-wrangler)。
 
+![示意图：AI 智能体使用一个限定权限的 API token，即 CLOUDFLARE_API_TOKEN，只覆盖一个 zone 并设置过期时间。通过它，智能体用 Wrangler CLI 管理 R2 buckets 和 Workers，用 Cloudflare API 管理 DNS records。下方每条命令都归入一个级别：Read 无需批准，Reversible 在生产环境需要批准，Destructive 必须等你明确说 yes。](https://cdn.prosamik.com/blogs/ai-agent-control-cloudflare-wrangler/ai-agent-cloudflare-wrangler-token-tiers-diagram-20261214.webp)
+
 ## 先说结论
 
 创建一个只带当前任务所需权限的 Cloudflare API 令牌，在智能体的 shell 里把它导出为 `CLOUDFLARE_API_TOKEN`，再运行 `npx wrangler whoami` 确认。先从读取命令开始（`r2 bucket list`、`versions list`、`secret list`）。`deploy`、`secret put` 和 DNS 修改属于可恢复操作，执行前先问你。`delete` 类命令会造成不可逆的破坏，必须得到你的明确批准。
