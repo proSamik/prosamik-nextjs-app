@@ -18,6 +18,8 @@ Hostinger も Hetzner も、Coolify が動く Linux VPS を貸してくれます
 
 今回はどちらもベンチマークを取っていないので、速度についての主張はありません。料金とプランはよく変わるため、購入前に必ず各社の料金ページを確認してください(2026 年 11 月時点)。以下の数字は、私がページを取得したときの表示です。
 
+![図:初めてのVPSを選ぶ判断フローです。初めてのVPS、またはCoolifyを学習中ならHetzner Cloud(月額で作り直しが安い)。そうでなければ、ブラジル、インド、インドネシア、マレーシアが必要かを確認し、必要ならHostinger。次に、RAM、ディスク、場所が分かっている長期サーバーなら前払いのHostinger KVMプラン、そうでなければ月額のHetzner Cloudです。どちらもCoolifyが動きます。](https://cdn.prosamik.com/blogs/hostinger-vs-hetzner-vps-self-hosting/hostinger-vs-hetzner-vps-decision-diagram-20261214.webp)
+
 ## 先に結論
 
 月単位のユーロ課金、米国・ドイツ・フィンランド・シンガポールのロケーション、共有 CPU か専有 CPU かの選択肢がほしいなら Hetzner Cloud です。RAM と NVMe がたっぷりの固定 KVM プラン、無料の週次バックアップ、スタック選択に Coolify がある点が魅力で、長期の前払いも苦にならないなら Hostinger を選びましょう。どちらも中位プランなら、Coolify の最低要件(2 CPU コア、2 GB RAM、空きディスク 10 GB)を満たします。
