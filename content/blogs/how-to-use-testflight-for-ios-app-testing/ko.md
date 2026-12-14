@@ -18,6 +18,8 @@ TestFlight는 Apple이 만든 베타 빌드 배포 도구예요. 빌드를 App S
 
 ::youtube[NDiRMxNdEX8] TestFlight 사용법: iOS 앱 베타 테스트 완벽 가이드
 
+![다이어그램: Xcode에서 빌드를 App Store Connect에 업로드하면 처리가 끝나고, 수출 규정 준수 질문에 답해요. 빌드는 리뷰 없이 팀의 내부 테스터에게 가거나, 첫 빌드만 Beta App Review를 거쳐 이메일이나 공개 링크로 외부 테스터에게 가요. 모두 TestFlight 앱으로 설치해 피드백과 크래시를 보내고, 고친 뒤 더 높은 빌드 번호로 다시 올려요.](https://cdn.prosamik.com/blogs/how-to-use-testflight-for-ios-app-testing/testflight-beta-testing-flow-diagram-20261214.webp)
+
 ## 빠른 답변
 
 1. Xcode에서 빌드를 App Store Connect로 업로드하고 처리가 끝날 때까지 기다려요.
