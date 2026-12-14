@@ -18,6 +18,8 @@ Ein Healthcheck sagt Coolify, wann dein neuer Container bereit ist, Traffic zu �
 
 Die Anleitung deckt Dockerfile-Builds und Railpack-Builds ab. Sie basiert auf zwei Apps, die ich selbst auf Coolify betreibe: eine kleine Seite mit Railpack und eine größere App mit Dockerfile.
 
+![Diagramm: Bei einem Rolling Update startet der neue Container, wartet die Start Period ab (Schonfrist, bevor Fehler zählen), dann läuft curl oder wget im Container mit GET localhost:3000/api/health. Kommt 200 zurück, übernimmt der neue Container den Traffic und der alte wird entfernt. Wird er nach den Retries nie gesund, wird der neue entfernt und die alte Version läuft weiter. Rote Hinweise: Schlägt der Check fehl, obwohl die Seite läuft, fehlt im Image curl oder wget, Abhilfe mit RAILPACK_DEPLOY_APT_PACKAGES=curl; bei Connection refused HOSTNAME=0.0.0.0 setzen. Ein grauer Hinweis: Ist der Dashboard-Healthcheck aktiv, wird das HEALTHCHECK im Dockerfile ignoriert.](https://cdn.prosamik.com/blogs/coolify-healthcheck-nextjs-docker-railpack/coolify-healthcheck-rolling-update-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 Baue eine Route, die `200 {"status":"ok"}` zurückgibt, und aktiviere dann in Coolify den Healthcheck mit Methode GET, Host `localhost`, dem Port deiner App und dem Pfad `/api/health`. Achte darauf, dass das Image `curl` oder `wget` enthält, denn Coolify führt den Check im Container aus. Kannst du keins von beiden installieren, nimm einen Node-basierten `HEALTHCHECK` im Dockerfile und lass den Check im Coolify-Dashboard deaktiviert.
