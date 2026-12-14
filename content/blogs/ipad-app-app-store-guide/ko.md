@@ -18,6 +18,8 @@ iPad 앱은 보통 iPhone 앱과 같은 프로젝트에서, 큰 화면에 맞게
 
 ::youtube[Cfjh_jeP_zQ] Mac Catalyst와 Designed for iPad 비교
 
+![다이어그램: iPhone 앱을 하나의 유니버설 앱으로 iPad에 출시하는 다섯 단계예요. 1. General의 Supported Destinations에서 iPad를 추가해요. 2. NavigationSplitView, horizontalSizeClass, 유연한 그리드로 레이아웃을 맞춰요. 3. 세로, 가로, Split View, Slide Over, 작은 iPad와 큰 iPad까지 모든 모드를 테스트해요. 4. 실제 화면으로 찍은 필수 iPad 스크린샷을 올려요. 5. 같은 앱 레코드로 제출하고 iPad에서 가격, 인앱 구매, 페이월을 확인해요. App Review가 iPad에서도 테스트하니 거기서 크래시가 나면 출시 전체가 막힐 수 있어요.](https://cdn.prosamik.com/blogs/ipad-app-app-store-guide/universal-ipad-app-launch-steps-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 타깃의 Supported Destinations에 iPad를 추가하고, 적응형 SwiftUI 레이아웃(`NavigationSplitView`, 사이즈 클래스, 유연한 그리드)을 쓰세요. iPad 시뮬레이터에서 세로, 가로, 스플릿 뷰를 테스트하고, App Store Connect에 iPad 스크린샷을 올린 다음 평소처럼 제출하면 돼요.
