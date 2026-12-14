@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz suit tes positions et tes citations dans la recherche IA v
 
 Une précision honnête. C'est un guide d'installation issu de recherches. Les commandes viennent des README et de la doc officielle, vérifiés le 2026-11-17. Je n'ai pas encore lancé exactement cette installation Linux. J'ai testé la version Windows (un invité Windows 11 ARM64 dans UTM, avec `windows-mcp` en HTTP sur le port 8000), et la structure Linux est la même : l'agent sur le Mac, le serveur MCP dans la machine que tu veux piloter. Quand je n'ai pas pu vérifier un point côté officiel, je le dis.
 
+![Schéma : sur le Mac, Claude Code a une entrée linux-vm pour http://127.0.0.1:5200/mcp avec un bearer token. Un tunnel ssh -N -L 5200 atteint computer-use-linux mcp --listen 127.0.0.1:5200, lancé dans la session de bureau d’Ubuntu on Xorg. Le serveur lit l’arbre d’accessibilité AT-SPI et utilise xdotool, wmctrl et xprop pour la saisie et les fenêtres, afin de faire des captures, cliquer et taper dans les applis du bureau. Une requête sans token reçoit 401, preuve que le tunnel marche. Wayland demande plus de réglages, commence donc par X11.](https://cdn.prosamik.com/blogs/linux-mcp-server-ubuntu-desktop-control/linux-mcp-server-ssh-tunnel-x11-diagram-20261214.webp)
+
 ## Réponse courte
 
 Le chemin documenté le plus court, c'est `computer-use-linux` sur une session X11 d'Ubuntu, en écoute sur localhost et atteint via un tunnel SSH.
