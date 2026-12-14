@@ -18,6 +18,8 @@ O Postiz é uma ferramenta open source para agendar posts em redes sociais. Voc�
 
 Eu não fiz o deploy do Postiz para este post. Tudo o que digo sobre o Postiz vem da documentação oficial, e aviso onde a documentação não chega.
 
+![Diagrama: o navegador acessa o Postiz no Coolify, publicado como serviço one-click ou com Docker Compose a partir do postiz-docker-compose. O Postiz tem um frontend na porta 4007 e um backend, ligados pelo BACKEND_INTERNAL_URL, e usa PostgreSQL, Redis e Temporal, com a UI na porta 8080. Os uploads vão para um volume local persistente ou para o Cloudflare R2, e depois de criar sua conta você define DISABLE_REGISTRATION=true.](https://cdn.prosamik.com/blogs/self-host-postiz-coolify/postiz-coolify-services-diagram-20261214.webp)
+
 ## Resposta rápida
 
 A documentação do Postiz instala tudo pelo repositório `postiz-docker-compose`: você clona, define as variáveis, roda `docker compose up` e abre o frontend na porta 4007 e a interface do Temporal na porta 8080. Seis variáveis são validadas na inicialização: `DATABASE_URL`, `REDIS_URL`, `JWT_SECRET`, `FRONTEND_URL`, `NEXT_PUBLIC_BACKEND_URL` e `BACKEND_INTERNAL_URL`. Depois de criar sua conta, defina `DISABLE_REGISTRATION=true`.
