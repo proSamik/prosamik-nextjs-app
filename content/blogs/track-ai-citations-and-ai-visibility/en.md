@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz runs AI visibility checks and rank tracking, combines Ahre
 
 AI visibility means how often an AI assistant mentions your brand or cites your pages when people ask questions in your topic. Unlike rankings, there is no single public report for it, so you measure it by asking the questions yourself and by looking at traffic that arrives from AI products. This guide gives a method that works by hand and shows where automation helps.
 
+![Diagram: A five step loop. 1, a prompt list of 20 to 50 real customer questions. 2, run them in assistants signed out, more than once. 3, log each answer as mentioned, linked or cited instead. 4, read the cited sources and check AI referral traffic. 5, fix pages, repeat on a schedule and compare your share, then start again monthly. Below, Rankizz automates the runs and ChatGPT Business Hub shows mentions, clicks and topics for ChatGPT only.](https://cdn.prosamik.com/blogs/track-ai-citations-and-ai-visibility/ai-citation-tracking-loop-diagram-20261214.webp)
+
 ## Quick answer
 
 1. Write 20 to 50 real questions your customers ask.
