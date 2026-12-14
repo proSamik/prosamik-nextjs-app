@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz показывает, как после запуска р�
 
 ::youtube[xAXPj7uLaQA] Отправляю своё первое iOS-приложение (живой разбор)
 
+![Схема: шаги публикации по порядку. 1, вступить в Apple Developer Program. 2, создать bundle ID и запись приложения в App Store Connect. 3, в Xcode настроить подпись, версию и номер сборки, затем Product, Archive. 4, загрузить сборку и проверить в TestFlight. 5, заполнить страницу: скриншоты, приватность, возрастной рейтинг, цена. 6, отправить на ревью. Если одобрили, выпускаешь вручную или автоматически. Если отклонили, исправляешь указанную проблему в Resolution Center и отправляешь снова.](https://cdn.prosamik.com/blogs/publish-ios-app-app-store-step-by-step/ios-app-store-publishing-steps-diagram-20261214.webp)
+
 ## Коротко
 
 1. Вступи в Apple Developer Program.
