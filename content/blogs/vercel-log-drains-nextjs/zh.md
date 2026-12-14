@@ -18,6 +18,8 @@ Vercel Log Drain 会把部署产生的日志发到你自己的 HTTP 端点,这�
 
 你需要一个 Pro 或 Enterprise 计划的 Vercel 团队、一个项目,以及一个能接收日志的公网 HTTPS 端点。
 
+![示意图：Vercel 部署把日志发到在 Team Settings > Drains 里创建的 drain，drain 配有采样规则、过滤器和 NDJSON 格式。drain 把带 x-vercel-signature 头的批次 POST 到 Next.js 路由 /api/vercel-logs，路由读取原始 body，用 MY_DRAIN_SECRET 校验 HMAC SHA-1。签名正确返回 200，记录经过过滤后保存；签名不符返回 403。](https://cdn.prosamik.com/blogs/vercel-log-drains-nextjs/vercel-log-drain-signed-endpoint-diagram-20261214.webp)
+
 ## 先说结论
 
 在 Vercel 控制台进入 **Team Settings > Drains**,点击 **Add Drain**,选择 **Logs**,勾选项目,再选 **Custom Endpoint** 并填入你的 HTTPS 地址。格式选 NDJSON,签名密钥自己保管好,端点要校验 `x-vercel-signature` 请求头并返回 `200 OK`。Vercel 会把负载批量发送,单批最大 1 MB。如果担心日志量或费用,再加一条采样规则。
