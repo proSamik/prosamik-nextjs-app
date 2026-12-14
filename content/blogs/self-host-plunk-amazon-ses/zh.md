@@ -18,6 +18,8 @@ Plunk 是一个开源邮件平台，支持事务邮件、联系人、分群、�
 
 我用过 Plunk 的工具，也有一台 Coolify 服务器，但我不会说自己有一套生产环境的自托管 Plunk。下面所有内容都来自 Plunk 官方的自托管文档和 AWS SES 文档，查阅时间是 2026 年 11 月。Plunk 还在积极开发，文件名和默认值请以最新文档为准。
 
+![示意图：app、api、docs 和 www 子域名指向终止 TLS 的反向代理，代理把 80 端口转给 Docker Compose 里的 plunk 服务，旁边的 Postgres 16、Redis 7、Minio 和 ntfy 只在内部运行。plunk 用 IAM 密钥通过 Amazon SES 发信，SES 经 configuration sets 把事件送到 SNS 主题，SNS 再回调 /webhooks/sns。你的 DNS 里放着 Plunk 给出的 DKIM 记录，让 SES 验证域名。](https://cdn.prosamik.com/blogs/self-host-plunk-amazon-ses/plunk-amazon-ses-architecture-diagram-20261214.webp)
+
 ## 快速回答
 
 从 Plunk 仓库的 `next` 分支下载 `docker-compose.yml`，按文档设置环境变量，运行 `docker compose up -d`，再给每个服务分配一个子域名（控制台、API、文档、落地页）。接着创建一个 SES 用的 IAM 用户，一个 SNS 主题（HTTPS 订阅指向 `/webhooks/sns`），以及两个配置集。在 Plunk 控制台添加发信域名，并按提示发布 DNS 记录。最后申请 SES 生产访问权限，退出沙盒。
