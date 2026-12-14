@@ -18,6 +18,8 @@ Codex CLI подключается к MCP-серверам двумя спосо
 
 Не каждую команду ниже я гонял на чистой машине. Команды и ключи взяты из официальной документации, а всё, чего в ней нет, помечено.
 
+![Схема: локальный stdio-сервер, добавленный через codex mcp add <name> -- <command>, и удалённый streamable HTTP-сервер, добавленный через --url, оба записывают таблицу [mcp_servers.<name>] в config.toml. Это либо ~/.codex/config.toml для всех проектов, либо .codex/config.toml только для доверенных проектов. Файл общий для десктопного приложения, Codex CLI и расширения IDE, а проверка делается через codex mcp list или /mcp.](https://cdn.prosamik.com/blogs/codex-mcp-server-setup/codex-mcp-add-config-toml-diagram-20261214.webp)
+
 ## Короткий ответ
 
 Для локального сервера, который запускает команду, используй `codex mcp add <server-name> -- <command>`. Для удалённого сервера: `codex mcp add <server-name> --url https://mcp.example.com`. Если сервер работает через OAuth, запусти `codex mcp login <server-name>`. Что подключено, покажет `codex mcp list` или `/mcp` внутри TUI Codex.
