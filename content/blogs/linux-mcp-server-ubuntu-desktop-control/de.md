@@ -18,6 +18,8 @@ Am Ende dieses Guides läuft auf deinem Ubuntu-Desktop ein MCP-Server, über den
 
 Kurz zur Ehrlichkeit: Das hier ist ein recherchierter Setup-Guide. Die Befehle stammen aus den Upstream-READMEs und Docs, geprüft am 2026-11-17. Genau dieses Linux-Setup habe ich noch nicht selbst durchgespielt. Die Windows-Version habe ich dagegen laufen lassen (ein Windows-11-ARM64-Gast in UTM, `windows-mcp` per HTTP auf Port 8000), und die Linux-Variante hat dieselbe Form: Agent auf dem Mac, MCP-Server in der Maschine, die du steuern willst. Wo ich etwas upstream nicht prüfen konnte, sage ich das dazu.
 
+![Diagramm: Auf dem Mac hat Claude Code einen Eintrag linux-vm für http://127.0.0.1:5200/mcp mit Bearer-Token. Ein Tunnel ssh -N -L 5200 erreicht computer-use-linux mcp --listen 127.0.0.1:5200, gestartet in der Desktop-Sitzung von Ubuntu on Xorg. Der Server liest den AT-SPI-Accessibility-Baum und nutzt xdotool, wmctrl und xprop für Eingaben und Fenster, um in Desktop-Apps Screenshots zu machen, zu klicken und zu tippen. Eine Anfrage ohne Token bekommt 401, das beweist, dass der Tunnel steht. Wayland braucht mehr Setup, also mit X11 anfangen.](https://cdn.prosamik.com/blogs/linux-mcp-server-ubuntu-desktop-control/linux-mcp-server-ssh-tunnel-x11-diagram-20261214.webp)
+
 ## Quick answer
 
 Der kürzeste dokumentierte Weg ist `computer-use-linux` auf einer Ubuntu-X11-Session, die auf localhost lauscht und über einen SSH-Tunnel erreicht wird.
