@@ -18,6 +18,8 @@ Mac으로 VPS를 관리하고 있다면 서버에서 쓰는 Linux 명령어는 �
 
 필요한 건 터미널 앱(응용 프로그램, 유틸리티, 터미널)이 있는 Mac 한 대뿐이에요. 따로 적어 두지 않았다면 `sudo`는 필요 없어요.
 
+![다이어그램: 이 가이드에서 다루는 macOS 터미널 명령 그룹을 zsh와 BSD 유저랜드를 중심으로 정리한 지도예요. 파일은 ls -la와 cp -R, 프로세스는 top과 kill, 포트는 lsof -i, 네트워크 점검은 ping, curl, dig, nc, ssh는 ssh-keygen과 ssh-add, 디스크 사용량은 df, du, ncdu, 그리고 Homebrew 관리와 cron 또는 launchd 예약 작업이에요. 먼저 xcode-select --install을 실행하고 Homebrew를 설치해요.](https://cdn.prosamik.com/blogs/macos-terminal-commands-for-developers/macos-terminal-command-groups-diagram-20261214.webp)
+
 ## 핵심 요약
 
 파일은 `ls`, `cd`, `cp`, `mv`, `rm`으로, 프로세스는 `top`이나 `ps aux`로 다뤄요. 포트를 잡고 있는 프로세스는 `lsof -i :3000`으로 찾고, 서버에는 `ssh`로 접속해요. 디스크는 `df -h`와 `du -sh`, 패키지는 `brew`로 관리해요. Mac에서 예약 작업을 돌릴 때는 Apple이 `cron`보다 `launchd`를 권장해요.
