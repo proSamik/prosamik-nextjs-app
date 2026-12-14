@@ -18,6 +18,8 @@ Neben Sign in with Apple ist Google-Login der zweite Standard, den die meisten A
 
 ::youtube[8QGghYtaX04] Google Sign-in mit Supabase: iOS-Tutorial
 
+![Diagramm: Die iOS-App öffnet mit dem GoogleSignIn SDK die Google-Kontoauswahl, bekommt ein ID-Token zurück und gibt es per signInWithIdToken an Supabase Auth, das es prüft und eine Session liefert. Darunter erstellt ein Google-Cloud-Projekt mit OAuth Consent Screen eine iOS Client ID, in Xcode mit dem umgekehrten URL-Schema eingetragen, und eine Web Client ID samt Secret für den Google Provider in Supabase.](https://cdn.prosamik.com/blogs/google-sign-in-supabase-ios-tutorial/google-sign-in-supabase-token-flow-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 1. Richte in der Google Cloud den OAuth-Zustimmungsbildschirm ein und erstelle eine **iOS**-Client-ID und eine **Web**-Client-ID.
