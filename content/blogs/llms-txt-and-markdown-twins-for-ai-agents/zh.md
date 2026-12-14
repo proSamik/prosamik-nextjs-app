@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz 可以追踪 AI 引用和排名，还提供站点地图浏
 
 `llms.txt` 是放在网站根目录的一份纯 Markdown 索引，用来告诉大语言模型相关的工具哪些页面重要。“Markdown 孪生页面”则是每个页面的干净 Markdown 副本，放在一个可预测的网址上。两者配合，智能体拿到的就是正文，没有导航、广告和脚本。这篇文章讲的是 Next.js App Router 网站的做法。
 
+![示意图：文章用与 sitemap 相同的加载器读取，生成三条路由：包含标题、简介和 .md 页面链接的 /llms.txt，以 text/markdown 返回的 Markdown 副本 /blogs/slug.md，以及 HTML 页面 /blogs/slug。智能体先读索引，再获取 .md 或发送 Accept: text/markdown，浏览器和搜索引擎拿到 HTML。Markdown 副本通过 canonical Link 头指向 HTML 页面。](https://cdn.prosamik.com/blogs/llms-txt-and-markdown-twins-for-ai-agents/llms-txt-markdown-twin-routes-diagram-20261214.webp)
+
 ## 快速回答
 
 - 也可以让 Dualmark 全部帮你生成（见下面的捷径）。
