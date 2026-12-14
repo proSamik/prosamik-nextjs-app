@@ -18,6 +18,8 @@ A Vercel Log Drain sends your deployment logs to an HTTP endpoint you control, s
 
 You need a Vercel team on the Pro or Enterprise plan, a project, and a public HTTPS endpoint to receive the logs.
 
+![Diagram: Vercel deployments send logs to a drain set up under Team Settings > Drains with sampling rules, filters and the NDJSON format. The drain posts batches with an x-vercel-signature header to the Next.js route /api/vercel-logs, which reads the raw body and checks an HMAC SHA-1 with MY_DRAIN_SECRET. A valid signature returns 200 and the records are filtered and stored, a mismatch returns 403.](https://cdn.prosamik.com/blogs/vercel-log-drains-nextjs/vercel-log-drain-signed-endpoint-diagram-20261214.webp)
+
 ## Quick answer
 
 In the Vercel dashboard go to **Team Settings > Drains**, click **Add Drain**, choose **Logs**, pick the projects, then choose **Custom Endpoint** and enter your HTTPS URL. Use NDJSON as the format, keep the signature secret, and make your endpoint verify the `x-vercel-signature` header and answer `200 OK`. Vercel batches payloads of up to 1 MB. Add a sampling rule if volume or cost is a concern.
