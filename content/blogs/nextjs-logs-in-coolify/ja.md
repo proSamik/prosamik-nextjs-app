@@ -18,6 +18,8 @@ Vercel なら、デプロイを開いて関数のログを読めば済みます�
 
 必要なものは、Coolify にデプロイ済みの Next.js アプリと、Coolify 上でアプリケーションを更新できる権限です。Coolify のドキュメントによると、コンテナのログを見るにはその権限が必要です。
 
+![図:deploy、redeploy、restartでビルド、イメージのpull、ヘルスチェック付きロールアウトが走り、その出力はDeployment Logsに入ります。ビルド失敗が見えるのはここです。ロールアウトで新しいコンテナが起動します。Next.jsアプリはconsole.logとconsole.errorをJSON行としてコンテナのstdoutとstderrに書き、Runtime LogsがTime、Type、Messageとして表示します。SSHでのdocker logsは予備で、Axiom、New Relic、CloudWatch、Fluent Bitへのlog drainで検索とアラートが使えます。](https://cdn.prosamik.com/blogs/nextjs-logs-in-coolify/nextjs-coolify-logs-where-diagram-20261214.webp)
+
 ## 先に結論
 
 ビルドとデプロイの出力は **Deployment Logs** にあります。動いているアプリが stdout と stderr に出したものは **Runtime Logs** で見られます。Next.js の `console.log` と `console.error` はそれぞれ stdout と stderr に出るので、Runtime Logs に表示されます。検索、保存期間、アラートが必要なら、Coolify のログドレイン(Axiom、New Relic、Amazon CloudWatch Logs、またはカスタムの Fluent Bit 設定)を有効にしましょう。Coolify のドキュメントでは、保存とアラートは外部のプロバイダー側で行う、とされています。
