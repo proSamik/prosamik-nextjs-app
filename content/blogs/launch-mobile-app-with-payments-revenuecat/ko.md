@@ -18,6 +18,8 @@ iOS 앱에서 디지털 기능을 유료로 팔려면 Apple의 인앱 결제(In-
 
 ::youtube[dKrKa27ECQg] RevenueCat을 App Store Connect에 연결하는 법 - 전체 설정 가이드
 
+![다이어그램: App Store Connect에서 은행과 세금 정보를 넣고 Paid Apps Agreement에 동의한 뒤, pro_monthly 같은 상품으로 구독 그룹을 만들고 인앱 구매 키를 생성해요. RevenueCat에서는 App Store 앱을 추가한 프로젝트에 .p8을 업로드하고, 상품을 엔타이틀먼트 pro에 연결한 다음 월간과 연간 패키지로 오퍼링을 구성해요. 앱은 공개 SDK 키로 이를 불러오고, 그다음 샌드박스 테스트를 해요. 시크릿 API 키는 서버에만 둬요.](https://cdn.prosamik.com/blogs/launch-mobile-app-with-payments-revenuecat/revenuecat-app-store-connect-setup-order-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 1. App Store Connect에서 유료 앱 계약(Paid Apps Agreement)에 동의하고 은행 계좌와 세금 정보를 입력해요.
