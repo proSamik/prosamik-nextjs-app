@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz は、比較記事の検索順位や AI 検索での引用
 
 現在の価格は載せていません。価格は拡張子(TLD)ごとに違い、頻繁に変わるからです。2026 年 11 月時点では、欲しい TLD の正確な価格を各レジストラの料金ページで確認してください。私が確認したのは、各社の料金の仕組みです。
 
+![図:まず自分のTLDの更新価格を比べ、初年度、更新料、WHOISプライバシーをドメインを持ち続ける年数分で合計します。そのうえで、DNSがCloudflareにあり原価で買いたいならCloudflare、無料のプライバシーと無料DNS、移管時の1年更新が欲しいならPorkbun、すでにドメインを持っているならNamecheapを選びます。どの場合もネームサーバーはCloudflareに向けます。](https://cdn.prosamik.com/blogs/cheapest-domain-registrar-for-developers/domain-registrar-choice-diagram-20261214.webp)
+
 ## 先に結論
 
 開発者としての私のランキングは、1 位 Spaceship、2 位 Cloudflare、3 位 Porkbun、4 位 Namecheap です。あくまで個人的なランキングで、価格のベンチマークではありません。Cloudflare が上位なのは、DNS、ネームサーバー、R2 が強いからで、登録がいつも最安だからではありません。ランキングより大事なルールがあります。レジストラと DNS ホストは別々にできるので、どこで買ってもネームサーバーを Cloudflare に向ければ OK です。
