@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz подбирает ключевые слова и отсл
 
 Это исследовательский гайд, сверенный с upstream-документацией 2026-11-17. Эту Linux-схему я пока не запускал. Зато запускал Windows-аналог (гостевая Windows 11 ARM64 в UTM в Shared Network (адрес `192.168.x.x`), `windows-mcp` на порту 8000), а архитектура ниже та же.
 
+![Схема: какой бы ни была цель, ВМ, отдельная машина с Ubuntu или облачный инстанс, сначала проверь, задан ли $DISPLAY. Если да, используй существующую сессию X11. Если нет, поставь XFCE с xrdp или попробуй Xvfb с оконным менеджером и dbus-run-session. computer-use-linux работает в этой сессии на 127.0.0.1:5200 с токеном, а агент на Mac достаёт до него через SSH-туннель.](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-linux-test-automation/linux-mcp-target-desktop-choice-diagram-20261214.webp)
+
 ## Если коротко
 
 1. Выбери цель: виртуалку на Mac или отдельный Ubuntu-компьютер.
