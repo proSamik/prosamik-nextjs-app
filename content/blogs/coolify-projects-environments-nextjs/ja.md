@@ -18,6 +18,8 @@ Coolify では、サーバーの上にプロジェクトがあり、プロジェ
 
 先に断っておくと、私が確認できた Coolify の公式ドキュメントには、コンセプトと共有変数の説明はありましたが、リソースの複製や移動のボタン操作までは載っていませんでした。UI の細部で確認できていない部分は、そのように書いています。
 
+![図:サーバーの中にプロジェクトmy-appがあり、環境が2つあります。productionには、app.example.comで動くNext.jsアプリのwebリソースと、実行時にMY_DB_URLで接続するpostgresリソースがあります。stagingにはstagingブランチから動く専用のwebリソース(staging.example.com)と、別のpostgresデータベースがあります。両方のwebリソースがプロジェクトの共有変数を参照します。](https://cdn.prosamik.com/blogs/coolify-projects-environments-nextjs/coolify-project-environment-resource-diagram-20261214.webp)
+
 ## 先に結論
 
 プロジェクトは 1 プロダクトにつき 1 つ。その中に production や staging といった環境を作ります。Next.js アプリと Postgres データベースは、同じ環境の中に別々のリソースとして置きます。複数のリソースで使う値は `{{project.NAME}}` で参照する共有変数にして、シークレットは実行時のみにしておきましょう。
