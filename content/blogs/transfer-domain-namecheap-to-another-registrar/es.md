@@ -18,6 +18,8 @@ Para transferir un dominio fuera de Namecheap, comprueba que tiene más de 60 d�
 
 Los pasos y los nombres de la interfaz salen de la documentación de Namecheap y de Cloudflare. Los registradores cambian sus pantallas, así que revisa la página actual antes de actuar.
 
+![Diagrama: siete pasos en orden. Comprobar que se puede transferir (más de 60 días, sin transferencia ni cambio de titular reciente), guardar todos los registros DNS, preparar el DNS en el destino, desbloquear el dominio y pedir el Auth Code en la sección Transfer Out de Namecheap, introducir el código en el nuevo registrador, aprobar y esperar hasta 5 días, y verificar. Los registros DNS no cambian en todo el proceso, así que la web sigue en línea.](https://cdn.prosamik.com/blogs/transfer-domain-namecheap-to-another-registrar/namecheap-domain-transfer-out-steps-diagram-20261214.webp)
+
 ## La respuesta corta
 
 En Namecheap, entra en Domain List, haz clic en Manage, abre la pestaña Sharing & Transfer y, en Transfer Out, desbloquea el dominio y pide el código Auth. El código llega al email del Registrant, que puede ser distinto del email de tu cuenta. Inicia la transferencia en el nuevo registrador, pega el código y aprueba el email de liberación si llega. Mantén el DNS funcionando todo el tiempo.
