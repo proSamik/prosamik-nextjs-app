@@ -18,6 +18,8 @@ PostHog 可以当作 Next.js 应用的错误追踪工具，部署在 Coolify 或
 
 服务端日志上报不在这篇里重复讲，请看[如何把 Next.js 服务端日志发送到 PostHog](/blogs/posthog-server-logs-nextjs)。
 
+![示意图：在部署于 Coolify 或 Vercel 的 Next.js 应用里，浏览器用 posthog-js 把错误和事件发到你自己域名下的 /yourpath，再由 next.config 的 rewrites 转发给 PostHog，广告拦截器因此拦不到。服务端异常通过 instrumentation.ts 里的 onRequestError 上报。PostHog Error tracking 把异常和你的事件、用户放在一起，AI 智能体可以通过 PostHog MCP 服务器查询，再设一个账单上限，成本就能控制住。](https://cdn.prosamik.com/blogs/posthog-error-tracking-coolify-vercel/posthog-nextjs-error-tracking-proxy-diagram-20261214.webp)
+
 ## 快速结论
 
 安装 `posthog-js`，在 `instrumentation-client.ts` 里用 `capture_exceptions: true` 初始化，在 `error.tsx` 和 `global-error.tsx` 里调用 `posthog.captureException(error)`，服务端错误则用 PostHog 的 Next.js 指南里的服务端钩子来捕获。再在 `next.config` 里加一条 rewrite，让浏览器请求你自己域名下的一个路径。只收集错误和少数几个关键事件，并设好账单上限。
