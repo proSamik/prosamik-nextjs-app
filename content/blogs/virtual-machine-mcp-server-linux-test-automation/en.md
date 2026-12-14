@@ -18,6 +18,8 @@ This guide shows you how to set up a Linux machine, virtual or physical, that an
 
 This is a researched guide, checked against upstream docs on 2026-11-17. I have not run this Linux setup yet. I did run the Windows analogue (a UTM Windows 11 ARM64 guest on Shared Network (a `192.168.x.x` address), `windows-mcp` on port 8000), and the architecture below is the same.
 
+![Diagram: Whatever the target, a VM, a dedicated Ubuntu box or a cloud instance, first check whether $DISPLAY is set. If yes, use the existing X11 session. If not, add XFCE with xrdp, or experiment with Xvfb plus a window manager and dbus-run-session. computer-use-linux runs in that session on 127.0.0.1:5200 with a token, and the Mac agent reaches it through an SSH tunnel.](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-linux-test-automation/linux-mcp-target-desktop-choice-diagram-20261214.webp)
+
 ## Quick answer
 
 1. Pick a target: a VM on your Mac, or a dedicated Ubuntu box.
