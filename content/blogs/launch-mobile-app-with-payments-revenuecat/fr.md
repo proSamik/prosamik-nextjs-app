@@ -18,6 +18,8 @@ Pour faire payer des fonctionnalités numériques dans une appli iOS, tu passes 
 
 ::youtube[dKrKa27ECQg] Comment connecter RevenueCat à App Store Connect : guide de configuration complet
 
+![Schéma : dans App Store Connect, tu acceptes le Paid Apps Agreement avec les infos bancaires et fiscales, tu crées un groupe d’abonnements avec des produits comme pro_monthly et une clé In-App Purchase. Dans RevenueCat, tu envoies le .p8 dans un projet avec l’appli App Store, tu rattaches les produits à l’entitlement pro et tu montes une offering avec un package mensuel et un annuel. L’appli la charge avec la clé SDK publique, puis vient le test en sandbox. Les clés API secrètes restent sur le serveur.](https://cdn.prosamik.com/blogs/launch-mobile-app-with-payments-revenuecat/revenuecat-app-store-connect-setup-order-diagram-20261214.webp)
+
 ## La réponse courte
 
 1. Accepte le Paid Apps Agreement et ajoute tes coordonnées bancaires et fiscales dans App Store Connect.
