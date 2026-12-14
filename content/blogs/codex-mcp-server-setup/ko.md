@@ -18,6 +18,8 @@ Codex CLI가 MCP 서버에 연결하는 방법은 두 가지예요. `codex mcp a
 
 아래 명령을 전부 새 컴퓨터에서 실행해 본 건 아니에요. 명령과 키는 공식 문서에서 가져왔고, 문서에 없는 부분은 따로 표시해 뒀어요.
 
+![다이어그램: codex mcp add <name> -- <command>로 추가한 로컬 stdio 서버와 --url로 추가한 원격 streamable HTTP 서버 모두 config.toml에 [mcp_servers.<name>] 테이블을 써요. 이 파일은 모든 프로젝트용 ~/.codex/config.toml이거나 신뢰한 프로젝트에만 적용되는 .codex/config.toml이에요. 데스크톱 앱, Codex CLI, IDE 확장이 함께 쓰고, codex mcp list나 /mcp로 확인해요.](https://cdn.prosamik.com/blogs/codex-mcp-server-setup/codex-mcp-add-config-toml-diagram-20261214.webp)
+
 ## 빠른 답
 
 명령을 실행하는 로컬 서버는 `codex mcp add <server-name> -- <command>`를 써요. 원격 서버는 `codex mcp add <server-name> --url https://mcp.example.com`이에요. 서버가 OAuth를 쓴다면 `codex mcp login <server-name>`을 실행하세요. 연결 상태는 `codex mcp list`로 확인하거나, Codex TUI 안에서 `/mcp`를 입력하면 돼요.
