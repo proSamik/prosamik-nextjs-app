@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz 可以连接 IndexNow，自动提交它检测到的新 URL
 
 IndexNow 是一个开放协议。网址新增、更新或删除时，你可以立刻通知支持它的搜索引擎，不用等它们重新抓取。Bing 和其他几家搜索引擎都支持。Google 不使用 IndexNow，所以 Google 那边还是要用 Search Console。下面介绍怎么在 Next.js 里配置。
 
+![示意图：每次部署或发布新文章都会触发部署后脚本，脚本只收集改动过的 URL，把 host、key 和 urlList 以 POST 发到 IndexNow 端点。端点接受时返回 200 或 202，key 无效时返回 403，主机不符时返回 422。端点会通知 Bing 和其他参与的搜索引擎，它们会抓取你网站上的 public/<key>.txt 来验证主机。也可以让 Rankizz 替你提交新 URL。Google 不用 IndexNow，所以 Search Console 照常要用。](https://cdn.prosamik.com/blogs/indexnow-nextjs-fast-indexing/indexnow-nextjs-ping-flow-diagram-20261214.webp)
+
 ## 简短回答
 
 先生成一个随机密钥，把它作为文本文件放在站点根目录。之后每当内容变化，就向 IndexNow 接口发一个 `POST` 请求，带上域名、密钥和 URL 列表。
