@@ -18,6 +18,8 @@ Codex CLI 连接 MCP 服务器有两种方式：`codex mcp add` 命令，或者�
 
 下面的命令我并没有全部在全新的机器上跑过一遍。命令和配置项都引自官方文档，文档没有覆盖的地方我会特别标出来。
 
+![示意图：用 codex mcp add <name> -- <command> 添加的本地 stdio 服务器，和用 --url 添加的远程 streamable HTTP 服务器，都会在 config.toml 里写入一个 [mcp_servers.<name>] 表。这个文件可以是对所有项目生效的 ~/.codex/config.toml，也可以是只对受信任项目生效的 .codex/config.toml。桌面应用、Codex CLI 和 IDE 扩展共用它，用 codex mcp list 或 /mcp 验证。](https://cdn.prosamik.com/blogs/codex-mcp-server-setup/codex-mcp-add-config-toml-diagram-20261214.webp)
+
 ## 简短回答
 
 本地服务器（运行一条命令）用 `codex mcp add <server-name> -- <command>`。远程服务器用 `codex mcp add <server-name> --url https://mcp.example.com`。如果服务器使用 OAuth，再运行 `codex mcp login <server-name>`。查看已连接的服务器用 `codex mcp list`，或者在 Codex 的 TUI 里输入 `/mcp`。
