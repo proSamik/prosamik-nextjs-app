@@ -18,6 +18,8 @@ Namecheap에서 도메인을 이전하려면 먼저 도메인 등록 후 60일�
 
 아래 절차와 화면 이름은 Namecheap와 Cloudflare의 공식 문서를 따랐어요. 등록기관은 화면을 자주 바꾸니까, 작업하기 전에 최신 페이지를 한 번 확인하세요.
 
+![다이어그램: 일곱 단계를 순서대로 진행해요. 이전 가능 여부 확인(60일 경과, 최근 이전이나 등록자 정보 변경 없음), 모든 DNS 레코드 기록, 이전할 곳에서 DNS 준비, Namecheap의 Transfer Out에서 도메인 잠금 해제 후 Auth Code 받기, 새 등록 기관에 코드 입력, 승인하고 최대 5일 기다리기, 마지막으로 확인하기예요. DNS 레코드는 내내 그대로라 사이트는 계속 떠 있어요.](https://cdn.prosamik.com/blogs/transfer-domain-namecheap-to-another-registrar/namecheap-domain-transfer-out-steps-diagram-20261214.webp)
+
 ## 빠른 답변
 
 Namecheap에서 Domain List로 가서 Manage를 누르고, Sharing & Transfer 탭을 열어요. Transfer Out에서 도메인 잠금을 해제하고 Auth Code를 받아요. 코드는 Registrant 이메일로 오는데, 계정 이메일과 다를 수 있어요. 새 등록기관에서 이전을 시작하고 코드를 붙여 넣은 다음, 해제 확인 메일이 오면 승인해요. 그동안 DNS는 계속 정상 동작하게 유지해야 해요.
