@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz는 내가 올린 가이드의 검색 순위와 AI 검색 �
 
 이 글에서는 Mac 터미널에서 SSH로 Windows 11 VM에 들어가고, 키 로그인까지 설정해요. 그러면 VM 창을 열지 않고도 Windows MCP 서버를 재시작하고 로그를 볼 수 있어요. 필요한 건 Mac에서 접근할 수 있는 Windows 11 VM(제 환경은 UTM VM이고, 기본 공유 네트워크의 `192.168.x.x` 주소예요)과, VM 안의 관리자 PowerShell이에요. 솔직하게 먼저 말씀드리면, 제 VM에서는 OpenSSH Server 설치가 멈춰 버렸고, 제 메모에도 설치가 끝났다는 기록이 없어요. 그래서 설치 부분은 공식 문서에 나온 단계를 그대로 적었고, 그 뒤에 바로 이 멈춤 현상을 다루는 문제 해결 섹션을 따로 뒀어요. 명령어는 Microsoft의 OpenSSH 문서에서 가져왔어요.
 
+![다이어그램: Mac에서는 ed25519 키와 ~/.ssh/config의 winvm 항목으로 ssh winvm이 포트 22에 접속해요. Windows 11 VM에서는 OpenSSH-Server-In-TCP 방화벽 규칙을 지나 sshd 서비스에 닿고, 기본 셸인 PowerShell로 windows-mcp-server 작업을 다시 시작하고 server.log를 읽어요. 공개 키는 관리자 계정이면 administrators_authorized_keys에, 아니면 사용자의 authorized_keys에 넣어요.](https://cdn.prosamik.com/blogs/ssh-into-windows-vm-from-mac/ssh-windows-vm-openssh-keys-diagram-20261214.webp)
+
 ## 빠른 답변
 
 1. Windows의 관리자 PowerShell에서 `Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0`을 실행해요.
