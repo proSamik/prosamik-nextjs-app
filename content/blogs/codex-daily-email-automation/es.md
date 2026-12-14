@@ -18,6 +18,8 @@ Un email diario de Codex es una tarea programada que hace un trabajo, escribe un
 
 No he tenido una automatización de email funcionando mucho tiempo para escribir este post. La programación y el comportamiento del CLI salen de la documentación de OpenAI, y las opciones de envío son propuestas de diseño, marcadas como tales.
 
+![Diagrama: en la opción 1, una tarea programada en la app corre cada día y deja el resultado en Scheduled, y opcionalmente un borrador a través de un conector de correo que envías tú. En la opción 2, cron ejecuta codex exec con sandbox read-only y --output-last-message, que escribe latest.txt. Tu propio script de envío guarda las credenciales de correo y manda el resumen a un único destinatario fijo.](https://cdn.prosamik.com/blogs/codex-daily-email-automation/codex-daily-digest-email-flow-diagram-20261214.webp)
+
 ## Respuesta rápida
 
 Crea una tarea programada en la app de escritorio de ChatGPT o en Codex, dale un prompt duradero y el sandbox más estricto que te funcione, y haz que deje el resumen en su bandeja. Para el email, puedes dejar que la tarea cree un borrador con un conector de correo que controles tú, o lanzar `codex exec` desde cron, guardar el mensaje final con `--output-last-message` y enviarlo con una herramienta de correo normal. En las programaciones dentro de la app, el ordenador tiene que estar encendido y la app abierta.
