@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz theo dõi bài hướng dẫn của bạn có lên hạng 
 
 Bài này nói về cách thiết kế bộ test, không phải cài một công cụ riêng lẻ. Cuối bài bạn sẽ có một mô hình chạy được trên mọi hypervisor: agent chạy trên máy host, nói chuyện MCP qua HTTP với một server trong máy ảo Windows, khôi phục image sạch trước mỗi lần chạy, rồi xuất báo cáo pass/fail kèm ảnh chụp màn hình làm bằng chứng. Phần mình thực sự cài và chạy là Windows-MCP trong UTM trên Mac. Muốn xem phần đó thì đọc [hướng dẫn cài đặt](/blogs/windows-mcp-server-for-mac-utm-vm), còn cách điều khiển UTM nằm trong [bài về UTM](/blogs/utm-mcp-server-windows-test-automation). Ở đây mình đứng ở mức tổng quát hơn, để áp dụng được cho Parallels, VMware Fusion, Hyper-V hoặc VM trên cloud.
 
+![Sơ đồ: máy chủ agent, là Mac hoặc CI runner, giữ agent và thông tin đăng nhập model, prompt test và kết quả mong đợi, báo cáo, và quyền điều khiển hypervisor. Nó nói chuyện MCP qua HTTP với Windows-MCP server trong VM Windows, server điều khiển app đang test cùng file đầu vào và gửi lại screenshot. Trước mỗi lần chạy, máy chủ khôi phục golden image: tự đăng nhập, server chạy khi đăng nhập, tạm dừng cập nhật, không có secret.](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-windows-test-automation/windows-vm-mcp-host-guest-split-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Chọn hypervisor có CLI để start, stop, snapshot, và có mạng mà máy host truy cập được.
