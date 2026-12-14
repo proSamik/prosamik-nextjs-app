@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 提供网页应用、REST API 和 MCP 三种方式，用�
 
 这是一篇调研型指南，已在 2026-11-17 对照上游文档核实过。Linux 这套方案我还没有实际跑过。我实际跑过的是 Windows 版本：UTM 里的 Windows 11 ARM64 虚拟机，网络用 Shared Network（`192.168.x.x` 地址），`windows-mcp` 监听 8000 端口。下面的架构和它是一样的。
 
+![示意图：不管目标是虚拟机、独立的 Ubuntu 机器还是云实例，先检查 $DISPLAY 有没有设置。有的话，直接用现有的 X11 会话。没有的话，装 XFCE 加 xrdp，或者试试 Xvfb 加窗口管理器和 dbus-run-session。computer-use-linux 在这个会话里带 token 运行在 127.0.0.1:5200，Mac 上的智能体通过 SSH 隧道连过去。](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-linux-test-automation/linux-mcp-target-desktop-choice-diagram-20261214.webp)
+
 ## 先说结论
 
 1. 选定目标：Mac 上的虚拟机，或者一台专用的 Ubuntu 主机。
