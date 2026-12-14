@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz показывает, как лендинг твоего �
 
 ::youtube[Cfjh_jeP_zQ] Mac Catalyst и Designed for iPad
 
+![Схема: пять шагов, чтобы выпустить iPhone-приложение на iPad как одно универсальное приложение. 1. Добавить iPad в General, Supported Destinations. 2. Адаптировать вёрстку через NavigationSplitView, horizontalSizeClass и гибкие сетки. 3. Проверить все режимы: портрет, ландшафт, Split View, Slide Over, маленькие и большие iPad. 4. Загрузить нужные скриншоты для iPad, снятые с реального экрана. 5. Отправить ту же запись приложения и проверить цену, встроенные покупки и пейвол на iPad. App Review тестирует на iPad, и падение там может заблокировать весь релиз.](https://cdn.prosamik.com/blogs/ipad-app-app-store-guide/universal-ipad-app-launch-steps-diagram-20261214.webp)
+
 ## Если коротко
 
 Добавь iPad в Supported Destinations таргета, используй адаптивные макеты SwiftUI (`NavigationSplitView`, size classes, гибкие сетки), проверь приложение в симуляторах iPad в портретной и альбомной ориентации и в Split View, загрузи скриншоты для iPad в App Store Connect и отправляй как обычно.
