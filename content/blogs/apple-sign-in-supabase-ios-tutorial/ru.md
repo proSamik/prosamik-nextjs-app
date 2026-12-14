@@ -18,6 +18,8 @@ Sign in with Apple позволяет создать аккаунт одним �
 
 ::youtube[E1j70_Up6aU] Sign in with Apple и Supabase: туториал для iOS
 
+![Схема: приложение генерирует исходный nonce и сохраняет его, а окно Apple получает его хэш SHA-256. Apple возвращает identity token, а имя только при первом входе. Приложение вызывает signInWithIdToken с токеном и исходным nonce, Apple-провайдер в Supabase проверяет bundle ID и совпадение хэша, и создается сессия. Сохрани credential.fullName сразу.](https://cdn.prosamik.com/blogs/apple-sign-in-supabase-ios-tutorial/apple-sign-in-supabase-nonce-flow-diagram-20261214.webp)
+
 ## Краткий ответ
 
 1. Включи capability **Sign in with Apple** для своего App ID и в Xcode.
