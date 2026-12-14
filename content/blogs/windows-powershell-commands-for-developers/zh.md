@@ -18,6 +18,8 @@ PowerShell 是 Windows 开发默认的命令行，但它的命令和你在 VPS �
 
 如果你还要管服务器，Linux 那一边可以看 [Linux VPS 基础命令](/blogs/basic-linux-vps-commands-self-hosting)。这篇是它的 Windows 版。
 
+![示意图：本文涉及的 PowerShell 命令分组地图，以 PowerShell 7 或系统自带的 5.1 为中心。文件和文件夹用 Get-ChildItem 和 Remove-Item -WhatIf，进程用 Get-Process 和 Stop-Process，端口用 Get-NetTCPConnection，网络检查用 Test-NetConnection，还有 ssh 和 scp，磁盘占用用 Get-PSDrive，软件包用 winget，定时清理用 Register-ScheduledTask。做服务器相关的工作时，WSL 或 Git Bash 能提供真正的 Linux 命令。](https://cdn.prosamik.com/blogs/windows-powershell-commands-for-developers/powershell-developer-command-groups-diagram-20261214.webp)
+
 ## 快速回答
 
 看文件用 `Get-ChildItem`（别名 `ls`），管进程用 `Get-Process` 和 `Stop-Process`，测 TCP 端口用 `Test-NetConnection -ComputerName host -Port 443`，连服务器用 `ssh`，装软件用 `winget`，定时任务用 `Register-ScheduledTask`。如果你习惯以 Linux 为主的工作流，就用 WSL。
