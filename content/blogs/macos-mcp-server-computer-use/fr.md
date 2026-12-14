@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz suit tes mots-clés et te dit si un guide comme celui-ci s
 
 Un mot sur les sources. Je n'ai pas encore testé exactement cette configuration. Les commandes ci-dessous viennent du README de chaque projet, vérifié le 2026-11-17. Quand la doc officielle ne disait rien, je le précise.
 
+![Schéma : Claude Code ou Cursor parle MCP en stdio au serveur macos-mcp lancé avec uvx macos-mcp serve. Dans un cadre TCC, avec les droits accordés à l’appli qui le lance, comme Terminal ou Cursor, le serveur utilise Accessibility pour cliquer, taper et lire l’arbre d’UI, et Screen Recording pour les captures, afin de piloter des applis Mac comme TextEdit et Finder. Une flèche "blocked" pointe vers les champs de mot de passe et les dialogues d’authentification qu’il ne peut pas piloter. Teste sur un utilisateur jetable ou une VM.](https://cdn.prosamik.com/blogs/macos-mcp-server-computer-use/macos-mcp-server-tcc-permissions-diagram-20261214.webp)
+
 ## Réponse rapide
 
 Un serveur MCP macOS est un processus local qui donne à un agent IA des outils de bureau (capture d'écran, clic, saisie, lecture de l'arbre d'accessibilité) via le Model Context Protocol. Le chemin le plus court :
