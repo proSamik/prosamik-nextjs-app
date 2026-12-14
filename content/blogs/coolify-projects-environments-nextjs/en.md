@@ -18,6 +18,8 @@ In Coolify a server hosts projects, a project holds environments, and an environ
 
 One limit up front: Coolify's docs pages I could fetch cover the concepts and shared variables, but not every button for cloning or moving resources. Where I could not verify a UI detail, I say so.
 
+![Diagram: a server holds the project my-app, which has two environments. Production has a web resource for the Next.js app on app.example.com and a postgres resource it reaches with MY_DB_URL at runtime. Staging has its own web resource on the staging branch at staging.example.com and a separate postgres database. A project shared variable is referenced by both web resources.](https://cdn.prosamik.com/blogs/coolify-projects-environments-nextjs/coolify-project-environment-resource-diagram-20261214.webp)
+
 ## Quick answer
 
 Use one project per product, and inside it use environments such as production and staging. Put the Next.js app and its Postgres database in the same environment as separate resources. Use shared variables, referenced as `{{project.NAME}}`, for values that several resources need, and keep secrets runtime-only.
