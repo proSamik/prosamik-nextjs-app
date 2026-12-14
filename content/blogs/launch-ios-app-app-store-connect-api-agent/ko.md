@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz는 출시할 때마다 앱 랜딩 페이지의 검색 순�
 
 Apple은 App Store Connect용 공식 MCP 서버를 내놓지 않았어요. 하지만 App Store Connect API는 평범한 REST API라서 그것만으로 충분해요. AI 에이전트에게 토큰을 서명하고 필요한 엔드포인트를 호출하는 짧은 `.mjs` 스크립트를 쓰게 하고, 사용법은 Markdown 파일에 적어 두면 출시할 때마다 둘 다 재사용할 수 있어요. 이 글에서는 안전하게 세팅하는 방법을 소개해요.
 
+![다이어그램: AI 에이전트가 docs/app-store-connect.md에서 규칙을 읽고 scripts/asc.mjs를 실행해요. 스크립트는 MY_ASC_* 환경 변수와 저장소 밖에 둔 .p8 키 파일을 읽고, 10분 동안 유효한 ES256 JWT에 서명한 뒤 Bearer JWT로 App Store Connect REST API에 보내요. API는 JSON을 돌려줘요. 읽기 전용 명령은 apps, builds, testflight-groups이고, 쓰기 명령은 확인 플래그와 함께 하나씩 추가해요.](https://cdn.prosamik.com/blogs/launch-ios-app-app-store-connect-api-agent/app-store-connect-api-agent-script-diagram-20261214.webp)
+
 ## 빠른 답변
 
 App Store Connect에서 팀 API 키를 만들고, 개인 키 파일은 저장소 밖에 보관하세요. 에이전트에게는 수명이 짧은 JWT를 만들어 읽기 전용 엔드포인트부터 호출하는 스크립트를 쓰게 해요. 쓰기 작업은 확인 플래그를 붙여서 하나씩만 추가하세요.
