@@ -18,6 +18,8 @@ Codex 的每日邮件，其实就是一个定时任务：干点活，写出一�
 
 我没有为这篇文章长期运行过邮件自动化。调度和 CLI 的行为来自 OpenAI 的文档，邮件投递的几种做法是我的设计建议，文中都有标明。
 
+![示意图：方案一是在应用里建一个定时任务，每天运行一次，把结果放进 Scheduled，也可以通过你掌控的邮件连接器生成草稿，由你自己发送。方案二是用 cron 运行 codex exec，开启 read-only 沙箱和 --output-last-message，结果写入 latest.txt。邮件凭据只在你自己的发送脚本里，摘要只发给一个写死的收件人。](https://cdn.prosamik.com/blogs/codex-daily-email-automation/codex-daily-digest-email-flow-diagram-20261214.webp)
+
 ## 快速答案
 
 在 ChatGPT 桌面应用或 Codex 里创建一个定时任务，写一个可以长期使用的提示词，沙盒选能跑通的最窄权限，让它把摘要写进自己的收件箱。想要邮件的话，有两种办法：让任务通过你自己掌控的邮件连接器创建草稿；或者用 cron 运行 `codex exec`，用 `--output-last-message` 保存最后一条消息，再用普通的邮件工具发出去。基于应用的定时任务需要电脑开着、应用一直运行。
