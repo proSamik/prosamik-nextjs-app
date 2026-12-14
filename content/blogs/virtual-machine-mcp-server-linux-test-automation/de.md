@@ -18,6 +18,8 @@ Dieser Guide zeigt dir, wie du einen Linux-Rechner, virtuell oder physisch, so e
 
 Das ist ein recherchierter Guide, geprüft gegen die Upstream-Doku am 2026-11-17. Dieses Linux-Setup habe ich noch nicht selbst ausgeführt. Das Windows-Pendant dagegen schon (ein UTM-Windows-11-ARM64-Gast im Shared Network (eine `192.168.x.x`-Adresse), `windows-mcp` auf Port 8000), und die Architektur unten ist dieselbe.
 
+![Diagramm: Egal welches Ziel, ob VM, eigene Ubuntu-Kiste oder Cloud-Instanz, prüf zuerst, ob $DISPLAY gesetzt ist. Wenn ja, nimm die vorhandene X11-Sitzung. Wenn nein, installier XFCE mit xrdp, oder probier Xvfb mit Window Manager und dbus-run-session. computer-use-linux läuft in dieser Sitzung auf 127.0.0.1:5200 mit Token, und der Agent auf dem Mac erreicht ihn über einen SSH-Tunnel.](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-linux-test-automation/linux-mcp-target-desktop-choice-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 1. Such dir ein Ziel aus: eine VM auf dem Mac oder einen eigenen Ubuntu-Rechner.
