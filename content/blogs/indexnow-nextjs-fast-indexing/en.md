@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz connects to IndexNow and automatically submits new URLs it
 
 IndexNow is an open protocol that lets you tell participating search engines the moment a URL is added, updated or deleted, instead of waiting for them to re-crawl. Bing and several other engines support it. Google does not use IndexNow, so keep using Search Console for Google. This guide sets it up in Next.js.
 
+![Diagram: a deploy or a new post triggers a post-deploy script that collects only the changed URLs and sends a POST with host, key and urlList to the IndexNow endpoint. The endpoint answers 200 or 202 when accepted, 403 when the key is invalid and 422 when the host is wrong. It notifies Bing and other participating engines, which fetch public/<key>.txt on your site to verify the host. Rankizz can submit new URLs for you instead. Google does not use IndexNow, so keep using Search Console.](https://cdn.prosamik.com/blogs/indexnow-nextjs-fast-indexing/indexnow-nextjs-ping-flow-diagram-20261214.webp)
+
 ## Quick answer
 
 Create a random key, host it as a text file at your site root, then send a `POST` request with your host, key and list of URLs to the IndexNow endpoint whenever content changes.
