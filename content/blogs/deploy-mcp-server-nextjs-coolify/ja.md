@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz は SEO と AI 検索のワークスペースで、独自�
 
 必要なものは、Next.js アプリ、Postgres データベース、自分で管理できる OAuth プロバイダー（私は Better Auth の OAuth プロバイダーと MCP プラグインを使っています）、そしてドメインつきの Coolify サーバーです。以前の MCP 記事（[macOS](/blogs/macos-mcp-server-computer-use)、[Windows](/blogs/windows-mcp-server-for-mac-utm-vm)、[Linux](/blogs/linux-mcp-server-ubuntu-desktop-control)）はローカルで動かす MCP サーバーでした。今回はもう一つのタイプ、公開 HTTPS エンドポイントです。
 
+![図:Claude Code または Codex が tools/list の POST を HTTPS で Coolify のプロキシ (Traefik) に送り、プロキシはステートレスなルートハンドラー POST /api/mcp に渡します。リクエストは順に3つのチェックを通ります。Origin が MY_PUBLIC_APP_URL と一致しなければ 403 Forbidden、Postgres の時間枠で数えるレート制限を超えれば 429、bearer トークンが無効なら WWW-Authenticate 付きの 401 です。すべて通ったときだけ createMcpHandler がツールを実行します。補足として、/.well-known/* の OAuth ディスカバリーはプロキシを素通りし書き換えられません。401 は OAuth ログイン (Claude Code では /mcp) のきっかけになり、ヘルスチェックは /api/mcp ではなく 200 を返す GET /api/health を使います。](https://cdn.prosamik.com/blogs/deploy-mcp-server-nextjs-coolify/nextjs-mcp-server-request-checks-diagram-20261214.webp)
+
 ## 先に結論
 
 1. `app/api/mcp/route.ts` を作り、`runtime = 'nodejs'`、`dynamic = 'force-dynamic'` を設定して、`POST` だけをエクスポートします。
