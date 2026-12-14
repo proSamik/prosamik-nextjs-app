@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 可以追踪你的对比文章在搜索中的排名和被 
 
 我不会在这里写当前价格。价格因后缀而异，而且经常变动，所以截至 2026 年 11 月，想要的后缀请直接去各注册商的价格页确认。我核实过的，是它们各自的定价方式。
 
+![示意图：先比较你那个后缀的续费价格，把首年、续费和 WHOIS 隐私按你打算持有的年数加起来。然后选：DNS 在 Cloudflare 且想按成本价购买就选 Cloudflare；想要免费隐私、免费 DNS，转入时还附带一年续费就选 Porkbun；域名已经在 Namecheap 就留在 Namecheap。无论选哪家，域名服务器都指向 Cloudflare。](https://cdn.prosamik.com/blogs/cheapest-domain-registrar-for-developers/domain-registrar-choice-diagram-20261214.webp)
+
 ## 先说结论
 
 作为开发者，我的排名是：第 1 名 Spaceship，第 2 名 Cloudflare，第 3 名 Porkbun，第 4 名 Namecheap。这只是我个人的排名，不是价格测评。Cloudflare 排名靠前，是因为它的 DNS、域名服务器和 R2 好用，而不是因为注册价格总是最低。比排名更重要的一条规则：注册商和 DNS 托管可以不是同一家，所以在哪儿买都行，把域名服务器指到 Cloudflare 就好。
