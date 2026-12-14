@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz는 웹 앱, REST API, MCP 서버로 내가 올린 가이�
 
 이 글은 특정 도구를 설치하는 방법이 아니라 테스트 환경을 설계하는 방법을 다뤄요. 끝까지 따라 하면 어떤 하이퍼바이저에서든 쓸 수 있는 구성이 나와요. 에이전트는 호스트에서 돌고, HTTP로 Windows VM 안의 서버와 MCP로 통신해요. 실행할 때마다 정상 상태의 이미지로 되돌리고, 스크린샷을 증거로 붙인 통과/실패 리포트를 만들어요. 제가 실제로 설치해서 돌려 본 건 Mac의 UTM에 올린 Windows-MCP 하나뿐이에요. 그 과정은 [설치 가이드](/blogs/windows-mcp-server-for-mac-utm-vm)에, UTM 전용 조작은 [UTM 글](/blogs/utm-mcp-server-windows-test-automation)에 있어요. 여기서는 Parallels, VMware Fusion, Hyper-V, 클라우드 VM에도 그대로 적용되는 수준까지만 다뤄요.
 
+![다이어그램: 에이전트 호스트(Mac이나 CI 러너)에는 에이전트와 모델 자격 증명, 테스트 프롬프트와 기대 결과, 리포트, 하이퍼바이저 제어가 있어요. 호스트는 Windows VM 안의 Windows-MCP 서버와 HTTP로 MCP 통신을 하고, 서버는 테스트 대상 앱과 입력 파일을 다루며 스크린샷을 돌려줘요. 실행할 때마다 호스트가 골든 이미지를 복원해요. 자동 로그인, 로그인 시 서버 시작, 업데이트 일시 중지, 비밀 정보 없음 상태예요.](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-windows-test-automation/windows-vm-mcp-host-guest-split-diagram-20261214.webp)
+
 ## 먼저 결론부터
 
 1. 시작, 중지, 스냅샷을 CLI로 할 수 있고 호스트에서 접근 가능한 네트워크를 가진 하이퍼바이저를 골라요.
