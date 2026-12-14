@@ -18,6 +18,8 @@ PostHog는 Coolify에서든 Vercel에서든 Next.js 앱의 에러 트래커로 �
 
 서버 로그 전송은 여기서 다시 설명하지 않아요. 그건 [Next.js 서버 로그를 PostHog로 보내는 방법](/blogs/posthog-server-logs-nextjs)을 보세요.
 
+![다이어그램: Coolify나 Vercel의 Next.js 앱 안에서 브라우저는 posthog-js로 에러와 이벤트를 내 도메인의 /yourpath로 보내고, next.config rewrites가 이를 PostHog로 전달해요. 그래서 광고 차단기에 걸리지 않아요. 서버 예외는 instrumentation.ts의 onRequestError로 보고해요. PostHog Error tracking은 예외를 이벤트, 사용자와 나란히 보여 주고, AI 에이전트는 PostHog MCP 서버로 조회할 수 있으며, 결제 한도를 걸면 비용이 작게 유지돼요.](https://cdn.prosamik.com/blogs/posthog-error-tracking-coolify-vercel/posthog-nextjs-error-tracking-proxy-diagram-20261214.webp)
+
 ## 빠른 답
 
 `posthog-js`를 설치하고, `instrumentation-client.ts`에서 `capture_exceptions: true`로 초기화해요. `error.tsx`와 `global-error.tsx`에서는 `posthog.captureException(error)`를 호출하고, 서버 에러는 PostHog의 Next.js 가이드에 나온 서버 훅으로 잡아요. 브라우저가 내 도메인의 경로로 통신하도록 `next.config`에 rewrite를 추가하세요. 에러와 핵심 이벤트 몇 개만 수집하고, 결제 한도도 꼭 설정하세요.
