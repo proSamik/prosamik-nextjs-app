@@ -18,6 +18,8 @@ Sign in with Apple lets people create an account in one tap without a password, 
 
 ::youtube[E1j70_Up6aU] Apple Sign-In with Supabase: iOS Tutorial
 
+![Diagram: the app generates a raw nonce and keeps it, while the Apple sheet gets its SHA-256 hash. Apple returns an identity token, plus the name on the first sign-in only. The app calls signInWithIdToken with the token and the raw nonce, Supabase's Apple provider checks the bundle ID and that the nonce hash matches, and a session is created. Store credential.fullName right away.](https://cdn.prosamik.com/blogs/apple-sign-in-supabase-ios-tutorial/apple-sign-in-supabase-nonce-flow-diagram-20261214.webp)
+
 ## Quick answer
 
 1. Enable the **Sign in with Apple** capability on your App ID and in Xcode.
