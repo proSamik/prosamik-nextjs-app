@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz는 웹 앱, REST API, MCP 서버로 내가 쓴 가이드�
 
 Windows 11 ARM 게스트, 공유 네트워크, MCP 서버 부분은 제가 직접 실행해 봤어요. 아래의 `utmctl`과 AppleScript 부분은 UTM 문서를 바탕으로 썼고, 그 명령을 그대로 실행해 보지는 않았어요. 중요한 곳에서는 따로 밝혀 둘게요.
 
+![다이어그램: Windows 테스트를 돌리기 전마다 6단계 루프를 실행해요. utmctl로 VM을 멈추고, clean-with-mcp 스냅샷을 복원한 뒤 다시 시작해요. 그다음 utmctl ip-address나 arp -a로 게스트 IP를 찾고, curl로 포트 8000을 400이 나올 때까지 확인한 뒤 에이전트가 테스트 프롬프트를 실행해요. 스냅샷은 Windows에 로그인되어 있고 MCP 서버가 돌고 앱은 건드리지 않은 상태에서 한 번만 찍어요.](https://cdn.prosamik.com/blogs/utm-mcp-server-windows-test-automation/utm-windows-snapshot-test-loop-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 1. 다른 이유가 없다면 공유 네트워크(Shared Network)를 쓰세요. Mac에서 `192.168.x.x` 같은 주소로 게스트에 접속해요.
