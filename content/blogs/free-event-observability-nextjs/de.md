@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz zeigt dir zusätzlich die Sichtbarkeit in Suche und KI-Ant
 
 Event-Observability heißt: Du erfasst die paar Dinge, die dir sagen, ob deine App funktioniert und ob Leute sie nutzen. Registrierungen, Zahlungen, Fehler, wichtige Klicks. Dafür brauchst du keine teure Plattform. Ein kleiner Helper, ein Free Tier oder ein selbst gehostetes Tool und ein paar Namensregeln reichen für die meisten kleinen Produkte.
 
+![Diagramm: Der Browser ruft track('signup_completed') auf, das per POST an die Route /api/events geht. Die Route prüft erlaubte Event-Namen, begrenzt die Body-Größe und drosselt pro IP, dann leitet sie die Events mit einem serverseitigen Key an PostHog im Free Tier oder selbst gehostet, an einen JSON-Log-Drain oder an deine eigene Tabelle weiter. Server-Handler für Signup und den Payment-Webhook senden die wichtigen Events direkt und zuverlässig, weil Adblocker Browser-Events schlucken. Alerts zu Zahlungsfehlern und Fehlerspitzen landen in einem Kanal, den du wirklich liest. Statt E-Mails oder Namen nutzt du eine anonyme ID.](https://cdn.prosamik.com/blogs/free-event-observability-nextjs/nextjs-free-event-tracking-flow-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 Schreib eine einzige Funktion `track(eventName, properties)`, ruf sie für fünf bis zehn wichtige Events auf dem Server und im Client auf, schick sie an ein Free-Tier- oder selbst gehostetes Tool, lass persönliche Daten weg und richte einen Alert für Fehler wie fehlgeschlagene Zahlungen ein.
