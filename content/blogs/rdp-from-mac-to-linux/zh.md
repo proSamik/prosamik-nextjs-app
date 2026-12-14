@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 通过网页应用、REST API 和 MCP 追踪关键词排�
 
 文中的命令来自 Ubuntu 和 xrdp 的文档以及社区文章，核对日期是 2026-11-17。我自己没有在 Linux 上完整跑过这套配置，没法验证的地方我都会标出来。
 
+![示意图：Mac 上的 Windows App 用 <vm-ip> 添加电脑，通过 TCP 3389 的 RDP 连接 Ubuntu 上的 xrdp 服务。xrdp 读取写有 xfce4-session 的 ~/.xsession，每次登录启动一个新的 X11 XFCE 会话，桌面控制 MCP 服务器可以在其中运行。注意：跨网络时用 ssh -N -L 3390:127.0.0.1:3389 建隧道；遇到黑屏就用 XFCE 而不是 GNOME，并退出本地会话。](https://cdn.prosamik.com/blogs/rdp-from-mac-to-linux/rdp-mac-ubuntu-xrdp-xfce-diagram-20261214.webp)
+
 ## 快速结论
 
 1. 在 Ubuntu 上执行：`sudo apt install -y xfce4 xfce4-goodies xrdp`
