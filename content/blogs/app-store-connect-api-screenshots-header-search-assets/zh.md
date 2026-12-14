@@ -4,9 +4,9 @@ seoTitle: 如何用 App Store Connect API 上传头图和截图
 description: 用 App Store Connect API 上传 iPhone 和 iPad 截图、iOS 27 产品页头图和搜索结果视频，附我们实际跑过的 Node 脚本。
 category: Apple App Store
 publishedAt: 2026-12-13T23:35:00+05:30
-updatedAt: 2026-12-14T13:00:00+05:30
+updatedAt: 2026-12-14T20:00:00+05:30
 order: 178
-readTime: 17 min
+readTime: 21 min
 primaryKeyword: app store header image
 keywords: [app store header image, app store connect api screenshots, upload screenshots app store connect api, app store search results asset, appAssetLibraryPlacements, product page header asset, app store connect asset library api, appScreenshotSets api, ios 27 product page header, app store search results video, APP_IPHONE_67 display type, app store connect openapi spec, app store 产品页头图, app store connect api 上传截图, app store 搜索结果视频, app store 头图尺寸, ios 27 产品页头图, app store connect 素材库 api]
 related: [app-store-screenshots-claude-code, launch-ios-app-app-store-connect-api-agent, app-store-connect-api-automation-use-cases, how-to-create-app-store-screenshots-figma]
@@ -147,6 +147,7 @@ for (const l of locs.data) {
 | 设备 | 显示类型 | 我们上传的尺寸 |
 | --- | --- | --- |
 | iPhone 6.9 英寸 | `APP_IPHONE_67` | 1290x2796 竖屏 |
+| iPhone 6.1 英寸 | `APP_IPHONE_61` | 1179x2556 竖屏（见“提交时踩的坑”） |
 | iPad 13 英寸 | `APP_IPAD_PRO_3GEN_129` | 2732x2048 横屏 |
 
 如果只提供 6.9 英寸的 iPhone 截图组，App Store Connect 会把它缩放到更小的 iPhone 上。但前提是没有更小尺寸的截图组，所以我们删掉了旧的 6.5 英寸截图组（第 4 步），让新的 6.9 英寸截图显示在所有 iPhone 上。
@@ -447,6 +448,127 @@ grep -o '"PRODUCT_PAGE_HEADER_ASSET"' openapi.oas.json | head -1
 
 截图应该展示真实的应用，所以在围绕界面做设计之前，先在真实的 iPhone 或 iPad 上截图并检查。[Mirror Howl](/projects/mirror-howl)（开源地址 https://github.com/proSamik/mirror-howl）是我们的 Mac 应用和 MCP 服务器，能在 Mac 上显示真实 iPhone 或 iPad 的屏幕，让 agent 打开应用、通过点击、滑动和输入来导航、读取屏幕上的文字并截图。想拿到干净、最新的截图，并在 UI bug 进入商店页面之前发现它们，我们推荐这条路：我们的 iPad 导出页面上还写着“On this iPhone”，这是要改代码的问题，不是改图片的问题。
 
+## 提交时踩的坑
+
+2026 年 12 月 14 日，我们让四个应用（Viral Captions、AI Video Editor、Mirror Howl 和 Panda Stream）进入可以送审的状态，碰到了几件上面步骤没讲到的事。这里只讲 API 这边的。审核备注和我们用过的审核风险检查清单，见[我如何用 Claude Code 做出 App Store 截图、头图和搜索视频](/blogs/app-store-screenshots-claude-code)。
+
+### 加一组 6.1 英寸 iPhone 截图，截图组不存在就创建
+
+App Store Connect 里新版的 Media Manager，在只有 `APP_IPHONE_67` 有截图时，会把“iPhone with Dynamic Island (medium display)”这个位置显示为空。把 1179x2556 的副本上传为 `APP_IPHONE_61`（`magick in.png -resize 1179x2556! -alpha off out.png` 就能生成一张）。之后，素材库会列出 `IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE`、`IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE` 和 `IPAD_13_PROFILE` 这几个 placement 组。
+
+新的显示类型还没有截图组，所以替换脚本必须先创建截图组，而不是默认它已经存在：
+
+```js
+const TYPE = 'APP_IPHONE_61';               // 1179x2556
+const sets = await api('GET', `/v1/appStoreVersionLocalizations/${LOC}/appScreenshotSets?include=appScreenshots`);
+let set = sets.data.find((s) => s.attributes.screenshotDisplayType === TYPE);
+if (!set) {
+  set = (await api('POST', '/v1/appScreenshotSets', { data: {
+    type: 'appScreenshotSets',
+    attributes: { screenshotDisplayType: TYPE },
+    relationships: { appStoreVersionLocalization: { data: { type: 'appStoreVersionLocalizations', id: LOC } } },
+  } })).data;
+  console.log('created set', set.id);
+} else {
+  for (const r of set.relationships.appScreenshots.data || []) await api('DELETE', `/v1/appScreenshots/${r.id}`);
+}
+// then reserve, PUT and commit each PNG exactly as in shots.cjs
+```
+
+只支持 iPad 的应用（`TARGETED_DEVICE_FAMILY = 2`）可以让 iPhone 截图组空着。
+
+### 填好 Add for Review 要求的字段
+
+新应用一开始有好几个必填字段没设置。下面这些都能用 API 设置：
+
+```js
+// review-fields.cjs: copyright, content rights, categories
+const { api } = require('./asc.cjs');
+const APP = 'MY_APP_ID', VERSION = 'MY_VERSION_ID';
+
+(async () => {
+  await api('PATCH', `/v1/appStoreVersions/${VERSION}`, { data: { type: 'appStoreVersions', id: VERSION,
+    attributes: { copyright: '2026 My Name' } } });
+
+  await api('PATCH', `/v1/apps/${APP}`, { data: { type: 'apps', id: APP,
+    attributes: { contentRightsDeclaration: 'DOES_NOT_USE_THIRD_PARTY_CONTENT' } } });
+
+  // the app info that is still editable, not the live one
+  const info = (await api('GET', `/v1/apps/${APP}/appInfos`)).data
+    .find((i) => i.attributes.state !== 'READY_FOR_DISTRIBUTION');
+  await api('PATCH', `/v1/appInfos/${info.id}`, { data: { type: 'appInfos', id: info.id, relationships: {
+    primaryCategory: { data: { type: 'appCategories', id: 'PHOTO_AND_VIDEO' } },
+    secondaryCategory: { data: { type: 'appCategories', id: 'PRODUCTIVITY' } },
+  } } });
+})().catch((e) => { console.error(e.message); process.exit(1); });
+```
+
+如果次类别已经占着你想设为主类别的那个，PATCH 会失败，提示“You may not select the same category twice”。先把次类别改成别的，再设主类别。
+
+年龄分级声明大约有 26 个问题，新应用一开始大部分都没填。从 app info 里取到它，用一次 PATCH 把每个问题都回答掉。下面是一个没有成人内容的视频应用的答案；完整列表去规范里看，并按你自己应用的实际情况如实回答：
+
+```js
+const decl = (await api('GET', `/v1/appInfos/${info.id}/ageRatingDeclaration`)).data;
+await api('PATCH', `/v1/ageRatingDeclarations/${decl.id}`, { data: { type: 'ageRatingDeclarations', id: decl.id,
+  attributes: {
+    alcoholTobaccoOrDrugUseOrReferences: 'NONE', contests: 'NONE', gamblingSimulated: 'NONE',
+    gunsOrOtherWeapons: 'NONE', medicalOrTreatmentInformation: 'NONE', profanityOrCrudeHumor: 'NONE',
+    sexualContentGraphicAndNudity: 'NONE', sexualContentOrNudity: 'NONE', horrorOrFearThemes: 'NONE',
+    matureOrSuggestiveThemes: 'NONE', violenceCartoonOrFantasy: 'NONE', violenceRealistic: 'NONE',
+    violenceRealisticProlongedGraphicOrSadistic: 'NONE',
+    advertising: false, ageAssurance: false, datingAndRelationships: false, gambling: false,
+    healthOrWellnessTopics: false, lootBox: false, messagingAndChat: false, parentalControls: false,
+    sharedLocation: false, socialMedia: false, unrestrictedWebAccess: false, userGeneratedContent: false,
+  } } });
+```
+
+### 审核联系人和备注
+
+审核联系人和 App Review 备注放在 `appStoreReviewDetails` 上。我们从应用的 TestFlight beta 审核信息里复制了联系人，两边保持一致：
+
+```js
+const beta = (await api('GET', `/v1/apps/${APP}/betaAppReviewDetail`)).data.attributes;
+const contact = {
+  contactFirstName: beta.contactFirstName, contactLastName: beta.contactLastName,
+  contactPhone: beta.contactPhone, contactEmail: beta.contactEmail,
+  demoAccountRequired: false,
+  notes: 'How to test, step by step. Companion apps and where to download them.',
+};
+const existing = (await api('GET', `/v1/appStoreVersions/${VERSION}/appStoreReviewDetail`)).data;
+if (existing) {
+  await api('PATCH', `/v1/appStoreReviewDetails/${existing.id}`, { data: {
+    type: 'appStoreReviewDetails', id: existing.id, attributes: contact } });
+} else {
+  await api('POST', '/v1/appStoreReviewDetails', { data: { type: 'appStoreReviewDetails', attributes: contact,
+    relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: VERSION } } } } });
+}
+```
+
+### Support URL 和 What's New 返回 409
+
+- **`supportUrl` 不能是 `mailto:` 链接。** 对版本本地化的 PATCH 会返回 409。在一个真实网页上加一个写着支持邮箱的 Support 区块（我们给每个应用的 GitHub Pages 站点加了 `#support`），然后用这个 URL。`marketingUrl` 可以指向别处，我们用的是自己网站上的项目页。
+- **首个 1.0 版本不能设置 `whatsNew`。** 会返回 `409 STATE_ERROR`。在第一次更新之前，PATCH 里别带它。
+
+### 用 API 提交 TestFlight beta 审核
+
+每个构建都需要自己的 Beta App Review 批准；旧构建批过了也不会沿用，而且构建 90 天后会过期。提交构建之前，先填好它的“What to Test”文字，也就是 `betaBuildLocalizations` 上的 `whatsNew`：
+
+```js
+const BUILD = 'MY_BUILD_ID';
+const l10n = (await api('GET', `/v1/builds/${BUILD}/betaBuildLocalizations`)).data[0];
+await api('PATCH', `/v1/betaBuildLocalizations/${l10n.id}`, { data: { type: 'betaBuildLocalizations', id: l10n.id,
+  attributes: { whatsNew: 'Test the new caption styles and the export screen.' } } });
+
+await api('POST', '/v1/betaAppReviewSubmissions', { data: { type: 'betaAppReviewSubmissions',
+  relationships: { build: { data: { type: 'builds', id: BUILD } } } } });
+```
+
+我们有两个构建，POST 返回了 `422 ENTITY_UNPROCESSABLE`，只有一句“Please try again later”，没给原因。What to Test 填了，反馈邮箱和联系人设好了，构建上的 `usesNonExemptEncryption` 是 false，构建也来自正式版 Xcode。它还是拒绝。先在 App Store Connect 里看看有没有待签署协议的横幅，然后在网页上提交：新版布局的群组页面上没有 Submit 按钮，但网页会显示 API 不给的真正原因。
+
+### App Privacy 只能在网页上填
+
+App Privacy 的答案没有 API，只能在 App Store Connect 网页上填。没有分析、也没有服务器的应用，选“Data Not Collected”就行。接了 PostHog 的应用，我们在“Analytics”下声明了 Email、User ID、Product Interaction 和 Diagnostics，再加上 Coarse Location（GeoIP）和 Device ID（分析用的安装 ID），全部关联到用户，都不用于跟踪。在当前界面里，每种数据类型在你填完它的对话框时就单独发布；而给已保存的类型再加一个用途时，我们遇到“Linked to user”被改回 No 的情况，所以最后要把每种类型都再检查一遍。
+
 ## 常见问题排查
 
 | 现象 | 原因 | 解决办法 |
@@ -459,6 +581,11 @@ grep -o '"PRODUCT_PAGE_HEADER_ASSET"' openapi.oas.json | head -1
 | 提交后素材仍显示 AWAITING_UPLOAD 或 UPLOAD_COMPLETE | 处理在 Apple 那边进行，需要一点时间 | 带等待地轮询（我们每次等 6 秒，最多 40 次），别只查一次；处理会继续进行 |
 | 第二次上传时用了同一个 `referenceName`，被拒绝 | 素材库里的参考名称不能重复使用 | 每次上传都用新的 `referenceName`，比如加上日期或“v2” |
 | 新的头图或搜索结果素材要替换一个已经挂上的素材 | 这个本地化已经有同类型的 placement | 先 `GET /v1/appStoreVersionLocalizations/{id}/placements`，再 `DELETE /v1/appAssetLibraryPlacements/{id}` 删掉同类型的那个，然后挂上新素材 |
+| Media Manager 把 6.1 英寸 iPhone 位置显示为空 | 只有 `APP_IPHONE_67` 有截图 | 把 1179x2556 的 PNG 上传到 `APP_IPHONE_61`；截图组不存在就先用 `POST /v1/appScreenshotSets` 创建 |
+| `POST /v1/betaAppReviewSubmissions` 返回 422“Please try again later”| 响应里没有原因 | 填好 What to Test，检查联系人和 `usesNonExemptEncryption`，看有没有待签署的协议，再到 App Store Connect 网页上提交查看原因 |
+| PATCH `supportUrl` 返回 409 | 用了 `mailto:` 链接 | 改用一个带 Support 区块的真实网页 |
+| PATCH `whatsNew` 返回 `409 STATE_ERROR` | 首个版本 1.0 | 第一次更新之前别带 `whatsNew` |
+|“You may not select the same category twice”| 次类别已经占着你想设为主类别的那个 | 先把次类别 PATCH 成别的类别 |
 
 ## 安全
 
@@ -520,6 +647,10 @@ Rules:
 ### 1290x2796 的截图该用哪个显示类型？
 
 `APP_IPHONE_67`，也就是 6.9 英寸 iPhone 截图组。2732x2048 的 iPad 截图用 `APP_IPAD_PRO_3GEN_129`。如果删掉了更小的 iPhone 截图组，App Store Connect 会把 6.9 英寸截图组缩放到更小的 iPhone 上。
+
+### 为什么 App Store Connect 显示 6.1 英寸 iPhone 截图缺失？
+
+新版的 Media Manager 单独有一个“iPhone with Dynamic Island (medium display)”位置。如果你只上传了 `APP_IPHONE_67`，它就会显示为空。把 1179x2556 的副本上传为 `APP_IPHONE_61`；如果这个截图组不存在，先用 `POST /v1/appScreenshotSets` 创建。
 
 ### 头图和搜索结果素材需要单独审核吗？
 
