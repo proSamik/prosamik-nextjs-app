@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz 可以追踪你发布的指南在搜索中的排名，以�
 
 这篇指南带你从 Mac 终端通过 SSH 登录 Windows 11 虚拟机，并配置密钥登录。这样不用打开虚拟机窗口，就能重启 Windows MCP 服务器、查看它的日志。你需要一台 Mac 能访问到的 Windows 11 虚拟机（我用的是 UTM 虚拟机，走默认共享网络，地址是 `192.168.x.x`），以及虚拟机里的管理员 PowerShell。先说实话：在我的虚拟机上，OpenSSH Server 的安装卡住了，我的笔记里也没有记录它最后装完。所以安装部分给出的是官方文档里的步骤，后面再单独写一节，专门排查这个卡住的问题。命令都来自微软的 OpenSSH 文档。
 
+![示意图：在 Mac 上，用 ed25519 密钥和 ~/.ssh/config 里名为 winvm 的条目，ssh winvm 就能连到 22 端口。在 Windows 11 虚拟机里，连接经过 OpenSSH-Server-In-TCP 防火墙规则到达 sshd 服务，再以 PowerShell 作为默认 shell，重启 windows-mcp-server 任务、读取 server.log。管理员账户的公钥放在 administrators_authorized_keys，其他账户放在用户自己的 authorized_keys。](https://cdn.prosamik.com/blogs/ssh-into-windows-vm-from-mac/ssh-windows-vm-openssh-keys-diagram-20261214.webp)
+
 ## 快速回答
 
 1. 在 Windows 的管理员 PowerShell 中运行：`Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0`
