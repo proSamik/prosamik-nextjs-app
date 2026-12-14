@@ -18,6 +18,8 @@ Dans ce guide, je te montre comment faire tourner macOS dans UTM sur un Mac Appl
 
 Je n'ai pas encore testé exactement cette config. Les détails sur UTM, Apple et le serveur MCP viennent de la doc officielle, vérifiée le 2026-11-17. J'ai en revanche testé la version Windows (hôte macOS, UTM, invité Windows 11 ARM64), et le branchement entre l'hôte et l'invité repose sur la même idée. L'histoire est dans [serveur MCP UTM pour automatiser les tests Windows](/blogs/utm-mcp-server-windows-test-automation).
 
+![Schéma : six étapes transforment un invité macOS sous UTM en VM prête pour l'agent. Crée une VM Virtualization pour macOS 12+, ajoute un utilisateur jetable avec Remote Login, puis lance macos-mcp en SSH sur localhost. Accorde Accessibility et Screen Recording une fois dans l'interface graphique de l'invité, car SSH ne peut pas le faire. Prends un snapshot ou un clone comme copie de référence, puis ouvre un tunnel vers le port 8000 depuis l'hôte et ajoute macos-vm à Claude Code.](https://cdn.prosamik.com/blogs/utm-mcp-server-macos-test-automation/utm-macos-guest-mcp-setup-diagram-20261214.webp)
+
 ## Réponse rapide
 
 1. Crée une VM macOS dans UTM (Virtualization, macOS 12+) et laisse-le télécharger l'IPSW le plus récent.
