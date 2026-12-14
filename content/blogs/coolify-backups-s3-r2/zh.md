@@ -18,6 +18,8 @@ Coolify 默认把数据库备份放在数据库所在的同一台服务器上，
 
 我在自己的应用里用 Cloudflare R2 存放公开的静态资源，并绑定了自定义域名，详见 [用 Cloudflare R2 给 Next.js 做 CDN](/blogs/nextjs-cloudflare-r2-cdn-wrangler)。本文用的备份桶是另一个私有桶，Coolify 的操作步骤来自 Coolify 和 Cloudflare 的官方文档。我不会提自己的备份成本和数据量。
 
+![示意图：在 Coolify 服务器上，数据库按备份计划生成备份，本地保留一份在 /data/coolify/backups，同时通过 S3 存储上传到私有的 R2 存储桶。下方是四步：创建存储桶和只限该桶的 R2 API 令牌，在 Storage > New storage 添加存储并验证，在备份计划里选中它，然后跑一次备份、列出桶里的文件，并恢复一份到临时数据库。](https://cdn.prosamik.com/blogs/coolify-backups-s3-r2/coolify-backups-r2-offsite-diagram-20261214.webp)
+
 ## 快速回答
 
 先创建一个私有的 R2 存储桶，再创建一个 R2 API 令牌，权限选 Object Read and Write，并把范围限定在这个桶上。在 Coolify 中打开 **Storage**，点 **New storage**，**Type** 保持 **S3**，填好桶名、端点各部分和密钥，然后点 **Validate Connection & Continue**。最后在数据库的备份计划里选中这个存储就行了。
