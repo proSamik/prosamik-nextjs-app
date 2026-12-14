@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz tracks how your app landing page ranks and gets cited by A
 
 Apple does not ship an official MCP server for App Store Connect, but the App Store Connect API is a normal REST API. That is enough: ask an AI agent to write a short `.mjs` script that signs a token and calls the endpoints you need, keep the instructions in a Markdown file, and reuse both for every release. This guide shows how to set it up safely.
 
+![Diagram: an AI agent reads docs/app-store-connect.md for its rules and runs scripts/asc.mjs. The script reads the MY_ASC_* environment variables and the .p8 key file kept outside the repo, signs an ES256 JWT valid for 10 minutes and sends it as a Bearer JWT to the App Store Connect REST API, which returns JSON. Read-only commands are apps, builds and testflight-groups. Write commands are added one at a time with a confirmation flag.](https://cdn.prosamik.com/blogs/launch-ios-app-app-store-connect-api-agent/app-store-connect-api-agent-script-diagram-20261214.webp)
+
 ## Quick answer
 
 Create a team API key in App Store Connect, keep the private key file outside your repo, have the agent write a script that builds a short-lived JWT and calls read-only endpoints first, and add write actions only one at a time with a confirmation flag.
