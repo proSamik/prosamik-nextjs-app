@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz brings AI visibility, rankings, multi-provider SEO data (A
 
 Answer engine optimization (AEO) means writing and structuring pages so that AI assistants such as ChatGPT, Perplexity, Claude and Google's AI Overviews can find them, quote them and name your site as the source. It sits on top of normal SEO: a page that cannot be crawled, indexed and understood will not be cited either. This guide is the short checklist, with links to the deeper how-to for each step.
 
+![Diagram: the path to an AI citation. A search index finds the page, a crawler fetches real HTML, the AI quotes a passage that answers cleanly, and the answer names your site as the source. Under each step is what you control: submit the sitemap and earn mentions, allow AI crawlers and add a Markdown twin and llms.txt, write answer-first passages with a FAQ and structured data, and check citations monthly.](https://cdn.prosamik.com/blogs/aeo-ai-search-optimization-guide/aeo-ai-answer-citation-path-diagram-20261214.webp)
+
 ## Quick answer
 
 1. Put the direct answer in the first one or two sentences under every heading.
