@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz はキーワードの順位を追跡し、このような�
 
 先にお断りしておくと、この構成をそのまま実行して確かめたわけではありません。以下のコマンドは各プロジェクトの README(2026-11-17 時点)に書かれていたものです。README に記載がなかった部分は、その旨を書いています。
 
+![図:Claude Code または Cursor が、uvx macos-mcp serve で起動した macos-mcp サーバーと stdio で MCP 通信します。Terminal や Cursor など起動元のアプリに許可を与える TCC の枠の中で、サーバーは Accessibility でクリック、入力、UI ツリーの読み取りを行い、Screen Recording でスクリーンショットを撮って TextEdit や Finder などの Mac アプリを操作します。blocked の矢印は、操作できないパスワード欄と認証ダイアログを指しています。テストは使い捨てのユーザーか VM で行います。](https://cdn.prosamik.com/blogs/macos-mcp-server-computer-use/macos-mcp-server-tcc-permissions-diagram-20261214.webp)
+
 ## 先に結論
 
 macOS MCP サーバーは、Model Context Protocol を通して、AI エージェントにデスクトップ操作のツール(スクリーンショット、クリック、入力、アクセシビリティツリーの読み取り)を渡すローカルプロセスです。最短の手順は次のとおりです。
