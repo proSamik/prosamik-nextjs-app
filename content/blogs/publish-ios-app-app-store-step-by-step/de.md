@@ -18,6 +18,8 @@ Eine iOS-App zu veröffentlichen heißt: Du trittst dem Apple Developer Program 
 
 ::youtube[xAXPj7uLaQA] Meine erste iOS-App einreichen (Live-Walkthrough)
 
+![Diagramm: Die Schritte zur Veröffentlichung in der richtigen Reihenfolge. 1, dem Apple Developer Program beitreten. 2, Bundle ID und App-Eintrag in App Store Connect anlegen. 3, in Xcode Signing, Version und Build setzen, dann Product, Archive. 4, hochladen und in TestFlight testen. 5, den Store-Eintrag mit Screenshots, Datenschutzangaben, Altersfreigabe und Preis ausfüllen. 6, zur Prüfung einreichen. Bei Freigabe manuell oder automatisch veröffentlichen, bei Ablehnung das genannte Problem im Resolution Center beheben und neu einreichen.](https://cdn.prosamik.com/blogs/publish-ios-app-app-store-step-by-step/ios-app-store-publishing-steps-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 1. Tritt dem Apple Developer Program bei.
