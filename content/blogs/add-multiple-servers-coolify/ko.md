@@ -18,6 +18,8 @@ Coolify는 SSH로 다른 서버를 관리해요. 원격 서버를 추가하려�
 
 실행 중인 Coolify와, SSH로 접속할 수 있는 두 번째 Linux 서버가 필요해요.
 
+![다이어그램: Localhost 서버의 Coolify 대시보드가 ED25519 키를 갖고, authorized_keys에 넣은 키로 SSH 연결을 해요. 한쪽은 앱, 데이터베이스, 자체 프록시를 돌리는 배포 서버, 다른 쪽은 아무것도 호스팅하지 않는 Builds only 역할의 빌드 서버예요. 빌드 서버는 이미지를 컨테이너 레지스트리에 push하고(두 서버 모두 docker login), 배포 서버가 그걸 pull해서 실행해요. 앱 도메인의 DNS는 배포 서버를 가리키게 해요. Validate connection은 SSH와 호스트 키, OS와 도구, Docker와 Compose를 확인하고 프록시를 시작해요.](https://cdn.prosamik.com/blogs/add-multiple-servers-coolify/coolify-remote-build-servers-ssh-diagram-20261214.webp)
+
 ## 빠른 답
 
 Coolify의 Keys & Tokens에서 ED25519 키를 만들고, 공개 키를 새 서버의 `~/.ssh/authorized_keys`에 붙여 넣어요. 그다음 Servers, New server로 들어가 IP 주소, 포트, 사용자, 키를 입력하고 Validate connection을 눌러요. 검증은 SSH, OS와 도구를 확인하고, Docker와 Docker Compose를 설치하거나 확인한 뒤 프록시를 시작해요.
