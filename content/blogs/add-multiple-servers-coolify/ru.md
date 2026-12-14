@@ -18,6 +18,8 @@ Coolify управляет другими серверами по SSH. Чтоб�
 
 Тебе понадобится работающий Coolify и второй Linux-сервер, до которого можно достучаться по SSH.
 
+![Схема: дашборд Coolify на сервере Localhost хранит ключ ED25519 и подключается по SSH, с ключом в authorized_keys, к серверу деплоя, где работают приложения, базы данных и собственный прокси, и к билд-серверу с ролью Builds only, который ничего не хостит. Билд-сервер пушит образ в container registry, с docker login на обоих серверах, а сервер деплоя скачивает и запускает его. DNS домена приложения направь на сервер деплоя. Validate connection проверяет SSH и ключ хоста, ОС и инструменты, Docker и Compose и запускает прокси.](https://cdn.prosamik.com/blogs/add-multiple-servers-coolify/coolify-remote-build-servers-ssh-diagram-20261214.webp)
+
 ## Коротко
 
 В Coolify сгенерируй ключ ED25519 в разделе Keys & Tokens, вставь публичный ключ в `~/.ssh/authorized_keys` на новом сервере, затем открой Servers, New server и введи IP-адрес, порт, пользователя и ключ. Нажми Validate connection. Проверка тестирует SSH, ОС и нужные инструменты, устанавливает или проверяет Docker и Docker Compose и запускает прокси.
