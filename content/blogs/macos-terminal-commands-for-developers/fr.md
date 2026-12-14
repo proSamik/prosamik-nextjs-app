@@ -18,6 +18,8 @@ Si tu gères un VPS depuis un Mac, tu connais déjà les commandes Linux du serv
 
 Il te faut un Mac avec l'app Terminal (Applications, Utilitaires, Terminal). Rien ici ne demande `sudo`, sauf mention contraire.
 
+![Schéma : une carte des groupes de commandes du Terminal macOS de ce guide, autour de zsh et du userland BSD. Fichiers avec ls -la et cp -R, processus avec top et kill, ports avec lsof -i, tests réseau avec ping, curl, dig et nc, ssh avec ssh-keygen et ssh-add, espace disque avec df, du et ncdu, entretien avec Homebrew et tâches planifiées avec cron ou launchd. Commence par xcode-select --install, puis Homebrew.](https://cdn.prosamik.com/blogs/macos-terminal-commands-for-developers/macos-terminal-command-groups-diagram-20261214.webp)
+
 ## Réponse rapide
 
 Utilise `ls`, `cd`, `cp`, `mv` et `rm` pour les fichiers, `top` ou `ps aux` pour les processus, `lsof -i :3000` pour voir qui occupe un port, `ssh` pour joindre un serveur, `df -h` et `du -sh` pour le disque, et `brew` pour les paquets. Pour les tâches planifiées sur Mac, Apple recommande `launchd` plutôt que `cron`.
