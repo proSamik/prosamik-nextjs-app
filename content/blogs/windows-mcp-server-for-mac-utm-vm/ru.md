@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz через веб-приложение, REST API и MCP-с
 
 Windows MCP-сервер — это программа, которая работает внутри Windows и отдаёт действия на рабочем столе как MCP-инструменты. Агент никогда не трогает Windows напрямую. Он вызывает по сети инструменты вроде `Screenshot`, `Click` и `Type`, а сервер их выполняет. Я использовал [Windows-MCP](https://github.com/CursorTouch/Windows-MCP) — проект с открытым кодом.
 
+![Схема: на Mac запись windows-vm в Claude Code отправляет HTTP на порт 8000 /mcp. Внутри ВМ Windows 11 ARM в UTM запрос проходит правило Windows Firewall для TCP 8000 и попадает в windows-mcp serve, который управляет рабочим столом Windows. Задача планировщика windows-mcp-server запускает сервер при входе в систему. Проверка curl с ответом 400 Missing session ID показывает, что Mac до него достучался.](https://cdn.prosamik.com/blogs/windows-mcp-server-for-mac-utm-vm/windows-mcp-server-utm-vm-diagram-20261214.webp)
+
 ## Если коротко
 
 В виртуалке с Windows, по порядку:
