@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz zeigt dir, wie die Seiten deiner kostenlosen Tools ranken 
 
 Ein kostenloses Tool ist ein kleines, nützliches Werkzeug auf deiner Seite, das eine Aufgabe ohne Registrierung löst: eine Datei umwandeln, eine Einstellung prüfen, ein Snippet generieren. Die meisten Besucher werden nie etwas bei dir kaufen. Das ist okay, denn das Tool zahlt sich auf anderen Wegen aus. In diesem Beitrag geht es um den Nutzen, die Grenzen und darum, wie du das Experiment günstig durchziehst.
 
+![Diagramm: Jemand sucht nach convert X to Y und landet bei einem kostenlosen Tool mit einer Eingabe, einer Ausgabe und ohne Anmeldung. Die meisten gehen nach erledigter Aufgabe wieder, und das ist normal. Das Tool zahlt sich trotzdem aus: Suchtraffic, Backlinks, Vertrauen, Bewertungen nach einem erfolgreichen Ergebnis und Erkenntnisse aus Suchanfragen und Nutzung. All das fließt in die Messung unterstützter Ergebnisse, mit einer Bilanz nach 90 Tagen.](https://cdn.prosamik.com/blogs/why-build-free-tools-even-if-they-dont-convert/free-tool-value-loop-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 Bau kostenlose Tools für Suchtraffic, Links, Vertrauen und Bewertungen, nicht für direkte Verkäufe. Miss Sessions, Backlinks, Anzahl der Bewertungen und unterstützte Anmeldungen. Und halte jedes Tool so klein, dass du es in ein paar Tagen baust.
