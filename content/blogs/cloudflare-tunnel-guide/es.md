@@ -18,6 +18,8 @@ Cloudflare Tunnel permite que una máquina publique una app web, un servidor SSH
 
 Necesitas un dominio con los nameservers en Cloudflare, una cuenta gratuita de Cloudflare y una máquina que pueda hacer conexiones de salida.
 
+![Diagrama: en tu máquina, sea un portátil, un PC de casa o un VPS, cloudflared se ejecuta como servicio y abre una conexión saliente por el puerto 7844 hacia la red de Cloudflare. Un visitante abre app.example.com, Cloudflare se encarga del HTTPS, del registro DNS y de la política de Access, y devuelve el tráfico por el túnel al servicio local en http://localhost:3000. El firewall bloquea todo el tráfico entrante.](https://cdn.prosamik.com/blogs/cloudflare-tunnel-guide/cloudflare-tunnel-outbound-connection-diagram-20261214.webp)
+
 ## Respuesta rápida
 
 En el panel de Cloudflare entra en Networking, Tunnels, crea un túnel, ejecuta en tu máquina el comando de instalación que te muestra y añade una ruta de tipo Published application que asocie un hostname con una dirección local como `http://localhost:3000`. Cuando el túnel está conectado aparece como Healthy. No hace falta abrir nada en tu router ni en el firewall del VPS.
