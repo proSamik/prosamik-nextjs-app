@@ -18,6 +18,8 @@ Ao final deste guia, você terá um servidor MCP de macOS rodando no seu Mac, co
 
 Uma nota sobre as fontes. Eu ainda não rodei exatamente essa configuração. Os comandos abaixo vêm do README de cada projeto, conferido em 2026-11-17. Onde a documentação oficial não dizia nada, eu aviso.
 
+![Diagrama: o Claude Code ou o Cursor fala MCP via stdio com o servidor macos-mcp, iniciado com uvx macos-mcp serve. Dentro de uma caixa TCC, com a permissão dada ao app que o inicia, como Terminal ou Cursor, o servidor usa Accessibility para clicar, digitar e ler a árvore de UI, e Screen Recording para as capturas de tela, controlando apps do Mac como TextEdit e Finder. Uma seta "blocked" aponta para campos de senha e diálogos de autenticação que ele não consegue controlar. Teste com um usuário descartável ou uma VM.](https://cdn.prosamik.com/blogs/macos-mcp-server-computer-use/macos-mcp-server-tcc-permissions-diagram-20261214.webp)
+
 ## Resposta rápida
 
 Um servidor MCP de macOS é um processo local que dá a um agente de IA ferramentas de desktop (captura de tela, clique, digitação, leitura da árvore de acessibilidade) pelo Model Context Protocol. O caminho mais curto:
