@@ -64,7 +64,6 @@ Viết quy tắc kiểu này là cách kiểm soát chất lượng rẻ nhất 
 
 Talk to Figma MCP cho Claude Code tạo và sửa layer Figma thật: frame, hình chữ nhật, text, image fill từ file local, clone, đổi parent, di chuyển, đổi kích thước, fill, stroke, bo góc, đổi tên, xóa và export. Claude vào channel của plugin, đọc tài liệu, rồi dựng 6 slide iPhone 1290x2796 và 6 slide iPad 2732x2048 (nằm ngang) trên một trang tên My Apps, rồi làm các hàng tương tự cho ba app còn lại. Phần thiết lập mình đã viết trong [thiết kế mockup app trong Figma bằng AI agent](/blogs/design-app-mockups-figma-ai-agent-mcp), còn cách chạy nó không cần desktop thì có trong [chạy Figma MCP server trên Linux VPS headless](/blogs/figma-mcp-server-linux-vps-headless).
 
-
 ![Trang My Apps trong Figma với cả bốn app, mỗi app một khối. Viral Captions ở trên cùng: sáu slide iPhone, header và một thiết kế search results cũ, và sáu slide iPad. Tiếp theo là AI Video Editor ("Edit videos with AI, just say what you want", Edit on a timeline, Animated captions, Style captions, Motion graphics, Motion templates), Mirror Howl ("Your iPhone on your Mac's screen", Share your screen, Your camera, Control it, Send files, Stays on your local network) và Panda Stream (chỉ iPad: "Your iPad is the streaming studio", Five scenes, Auto-zoom clicks, Magnify any detail, Any camera, Light on your Mac). Bên phải mỗi khối là poster của video header và video search results, kèm link tới project sửa được.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/figma-my-apps-four-apps-20261213.webp)
 
 ### Giữ mọi thành phần là layer sửa được
@@ -613,7 +612,6 @@ Kết quả của mình: ảnh tĩnh 0 s và 5 s của Panda Stream đạt SSIM 
 ## Bước 8: Upload qua UI hoặc qua API
 
 Bạn có thể upload tất cả bằng cách kéo file vào App Store Connect, hoặc bằng App Store Connect API. Mình dùng API để agent làm được cho cả bốn app, nhưng dưới đây có cả hai cách. Script đầy đủ, với từng request, nằm trong [hướng dẫn App Store Connect API cho screenshot, header và search asset](/blogs/app-store-connect-api-screenshots-header-search-assets).
-
 
 ![Sơ đồ: hai cách upload. File cuối cùng, 6 cộng 6 screenshot PNG, một PNG header và một MP4 search. Làm tay, qua web UI: Previews and Screenshots, kéo theo từng kích thước màn hình, rồi header và search results trong phần creative asset, lưu; gắn vào version. Bằng script, qua API với JWT ký ES256: screenshot set, đặt chỗ, PUT các phần, PATCH uploaded, rồi một asset trong Asset Library và một placement trên localization, trả về ACTIVE. Cả hai đều kết thúc ở bản nháp version 2.0, được duyệt cùng version.](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/upload-paths-ui-vs-api-20261213.webp)
 
