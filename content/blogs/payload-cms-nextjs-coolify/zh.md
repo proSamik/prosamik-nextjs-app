@@ -18,6 +18,8 @@ Payload 是一个跑在 Next.js 应用里面的 CMS，所以部署它，其实�
 
 先说明一下：我并没有为这篇文章实际部署过 Payload。Payload 相关的内容来自它的官方部署页面。Coolify 和 Docker 的细节，则来自我自己在 Coolify 上部署 Next.js 的经验，这里只做通用的描述。
 
+![示意图：Git 仓库经过 Coolify 的 Dockerfile build pack（output: standalone）构建，在 Coolify 项目里作为 Next.js + Payload 容器运行，在 3000 端口跑 node server.js。app.example.com/admin 经 Coolify 代理以 HTTPS 访问。运行时变量 PAYLOAD_SECRET 和 DATABASE_URL 注入应用，DATABASE_URL 指向内部 Postgres，上传文件交给存储插件，部署后不会丢。](https://cdn.prosamik.com/blogs/payload-cms-nextjs-coolify/payload-cms-coolify-deploy-diagram-20261214.webp)
+
 ## 快速回答
 
 在 `next.config` 里设置 `output: 'standalone'`，用多阶段 Dockerfile 构建，以非 root 用户运行，并在 `HOSTNAME=0.0.0.0` 下启动 `node server.js`。把 `PAYLOAD_SECRET` 和 `DATABASE_URL` 作为运行时变量传给容器。在 Coolify 里添加一个 Postgres 资源，开启健康检查。如果文件系统不是持久化的，再配置一个云存储插件。
