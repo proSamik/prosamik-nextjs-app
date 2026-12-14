@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz は IndexNow と連携して、検出した新しい URL �
 
 IndexNow は、URL を追加・更新・削除したときに、対応する検索エンジンへすぐ知らせられるオープンなプロトコルです。クローラーが再訪問してくれるのを待つ必要がありません。Bing をはじめ、いくつかの検索エンジンが対応しています。Google は IndexNow を使っていないので、Google 向けには引き続き Search Console を使ってください。この記事では、Next.js での設定方法を紹介します。
 
+![図:デプロイや新しい記事の公開をきっかけにポストデプロイスクリプトが動き、変更された URL だけを集めて、host、key、urlList を IndexNow エンドポイントに POST します。受け付けられると 200 か 202、キーが無効なら 403、ホストが違えば 422 が返ります。エンドポイントは Bing などの参加検索エンジンに通知し、各エンジンはサイトの public/<key>.txt を取得してホストを確認します。スクリプトの代わりに Rankizz に新しい URL を送信させることもできます。Google は IndexNow を使わないので、Search Console も引き続き使います。](https://cdn.prosamik.com/blogs/indexnow-nextjs-fast-indexing/indexnow-nextjs-ping-flow-diagram-20261214.webp)
+
 ## 結論
 
 ランダムなキーを作ってサイトのルートにテキストファイルとして置き、コンテンツが変わるたびに、ホスト名・キー・URL 一覧を `POST` リクエストで IndexNow のエンドポイントに送ります。
