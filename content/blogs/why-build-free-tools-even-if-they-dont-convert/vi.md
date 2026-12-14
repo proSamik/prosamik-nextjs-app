@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz theo dõi thứ hạng và lượt được trích dẫn c
 
 Công cụ miễn phí là một tiện ích nhỏ, hữu ích trên site của bạn, giải quyết đúng một việc mà không cần đăng ký: đổi định dạng file, kiểm tra một cài đặt, tạo một đoạn snippet. Phần lớn khách ghé qua sẽ không bao giờ trả tiền cho bạn, và không sao cả, vì công cụ trả ơn bạn theo những cách khác. Bài này nói về giá trị, giới hạn và cách thử nghiệm với chi phí thấp.
 
+![Sơ đồ: Người dùng tìm convert X to Y và vào một công cụ miễn phí với một đầu vào, một đầu ra, không cần đăng ký. Hầu hết rời đi sau khi xong việc, điều đó bình thường. Công cụ vẫn mang lại traffic tìm kiếm, backlink, sự tin tưởng, đánh giá sau một kết quả thành công và bài học từ truy vấn và cách dùng. Tất cả dồn vào việc đo kết quả hỗ trợ, xem lại sau 90 ngày.](https://cdn.prosamik.com/blogs/why-build-free-tools-even-if-they-dont-convert/free-tool-value-loop-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Hãy làm công cụ miễn phí để lấy traffic từ tìm kiếm, backlink, sự tin tưởng và review, chứ đừng kỳ vọng bán hàng trực tiếp. Đo số session, backlink, số review và lượt đăng ký có công cụ hỗ trợ, đồng thời giữ mỗi công cụ đủ nhỏ để làm xong trong vài ngày.
