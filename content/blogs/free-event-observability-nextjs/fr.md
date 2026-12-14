@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz ajoute la visibilité dans la recherche et les citations I
 
 L'observabilité d'événements, c'est enregistrer le petit nombre de choses qui te disent si ton app marche et si les gens l'utilisent : inscriptions, paiements, erreurs, clics sur les boutons clés. Pas besoin d'une plateforme chère. Un petit helper, une offre gratuite ou un outil auto-hébergé, et quelques règles de nommage suffisent pour la plupart des petits produits.
 
+![Schéma : le navigateur appelle track('signup_completed'), qui envoie un POST à la route /api/events. La route vérifie les noms d'événements autorisés, limite la taille du body et applique un rate limit par IP, puis transmet les événements avec une clé côté serveur à PostHog en offre gratuite ou auto-hébergé, à un log drain JSON ou à ta propre table. Les handlers serveur de l'inscription et du webhook de paiement envoient directement les événements clés de façon fiable, car les bloqueurs de pub suppriment des événements navigateur. Les alertes sur les paiements échoués et les pics d'erreurs arrivent dans un canal que tu lis vraiment. Utilise un ID anonyme plutôt que des e-mails ou des noms.](https://cdn.prosamik.com/blogs/free-event-observability-nextjs/nextjs-free-event-tracking-flow-diagram-20261214.webp)
+
 ## La réponse courte
 
 Écris une seule fonction `track(eventName, properties)`, appelle-la pour cinq à dix événements clés côté serveur et côté client, envoie-les vers un outil gratuit ou auto-hébergé, évite les données personnelles et mets une alerte sur les échecs, comme les erreurs de paiement.
