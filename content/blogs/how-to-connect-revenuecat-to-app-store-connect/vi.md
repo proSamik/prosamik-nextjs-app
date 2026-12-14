@@ -18,6 +18,8 @@ RevenueCat nằm giữa app của bạn và App Store, nên nó cần được c
 
 ::youtube[dKrKa27ECQg] Cách kết nối RevenueCat với App Store Connect - hướng dẫn đầy đủ
 
+![Sơ đồ: trong App Store Connect bạn tạo các gói subscription, một In-App Purchase key (file .p8, Key ID, Issuer ID) và một App Store Connect API key với quyền hẹp nhất. Key được tải lên app App Store trong RevenueCat có cùng bundle ID để xác minh giao dịch, còn API key giúp import sản phẩm. Khi thông tin xác thực hợp lệ, một giao dịch sandbox trên thiết bị thật sẽ hiện trong trang khách hàng.](https://cdn.prosamik.com/blogs/how-to-connect-revenuecat-to-app-store-connect/revenuecat-app-store-connect-keys-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Tạo app và các sản phẩm subscription trong App Store Connect.
