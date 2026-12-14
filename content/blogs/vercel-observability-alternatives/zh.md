@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 会追踪你发布的对比文章和教程在搜索中的�
 
 对比内容只基于官方文档。我没有对这些工具做过基准测试，也不引用第三方的价格，因为我没有核实过。价格请以 2026 年 11 月为准，到各家定价页确认。
 
+![示意图：先看 Next.js 应用跑在哪里。在 Vercel 上，仪表盘够用就选 Vercel Observability，需要在其他工具里保留日志或告警就选 Vercel Drains。在 Coolify 上，小应用只用 Runtime Logs 就行，需要搜索、保留和告警就加一个 Coolify log drain。两边都适用的是：OpenTelemetry 负责链路追踪，PostHog 负责分析、错误和日志。](https://cdn.prosamik.com/blogs/vercel-observability-alternatives/nextjs-observability-tool-choice-diagram-20261214.webp)
+
 ## 快速结论
 
 如果继续用 Vercel，先用内置的 Observability，只有在需要把数据送到别的工具时才加 Vercel Drains。如果你在 Coolify 上自托管：日常看日志用 Runtime Logs，需要留存就加一个 Coolify 日志转发，链路追踪通过 `instrumentation.ts` 接入 OpenTelemetry，产品分析用 PostHog，需要的话也可以把服务端日志交给它。每件事只选一个去处，别把所有数据都发到所有地方。
