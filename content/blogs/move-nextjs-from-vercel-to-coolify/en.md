@@ -18,6 +18,8 @@ I run two Next.js apps on Coolify. One is a small personal site that used to dep
 
 You need a Coolify instance with a server attached, a Git repo, and a Next.js app that builds locally. The host-specific work is small. Most of the effort goes into replacing the things Vercel did for you without asking: crons, build hooks, previews, and env var scoping.
 
+![Diagram: Five things Vercel did for you, each with an arrow to its Coolify replacement. crons in vercel.json become one Scheduled Task per cron, the vercel-build script becomes migrations in the Dockerfile build or a pre-deploy step, env var scoping becomes NEXT_PUBLIC_* at build time and secrets runtime only, automatic health and rollbacks become a GET /api/health healthcheck and redeploying the previous commit, and a preview deploy per PR becomes a second app for a staging branch. On the right, pick a build pack: Railpack for a plain Next.js app with zero config and next start, or a Dockerfile for migrations in the build, a non-root user, standalone output and native libraries.](https://cdn.prosamik.com/blogs/move-nextjs-from-vercel-to-coolify/vercel-to-coolify-replacements-diagram-20261214.webp)
+
 ## Quick answer
 
 Create a new application in Coolify from your Git repo and choose a build pack. For a plain Next.js app, pick Railpack and deploy with no extra files. For native libraries, migrations in the build, a non-root user, or standalone output, use a Dockerfile. In both cases, set `NEXT_PUBLIC_*` variables as build-time, keep secrets runtime-only, add a healthcheck, and recreate each Vercel cron as a Coolify Scheduled Task.
