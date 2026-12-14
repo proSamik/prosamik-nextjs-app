@@ -18,6 +18,8 @@ PostHog kann deine Next.js-Server-Logs neben Analytics und Fehlern speichern. In
 
 Ich nutze PostHog für Analytics auf meiner eigenen Seite. PostHog Logs habe ich in meinen eigenen Apps noch nicht im Einsatz, deshalb stammt alles dazu unten aus der Dokumentation von PostHog. Prüf die Details gegen die aktuelle Doku, bevor du dich darauf verlässt.
 
+![Diagramm: Eine Next.js-Route in der Node.js-Runtime hat zwei Wege zu PostHog Logs. Option A, der native Logger, ruft posthog.logger.info() mit posthog-node ab 5.65 auf und braucht am wenigsten Setup. Option B nutzt dein eigenes OpenTelemetry SDK, das instrumentation.ts startet, wenn NEXT_RUNTIME nodejs ist. logger.emit() geht dann über den OTLP-Log-Exporter an /i/v1/logs. Beide nutzen den us- oder eu-Host und das Projekt-Token. Logge nie Tokens, Cookies, Header oder personenbezogene Daten.](https://cdn.prosamik.com/blogs/posthog-server-logs-nextjs/posthog-logs-nextjs-two-paths-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 Installier `posthog-node` ab Version 5.65.0, erzeuge den Client mit `logs: { serviceName: 'my-app' }` und ruf `posthog.logger.info('message', { attributes })` auf. Willst du lieber OpenTelemetry, installier den OTLP-Log-Exporter und sende an `https://us.i.posthog.com/i/v1/logs` (oder den EU-Host) mit `Authorization: Bearer <project token>`. Starte beides aus `instrumentation.ts` hinter einer Prüfung auf die Node.js-Runtime. Nimm den Project Token, keinen persönlichen API-Key.
