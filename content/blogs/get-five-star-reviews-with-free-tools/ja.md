@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz はページの順位や引用を追跡します。レビ�
 
 ::youtube[SfOeUJ6q3H4] iOSアプリのレビュー:ユーザーに聞くベストなタイミング
 
+![図:ユーザーが無料ツールを使います。エラーや空の出力などで、結果がダウンロード、コピー、閲覧されていなければ何も表示しません。結果が出ていたら、このブラウザですでに聞いたかを確認し、聞いていれば二度と聞きません。まだなら少し待ってから、ワンクリックの Leave a review と Not now を備えた小さなレビューモーダルを表示します。満足した人だけでなく成功した全員に聞きましょう。Trustpilot と Google はレビューゲーティングに注意を促しています。](https://cdn.prosamik.com/blogs/get-five-star-reviews-with-free-tools/review-prompt-after-success-diagram-20261214.webp)
+
 ## 結論
 
 1. 1ステップで結果が出る無料ツールを作ります。
