@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz adds SEO and AI-search visibility data that website analyt
 
 There is no single best analytics tool. The right one depends on the question you need answered: how many people visit, what they do in your product, where they drop off, or how pages perform in search. This guide gives a decision path and a short comparison so you can pick quickly and change later.
 
+![Diagram: Six questions point to the tool that answers each one. How many visits and from where goes to Plausible or Umami, or Google Analytics. Which features users use, where they drop out of signup and what a user actually did go to PostHog events, funnels and session replay. Which queries bring search traffic goes to Google Search Console, and which AI answers cite me goes to an AI visibility tracker.](https://cdn.prosamik.com/blogs/best-analytics-tool-for-developers-self-hosted/analytics-tool-decision-by-question-diagram-20261214.webp)
+
 ## Quick answer
 
 For a simple blog, choose a lightweight privacy-friendly tool such as Plausible or Umami. For a product with signups and features, choose PostHog for events, funnels and replay. Keep Google Analytics only if you need its ad and Search integrations. Pair any of them with Google Search Console for search data.
