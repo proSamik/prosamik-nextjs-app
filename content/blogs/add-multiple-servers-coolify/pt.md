@@ -18,6 +18,8 @@ O Coolify gerencia outros servidores por SSH. Para adicionar um servidor remoto,
 
 Você precisa de uma instância do Coolify rodando e de um segundo servidor Linux que você consiga acessar por SSH.
 
+![Diagrama: o dashboard do Coolify no servidor Localhost guarda uma chave ED25519 e conecta por SSH, com a chave no authorized_keys, a um servidor de deploy que roda apps, bancos de dados e o próprio proxy, e a um build server com o papel Builds only, que não hospeda nada. O build server envia a imagem para um container registry, com docker login nos dois servidores, e o servidor de deploy baixa e executa. Aponte o DNS do domínio do app para o servidor de deploy. O Validate connection confere SSH e a host key, o sistema e as ferramentas, Docker e Compose, e inicia o proxy.](https://cdn.prosamik.com/blogs/add-multiple-servers-coolify/coolify-remote-build-servers-ssh-diagram-20261214.webp)
+
 ## Resposta rápida
 
 No Coolify, gere uma chave ED25519 em Keys & Tokens, cole a chave pública em `~/.ssh/authorized_keys` no servidor novo, vá em Servers, New server, informe o IP, a porta, o usuário e a chave, e clique em Validate connection. A validação testa o SSH, o sistema operacional e as ferramentas, instala ou confere o Docker e o Docker Compose, e sobe o proxy.
