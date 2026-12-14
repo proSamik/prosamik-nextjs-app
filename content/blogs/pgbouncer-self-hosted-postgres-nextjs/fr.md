@@ -18,6 +18,8 @@ PgBouncer est un pooler de connexions qui s'intercale entre ton app et Postgres.
 
 Chez moi, c'est un site Next.js sur Coolify avec Postgres comme ressource Coolify séparée, et je parle directement à Postgres. Tout ce que je dis sur PgBouncer vient de la documentation officielle de PgBouncer, Prisma, node-postgres et Coolify, pas d'un déploiement PgBouncer en production que j'aurais fait. Quand je n'ai pas pu vérifier quelque chose, je le dis.
 
+![Schéma : les instances Next.js 1 et 2, chacune avec pool max 5, et un worker ou un cron avec son propre pool se connectent via MY_DB_URL à PgBouncer sur le port 6432, avec pool_mode = transaction, default_pool_size 20 et max_client_conn 200. PgBouncer n'ouvre que peu de connexions serveur vers Postgres sur 5432. Les migrations comme Prisma Migrate contournent le pooler avec MY_DIRECT_DB_URL. SET, LISTEN, les advisory locks et PREPARE cassent en mode transaction.](https://cdn.prosamik.com/blogs/pgbouncer-self-hosted-postgres-nextjs/pgbouncer-transaction-pooling-diagram-20261214.webp)
+
 ## Réponse rapide
 
 Lance PgBouncer dans son propre conteneur à côté de Postgres, mets `pool_mode = transaction` et donne à ton app l'URL de PgBouncer (port 6432) pour les requêtes au runtime. Garde une seconde URL, directe vers Postgres, pour les migrations, parce que les outils de migration gardent un état de session. Évite les fonctionnalités de session dans le code de l'app : `SET`, `LISTEN`, les advisory locks de session et `PREPARE` au niveau SQL.
