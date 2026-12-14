@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 可以追踪关键词排名，看这类指南能不能排�
 
 先说明一下信息来源：这套配置我还没有完整跑过一遍。下面的命令都来自各个项目上游的 README，查证日期是 2026-11-17。上游文档没写的地方，我都会注明。
 
+![示意图：Claude Code 或 Cursor 通过 stdio 用 MCP 与 uvx macos-mcp serve 启动的 macos-mcp 服务器通信。在 TCC 框内，权限授予启动它的应用，例如 Terminal 或 Cursor，服务器用 Accessibility 点击、输入、读取 UI 树，用 Screen Recording 截图，从而操作 TextEdit、Finder 等 Mac 应用。标有 blocked 的箭头指向它无法操作的密码输入框和认证对话框。请在一次性用户或虚拟机上测试。](https://cdn.prosamik.com/blogs/macos-mcp-server-computer-use/macos-mcp-server-tcc-permissions-diagram-20261214.webp)
+
 ## 先说结论
 
 macOS MCP 服务器是一个本地进程，通过 Model Context Protocol 给 AI 智能体提供桌面工具（截图、点击、输入、读取辅助功能树）。最短的路径是：
