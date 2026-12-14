@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz theo dõi thứ hạng và lượt AI trích dẫn, còn t
 
 Các công ty AI chạy crawler với user agent riêng, và `robots.txt` của bạn quyết định crawler nào được lấy trang. Nhiều site chặn chúng một cách vô tình, do copy template có sẵn hoặc do tính năng "chống bot" của CDN. Bài này chỉ cách chọn có chủ đích, viết file trong Next.js và kiểm tra kết quả.
 
+![Sơ đồ: Request của AI crawler như GPTBot, ClaudeBot hay PerplexityBot đi qua CDN và firewall trước, nơi tính năng chặn bot, rule WAF hoặc rate limit có thể trả về 403 hay trang challenge. Tiếp theo là robots.txt từ app/robots.ts, nơi một nhóm có tên với disallow sẽ chặn bot. Nếu được phép, bot nhận trang render phía server với HTML thật và mã 200, bạn kiểm tra bằng curl -A PerplexityBot.](https://cdn.prosamik.com/blogs/allow-ai-crawlers-robots-txt-nextjs/ai-crawler-robots-txt-request-path-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Liệt kê từng crawler bạn muốn cho phép hoặc chặn trong `app/robots.ts`, giữ cho crawler của công cụ tìm kiếm được vào, trỏ tới sitemap, rồi test bằng `curl` với user agent của bot để chắc chắn bạn nhận về HTML thật chứ không phải trang chặn.
