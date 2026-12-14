@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 帮你追踪应用落地页上线后的搜索排名，以�
 
 ::youtube[xAXPj7uLaQA] 提交我的第一个 iOS 应用（实录演示）
 
+![示意图：按顺序列出发布步骤。1，加入 Apple Developer Program。2，在 App Store Connect 创建 Bundle ID 和应用记录。3，在 Xcode 设置签名、版本号和构建号，然后 Product、Archive。4，上传并用 TestFlight 测试。5，补全商店信息：截图、隐私、年龄分级和定价。6，提交审核。通过后手动或自动发布；被拒则在 Resolution Center 修复指出的问题后重新提交。](https://cdn.prosamik.com/blogs/publish-ios-app-app-store-step-by-step/ios-app-store-publishing-steps-diagram-20261214.webp)
+
 ## 简要回答
 
 1. 加入 Apple Developer Program。
