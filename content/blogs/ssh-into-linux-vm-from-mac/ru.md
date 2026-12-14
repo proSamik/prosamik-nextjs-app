@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz отслеживает позиции по ключевы�
 
 Команды взяты из документации Ubuntu по OpenSSH и стандартных инструментов OpenSSH, проверено 2026-11-17. Сам я на Linux-VM это не гонял. По SSH я заходил в свою Windows 11 в UTM, об этом в статье [SSH на Windows-VM с Mac](/blogs/ssh-into-windows-vm-from-mac).
 
+![Схема: на Mac MCP-клиент или curl обращается к http://127.0.0.1:5200/mcp. ssh -N -L пробрасывает порт 5200 Mac по SSH через порт 22 к ssh.service в ВМ Ubuntu, который после PasswordAuthentication no в drop-in файле принимает только ключи. Туннель выходит на loopback ВМ, 127.0.0.1:5200, где computer-use-linux слушает с bearer-токеном. Из сети доступен только порт 22.](https://cdn.prosamik.com/blogs/ssh-into-linux-vm-from-mac/ssh-linux-vm-localhost-tunnel-diagram-20261214.webp)
+
 ## Если коротко
 
 1. На Ubuntu: `sudo apt install -y openssh-server && sudo systemctl enable --now ssh`
