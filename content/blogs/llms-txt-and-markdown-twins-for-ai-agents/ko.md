@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz는 AI 인용과 순위를 추적해요. 사이트맵 탐�
 
 `llms.txt`는 사이트 루트에 두는 일반 마크다운 색인 파일이에요. 언어 모델 기반 도구에 어떤 페이지가 중요한지 알려 주죠. "마크다운 트윈"은 각 페이지를 예측 가능한 URL에서 받을 수 있게 만든 깔끔한 마크다운 사본이고요. 둘을 함께 쓰면 에이전트가 내비게이션, 광고, 스크립트 없이 본문만 가져가요. 이 글에서는 Next.js App Router 사이트에 적용하는 패턴을 보여 드려요.
 
+![다이어그램: 사이트맵과 같은 로더로 읽은 글이 세 가지 경로를 만들어요. 제목, 요약, .md 페이지 링크가 담긴 /llms.txt, text/markdown으로 응답하는 /blogs/slug.md 마크다운 트윈, 그리고 /blogs/slug HTML 페이지예요. 에이전트는 먼저 인덱스를 읽고 .md를 가져오거나 Accept: text/markdown을 보내고, 브라우저와 검색 엔진은 HTML을 받아요. 트윈은 canonical Link 헤더로 HTML 페이지를 가리켜요.](https://cdn.prosamik.com/blogs/llms-txt-and-markdown-twins-for-ai-agents/llms-txt-markdown-twin-routes-diagram-20261214.webp)
+
 ## 빠른 답변
 
 - 아니면 Dualmark로 전부 자동 생성해도 돼요(아래 지름길 참고).
