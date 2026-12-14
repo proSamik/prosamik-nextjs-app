@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz tracks whether your published guides rank and get cited by
 
 This guide is about designing the test setup, not installing one tool. You will end up with a layout that works on any hypervisor: the agent runs on a host, talks MCP over HTTP to a server inside a Windows VM, restores a known-good image before every run, and produces a pass/fail report with screenshots as evidence. The one install I actually ran was Windows-MCP in UTM on a Mac. For that, see [the install guide](/blogs/windows-mcp-server-for-mac-utm-vm). UTM-specific controls are in [the UTM post](/blogs/utm-mcp-server-windows-test-automation). Here I stay at the level that carries over to Parallels, VMware Fusion, Hyper-V or a cloud VM.
 
+![Diagram: The agent host, a Mac or CI runner, holds the agent and model credentials, the test prompts and expected results, the reports, and hypervisor control. It talks MCP over HTTP to the Windows-MCP server in the Windows VM, which drives the app under test and its input files and sends screenshots back. Before each run the host restores the golden image: auto sign-in, server at login, updates paused, no secrets.](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-windows-test-automation/windows-vm-mcp-host-guest-split-diagram-20261214.webp)
+
 ## Quick answer
 
 1. Pick a hypervisor that gives you a CLI for start, stop and snapshot, and a network the host can reach.
