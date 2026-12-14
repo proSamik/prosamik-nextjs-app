@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz следит, как лендинг твоего прил�
 
 ::youtube[dKrKa27ECQg] Как подключить RevenueCat к App Store Connect - полная настройка
 
+![Схема: в App Store Connect принимаешь Paid Apps Agreement с банковскими и налоговыми данными, создаёшь группу подписок с продуктами вроде pro_monthly и ключ In-App Purchase. В RevenueCat загружаешь .p8 в проект с приложением App Store, привязываешь продукты к entitlement pro и собираешь offering с месячным и годовым пакетами. Приложение загружает его через публичный SDK-ключ, потом идёт тест в песочнице. Секретные API-ключи остаются только на сервере.](https://cdn.prosamik.com/blogs/launch-mobile-app-with-payments-revenuecat/revenuecat-app-store-connect-setup-order-diagram-20261214.webp)
+
 ## Короткий ответ
 
 1. Прими Paid Apps Agreement и добавь банковские и налоговые данные в App Store Connect.
