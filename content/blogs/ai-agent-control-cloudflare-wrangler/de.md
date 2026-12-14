@@ -18,6 +18,8 @@ Ein KI-Agent kann die Wrangler-CLI nutzen, um R2-Buckets aufzulisten, Workers zu
 
 Meine Erfahrung: Cloudflare hat für mich das beste DNS-Management und die besten Nameserver. Hast du bei irgendeinem Registrar eine Domain gekauft, kannst du die Nameserver kostenlos auf Cloudflare zeigen lassen, und für R2-Buckets brauchst du Cloudflare ohnehin. Siehe [den Registrar-Vergleich](/blogs/cheapest-domain-registrar-for-developers) und [R2 mit Wrangler für Next.js](/blogs/nextjs-cloudflare-r2-cdn-wrangler).
 
+![Diagramm: Ein KI-Agent nutzt einen eingeschränkten API-Token, CLOUDFLARE_API_TOKEN, für eine Zone und mit Ablaufdatum. Damit erreicht er die Wrangler CLI für R2 buckets und Workers sowie die Cloudflare API für DNS records. Darunter gehört jeder Befehl zu einer Stufe: Read braucht keine Freigabe, Reversible braucht eine Freigabe für Production, Destructive wartet auf ein ausdrückliches Ja.](https://cdn.prosamik.com/blogs/ai-agent-control-cloudflare-wrangler/ai-agent-cloudflare-wrangler-token-tiers-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 Erstell einen Cloudflare-API-Token mit nur den Rechten, die die Aufgabe braucht, exportier ihn als `CLOUDFLARE_API_TOKEN` in der Shell des Agenten und prüf mit `npx wrangler whoami`. Fang mit Lesebefehlen an (`r2 bucket list`, `versions list`, `secret list`). `deploy`, `secret put` und DNS-Änderungen gelten als umkehrbar, frag trotzdem vorher. `delete`-Befehle sind destruktiv und brauchen deine ausdrückliche Freigabe.
