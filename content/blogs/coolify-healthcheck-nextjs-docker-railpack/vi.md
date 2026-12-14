@@ -18,6 +18,8 @@ Healthcheck cho Coolify biết khi nào container mới đã sẵn sàng nhận 
 
 Bài này đi qua cả build bằng Dockerfile lẫn Railpack. Mình dựa trên hai app đang chạy trên Coolify của mình: một site nhỏ dùng Railpack và một app lớn hơn dùng Dockerfile.
 
+![Sơ đồ: khi rolling update, container mới khởi động, chờ hết start period (thời gian ân hạn trước khi tính lỗi), rồi curl hoặc wget chạy bên trong container với GET localhost:3000/api/health. Nếu trả 200, container mới nhận traffic và container cũ bị gỡ. Nếu sau các lần retry vẫn không healthy, container mới bị gỡ và bản cũ tiếp tục phục vụ. Ghi chú đỏ: check lỗi mà site vẫn chạy nghĩa là image không có curl hay wget, sửa bằng RAILPACK_DEPLOY_APT_PACKAGES=curl; bị connection refused thì đặt HOSTNAME=0.0.0.0. Ghi chú xám: bật healthcheck trên dashboard thì HEALTHCHECK trong Dockerfile bị bỏ qua.](https://cdn.prosamik.com/blogs/coolify-healthcheck-nextjs-docker-railpack/coolify-healthcheck-rolling-update-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 Thêm một route trả về `200 {"status":"ok"}`, rồi bật healthcheck trong Coolify với method GET, host `localhost`, port của app và path `/api/health`. Hãy chắc là image có `curl` hoặc `wget`, vì Coolify chạy check ngay bên trong container. Nếu không cài được cái nào, dùng `HEALTHCHECK` viết bằng Node trong Dockerfile và để tắt check trong dashboard Coolify.
