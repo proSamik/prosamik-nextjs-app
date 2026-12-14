@@ -18,6 +18,8 @@ Làm xong bài này, bạn sẽ có một macOS MCP server chạy trên máy Mac
 
 Nói rõ về nguồn: mình chưa tự chạy đúng bộ cài đặt này. Các lệnh bên dưới lấy từ README gốc của từng dự án, kiểm tra ngày 2026-11-17. Chỗ nào tài liệu gốc không nói, mình sẽ ghi rõ.
 
+![Sơ đồ: Claude Code hoặc Cursor nói chuyện MCP qua stdio với macos-mcp server, chạy bằng uvx macos-mcp serve. Trong khung TCC, quyền được cấp cho app khởi chạy nó như Terminal hay Cursor, server dùng Accessibility để click, gõ và đọc cây UI, dùng Screen Recording để chụp màn hình, từ đó điều khiển các app Mac như TextEdit và Finder. Mũi tên blocked chỉ tới ô mật khẩu và hộp thoại xác thực mà nó không điều khiển được. Hãy test trên một user dùng tạm hoặc một VM.](https://cdn.prosamik.com/blogs/macos-mcp-server-computer-use/macos-mcp-server-tcc-permissions-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 macOS MCP server là một tiến trình chạy local, đưa cho AI agent các công cụ điều khiển desktop (chụp màn hình, click, gõ phím, đọc accessibility tree) qua Model Context Protocol. Đường ngắn nhất:
