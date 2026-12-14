@@ -18,6 +18,8 @@ Postiz — это опенсорсный планировщик постов д�
 
 Для этой статьи я Postiz не разворачивал. Всё про Postiz взято из официальной документации, и я отмечаю, где она заканчивается.
 
+![Схема: браузер открывает Postiz на Coolify, развёрнутый как one-click сервис или через Docker Compose из postiz-docker-compose. У Postiz есть фронтенд на порту 4007 и бэкенд, связанные через BACKEND_INTERNAL_URL, а ещё он использует PostgreSQL, Redis и Temporal с UI на порту 8080. Загрузки хранятся на постоянном локальном томе или в Cloudflare R2, а после создания своего аккаунта ставь DISABLE_REGISTRATION=true.](https://cdn.prosamik.com/blogs/self-host-postiz-coolify/postiz-coolify-services-diagram-20261214.webp)
+
 ## Короткий ответ
 
 По документации Postiz ставится через репозиторий `postiz-docker-compose`: клонируешь его, задаёшь переменные, запускаешь `docker compose up` и открываешь фронтенд на порту 4007, а Temporal UI на порту 8080. При запуске проверяются шесть переменных: `DATABASE_URL`, `REDIS_URL`, `JWT_SECRET`, `FRONTEND_URL`, `NEXT_PUBLIC_BACKEND_URL` и `BACKEND_INTERNAL_URL`. Когда создашь свой аккаунт, поставь `DISABLE_REGISTRATION=true`.
