@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz は、移行したサイトがインデックスされ続�
 
 必要なものは、サーバーをつないだ Coolify、Git リポジトリ、そしてローカルでビルドできる Next.js アプリです。ホスト固有の作業はわずかです。手間の大半は、Vercel が黙ってやってくれていたこと、つまり cron、ビルドフック、プレビュー、環境変数のスコープを自分で置き換える部分にかかります。
 
+![図:Vercel が代わりにやっていた5つのことと、それぞれの Coolify での置き換えを矢印でつないでいます。vercel.json の crons は cron ごとの Scheduled Task に、vercel-build スクリプトは Dockerfile ビルド内かデプロイ前ステップのマイグレーションに、環境変数のスコープはビルド時の NEXT_PUBLIC_* とランタイムだけのシークレットに、自動のヘルスチェックとロールバックは GET /api/health のヘルスチェックと前のコミットの再デプロイに、PR ごとのプレビューデプロイは staging ブランチ用の2つ目のアプリになります。右側はビルドパックの選び方です。設定なしで next start する素の Next.js アプリなら Railpack、ビルド内のマイグレーション、非 root ユーザー、standalone 出力、ネイティブライブラリが必要なら Dockerfile です。](https://cdn.prosamik.com/blogs/move-nextjs-from-vercel-to-coolify/vercel-to-coolify-replacements-diagram-20261214.webp)
+
 ## 先に結論
 
 Coolify で Git リポジトリから新しいアプリケーションを作り、ビルドパックを選びます。ふつうの Next.js アプリなら Railpack を選び、追加ファイルなしでデプロイすれば OK です。ネイティブライブラリ、ビルド中のマイグレーション、非 root ユーザー、standalone 出力が必要なら Dockerfile を使いましょう。どちらの場合も、`NEXT_PUBLIC_*` はビルド時の変数にし、シークレットは実行時だけにして、ヘルスチェックを追加し、Vercel の cron は 1 つずつ Coolify の Scheduled Task として作り直します。
