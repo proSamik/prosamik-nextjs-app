@@ -18,6 +18,8 @@ Du kannst einen Remote-MCP-Server direkt in einer bestehenden Next.js-App laufen
 
 Du brauchst eine Next.js-App, eine Postgres-Datenbank, einen OAuth-Provider, den du selbst kontrollierst (ich nutze die OAuth-Provider- und MCP-Plugins von Better Auth), und einen Coolify-Server mit Domain. In meinen früheren MCP-Beiträgen ([macOS](/blogs/macos-mcp-server-computer-use), [Windows](/blogs/windows-mcp-server-for-mac-utm-vm), [Linux](/blogs/linux-mcp-server-ubuntu-desktop-control)) laufen die MCP-Server lokal. Hier geht es um die andere Variante: einen öffentlichen HTTPS-Endpunkt.
 
+![Diagramm: Claude Code oder Codex schickt einen POST mit tools/list per HTTPS an den Coolify-Proxy (Traefik), der ihn an den zustandslosen Route Handler POST /api/mcp weitergibt. Danach durchläuft die Anfrage drei Prüfungen: Origin passt zu MY_PUBLIC_APP_URL, sonst 403 Forbidden; das Rate Limit mit Zeitfenstern in Postgres, sonst 429; und ein gültiger Bearer-Token, sonst 401 mit WWW-Authenticate. Erst dann führt createMcpHandler das Tool aus. Nebenbei: Die OAuth-Discovery unter /.well-known/* geht durch den Proxy und wird nie umgeschrieben, ein 401 startet den OAuth-Login (/mcp in Claude Code), und der Healthcheck nutzt GET /api/health mit 200, nicht /api/mcp.](https://cdn.prosamik.com/blogs/deploy-mcp-server-nextjs-coolify/nextjs-mcp-server-request-checks-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 1. Lege `app/api/mcp/route.ts` an mit `runtime = 'nodejs'`, `dynamic = 'force-dynamic'` und nur einem `POST`-Export.
