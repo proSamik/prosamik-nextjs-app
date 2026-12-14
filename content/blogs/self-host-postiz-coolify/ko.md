@@ -18,6 +18,8 @@ Postiz는 오픈 소스 소셜 미디어 예약 발행 도구예요. 내 서버�
 
 이 글을 쓰려고 Postiz를 직접 배포해 보지는 않았어요. Postiz에 관한 내용은 전부 공식 문서에서 가져왔고, 문서에 빠져 있는 부분은 그렇다고 따로 적어 뒀어요.
 
+![다이어그램: 브라우저가 Coolify 위의 Postiz에 접속해요. Postiz는 원클릭 서비스나 postiz-docker-compose 기반 Docker Compose로 배포해요. Postiz는 포트 4007의 프런트엔드와 백엔드로 이루어지고 BACKEND_INTERNAL_URL로 연결되며, PostgreSQL, Redis, Temporal(UI는 포트 8080)을 써요. 업로드는 영구 로컬 볼륨이나 Cloudflare R2에 저장하고, 내 계정을 만든 뒤에는 DISABLE_REGISTRATION=true로 설정해요.](https://cdn.prosamik.com/blogs/self-host-postiz-coolify/postiz-coolify-services-diagram-20261214.webp)
+
 ## 먼저 결론
 
 Postiz 문서는 `postiz-docker-compose` 저장소로 설치하라고 안내해요. 저장소를 클론하고, 변수를 설정하고, `docker compose up`을 실행하면 프론트엔드는 4007번 포트, Temporal UI는 8080번 포트로 열려요. 부팅할 때 검증하는 변수는 여섯 개예요. `DATABASE_URL`, `REDIS_URL`, `JWT_SECRET`, `FRONTEND_URL`, `NEXT_PUBLIC_BACKEND_URL`, `BACKEND_INTERNAL_URL`이에요. 계정을 만든 다음에는 `DISABLE_REGISTRATION=true`를 설정하세요.
