@@ -18,6 +18,8 @@ Muốn bán tính năng số trong app iOS, bạn dùng hệ thống in-app purc
 
 ::youtube[dKrKa27ECQg] Cách kết nối RevenueCat với App Store Connect - hướng dẫn thiết lập đầy đủ
 
+![Sơ đồ: Trong App Store Connect, bạn chấp nhận Paid Apps Agreement kèm thông tin ngân hàng và thuế, tạo subscription group với các sản phẩm như pro_monthly và tạo In-App Purchase key. Trong RevenueCat, upload file .p8 vào project có app App Store, gắn sản phẩm vào entitlement pro và tạo offering với gói tháng và gói năm. App tải offering bằng public SDK key, sau đó test trong sandbox. Secret API key chỉ nằm trên server.](https://cdn.prosamik.com/blogs/launch-mobile-app-with-payments-revenuecat/revenuecat-app-store-connect-setup-order-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 1. Chấp nhận Paid Apps Agreement và thêm thông tin ngân hàng, thuế trong App Store Connect.
