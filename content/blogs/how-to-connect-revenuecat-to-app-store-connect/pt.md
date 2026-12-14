@@ -18,6 +18,8 @@ O RevenueCat fica entre o seu app e a App Store, então ele precisa de permissã
 
 ::youtube[dKrKa27ECQg] Como conectar o RevenueCat ao App Store Connect: guia completo de configuração
 
+![Diagrama: no App Store Connect você cria os produtos de assinatura, uma In-App Purchase key (arquivo .p8, Key ID, Issuer ID) e uma App Store Connect API key com o papel mais restrito possível. A key vai para o app da App Store no RevenueCat, com o mesmo bundle ID, para verificar compras, e a API key importa os produtos. Com as credenciais validadas, uma compra sandbox num aparelho real aparece na visão do cliente.](https://cdn.prosamik.com/blogs/how-to-connect-revenuecat-to-app-store-connect/revenuecat-app-store-connect-keys-diagram-20261214.webp)
+
 ## Resposta rápida
 
 1. Crie o app e os produtos de assinatura no App Store Connect.
