@@ -18,6 +18,8 @@ New Relic y Sentry resuelven problemas distintos. New Relic es una plataforma de
 
 Esta es una guía para decidir, basada en mi propio uso y en la documentación de los proveedores y de Coolify. No mide el rendimiento de nada.
 
+![Diagrama: una app Next.js en Coolify envía los logs de los contenedores por el log drain integrado de Coolify a New Relic, sin código en la app. Las excepciones van por el SDK de Sentry en el código de tu app hasta Sentry, porque Coolify no tiene destino para Sentry. Abajo: elige New Relic para logs de varias apps y coste por GB, elige Sentry para una bandeja de errores con contexto de release y stack trace, y si ya usas PostHog, míralo primero.](https://cdn.prosamik.com/blogs/new-relic-vs-sentry-nextjs-coolify/new-relic-vs-sentry-coolify-decision-diagram-20261214.webp)
+
 ## Respuesta rápida
 
 Elige New Relic si quieres poder buscar los logs de tus contenedores de Coolify casi sin escribir código y aceptas una interfaz más difícil. Elige Sentry si tu pregunta principal es «qué excepción le saltó a qué usuario, en qué release» y aceptas añadir un SDK y vigilar la factura. Si solo quieres errores y ya usas PostHog, lee [la guía de error tracking con PostHog](/blogs/posthog-error-tracking-coolify-vercel) antes de sumar una tercera herramienta.
