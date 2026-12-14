@@ -18,6 +18,8 @@ RevenueCat стоит между твоим приложением и App Store,
 
 ::youtube[dKrKa27ECQg] Как подключить RevenueCat к App Store Connect - полная инструкция
 
+![Схема: в App Store Connect ты создаешь подписки, In-App Purchase key (файл .p8, Key ID, Issuer ID) и App Store Connect API key с минимальной ролью. Ключ загружается в App Store app в RevenueCat с тем же bundle ID, чтобы проверять покупки, а API key импортирует продукты. Когда учетные данные проходят проверку, sandbox-покупка на реальном устройстве появляется в карточке клиента.](https://cdn.prosamik.com/blogs/how-to-connect-revenuecat-to-app-store-connect/revenuecat-app-store-connect-keys-diagram-20261214.webp)
+
 ## Если коротко
 
 1. Создай приложение и продукты-подписки в App Store Connect.
