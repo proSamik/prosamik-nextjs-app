@@ -18,6 +18,8 @@ Para cobrar por recursos digitais em um app iOS, você usa o sistema de compras 
 
 ::youtube[dKrKa27ECQg] Como conectar o RevenueCat ao App Store Connect: guia de configuração completo
 
+![Diagrama: No App Store Connect, você aceita o Paid Apps Agreement com dados bancários e fiscais, cria um grupo de assinaturas com produtos como pro_monthly e gera uma chave de In-App Purchase. No RevenueCat, envia o .p8 para um projeto com o app da App Store, vincula os produtos ao entitlement pro e monta uma offering com pacotes mensal e anual. O app carrega isso com a chave pública do SDK e depois vem o teste no sandbox. As chaves secretas da API ficam só no servidor.](https://cdn.prosamik.com/blogs/launch-mobile-app-with-payments-revenuecat/revenuecat-app-store-connect-setup-order-diagram-20261214.webp)
+
 ## Resposta rápida
 
 1. Aceite o Paid Apps Agreement e adicione os dados bancários e fiscais no App Store Connect.
