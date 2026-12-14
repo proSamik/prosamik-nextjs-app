@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz 通过网页应用、REST API 和 MCP 服务器，追踪�
 
 这篇文章讲的是怎么设计测试环境，而不是怎么安装某一个工具。读完你会得到一套在任何虚拟化软件上都能用的布局：代理跑在宿主机上，通过 HTTP 用 MCP 连接 Windows 虚拟机里的服务器；每次运行前先还原到已知良好的镜像；最后输出一份带截图作为证据的通过/失败报告。我实际跑通的只有一种：在 Mac 上用 UTM 装 Windows-MCP。具体步骤见[安装指南](/blogs/windows-mcp-server-for-mac-utm-vm)，UTM 的专属操作见 [UTM 那篇文章](/blogs/utm-mcp-server-windows-test-automation)。这里只讲通用的部分，Parallels、VMware Fusion、Hyper-V 和云虚拟机都适用。
 
+![示意图：智能体主机（Mac 或 CI runner）上放着智能体和模型凭据、测试提示词和预期结果、报告，以及虚拟机管理程序的控制。它通过 HTTP 上的 MCP 与 Windows 虚拟机里的 Windows-MCP 服务器通信，服务器操作被测应用和输入文件，并把截图传回。每次运行前，主机都会恢复黄金镜像：自动登录、登录时启动服务器、暂停更新、不放任何密钥。](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-windows-test-automation/windows-vm-mcp-host-guest-split-diagram-20261214.webp)
+
 ## 先说结论
 
 1. 选一个能用命令行启动、停止、做快照，并且宿主机能访问其网络的虚拟化软件。
