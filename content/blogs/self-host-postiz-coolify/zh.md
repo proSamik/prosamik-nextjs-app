@@ -18,6 +18,8 @@ Postiz 是一款开源的社交媒体排程工具。你可以把它跑在自己�
 
 我没有为这篇文章实际部署过 Postiz。关于 Postiz 的内容全部来自官方文档，文档没讲清楚的地方，我都会注明。
 
+![示意图：浏览器访问部署在 Coolify 上的 Postiz，部署方式是一键服务，或用 postiz-docker-compose 的 Docker Compose。Postiz 包括 4007 端口的前端和后端，两者通过 BACKEND_INTERNAL_URL 连接，并使用 PostgreSQL、Redis 和 Temporal（UI 在 8080 端口）。上传文件存到持久化的本地卷或 Cloudflare R2，创建好自己的账号后设置 DISABLE_REGISTRATION=true。](https://cdn.prosamik.com/blogs/self-host-postiz-coolify/postiz-coolify-services-diagram-20261214.webp)
+
 ## 快速回答
 
 Postiz 的文档用 `postiz-docker-compose` 仓库来安装：克隆仓库、设置变量、运行 `docker compose up`，然后在 4007 端口打开前端，在 8080 端口打开 Temporal UI。启动时会校验 6 个变量：`DATABASE_URL`、`REDIS_URL`、`JWT_SECRET`、`FRONTEND_URL`、`NEXT_PUBLIC_BACKEND_URL` 和 `BACKEND_INTERNAL_URL`。创建好账号后，再设置 `DISABLE_REGISTRATION=true`。
