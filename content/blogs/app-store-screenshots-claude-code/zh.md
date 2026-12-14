@@ -4,9 +4,9 @@ seoTitle: 用 Claude Code 制作 App Store 截图、头图和搜索视频
 description: Claude Code 用 Figma 和 HyperFrames 为四个应用做出 App Store 截图、头图视频和搜索结果视频，再通过 API 上传，全程复盘。
 category: Apple App Store
 publishedAt: 2026-12-13T23:30:00+05:30
-updatedAt: 2026-12-14T13:00:00+05:30
+updatedAt: 2026-12-14T20:00:00+05:30
 order: 177
-readTime: 32 min
+readTime: 36 min
 primaryKeyword: app store screenshot generator
 keywords: [app store screenshot generator, app store header image, app store search results video, app store screenshots claude code, figma mcp app store screenshots, app store connect api screenshots, ai app store screenshots, app store product page header, app store screenshot sizes 2026, app store 截图生成, app store 截图制作, app store 截图尺寸 2026, app store 产品页头图, app store 搜索结果视频, claude code 做 app store 截图, ai 生成 app store 截图]
 related: [app-store-connect-api-screenshots-header-search-assets, how-to-create-app-store-screenshots-figma, design-app-mockups-figma-ai-agent-mcp, ai-agent-test-app-real-iphone-android]
@@ -801,6 +801,89 @@ node asc-asset.cjs com.example.myapp search-results-video-1920x1280.mp4 APP_STOR
 
 这次会话里什么都没提交审核。所有东西都留在 2.0 草稿里，等我自己去提交。
 
+## 提交时踩的坑
+
+做视觉素材花了一天。让四个应用（Viral Captions、AI Video Editor、Mirror Howl 和 Panda Stream）在 2026 年 12 月 14 日达到可以送审的状态，又花了一天修各种小问题。下面逐条列出，每条都附上解决办法。背后的 API 调用和脚本，见[App Store Connect API 指南](/blogs/app-store-connect-api-screenshots-header-search-assets)。
+
+### Media Manager 还要一组 6.1 英寸 iPhone 截图
+
+App Store Connect 里新版的 Media Manager，在你只上传了 6.7 英寸截图组（`APP_IPHONE_67`）时，会把“iPhone with Dynamic Island (medium display)”这个位置显示为空。我把同一套页面缩放到 1179x2556，作为 `APP_IPHONE_61` 上传：
+
+```bash
+mkdir -p iphone-61
+for f in iphone/*.png; do
+  magick "$f" -resize 1179x2556! -alpha off "iphone-61/$(basename "$f")"
+done
+```
+
+之后素材库里会出现 `IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE`、`IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE` 和 `IPAD_13_PROFILE` 这几个 placement 组。新的显示类型还没有截图组，所以替换脚本要在截图组不存在时先创建，而不是默认它已经在那里。只支持 iPad 的应用（`TARGETED_DEVICE_FAMILY = 2`，比如 Panda Stream）可以让 iPhone 标签页空着。
+
+### TestFlight：每个构建都要单独过 beta 审核
+
+- 每个构建都需要自己的 Beta App Review 批准。旧构建批过了，新构建也不会自动沿用，而且 TestFlight 构建 90 天后本来就会过期。
+- `POST /v1/betaAppReviewSubmissions` 返回 `422 ENTITY_UNPROCESSABLE`，只有一句“Please try again later”，没给原因。常见原因我们都查了：有个构建的“What to Test”是空的，我们补上了；反馈邮箱和联系人都设好了；`usesNonExemptEncryption` 是 false；构建也是用正式版 Xcode 打的。它还是拒绝。
+- 新版网页布局里，TestFlight 群组页面上没有 Submit 按钮。先看看有没有待签署协议的横幅，然后到 App Store Connect 网页上提交，那里会显示真正的原因，而不是一个光秃秃的 422。
+
+### Support URL、营销 URL 和 What's New
+
+- **Support URL 不能是 `mailto:` 链接。** PATCH 返回 409。在一个真实网页上放一个写着支持邮箱的 Support 区块（我们给每个应用的 GitHub Pages 站点加了 `#support`），再把 Support URL 指向那里。营销 URL 可以是另一个页面，我们用的是 prosamik.com 上的项目页。
+- **首个 1.0 版本不能设置 What's New。** `whatsNew` 返回 `409 STATE_ERROR`。等第一次更新时再填。
+
+### Add for Review 之前要填的字段
+
+点 Add for Review 之前，App Store Connect 会要求填好下面这些，而且每一项都能用 API 设置：
+
+- App Store 版本上的 `copyright`。
+- app info 上的主类别和次类别。如果次类别已经占着你想设为主类别的那个，会提示“You may not select the same category twice”，所以要先改次类别。
+- 应用上的 `contentRightsDeclaration`。
+- 完整的年龄分级声明。大约有 26 个问题，新应用一开始大部分都没填。
+- 审核联系人和给 App Review 的备注。我们直接从应用的 TestFlight beta 审核信息里复制了联系人。
+
+### App Privacy 只能在网页上填
+
+App Privacy 的答案没法用 API 设置，只能在 App Store Connect 网页上填：
+
+- 没有分析、也没有服务器的应用：选“Data Not Collected”。
+- 接了 PostHog 的应用：在“Analytics”下声明 Email、User ID、Product Interaction 和 Diagnostics，再加上 Coarse Location（来自 GeoIP）和 Device ID（分析用的安装 ID）。全部关联到用户，都不用于跟踪。
+- 每种数据类型在你填完它的对话框时就会单独发布，最后没有统一的发布步骤。
+- 给一个已经保存的数据类型再加一个用途时，我们遇到“Linked to user”被改回 No 的情况。最后把每种类型都重新打开检查一遍。
+
+### 需要配套应用的审核备注
+
+Mirror Howl 需要配合 Mirror Howl for Mac 使用，控制功能还需要 iOS 27 的开发者模式。审核员不知道这一点就会拒掉，所以 App Review 备注里写了：
+
+- 怎么获取 Mac 应用（附 GitHub releases 链接）；
+- 一步一步怎么测试；
+- iOS 应用只用了公开 API，控制功能来自 macOS 的开发者设备服务，和 Xcode 用的是同一套；
+- 其他功能不开开发者模式也都能用。
+
+Panda Stream 的备注说明了去哪里下载 Mac 端推流程序、怎么配对，以及开播是可选的，因为需要推流密钥。
+
+### 审核风险检查清单
+
+提交前，我把每个应用都按常见的被拒原因过了一遍：
+
+- **把限时通行证当消耗型项目卖。** 会到期的权益应该做成订阅或非续期订阅。
+- **关键词里有竞品商标**，比如“tiktok editor”。删掉。
+- **App Store 描述里出现“Beta”或 TestFlight。** 商店页面描述的是正式发布的应用。
+- **App Store 构建里有 GPL 或 AGPL 代码。** 检查你自己的许可证，以及每个依赖的许可证。
+- **提供 Google 登录时，也要提供 Sign in with Apple。**
+- **有账号体系的应用，要能在应用内删除账号。**
+- **卖任何东西，都要有 Restore Purchases（恢复购买）。**
+
+### 我们自己的两个 bug
+
+**HyperFrames 视频在 Subclip 导出里卡住不动。** HyperFrames 图层里的视频，整段片段都停在第一帧。渲染器只会从公开的 HTTPS 地址拉取视频帧，而项目素材交给它的是一个 `127.0.0.1` 地址。另一条截帧路径（用于片段导出和 `view_frame` 静帧）则根本没有注入视频帧。修复已经写进 AI Editor 代码，会随下一个应用构建发布：把项目视频作为本地文件链接到渲染目录，并改用 HyperFrames 引擎的视频帧注入器。在 HyperFrames 图层里，项目素材这样引用：
+
+```html
+<video id="hero-v" class="clip" src="subclip-media://asset/<ASSET_ID>" muted playsinline
+       data-start="0" data-duration="5" data-track-index="1"></video>
+```
+
+分享出去的 Subclip 项目，只有当前版本有一份完整导出完成时，展示页上才会播放视频。改完之后要重新导出一次，展示页才会有当前版本的视频。
+
+**iOS 编辑器把项目时长向上取整到整秒。** 一个在 12.03 秒结束的片段，会得到 13 秒的项目。现在时长始终等于最后一个元素的结束时间，拖动时实时变长，松手后吸附回去。不管你的视频是用什么做的，上传前都检查一下真实时长：第 7 步里那行 `ffprobe` 会把它打印出来。
+
 ## 常见问题排查
 
 | 现象 | 原因 | 解决办法 |
@@ -821,6 +904,13 @@ node asc-asset.cjs com.example.myapp search-results-video-1920x1280.mp4 APP_STOR
 | 视频循环时能看到明显跳变 | 某个补间没有回到起点，或者滚动多走或少走了一个周期 | 每个补间都在起点结束，滚动用 `ease: "none"` 正好移动一个周期，并对比 0 秒和结尾的静帧 |
 | 卡片里的片段在循环点跳了一下 | 片段在结尾时不在第一帧 | 在最后 0.5 秒叠一份副本交叉淡化，让它正好落在第一帧 |
 | 三段视频的第一版被否掉 | 展示的是应用界面，而不是它做出来的东西 | 展示成果：做好的视频、直播画面、正在被操控的设备 |
+| Media Manager 把 6.1 英寸 iPhone 位置显示为空 | 只上传了 6.7 英寸截图组（`APP_IPHONE_67`） | 把 1179x2556 的副本作为 `APP_IPHONE_61` 上传，截图组不存在就先创建 |
+| `POST /v1/betaAppReviewSubmissions` 返回 422“Please try again later”| 没给原因；在我们这里，不是 What to Test 为空、联系人或加密设置的问题 | 先看有没有待签署协议的横幅，再到 App Store Connect 网页上提交，查看真正的原因 |
+| 保存 Support URL 时返回 409 | 不接受 `mailto:` 链接 | 指向一个带 Support 区块的真实网页 |
+| 设置 What's New 时返回 `409 STATE_ERROR` | 这是应用的首个版本 1.0 | 等第一次更新时再填 What's New |
+|“You may not select the same category twice”| 次类别已经占着你想设为主类别的那个 | 先改次类别，再改主类别 |
+| App Privacy 里“Linked to user”又变回 No | 给已保存的数据类型加用途时被重置了 | 最后重新打开每种数据类型，再设置一次 |
+| Subclip 导出里，HyperFrames 图层中的视频停在第一帧 | 旧版应用把项目素材以 `127.0.0.1` 地址交给渲染器 | 更新应用；素材用 `subclip-media://asset/<id>` 引用 |
 
 ## 安全
 
@@ -882,7 +972,11 @@ Stop there and show me the 6 PNGs. Do not upload anything to App Store Connect.
 
 ### 应该上传多少张截图？
 
-我每种设备用了 6 张：一张封面讲核心卖点，之后每页讲一个功能。Apple 允许每种显示尺寸最多 10 张。上传最大的 iPhone 尺寸，Apple 会把它缩放到更小的 iPhone 上，所以我删掉了旧的 6.5 英寸截图组。
+我每种设备用了 6 张：一张封面讲核心卖点，之后每页讲一个功能。Apple 允许每种显示尺寸最多 10 张。上传最大的 iPhone 尺寸，Apple 会把它缩放到更小的 iPhone 上，所以我删掉了旧的 6.5 英寸截图组。新版的 Media Manager 仍会把 6.1 英寸的“iPhone with Dynamic Island (medium display)”位置显示为空，所以我还把 1179x2556 的副本作为 `APP_IPHONE_61` 上传了。
+
+### 点 Add for Review 之前，App Store Connect 需要哪些东西？
+
+除了截图和构建，还需要：版权信息、主类别和次类别、内容版权声明、完整的年龄分级问卷、带备注的审核联系人、一个指向真实网页（不是 `mailto:`）的 Support URL，以及 App Privacy 的答案。除了 App Privacy，其余都能用 App Store Connect API 设置；App Privacy 只能在网页上填。
 
 ### 能跳过 Figma，直接生成页面吗？
 
