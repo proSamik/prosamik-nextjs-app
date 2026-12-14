@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz suit le classement et les citations des pages de tes outil
 
 Un outil gratuit, c'est un petit utilitaire utile sur ton site qui règle une seule tâche sans inscription : convertir un fichier, vérifier un réglage, générer un snippet. La plupart des visiteurs ne paieront jamais, et ce n'est pas grave, parce que l'outil te rapporte autrement. Dans ce post, je t'explique ce qu'il apporte, ses limites et comment tester ça sans y laisser trop de temps.
 
+![Schéma : quelqu’un cherche convert X to Y et arrive sur un outil gratuit, une entrée, une sortie, sans inscription. La plupart repartent une fois la tâche faite, et c’est normal. L’outil rapporte quand même : trafic de recherche, backlinks, confiance, avis après un résultat réussi et apprentissages tirés des requêtes et de l’usage. Tout cela alimente la mesure des conversions assistées, avec un bilan au bout de 90 jours.](https://cdn.prosamik.com/blogs/why-build-free-tools-even-if-they-dont-convert/free-tool-value-loop-diagram-20261214.webp)
+
 ## La réponse courte
 
 Crée des outils gratuits pour le trafic de recherche, les liens, la confiance et les avis, pas pour vendre en direct. Mesure les sessions, les backlinks, le nombre d'avis et les inscriptions assistées, et garde chaque outil assez petit pour le construire en quelques jours.
