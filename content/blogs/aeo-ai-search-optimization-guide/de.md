@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz bündelt KI-Sichtbarkeit, Rankings, SEO-Daten von mehreren
 
 Answer Engine Optimization (AEO) heißt: Du schreibst und strukturierst deine Seiten so, dass KI-Assistenten wie ChatGPT, Perplexity, Claude und Googles AI Overviews sie finden, zitieren und deine Seite als Quelle nennen. AEO baut auf normalem SEO auf: Eine Seite, die sich nicht crawlen, indexieren und verstehen lässt, wird auch nicht zitiert. Dieser Guide ist die kurze Checkliste, mit Links zur ausführlichen Anleitung für jeden Schritt.
 
+![Diagramm: der Weg zu einer KI-Quellenangabe. Ein Suchindex findet die Seite, ein Crawler holt echtes HTML, die KI zitiert eine Passage, die die Frage sauber beantwortet, und die Antwort nennt deine Seite als Quelle. Unter jedem Schritt steht, was du steuerst: Sitemap einreichen und Erwähnungen verdienen, KI-Crawler zulassen und eine Markdown-Version plus llms.txt anbieten, Passagen mit der Antwort zuerst, einem echten FAQ und strukturierten Daten schreiben, Zitate monatlich prüfen und wiederholen.](https://cdn.prosamik.com/blogs/aeo-ai-search-optimization-guide/aeo-ai-answer-citation-path-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 1. Setz die direkte Antwort in den ersten ein, zwei Sätzen unter jede Überschrift.
