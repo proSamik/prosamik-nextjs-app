@@ -18,6 +18,8 @@ Postiz est un outil open source pour planifier tes publications sur les réseaux
 
 Je n'ai pas déployé Postiz pour cet article. Tout ce que je dis sur Postiz vient de sa documentation officielle, et je précise où la doc s'arrête.
 
+![Schéma : un navigateur accède à Postiz sur Coolify, déployé comme service en un clic ou avec Docker Compose depuis postiz-docker-compose. Postiz a un frontend sur le port 4007 et un backend, reliés par BACKEND_INTERNAL_URL, et s'appuie sur PostgreSQL, Redis et Temporal, dont l'UI tourne sur le port 8080. Les uploads vont sur un volume local persistant ou dans Cloudflare R2, et une fois ton compte créé, tu passes DISABLE_REGISTRATION=true.](https://cdn.prosamik.com/blogs/self-host-postiz-coolify/postiz-coolify-services-diagram-20261214.webp)
+
 ## Réponse rapide
 
 La doc de Postiz l'installe avec le dépôt `postiz-docker-compose` : tu le clones, tu renseignes tes variables, tu lances `docker compose up`, puis tu ouvres le frontend sur le port 4007 et l'interface de Temporal sur le port 8080. Six variables sont validées au démarrage : `DATABASE_URL`, `REDIS_URL`, `JWT_SECRET`, `FRONTEND_URL`, `NEXT_PUBLIC_BACKEND_URL` et `BACKEND_INTERNAL_URL`. Une fois ton compte créé, mets `DISABLE_REGISTRATION=true`.
