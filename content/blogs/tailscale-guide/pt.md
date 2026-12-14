@@ -18,6 +18,8 @@ O Tailscale cria uma rede privada entre os seus próprios dispositivos, e assim 
 
 Você precisa de uma conta no Tailscale (o login é feito com um provedor de identidade), de pelo menos dois dispositivos e de um VPS, se quiser testar a parte de servidores.
 
+![Diagrama: um notebook, um celular e três servidores ficam no mesmo tailnet, cada um com um endereço 100.x.y.z e um nome MagicDNS. O notebook roda ssh user@app-eu, o app-eu acessa o db-eu, cuja porta do banco existe só no tailnet, e o celular manda todo o tráfego por um exit node, então a internet vê o IP do exit node. Bots na internet não encontram nenhuma porta SSH pública.](https://cdn.prosamik.com/blogs/tailscale-guide/tailscale-tailnet-mesh-vpn-diagram-20261214.webp)
+
 ## Resposta rápida
 
 Instale o Tailscale em cada dispositivo, entre com a mesma conta e todos recebem um endereço privado `100.x.y.z` e um nome que você pode usar (MagicDNS). Em um servidor Linux:
