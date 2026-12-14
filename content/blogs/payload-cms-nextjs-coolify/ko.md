@@ -18,6 +18,8 @@ Payload는 Next.js 앱 안에서 돌아가는 CMS예요. 그래서 배포한다�
 
 먼저 밝혀 두면, 이 글을 쓰려고 Payload를 직접 배포해 보진 않았어요. Payload 관련 내용은 공식 배포 페이지를 근거로 했어요. Coolify와 Docker 관련 내용은 제가 Coolify에서 Next.js를 배포해 온 경험을 일반적인 형태로 풀어 쓴 거예요.
 
+![다이어그램: Git 저장소는 Coolify의 Dockerfile 빌드 팩(output: standalone)을 거쳐 Coolify 프로젝트 안의 Next.js + Payload 컨테이너로 포트 3000에서 node server.js를 돌려요. app.example.com/admin은 Coolify 프록시를 거쳐 HTTPS로 들어와요. 런타임 변수 PAYLOAD_SECRET과 DATABASE_URL이 앱에 들어가고, DATABASE_URL은 내부 Postgres를 가리켜요. 업로드는 스토리지 플러그인으로 보내 배포 후에도 남아요.](https://cdn.prosamik.com/blogs/payload-cms-nextjs-coolify/payload-cms-coolify-deploy-diagram-20261214.webp)
+
 ## 빠른 답
 
 `next.config`에 `output: 'standalone'`을 설정하세요. 멀티 스테이지 Dockerfile로 빌드하고, 비 root 사용자로 `HOSTNAME=0.0.0.0` 상태에서 `node server.js`를 실행해요. `PAYLOAD_SECRET`과 `DATABASE_URL`은 런타임 변수로 컨테이너에 넘겨요. Coolify에 Postgres 리소스를 추가하고 헬스체크를 켜세요. 파일시스템이 영구 저장이 아니라면 클라우드 스토리지 플러그인도 설정해야 해요.
