@@ -48,6 +48,10 @@ iOS 27 给应用在 App Store 上的展示新增了两种创意素材：产品�
 
 ![Viral Captions 的 3840x1646 App Store 产品页头图（缩小展示）：顶部是 Subclip 标志和蓝青两色的文字标识，标题“Add viral captions in one tap”，下面一排七张竖版字幕样式卡片，每张里都有一位正在说话的创作者，包括中间卡片里的“Dynamic Captions”，以及“moments people REMEMBER”“right captions can”“If your videos”“building with Subclip”和“that already look good feel native”，还有一只黄色的 3D 指向手势点着“tap”这个词](https://cdn.prosamik.com/blogs/app-store-connect-api-screenshots-header-search-assets/header-asset-20261213.webp)
 
+那张静态头图是第一版。一天后，我们换成了一段 6 秒的头图视频：标志和标题先在画面中央，一只手点一下“tap”，文字随后滑到顶部，七段字幕视频逐个登场，最后所有卡片一起闪光。上传走的还是同一套 App Asset Library 流程：先删掉旧的头图 placement，再作为 `appAssetLibraryVideos` 素材、用新的 `referenceName` 上传（见下文“替换已经挂上的头图或搜索结果素材”）。
+
+![Viral Captions 头图视频（动图）：Subclip 标志和“Add viral captions in one tap”在画面中央，一只黄色的 3D 指向手势点一下“tap”，泛起一圈波纹；随后文字滑到顶部，七段竖版创作者字幕样式视频从左到右逐个出现，最后所有卡片一起闪光。](https://cdn.prosamik.com/blogs/app-store-screenshots-claude-code/viral-captions-header-video-20261213.webp)
+
 搜索结果素材是一段 1920x1280、30 fps、正好 5.0 秒、没有音轨的视频：顶部是标志和标题，下面是一面由七列字幕卡片组成的墙，各列交替向上、向下滚动。每一列在 5 秒内正好移动一个重复单元，所以最后一帧和第一帧完全一样，循环毫无接缝。
 
 ![1920x1280 搜索结果视频在 0 秒、1.25 秒和 2.5 秒的三帧：每一帧顶部都是白底上的 Subclip 标志和标题“Add viral captions in one tap”，下面七列带创作者的字幕样式卡片在各帧之间上下移动](https://cdn.prosamik.com/blogs/app-store-connect-api-screenshots-header-search-assets/search-video-frames-20261213.webp)
