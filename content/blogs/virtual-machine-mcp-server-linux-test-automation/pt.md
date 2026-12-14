@@ -18,6 +18,8 @@ Este guia mostra como preparar uma máquina Linux, virtual ou física, que um ag
 
 Este é um guia pesquisado, conferido com a documentação oficial em 2026-11-17. Eu ainda não rodei essa configuração no Linux. Rodei o equivalente no Windows (um convidado Windows 11 ARM64 no UTM em Shared Network, um endereço `192.168.x.x`, com `windows-mcp` na porta 8000), e a arquitetura abaixo é a mesma.
 
+![Diagrama: seja qual for o destino, uma VM, uma máquina Ubuntu dedicada ou uma instância na nuvem, primeiro veja se $DISPLAY está definido. Se estiver, use a sessão X11 que já existe. Se não, instale XFCE com xrdp, ou teste Xvfb com um gerenciador de janelas e dbus-run-session. O computer-use-linux roda nessa sessão em 127.0.0.1:5200 com um token, e o agente no Mac chega até ele por um túnel SSH.](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-linux-test-automation/linux-mcp-target-desktop-choice-diagram-20261214.webp)
+
 ## Resposta rápida
 
 1. Escolha um alvo: uma VM no seu Mac ou uma máquina Ubuntu dedicada.
