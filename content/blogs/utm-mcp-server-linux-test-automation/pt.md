@@ -18,6 +18,8 @@ Depois deste guia, você consegue subir um convidado Ubuntu no UTM em um Mac com
 
 Este é um guia pesquisado, não um relato de guerra. Os comandos vêm da documentação do UTM e do README do `computer-use-linux`, conferidos em 2026-11-17. Eu ainda não rodei esta configuração de Linux. Rodei a de Windows: um convidado Windows 11 ARM64 no UTM com Shared Network (um endereço `192.168.x.x`), com o `windows-mcp` na porta 8000. O fluxo de Linux abaixo segue o mesmo formato.
 
+![Diagrama: no Mac, a entrada linux-vm do Claude Code, com um token bearer, passa por um túnel ssh -N -L na porta 5200. No UTM, com backend QEMU e Shared Network, ela chega ao computer-use-linux, que escuta em 127.0.0.1:5200. Esse servidor controla o MyApp na sessão Ubuntu on Xorg, em cima das ferramentas do convidado e do Ubuntu 24.04 ARM64. O utmctl restaura o snapshot clean-mcp-ready depois de cada execução.](https://cdn.prosamik.com/blogs/utm-mcp-server-linux-test-automation/utm-ubuntu-guest-mcp-stack-diagram-20261214.webp)
+
 ## Resposta rápida
 
 1. Crie uma VM Ubuntu 24.04 ARM64 no UTM com Shared Network.
