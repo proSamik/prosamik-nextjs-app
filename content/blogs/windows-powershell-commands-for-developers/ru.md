@@ -18,6 +18,8 @@ PowerShell — командная строка Windows по умолчанию, 
 
 Если ты ещё и сервером занимаешься, про Linux есть отдельный пост: [базовые команды Linux для VPS](/blogs/basic-linux-vps-commands-self-hosting). Этот — его аналог для Windows.
 
+![Схема: карта групп команд PowerShell из этого гайда вокруг PowerShell 7 или встроенного 5.1. Файлы и папки через Get-ChildItem и Remove-Item -WhatIf, процессы через Get-Process и Stop-Process, порты через Get-NetTCPConnection, проверка сети через Test-NetConnection, ssh и scp, место на диске через Get-PSDrive, пакеты через winget и очистка по расписанию через Register-ScheduledTask. Для работы с серверами WSL или Git Bash дают настоящие команды Linux.](https://cdn.prosamik.com/blogs/windows-powershell-commands-for-developers/powershell-developer-command-groups-diagram-20261214.webp)
+
 ## Если коротко
 
 Файлы: `Get-ChildItem` (алиас `ls`). Процессы: `Get-Process` и `Stop-Process`. Проверить TCP-порт: `Test-NetConnection -ComputerName host -Port 443`. Серверы: `ssh`. Пакеты: `winget`. Задачи по расписанию: `Register-ScheduledTask`. Если тебе привычнее Linux, ставь WSL.
