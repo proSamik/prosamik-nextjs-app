@@ -18,6 +18,8 @@ Next.js 앱에서 챙겨야 할 일은 네 가지예요. 로그 읽기, 느린 �
 
 비교는 공식 문서에 나온 내용만 근거로 해요. 이 도구들의 벤치마크는 돌려 보지 않았고, 확인하지 못해서 서드파티 가격도 적지 않았어요. 가격은 2026년 11월 기준으로 각 요금 페이지에서 확인해 주세요.
 
+![다이어그램: 선택은 Next.js 앱을 어디서 돌리느냐에서 시작해요. Vercel이라면 대시보드로 충분할 때 Vercel Observability를, 다른 도구에서 보관이나 알림이 필요하면 Vercel Drains를 골라요. Coolify라면 작은 앱은 Runtime Logs만으로, 검색, 보관, 알림이 필요하면 Coolify log drain을 써요. 두 호스트 모두 트레이스는 OpenTelemetry, 분석과 에러, 로그는 PostHog가 맡아요.](https://cdn.prosamik.com/blogs/vercel-observability-alternatives/nextjs-observability-tool-choice-diagram-20261214.webp)
+
 ## 빠른 답
 
 Vercel을 계속 쓴다면 기본 Observability로 시작하고, 다른 도구에 데이터가 필요할 때만 Vercel Drains를 더하세요. Coolify로 셀프 호스팅한다면 평소에는 Runtime Logs를 보고, 보관이 필요하면 Coolify 로그 드레인을 추가하고, 트레이스는 `instrumentation.ts`로 OpenTelemetry를 쓰고, 제품 분석과 (선택적으로) 서버 로그에는 PostHog를 쓰면 돼요. 모든 걸 모든 곳에 보내지 말고, 일마다 한 곳만 정하는 게 좋아요.
