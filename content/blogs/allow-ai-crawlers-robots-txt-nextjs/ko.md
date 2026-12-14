@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz는 순위와 AI 인용을 추적해 주고, 브라우저 �
 
 AI 회사들은 저마다 고유한 User-Agent로 크롤러를 돌리고, 어떤 크롤러가 내 페이지를 가져갈 수 있는지는 `robots.txt`가 정해요. 그런데 복사해 온 템플릿이나 CDN의 '봇 보호' 설정 때문에 자기도 모르게 막아 둔 사이트가 많아요. 이 글에서는 직접 정하는 방법과 Next.js에서 파일을 작성하는 방법, 결과를 확인하는 방법을 알려 드려요.
 
+![다이어그램: GPTBot, ClaudeBot, PerplexityBot 같은 AI 크롤러의 요청은 먼저 CDN과 방화벽을 지나요. 여기서 봇 차단, WAF 규칙, 레이트 리밋에 걸리면 403이나 챌린지 페이지가 돌아와요. 다음은 app/robots.ts로 만든 robots.txt인데, 이름을 지정한 그룹에 disallow가 있으면 봇은 들어오지 못해요. 허용되면 서버에서 렌더링한 실제 HTML을 200으로 받고, curl -A PerplexityBot으로 확인할 수 있어요.](https://cdn.prosamik.com/blogs/allow-ai-crawlers-robots-txt-nextjs/ai-crawler-robots-txt-request-path-diagram-20261214.webp)
+
 ## 바로 결론부터
 
 허용하거나 차단할 크롤러를 `app/robots.ts`에 하나씩 적고, 검색 크롤러는 계속 허용하고, 사이트맵 주소도 넣어요. 그다음 해당 봇의 User-Agent를 붙인 `curl`로 테스트해서, 차단 페이지가 아니라 진짜 HTML이 오는지 확인하면 돼요.
