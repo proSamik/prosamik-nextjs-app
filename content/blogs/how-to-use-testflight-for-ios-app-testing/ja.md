@@ -18,6 +18,8 @@ TestFlight は、Apple が提供するベータ版配布ツールです。ビル
 
 ::youtube[NDiRMxNdEX8] TestFlight の使い方:iOS アプリのベータテスト完全ガイド
 
+![図:XcodeでビルドをApp Store Connectにアップロードし、処理が終わったら輸出コンプライアンスに回答します。ビルドはレビューなしでチームの内部テスターへ、または最初のビルドだけBeta App Reviewを通ってメールや公開リンクの外部テスターへ届きます。どちらもTestFlightアプリでインストールしてフィードバックとクラッシュを送り、修正したら大きいビルド番号でアップロードし直します。](https://cdn.prosamik.com/blogs/how-to-use-testflight-for-ios-app-testing/testflight-beta-testing-flow-diagram-20261214.webp)
+
 ## 結論から
 
 1. Xcode からビルドを App Store Connect にアップロードし、処理が終わるのを待ちます。
