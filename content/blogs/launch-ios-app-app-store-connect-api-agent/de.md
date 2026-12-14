@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz zeigt dir, wie die Landingpage deiner App nach jedem Relea
 
 Apple liefert keinen offiziellen MCP-Server für App Store Connect, aber die App Store Connect API ist eine ganz normale REST-API. Das reicht: Lass einen KI-Agenten ein kurzes `.mjs`-Skript schreiben, das ein Token signiert und die Endpoints aufruft, die du brauchst. Die Anleitung packst du in eine Markdown-Datei, und beides nutzt du für jedes Release wieder. Hier steht, wie du das sicher aufsetzt.
 
+![Diagramm: Ein KI-Agent liest die Regeln in docs/app-store-connect.md und startet scripts/asc.mjs. Das Skript liest die Umgebungsvariablen MY_ASC_* und die .p8-Schlüsseldatei außerhalb des Repos, signiert ein ES256-JWT mit 10 Minuten Laufzeit und schickt es als Bearer JWT an die App Store Connect REST API, die JSON zurückgibt. Nur lesende Befehle sind apps, builds und testflight-groups. Schreibende Befehle kommen einzeln dazu, jeweils mit Bestätigungs-Flag.](https://cdn.prosamik.com/blogs/launch-ios-app-app-store-connect-api-agent/app-store-connect-api-agent-script-diagram-20261214.webp)
+
 ## Kurzantwort
 
 Erstelle in App Store Connect einen Team-API-Key, lege die Datei mit dem privaten Schlüssel außerhalb deines Repos ab und lass den Agenten ein Skript schreiben, das ein kurzlebiges JWT baut und zuerst nur lesende Endpoints aufruft. Schreibende Aktionen kommen erst später dazu, eine nach der anderen und mit einem Bestätigungs-Flag.
