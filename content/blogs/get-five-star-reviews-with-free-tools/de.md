@@ -18,6 +18,8 @@ Die einfachste Art, gute Bewertungen zu sammeln: Frag genau in dem Moment, in de
 
 ::youtube[SfOeUJ6q3H4] iOS-App-Bewertungen: So fragst du Nutzer zum richtigen Zeitpunkt
 
+![Diagramm: Jemand nutzt dein kostenloses Tool. Wurde kein Ergebnis heruntergeladen, kopiert oder angesehen, etwa nach einem Fehler oder bei leerer Ausgabe, zeigst du nichts. Wenn doch, prüfst du, ob du in diesem Browser schon gefragt hast, und fragst dann nicht noch einmal. Falls nicht, wartest du kurz und zeigst ein kleines Bewertungs-Modal mit Leave a review per Klick und Not now. Frag alle, die Erfolg hatten, nicht nur die Zufriedenen, denn Trustpilot und Google warnen vor Review Gating.](https://cdn.prosamik.com/blogs/get-five-star-reviews-with-free-tools/review-prompt-after-success-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 1. Bau ein kostenloses Tool, das in einem Schritt ein Ergebnis liefert.
