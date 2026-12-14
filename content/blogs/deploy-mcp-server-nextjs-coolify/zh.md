@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 是一个 SEO 和 AI 搜索工作台，自带 REST API 和
 
 你需要：一个 Next.js 应用、一个 Postgres 数据库、一个你自己能控制的 OAuth 提供方（我用的是 Better Auth 的 OAuth provider 和 MCP 插件），以及一台绑了域名的 Coolify 服务器。我之前写的 MCP 文章（[macOS](/blogs/macos-mcp-server-computer-use)、[Windows](/blogs/windows-mcp-server-for-mac-utm-vm)、[Linux](/blogs/linux-mcp-server-ubuntu-desktop-control)）讲的都是在本机运行的 MCP 服务器。这篇是另一种：公网 HTTPS 端点。
 
+![示意图：Claude Code 或 Codex 通过 HTTPS 把带 tools/list 的 POST 发给 Coolify 代理（Traefik），代理再转给无状态路由处理器 POST /api/mcp。请求依次经过三道检查：Origin 与 MY_PUBLIC_APP_URL 一致，否则 403 Forbidden；Postgres 时间窗口里的限流，超出则 429；bearer token 有效，否则返回带 WWW-Authenticate 的 401。全部通过后 createMcpHandler 才执行工具。旁注：/.well-known/* 的 OAuth 发现请求穿过代理，从不改写；401 会触发 OAuth 登录（Claude Code 里用 /mcp）；健康检查用返回 200 的 GET /api/health，而不是 /api/mcp。](https://cdn.prosamik.com/blogs/deploy-mcp-server-nextjs-coolify/nextjs-mcp-server-request-checks-diagram-20261214.webp)
+
 ## 快速结论
 
 1. 创建 `app/api/mcp/route.ts`，设置 `runtime = 'nodejs'` 和 `dynamic = 'force-dynamic'`，只导出 `POST`。
