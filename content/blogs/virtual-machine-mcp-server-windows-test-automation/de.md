@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz trackt über Web-App, REST-API und MCP-Server, ob deine ve
 
 In diesem Guide geht es darum, das Test-Setup zu entwerfen, nicht ein einzelnes Tool zu installieren. Am Ende hast du ein Layout, das auf jedem Hypervisor funktioniert: Der Agent läuft auf einem Host, spricht MCP über HTTP mit einem Server in einer Windows-VM, stellt vor jedem Lauf ein sauberes Image wieder her und liefert einen Pass/Fail-Bericht mit Screenshots als Beleg. Installiert und ausprobiert habe ich nur Windows-MCP in UTM auf einem Mac. Dazu gibt es [die Installationsanleitung](/blogs/windows-mcp-server-for-mac-utm-vm). Die UTM-Steuerung steht in [diesem UTM-Beitrag](/blogs/utm-mcp-server-windows-test-automation). Hier bleibe ich eine Ebene drüber, damit es auch für Parallels, VMware Fusion, Hyper-V oder eine Cloud-VM passt.
 
+![Diagramm: Der Agent-Host, ein Mac oder CI-Runner, hält den Agenten mit den Modell-Zugangsdaten, die Test-Prompts mit erwarteten Ergebnissen, die Reports und die Hypervisor-Steuerung. Er spricht MCP über HTTP mit dem Windows-MCP-Server in der Windows-VM, der die App unter Test samt Eingabedateien bedient und Screenshots zurückschickt. Vor jedem Lauf stellt der Host das Golden Image wieder her: Auto-Login, Server startet bei der Anmeldung, Updates pausiert, keine Secrets.](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-windows-test-automation/windows-vm-mcp-host-guest-split-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 1. Nimm einen Hypervisor mit CLI für Start, Stopp und Snapshot und einem Netzwerk, das der Host erreicht.
