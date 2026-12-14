@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz는 IndexNow와 연결해서 새로 감지한 URL을 자동
 
 IndexNow는 URL을 추가, 수정, 삭제할 때 지원하는 검색엔진에 바로 알려 주는 오픈 프로토콜이에요. 검색엔진이 다시 크롤링해 주길 기다릴 필요가 없어요. Bing을 비롯해 여러 검색엔진이 지원해요. Google은 IndexNow를 쓰지 않으니 Google에는 계속 Search Console을 사용하세요. 이 글에서는 Next.js에 설정하는 방법을 알려 드려요.
 
+![다이어그램: 배포나 새 글이 포스트 배포 스크립트를 실행하고, 스크립트는 바뀐 URL만 모아 host, key, urlList를 IndexNow 엔드포인트에 POST로 보내요. 엔드포인트는 접수되면 200이나 202, 키가 잘못되면 403, 호스트가 다르면 422를 돌려줘요. 그리고 Bing과 다른 참여 검색 엔진에 알리고, 검색 엔진은 사이트의 public/<key>.txt를 가져와 호스트를 확인해요. 스크립트 대신 Rankizz가 새 URL을 제출하게 할 수도 있어요. Google은 IndexNow를 쓰지 않으니 Search Console은 계속 써야 해요.](https://cdn.prosamik.com/blogs/indexnow-nextjs-fast-indexing/indexnow-nextjs-ping-flow-diagram-20261214.webp)
+
 ## 빠른 답변
 
 랜덤 키를 만들어 사이트 루트에 텍스트 파일로 올리세요. 그다음 콘텐츠가 바뀔 때마다 호스트, 키, URL 목록을 담아 IndexNow 엔드포인트로 `POST` 요청을 보내면 돼요.
