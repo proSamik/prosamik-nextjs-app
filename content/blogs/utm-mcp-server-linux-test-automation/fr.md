@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz suit si tes guides UTM et MCP se positionnent et sont cit�
 
 C'est un guide documenté, pas un retour de galère. Les commandes viennent de la doc d'UTM et du README de `computer-use-linux`, vérifiés le 2026-11-17. Je n'ai pas encore fait tourner cette config Linux. J'ai en revanche testé la version Windows : un invité Windows 11 ARM64 dans UTM en Shared Network (une adresse `192.168.x.x`), avec `windows-mcp` sur le port 8000. Le déroulé Linux ci-dessous suit le même schéma.
 
+![Schéma : sur le Mac, l'entrée linux-vm de Claude Code, avec un jeton bearer, passe par un tunnel ssh -N -L sur le port 5200. Dans UTM, avec le backend QEMU et Shared Network, elle atteint computer-use-linux, qui écoute sur 127.0.0.1:5200. Ce serveur pilote MyApp dans la session Ubuntu on Xorg, au-dessus des outils invités et d'Ubuntu 24.04 ARM64. utmctl restaure le snapshot clean-mcp-ready après chaque passage.](https://cdn.prosamik.com/blogs/utm-mcp-server-linux-test-automation/utm-ubuntu-guest-mcp-stack-diagram-20261214.webp)
+
 ## Réponse rapide
 
 1. Crée une VM Ubuntu 24.04 ARM64 dans UTM avec Shared Network.
