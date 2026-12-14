@@ -18,6 +18,8 @@ Cloudflare Tunnel lets a machine publish a web app, an SSH server or a remote de
 
 You need a domain whose nameservers are on Cloudflare, a free Cloudflare account, and a machine that can make outbound connections.
 
+![Diagram: on your machine, a laptop, home PC or VPS, cloudflared runs as a service and opens an outbound connection on port 7844 to the Cloudflare network. A visitor opens app.example.com, Cloudflare handles HTTPS, the DNS record and the Access policy, and sends the traffic back through the tunnel to the local service at http://localhost:3000. The firewall blocks all inbound traffic.](https://cdn.prosamik.com/blogs/cloudflare-tunnel-guide/cloudflare-tunnel-outbound-connection-diagram-20261214.webp)
+
 ## Quick answer
 
 In the Cloudflare dashboard open Networking, Tunnels, create a tunnel, run the install command it shows on your machine, then add a Published application route that maps a hostname to a local address like `http://localhost:3000`. The tunnel shows Healthy when it is connected. Nothing needs to be opened on your router or your VPS firewall.
