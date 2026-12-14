@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz 同时提供 REST API 和 MCP 服务器来获取 SEO 与 A
 
 很多服务有 REST API，却没有官方 MCP 服务器。这时你有两个不错的选择。一是让 AI 智能体写一个简短的 `.mjs` 脚本，只封装你要用的几个接口，再配一份 Markdown 说明文件，以后每次都能复用；二是在有可信的社区版 MCP 服务器时直接用它。本文以 App Store Connect API 等服务为例，两种做法都讲，还会教你在第三方服务器接触你的账号之前，怎么先审查一遍。
 
+![示意图：先判断有没有值得信任的社区 MCP 服务器。有的话先审查：读代码，检查提示注入、数据窃取风险和可信度信号，再用权限最小的只读 token 接入。没有的话，由智能体编写 scripts/myservice.mjs，脚本从环境变量读取 MY_SERVICE_TOKEN，调用 REST API 的端点，用法写在 docs/myservice.md 里，下次会话直接复用。](https://cdn.prosamik.com/blogs/ai-agent-api-wrapper-script-no-mcp/rest-api-wrapper-script-agent-diagram-20261214.webp)
+
 ## 先说结论
 
 1. 创建一个权限最小的 API 令牌，放进环境变量，别放进仓库，也别发到聊天里。
