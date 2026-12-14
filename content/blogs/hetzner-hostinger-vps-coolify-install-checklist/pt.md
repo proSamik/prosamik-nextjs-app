@@ -18,6 +18,8 @@ Esta é uma checklist para ir do zero a uma instância do Coolify funcionando em
 
 Ela não repete o passo a passo completo. Para fazer o deploy de um app Next.js depois disso, leia [como hospedar Next.js em um VPS com Coolify](/blogs/host-nextjs-on-vps-with-coolify). Para comparar os provedores, leia [Hostinger vs Hetzner para self-hosting](/blogs/hostinger-vs-hetzner-vps-self-hosting).
 
+![Diagrama: o checklist de 14 passos como um caminho só. Escolha Hetzner ou Hostinger, crie uma chave SSH, crie o servidor Ubuntu LTS, faça login, atualize o sistema, adicione um usuário sem root, configure dois firewalls, coloque o Cloudflare Tunnel, instale o Coolify como root, crie a conta de admin na hora e depois DNS, HTTPS, um primeiro app pequeno e backups fora do servidor. Mais tarde, o Coolify adiciona outros servidores por SSH.](https://cdn.prosamik.com/blogs/hetzner-hostinger-vps-coolify-install-checklist/vps-coolify-install-checklist-steps-diagram-20261214.webp)
+
 ## Resposta rápida
 
 Crie um VPS Ubuntu com a sua chave SSH, atualize, crie um usuário não-root, configure o firewall do painel do provedor mais o `ufw`, coloque o Cloudflare Tunnel na frente e rode o script oficial de instalação do Coolify como root. Abra o painel na porta 8000, crie a conta de admin imediatamente, configure um domínio com um registro A, ative o HTTPS, faça o deploy de um app e configure os backups. O comando oficial de instalação da documentação do Coolify é:
