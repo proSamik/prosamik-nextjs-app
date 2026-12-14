@@ -18,6 +18,8 @@ Dans ce guide, tu montes un environnement de tests macOS reproductible pour des 
 
 Je n'ai pas encore testé cette configuration. Les commandes et les infos produit viennent de la doc officielle, vérifiée le 2026-11-17. Quand une source ne disait rien ou se contredisait, je le signale.
 
+![Schéma : la VM de référence contient macOS, un utilisateur jetable, Remote Login, macos-mcp, et Accessibility et Screen Recording accordés une fois. Chaque passage la copie avec tart clone, la démarre avec tart run, récupère l'IP avec tart ip, ouvre un tunnel SSH vers le port 8000, lance le test de l'agent via le serveur macos-vm, puis supprime le clone avec tart stop et tart delete. La VM de référence reste intacte.](https://cdn.prosamik.com/blogs/virtual-machine-mcp-server-macos-test-automation/macos-vm-golden-clone-loop-diagram-20261214.webp)
+
 ## Réponse rapide
 
 1. Choisis un hyperviseur qui gère les invités macOS sur Apple Silicon. Tart est le plus simple à scripter ; UTM est le plus simple en mode graphique.
