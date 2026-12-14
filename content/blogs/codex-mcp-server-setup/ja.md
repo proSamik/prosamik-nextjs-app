@@ -18,6 +18,8 @@ Codex CLI が MCP サーバーとつながる方法は 2 つあります。`code
 
 以下のコマンドをすべて、まっさらなマシンで実行したわけではありません。コマンドとキーは公式ドキュメントから引用していて、ドキュメントに書かれていなかった部分はそのように明記しています。
 
+![図:codex mcp add <name> -- <command>で追加するローカルのstdioサーバーも、--urlで追加するリモートのstreamable HTTPサーバーも、config.tomlに[mcp_servers.<name>]テーブルを書き込みます。ファイルは全プロジェクト用の~/.codex/config.tomlか、信頼済みプロジェクトだけに効く.codex/config.tomlです。デスクトップアプリ、Codex CLI、IDE拡張で共有され、codex mcp listか/mcpで確認します。](https://cdn.prosamik.com/blogs/codex-mcp-server-setup/codex-mcp-add-config-toml-diagram-20261214.webp)
+
 ## 結論
 
 コマンドを実行するローカルサーバーなら、`codex mcp add <server-name> -- <command>` を使います。リモートサーバーなら `codex mcp add <server-name> --url https://mcp.example.com` です。サーバーが OAuth に対応しているなら、`codex mcp login <server-name>` を実行します。接続状況は `codex mcp list`、または Codex の TUI 内で `/mcp` を打てば確認できます。
