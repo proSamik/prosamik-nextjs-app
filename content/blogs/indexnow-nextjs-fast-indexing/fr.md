@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz se connecte à IndexNow et soumet automatiquement les nouv
 
 IndexNow est un protocole ouvert qui te permet de prévenir les moteurs de recherche compatibles dès qu'une URL est ajoutée, modifiée ou supprimée, au lieu d'attendre qu'ils repassent la crawler. Bing et plusieurs autres moteurs le gèrent. Google n'utilise pas IndexNow, donc continue d'utiliser la Search Console pour Google. Ce guide le met en place dans Next.js.
 
+![Schéma : un déploiement ou un nouvel article lance un script post-déploiement qui récupère uniquement les URL modifiées et envoie un POST avec host, key et urlList à l'endpoint IndexNow. L'endpoint répond 200 ou 202 si c'est accepté, 403 si la clé est invalide et 422 si le host ne correspond pas. Il prévient Bing et les autres moteurs participants, qui récupèrent public/<key>.txt sur ton site pour vérifier le host. Rankizz peut aussi soumettre les nouvelles URL à ta place. Google n'utilise pas IndexNow, garde donc la Search Console.](https://cdn.prosamik.com/blogs/indexnow-nextjs-fast-indexing/indexnow-nextjs-ping-flow-diagram-20261214.webp)
+
 ## La réponse courte
 
 Crée une clé aléatoire, héberge-la dans un fichier texte à la racine de ton site, puis envoie une requête `POST` avec ton host, ta clé et la liste des URL à l'endpoint IndexNow à chaque changement de contenu.
