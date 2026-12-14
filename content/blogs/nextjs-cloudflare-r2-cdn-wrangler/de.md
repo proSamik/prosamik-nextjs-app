@@ -18,6 +18,8 @@ Du kannst Next.js-Bilder und statische Assets aus einem Cloudflare-R2-Bucket auf
 
 Der Post deckt beide Stufen ab. Stufe eins ist das einfache Setup, das die meisten Apps brauchen. Stufe zwei ist das `assetPrefix`-Muster: mehr Arbeit und schärfere Kanten. Du brauchst einen Cloudflare-Account, bei dem das DNS deiner Domain auf Cloudflare liegt, dazu Node.js und eine bestehende Next.js-App.
 
+![Diagramm: Stufe eins, Bilder: wrangler r2 object put --remote lädt einen versionierten Namen mit Immutable-Cache-Header in den R2-Bucket my-bucket, ausgeliefert über die eigene Domain cdn.example.com, die next/image in remotePatterns erlaubt. Ohne --remote landet die Datei im lokalen Simulator und die öffentliche URL liefert 404. Stufe zwei, _next/static mit assetPrefix: Der Docker-Build schreibt ein Manifest mit Pfad, SHA-256 und MIME, lädt nach releases/<release>/_next/static hoch, prüft Bytes, MIME, CORS und einen Cache-HIT und liefert dann das Image mit assetPrefix auf dem Release-Präfix aus. Schlägt die Prüfung fehl, scheitert der Deploy und die alte Version läuft weiter. Alte Releases werden nie gelöscht, Rollback heißt also neu deployen.](https://cdn.prosamik.com/blogs/nextjs-cloudflare-r2-cdn-wrangler/nextjs-cloudflare-r2-cdn-asset-prefix-diagram-20261214.webp)
+
 ## Die kurze Antwort
 
 1. Bucket anlegen und eine Custom Domain daran hängen.
