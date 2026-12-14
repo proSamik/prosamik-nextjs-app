@@ -18,6 +18,8 @@ Codex は、iOS アプリのコードを書いたり直したり、ビルドを�
 
 この記事のために実際に Codex でアプリを出したわけではないので、自分の公開体験談は書いていません。Apple の手順は Apple の公式ドキュメント、Codex の手順は OpenAI の CLI ドキュメントに基づいています。フラグや画面の表記を確認できなかったところは、そう明記しています。
 
+![図:Codexはサンドボックスでコード、テスト、ビルド修正、リリースノートを担当します。Appleの手順はXcodeとApp Store Connectで自分の手で進めます。AGENTS.mdと/permissions、Developer Programとアプリレコード、コードが整ったらProduct > Archive、Distribute Appでアップロード、内部テスターでTestFlight(壊れた点はCodexに戻す)、最後にSubmit for reviewでApp Reviewへ。署名キー、Apple ID、アップロード、提出はエージェントに渡しません。](https://cdn.prosamik.com/blogs/launch-ios-app-app-store-with-codex/ios-app-store-launch-codex-diagram-20261214.webp)
+
 ## 先に結論
 
 Apple Developer Program に登録し、App Store Connect でアプリレコードを作り、Xcode でアーカイブ(Product > Archive)を作成して Distribute App でアップロードします。TestFlight でテストしてから、そのビルドを審査に提出しましょう。Codex には、コードの修正、ビルドエラーの対応、チェックリストの作成を任せます。ただし、署名キーやアカウントには触れないサンドボックスの中で使ってください。
