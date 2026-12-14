@@ -18,6 +18,8 @@ Next.js の画像や静的アセットは、Cloudflare R2 バケットから `cd
 
 この記事では両方のレベルを扱います。レベル 1 は、ほとんどのアプリに必要なシンプルな構成です。レベル 2 は `assetPrefix` を使う方法で、手間がかかる分、つまずきやすい点も増えます。用意するものは、DNS を Cloudflare で管理しているドメインの Cloudflare アカウント、Node.js、そして既存の Next.js アプリです。
 
+![図:レベル1は画像です。wrangler r2 object put --remote がバージョン付きのファイル名と immutable のキャッシュヘッダーで R2 バケット my-bucket にアップロードし、独自ドメイン cdn.example.com で配信します。このホストは next/image の remotePatterns で許可します。--remote がないとファイルはローカルシミュレーターに入り、公開 URL は 404 になります。レベル2は assetPrefix を使った _next/static です。Docker ビルドがパス、SHA-256、MIME を書いたマニフェストを作り、releases/<release>/_next/static にアップロードし、バイト、MIME、CORS、キャッシュ HIT を検証してから、assetPrefix をリリースのプレフィックスにしたイメージを出します。検証に失敗するとデプロイも失敗し、古いバージョンが配信を続けます。古いリリースは削除しないので、ロールバックは再デプロイだけです。](https://cdn.prosamik.com/blogs/nextjs-cloudflare-r2-cdn-wrangler/nextjs-cloudflare-r2-cdn-asset-prefix-diagram-20261214.webp)
+
 ## 先に結論
 
 1. バケットを作って、カスタムドメインを割り当てる。
