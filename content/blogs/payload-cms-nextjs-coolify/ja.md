@@ -18,6 +18,8 @@ Payload は Next.js アプリの中で動く CMS です。つまりデプロイ�
 
 先にお断りしておくと、この記事のために Payload を実際にデプロイしたわけではありません。Payload に関する事実は公式のデプロイページに基づいています。Coolify と Docker まわりは、自分の Next.js を Coolify にデプロイしてきた経験を、特定のプロジェクトに依存しない形で書いています。
 
+![図:GitリポジトリはCoolifyのDockerfileビルドパック(output: standalone)でビルドされ、Coolifyプロジェクト内のNext.js + Payloadコンテナとしてポート3000でnode server.jsを動かします。app.example.com/adminにはCoolifyプロキシ経由のHTTPSで届きます。ランタイム変数PAYLOAD_SECRETとDATABASE_URLをアプリに渡し、DATABASE_URLは内部のPostgresを指します。アップロードはストレージプラグインに送り、デプロイ後も残るようにします。](https://cdn.prosamik.com/blogs/payload-cms-nextjs-coolify/payload-cms-coolify-deploy-diagram-20261214.webp)
+
 ## 結論から
 
 `next.config` に `output: 'standalone'` を設定します。マルチステージの Dockerfile でビルドし、非 root ユーザーで `HOSTNAME=0.0.0.0` のまま `node server.js` を起動してください。`PAYLOAD_SECRET` と `DATABASE_URL` は実行時の変数としてコンテナに渡します。Coolify に Postgres リソースを追加し、ヘルスチェックを有効にします。ファイルシステムが永続化されない場合は、クラウドストレージのプラグインも設定してください。
