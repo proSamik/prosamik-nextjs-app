@@ -18,6 +18,8 @@ rankizzBlurb: Rankizz 能追踪你的教程在搜索中的排名和在 AI 搜索
 
 这篇文章两种做法都讲。第一级是大多数应用需要的简单方案。第二级是 `assetPrefix` 方案，工作量更大，坑也更多。你需要一个 Cloudflare 账号（域名的 DNS 托管在 Cloudflare）、Node.js，以及一个现成的 Next.js 应用。
 
+![示意图：第一级是图片：wrangler r2 object put --remote 把带版本号的文件名和 immutable 缓存头上传到 R2 存储桶 my-bucket，通过自定义域名 cdn.example.com 提供访问，next/image 在 remotePatterns 中放行该域名。没有 --remote 时文件只进本地模拟器，公开 URL 返回 404。第二级是带 assetPrefix 的 _next/static：Docker 构建写出包含路径、SHA-256 和 MIME 的清单，上传到 releases/<release>/_next/static，校验字节、MIME、CORS 和缓存 HIT，然后发布 assetPrefix 指向该版本前缀的镜像。校验失败则部署失败，旧版本继续服务。旧版本从不删除，所以回滚就是重新部署。](https://cdn.prosamik.com/blogs/nextjs-cloudflare-r2-cdn-wrangler/nextjs-cloudflare-r2-cdn-asset-prefix-diagram-20261214.webp)
+
 ## 先说结论
 
 1. 创建存储桶，并给它绑定一个自定义域名。
