@@ -16,6 +16,8 @@ rankizzBlurb: Rankizz theo dõi thứ hạng từ khóa và trích dẫn trên A
 
 VNC và RDP đều cho bạn thấy desktop của một máy ở xa, nhưng cách hoạt động khác nhau. VNC gửi pixel của màn hình và chạy được trên gần như mọi hệ điều hành. RDP là giao thức của Microsoft, gửi lệnh vẽ, thường nhanh hơn và tích hợp với Windows tốt hơn. Trong bài này mình giải thích sự khác biệt, so sánh bảo mật và hiệu năng, rồi chỉ bạn nên dùng cái nào từ Mac.
 
+![Sơ đồ: từ Mac, máy đích quyết định bạn dùng gì. Windows thì dùng RDP qua Windows App ở cổng 3389, có TLS và NLA. macOS thì dùng VNC qua Screen Sharing có sẵn ở cổng 5900. Linux thì dùng VNC, hoặc RDP nếu máy chạy xrdp. AI agent không cần cái nào cả, vì MCP server tự chụp màn hình. Đừng mở cổng nào ra internet, hãy dùng SSH tunnel.](https://cdn.prosamik.com/blogs/vnc-vs-rdp/vnc-vs-rdp-mac-decision-diagram-20261214.webp)
+
 ## Trả lời nhanh
 
 - **VNC** (Virtual Network Computing, dựa trên giao thức RFB): đa nền tảng, chia sẻ một màn hình đang hiển thị, port mặc định 5900, thường không mã hóa trừ khi bạn thêm tunnel hoặc TLS.
