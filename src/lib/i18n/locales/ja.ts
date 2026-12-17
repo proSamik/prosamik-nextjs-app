@@ -26,7 +26,7 @@ export const site: SiteStrings = {
         flip: { saas: 'SaaS', desktop: 'PCアプリ', extensions: '拡張機能', mobile: 'スマホアプリ', mcp: 'MCPサーバー' },
         joinCommunity: 'Zero to One に参加', communityCaption: '初心者向けコミュニティ:',
         workHeading: ['これまで', '作ってきたもの。'], allProjects: 'プロジェクト一覧',
-        featured: { rankizz: '検索を、もっとわかりやすく。', subclip: 'クリエイターのための動画ツール。', captions: '字幕を、ワンタップで。' }, captionsTitle: 'Subclip Captions',
+        featured: { rankizz: '検索を、もっとわかりやすく。', subclip: 'クリエイターのための動画ツール。', captions: '字幕を、ワンタップで。', videoEditor: '話しかけるだけで動画編集。', mirrorHowl: 'iPhoneを、Macの画面に。', pandaStream: 'iPadが配信スタジオに。' }, captionsTitle: 'Subclip Captions',
         readStory: 'ストーリーを読む', dragHint: 'ドラッグかスワイプで見られます', selectedProjects: '主なプロジェクト', prevProject: '前のプロジェクト', nextProject: '次のプロジェクト',
         journeyHeading: ['まだ', '模索中。'], journeyLede: ['試したこと。うまくいったこと。', 'いかなかったこと。'], started: '工学を学び始める', independent: '独立', now: 'いま', next: '次のものを準備中', readJourney: 'これまでの歩みを読む',
         communityHeading: ['まずは', 'アイデアひとつから。'], communityLede: ['Zero to One は、', 'はじめての人のためのコミュニティ。'], on: '運営:', communityAlt: '白い 0 と 1 のあいだに、初心者の質問を書いた紙が挟まっている',
