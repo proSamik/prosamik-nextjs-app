@@ -13,30 +13,30 @@ const withUtm = (url: string, content: string) => {
     return target.toString();
 };
 
-// Images live in the R2 bucket behind cdn.prosamik.com (portfolio/hero/). Upload a new file under a new
+// Images live in the R2 bucket behind cdn.prosamik.com (portfolio/home/ and portfolio/hero/). Upload a new file under a new
 // version to change an image; the files are cached for a year.
 
 const slides = [
     {
         id: 'saas',
-        src: portfolioAsset('hero/saas-20261118g.webp'),
+        src: portfolioAsset('home/hero-saas-20261217.webp'),
         href: withUtm('https://www.rankizz.com', 'saas'),
         label: 'Rankizz.com, SEO and AI visibility dashboard',
-        alt: 'Rankizz.com web app: keyword research, AI citations, backlinks and analytics in one dashboard',
+        alt: 'Rankizz.com web app: the keyword research dashboard with a backlink growth chart',
     },
     {
         id: 'desktop',
-        src: portfolioAsset('hero/desktop-20261118g.webp'),
+        src: portfolioAsset('home/hero-desktop-20261217.webp'),
         href: withUtm('https://www.subclip.app', 'desktop'),
         label: 'Subclip desktop app, AI video editor',
-        alt: 'Subclip desktop app, an AI video editor, open on a MacBook Air',
+        alt: 'Subclip desktop app, an AI video editor, with a timeline open on a MacBook',
     },
     {
         id: 'extension',
-        src: portfolioAsset('hero/extension-20261118g.webp'),
+        src: portfolioAsset('home/hero-extension-20261217.webp'),
         href: 'https://chromewebstore.google.com/detail/rankizz-seo-extension/gihmcajchokaobbcbpmdjoafbdlikcfe',
         label: 'Rankizz Chrome extension on the Chrome Web Store',
-        alt: 'Rankizz SEO Inspector Chrome extension showing a page overview',
+        alt: 'Rankizz SEO Chrome extension: page checks and a social share preview for subclip.app',
     },
     {
         id: 'mobile',
