@@ -1,25 +1,49 @@
 'use client';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRef } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { CaptionsPhone, ProjectVisual } from './Visuals';
+import { portfolioAsset } from '@/utils/portfolio';
 import { localizePath } from '@/lib/i18n/config';
 import { getSiteStrings } from '@/lib/i18n/site-strings';
 import { useSiteLocale } from '@/lib/i18n/use-site-locale';
+
+// Landing pages in a browser frame. Captured at 1440x1080; save a new capture under a new date to refresh one.
+const sites = [
+    { id: 'subclip', slug: 'subclip', title: 'Subclip', domain: 'subclip.app', image: 'subclip-landing-20261217.webp', alt: 'Subclip landing page: Give your Agent a Real AI Video Editor, with the desktop editor below' },
+    { id: 'rankizz', slug: 'rankizz', title: 'Rankizz', domain: 'rankizz.com', image: 'rankizz-landing-20261217.webp', alt: 'Rankizz landing page: Rank on Google, ChatGPT and the App Store, with the keyword research dashboard below' },
+] as const;
+
+// App Store covers. Each keeps its own shape (iPhone or iPad); the shelf columns in portfolio.css match these
+// ratios, so all covers end up the same height on wide screens.
+const apps = [
+    { id: 'videoEditor', slug: 'subclip', title: 'AI Video Editor', image: 'ai-video-editor-20261217.webp', width: 646, height: 1400, alt: 'AI Video Editor on iPhone: edit videos with AI, just say what you want' },
+    { id: 'captions', slug: 'subclip', title: null, image: 'viral-captions-20261217.webp', width: 646, height: 1400, alt: 'Viral Captions by Subclip on iPhone: add viral captions in one tap' },
+    { id: 'mirrorHowl', slug: 'mirror-howl', title: 'Mirror Howl', image: 'mirror-howl-20261217.webp', width: 646, height: 1400, alt: 'Mirror Howl: your iPhone on your Mac’s screen' },
+    { id: 'pandaStream', slug: 'panda-stream', title: 'Panda Stream', image: 'panda-stream-20261217.webp', width: 1868, height: 1400, alt: 'Panda Stream: your iPad is the streaming studio' },
+] as const;
+
 export default function SelectedWork() {
     const { locale } = useSiteLocale();
     const t = getSiteStrings(locale).home;
-    const featured = [
-        { id: 'rankizz', slug: 'rankizz', title: 'Rankizz', description: t.featured.rankizz },
-        { id: 'subclip', slug: 'subclip', title: 'Subclip', description: t.featured.subclip },
-        { id: 'captions', slug: 'subclip', title: t.captionsTitle, description: t.featured.captions },
-    ];
-    const gallery = useRef<HTMLDivElement>(null);
-    const move = (direction: number) => gallery.current?.scrollBy({ left: direction * gallery.current.clientWidth * 0.86, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    const shelf = useRef<HTMLDivElement>(null);
+    const move = (direction: number) => shelf.current?.scrollBy({ left: direction * shelf.current.clientWidth * 0.8, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     return <section className="selected-work page-width" id="work" aria-labelledby="selected-work-heading">
         <div className="section-heading"><h2 id="selected-work-heading">{t.workHeading[0]}<br />{t.workHeading[1]}</h2><Link className="text-link" href={localizePath('/projects', locale)}>{t.allProjects} <ArrowUpRight size={19} /></Link></div>
-        <div className="work-gallery" ref={gallery} aria-label={t.selectedProjects} tabIndex={0}>
-            {featured.map(item => <Link key={item.id} href={localizePath(`/projects/${item.slug}`, locale)} className={`work-exhibit exhibit-${item.id}`}>{item.id === 'captions' ? <div className="project-visual visual-captions"><CaptionsPhone /></div> : <ProjectVisual slug={item.slug} />}<h3>{item.title}<ArrowUpRight size={19} /></h3><p>{item.description}</p><span className="exhibit-link">{t.readStory} <ArrowUpRight size={16} /></span></Link>)}
+        <div className="work-sites">
+            {sites.map(site => <Link key={site.id} href={localizePath(`/projects/${site.slug}`, locale)} className="work-card work-site">
+                <div className="work-shot">
+                    <div className="work-browser-bar" aria-hidden="true"><i /><i /><i /><span>{site.domain}</span></div>
+                    <Image src={portfolioAsset(`home/${site.image}`)} alt={site.alt} width={1600} height={1200} sizes="(max-width: 700px) calc(100vw - 44px), (max-width: 1440px) 46vw, 652px" />
+                </div>
+                <h3>{site.title}<ArrowUpRight size={18} /></h3><p>{t.featured[site.id]}</p>
+            </Link>)}
+        </div>
+        <div className="work-shelf" ref={shelf} role="group" aria-label={t.selectedProjects} tabIndex={0}>
+            {apps.map(app => <Link key={app.id} href={localizePath(`/projects/${app.slug}`, locale)} className={`work-card work-app${app.width > app.height ? ' is-wide' : ''}`}>
+                <div className="work-shot"><Image src={portfolioAsset(`home/${app.image}`)} alt={app.alt} width={app.width} height={app.height} sizes={app.width > app.height ? '(max-width: 999px) 560px, 620px' : '220px'} /></div>
+                <h3>{app.title ?? t.captionsTitle}<ArrowUpRight size={18} /></h3><p>{t.featured[app.id]}</p>
+            </Link>)}
         </div>
         <div className="gallery-controls"><span>{t.dragHint}</span><button type="button" aria-label={t.prevProject} onClick={() => move(-1)}><ArrowLeft size={19} /></button><button type="button" aria-label={t.nextProject} onClick={() => move(1)}><ArrowRight size={19} /></button></div>
     </section>;
