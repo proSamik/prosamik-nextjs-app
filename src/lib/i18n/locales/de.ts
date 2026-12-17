@@ -26,7 +26,7 @@ export const site: SiteStrings = {
         flip: { saas: 'SaaS', desktop: 'Desktop-Apps', extensions: 'Extensions', mobile: 'Handy-Apps', mcp: 'MCP-Server' },
         joinCommunity: 'Komm zu Zero to One', communityCaption: 'Einsteiger-Community auf',
         workHeading: ['Ein paar Sachen,', 'die ich gebaut habe.'], allProjects: 'Alle Projekte',
-        featured: { rankizz: 'Mehr Durchblick in der Suche.', subclip: 'Video-Tools für Creator.', captions: 'Untertitel per Fingertipp.' }, captionsTitle: 'Subclip Captions',
+        featured: { rankizz: 'Mehr Durchblick in der Suche.', subclip: 'Video-Tools für Creator.', captions: 'Untertitel per Fingertipp.', videoEditor: 'Videos schneiden per Ansage.', mirrorHowl: 'Dein iPhone auf dem Mac.', pandaStream: 'Ein Streaming-Studio auf dem iPad.' }, captionsTitle: 'Subclip Captions',
         readStory: 'Die Story lesen', dragHint: 'Zum Stöbern ziehen oder wischen', selectedProjects: 'Ausgewählte Projekte', prevProject: 'Vorheriges Projekt', nextProject: 'Nächstes Projekt',
         journeyHeading: ['Noch lange', 'nicht am Ziel.'], journeyLede: ['Was ich ausprobiert habe. Was geklappt hat.', 'Und was nicht.'], started: 'Ingenieurstudium angefangen', independent: 'Selbstständig gemacht', now: 'Jetzt', next: 'Am nächsten Ding dran', readJourney: 'Zu meinem Werdegang',
         communityHeading: ['Fang mit', 'einer Idee an.'], communityLede: ['Zero to One. Eine Community', 'für absolute Einsteiger.'], on: 'Auf', communityAlt: 'Eine weiße Null und eine Eins, dazwischen ein Blatt voller Einsteigerfragen',
