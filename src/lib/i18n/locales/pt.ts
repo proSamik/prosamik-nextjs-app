@@ -26,7 +26,7 @@ export const site: SiteStrings = {
         flip: { saas: 'SaaS', desktop: 'Apps desktop', extensions: 'Extensões', mobile: 'Apps mobile', mcp: 'MCPs' },
         joinCommunity: 'Entre no Zero to One', communityCaption: 'Comunidade de iniciantes no',
         workHeading: ['Umas coisas', 'que eu fiz.'], allProjects: 'Todos os projetos',
-        featured: { rankizz: 'Busca sem mistério.', subclip: 'Vídeo fácil para criadores.', captions: 'Legendas num toque.' }, captionsTitle: 'Subclip Captions',
+        featured: { rankizz: 'Busca sem mistério.', subclip: 'Vídeo fácil para criadores.', captions: 'Legendas num toque.', videoEditor: 'Edite vídeos só pedindo.', mirrorHowl: 'Seu iPhone, no seu Mac.', pandaStream: 'Um estúdio de streaming no iPad.' }, captionsTitle: 'Subclip Captions',
         readStory: 'Ler a história', dragHint: 'Arraste ou deslize para ver mais', selectedProjects: 'Projetos em destaque', prevProject: 'Projeto anterior', nextProject: 'Próximo projeto',
         journeyHeading: ['Ainda estou', 'descobrindo.'], journeyLede: ['O que eu tentei. O que deu certo.', 'O que deu errado.'], started: 'Entrei na engenharia', independent: 'Fui por conta própria', now: 'Agora', next: 'Criando o próximo projeto', readJourney: 'Ver minha trajetória',
         communityHeading: ['Comece com', 'uma ideia.'], communityLede: ['Zero to One. Uma comunidade', 'para quem está começando do zero.'], on: 'No', communityAlt: 'Um zero e um número um brancos, com uma folha de perguntas de iniciante entre eles',
