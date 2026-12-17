@@ -18,7 +18,7 @@ export interface SiteStrings {
         title: string; description: string; ogAlt: string;
         hero: [string, string]; heroSr: string; flip: { saas: string; desktop: string; extensions: string; mobile: string; mcp: string };
         joinCommunity: string; communityCaption: string;
-        workHeading: [string, string]; allProjects: string; featured: Record<'rankizz' | 'subclip' | 'captions', string>; captionsTitle: string;
+        workHeading: [string, string]; allProjects: string; featured: Record<'rankizz' | 'subclip' | 'captions' | 'videoEditor' | 'mirrorHowl' | 'pandaStream', string>; captionsTitle: string;
         readStory: string; dragHint: string; selectedProjects: string; prevProject: string; nextProject: string;
         journeyHeading: [string, string]; journeyLede: [string, string]; started: string; independent: string; now: string; next: string; readJourney: string;
         communityHeading: [string, string]; communityLede: [string, string]; on: string; communityAlt: string;
@@ -62,7 +62,7 @@ const en: SiteStrings = {
         flip: { saas: 'SaaS', desktop: 'Desktop Apps', extensions: 'Extensions', mobile: 'Mobile Apps', mcp: 'MCP Servers' },
         joinCommunity: 'Join Zero to One', communityCaption: 'Beginner community on',
         workHeading: ['A few things', 'I’ve made.'], allProjects: 'All projects',
-        featured: { rankizz: 'Search, made clearer.', subclip: 'Video tools for creators.', captions: 'Captions, in one tap.' }, captionsTitle: 'Subclip Captions',
+        featured: { rankizz: 'Search, made clearer.', subclip: 'Video tools for creators.', captions: 'Captions, in one tap.', videoEditor: 'Edit videos by asking.', mirrorHowl: 'Your iPhone, on your Mac.', pandaStream: 'A streaming studio on iPad.' }, captionsTitle: 'Subclip Captions',
         readStory: 'Read the story', dragHint: 'Drag or swipe to explore', selectedProjects: 'Selected projects', prevProject: 'Previous project', nextProject: 'Next project',
         journeyHeading: ['Still figuring', 'it out.'], journeyLede: ['What I tried. What worked.', 'What didn’t.'], started: 'Started engineering', independent: 'Went independent', now: 'Now', next: 'Making the next thing', readJourney: 'Read my journey',
         communityHeading: ['Start with', 'one idea.'], communityLede: ['Zero to One. A community', 'for first-time beginners.'], on: 'On', communityAlt: 'A white zero and one with a sheet of beginner questions between them',
