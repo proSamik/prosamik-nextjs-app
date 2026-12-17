@@ -26,7 +26,7 @@ export const site: SiteStrings = {
         flip: { saas: 'SaaS', desktop: 'logiciels', extensions: 'extensions', mobile: 'applis', mcp: 'MCP' },
         joinCommunity: 'Rejoindre Zero to One', communityCaption: 'Communauté de débutants sur',
         workHeading: ['Quelques projets', 'faits maison.'], allProjects: 'Tous les projets',
-        featured: { rankizz: 'Y voir clair dans la recherche.', subclip: 'Des outils vidéo pour créateurs.', captions: 'Des sous-titres, d’un seul geste.' }, captionsTitle: 'Subclip Captions',
+        featured: { rankizz: 'Y voir clair dans la recherche.', subclip: 'Des outils vidéo pour créateurs.', captions: 'Des sous-titres, d’un seul geste.', videoEditor: 'Monte tes vidéos, il suffit de demander.', mirrorHowl: 'Ton iPhone, sur ton Mac.', pandaStream: 'Un studio de streaming sur iPad.' }, captionsTitle: 'Subclip Captions',
         readStory: 'Lire l’histoire', dragHint: 'Fais glisser pour explorer', selectedProjects: 'Projets sélectionnés', prevProject: 'Projet précédent', nextProject: 'Projet suivant',
         journeyHeading: ['Pas encore', 'tout compris.'], journeyLede: ['Ce que j’ai tenté. Ce qui a marché.', 'Et ce qui a planté.'], started: 'Début de l’école d’ingé', independent: 'Je me lance en solo', now: 'Aujourd’hui', next: 'La suite se prépare', readJourney: 'Lire mon parcours',
         communityHeading: ['Commence par', 'une idée.'], communityLede: ['Zero to One. Une communauté', 'pour ceux qui se lancent.'], on: 'Sur', communityAlt: 'Un zéro et un un blancs, avec entre les deux une feuille de questions de débutant',
