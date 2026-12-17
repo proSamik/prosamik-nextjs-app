@@ -26,7 +26,7 @@ export const site: SiteStrings = {
         flip: { saas: 'SaaS', desktop: '桌面应用', extensions: '浏览器插件', mobile: '手机 App', mcp: 'MCP 服务器' },
         joinCommunity: '加入 Zero to One', communityCaption: '新手社区，开在',
         workHeading: ['亲手做的', '几个作品。'], allProjects: '全部项目',
-        featured: { rankizz: '搜索数据，一目了然。', subclip: '给创作者的视频工具。', captions: '一键加字幕。' }, captionsTitle: 'Subclip Captions',
+        featured: { rankizz: '搜索数据，一目了然。', subclip: '给创作者的视频工具。', captions: '一键加字幕。', videoEditor: '动动嘴就能剪视频。', mirrorHowl: '把 iPhone 搬上 Mac。', pandaStream: 'iPad 就是直播间。' }, captionsTitle: 'Subclip Captions',
         readStory: '看看背后的故事', dragHint: '拖动或滑动查看更多', selectedProjects: '精选项目', prevProject: '上一个项目', nextProject: '下一个项目',
         journeyHeading: ['边做', '边摸索。'], journeyLede: ['试过什么，哪些行得通，', '哪些没成。'], started: '开始读工科', independent: '开始独立开发', now: '现在', next: '做下一个产品', readJourney: '看看我的经历',
         communityHeading: ['从一个', '想法开始。'], communityLede: ['Zero to One，', '专为新手准备的社区。'], on: '就在', communityAlt: '白色的 0 和 1，中间夹着一张新手问题清单',
