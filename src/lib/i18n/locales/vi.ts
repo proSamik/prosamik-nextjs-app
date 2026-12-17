@@ -26,7 +26,7 @@ export const site: SiteStrings = {
         flip: { saas: 'SaaS', desktop: 'App desktop', extensions: 'Tiện ích', mobile: 'App mobile', mcp: 'MCP server' },
         joinCommunity: 'Vào Zero to One', communityCaption: 'Cộng đồng cho người mới trên',
         workHeading: ['Vài thứ', 'mình đã làm.'], allProjects: 'Tất cả dự án',
-        featured: { rankizz: 'Tìm kiếm, rõ ràng hơn.', subclip: 'Công cụ video cho creator.', captions: 'Phụ đề, một chạm là xong.' }, captionsTitle: 'Subclip Captions',
+        featured: { rankizz: 'Tìm kiếm, rõ ràng hơn.', subclip: 'Công cụ video cho creator.', captions: 'Phụ đề, một chạm là xong.', videoEditor: 'Sửa video chỉ bằng lời nói.', mirrorHowl: 'iPhone của bạn, trên máy Mac.', pandaStream: 'Studio livestream ngay trên iPad.' }, captionsTitle: 'Subclip Captions',
         readStory: 'Đọc câu chuyện', dragHint: 'Kéo hoặc vuốt để xem thêm', selectedProjects: 'Dự án tiêu biểu', prevProject: 'Dự án trước', nextProject: 'Dự án tiếp theo',
         journeyHeading: ['Vẫn đang', 'tìm đường.'], journeyLede: ['Mình đã thử gì. Cái gì ổn.', 'Cái gì không.'], started: 'Bắt đầu học kỹ thuật', independent: 'Ra làm riêng', now: 'Bây giờ', next: 'Đang làm món tiếp theo', readJourney: 'Đọc hành trình của mình',
         communityHeading: ['Bắt đầu từ', 'một ý tưởng.'], communityLede: ['Zero to One. Cộng đồng', 'cho người mới bắt đầu.'], on: 'Trên', communityAlt: 'Số không và số một màu trắng, kẹp giữa là tờ giấy ghi câu hỏi của người mới',
