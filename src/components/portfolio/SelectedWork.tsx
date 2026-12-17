@@ -11,7 +11,7 @@ import { useSiteLocale } from '@/lib/i18n/use-site-locale';
 // The two main products, each in its own row with the App Store shelf between them. Subclip shows its landing page in a
 // browser frame (captured at 1440x1080); Rankizz shows the Chrome extension. Save a new image under a new date to refresh one.
 const subclip = { id: 'subclip', title: 'Subclip', domain: 'subclip.app', src: portfolioAsset('home/subclip-landing-20261217.webp'), alt: 'Subclip landing page: Give your Agent a Real AI Video Editor, with the desktop editor below' } as const;
-const rankizz = { id: 'rankizz', title: 'Rankizz', domain: null, src: '/portfolio/home/rankizz-extension-20261217b.webp', alt: 'Rankizz Chrome extension: a domain overview with top keywords, and an AI brand lookup with cited pages' } as const;
+const rankizz = { id: 'rankizz', title: 'Rankizz', domain: null, src: portfolioAsset('home/rankizz-extension-20261217b.webp'), alt: 'Rankizz Chrome extension: a domain overview with top keywords, and an AI brand lookup with cited pages' } as const;
 
 // App Store covers. Each keeps its own shape (iPhone or iPad); the shelf columns in portfolio.css match these
 // ratios, so all covers end up the same height on wide screens.
