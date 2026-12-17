@@ -9,9 +9,6 @@ export function Laptop({ eager = false }: { eager?: boolean }) {
 export function HabitPhone() {
     return <div className="habit-phone" aria-hidden="true"><div className="phone-island" /><div className="phone-status"><span>9:41</span><span>● ▰</span></div><div className="phone-app"><div className="phone-app-top"><span className="habit-symbol">↗</span><Plus size={18} /></div><strong>Track Bad Habits</strong><span className="phone-today">Today</span><div className="habit-entry"><span className="habit-circle" /><div>Late-night scrolling<small>Trigger: boredom</small></div></div><span className="phone-log">Add a log <Plus size={13} /></span><div className="phone-calendar"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div className="phone-calendar dots">{Array.from({ length: 7 }, (_, i) => <span key={i} className={i === 3 ? 'today-dot' : ''} />)}</div></div><div className="phone-home" /></div>;
 }
-export function CaptionsPhone({ eager = false }: { eager?: boolean }) {
-    return <Image className="captions-phone" src={portfolioAsset('subclip-captions-phone.webp')} alt="Subclip mobile app with Bold Clean, Spotlight, Storyteller, and Authority caption styles" width={479} height={994} loading="eager" fetchPriority={eager ? 'high' : 'auto'} sizes="(max-width: 700px) 150px, 220px" />;
-}
 export function Inspector({ browser = 'Chrome' }: { browser?: 'Chrome' | 'Safari' }) {
     const chrome = browser === 'Chrome';
     return <div className={`inspector ${chrome ? 'chrome-inspector' : 'safari-inspector'}`} aria-hidden="true">
