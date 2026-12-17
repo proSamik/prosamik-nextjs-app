@@ -26,7 +26,7 @@ export const site: SiteStrings = {
         flip: { saas: 'SaaS', desktop: '데스크톱 앱', extensions: '크롬 확장', mobile: '모바일 앱', mcp: 'MCP 서버' },
         joinCommunity: 'Zero to One 함께하기', communityCaption: '초보자 커뮤니티 ·',
         workHeading: ['그동안', '만든 것들.'], allProjects: '전체 프로젝트',
-        featured: { rankizz: '검색을 더 선명하게.', subclip: '크리에이터를 위한 영상 도구.', captions: '탭 한 번이면 자막 끝.' }, captionsTitle: 'Subclip Captions',
+        featured: { rankizz: '검색을 더 선명하게.', subclip: '크리에이터를 위한 영상 도구.', captions: '탭 한 번이면 자막 끝.', videoEditor: '말만 하면 영상 편집 끝.', mirrorHowl: '내 iPhone을 Mac 화면에.', pandaStream: 'iPad가 방송 스튜디오로.' }, captionsTitle: 'Subclip Captions',
         readStory: '이야기 읽기', dragHint: '드래그하거나 넘겨서 둘러보세요', selectedProjects: '주요 프로젝트', prevProject: '이전 프로젝트', nextProject: '다음 프로젝트',
         journeyHeading: ['아직도', '배우는 중.'], journeyLede: ['해 본 것, 통한 것,', '안 통한 것.'], started: '공대 입학', independent: '홀로서기', now: '지금', next: '다음 걸 만드는 중', readJourney: '제 여정 보기',
         communityHeading: ['아이디어 하나면', '충분해요.'], communityLede: ['Zero to One. 이제 막', '시작하는 분들의 커뮤니티.'], on: '플랫폼 ·', communityAlt: '하얀 0과 1 사이에 초보자 질문지가 놓인 그림',
