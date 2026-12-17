@@ -3,7 +3,7 @@ import { portfolioAsset } from '@/utils/portfolio';
 
 // One image per rotating hero word, shown inside a single rounded card. They share the word's 12s cycle (see hero-art.css), so
 // the picture changes exactly when the word flips. Only the visible slide is clickable.
-// Order must match the words in HomePage: SaaS, Desktop Apps, Extensions, Mobile Apps, MCP Servers (Rankizz and Subclip alternate).
+// Order must match the words in HomePage: Mobile Apps, SaaS, Extensions, Desktop Apps, MCP Servers (Rankizz and Subclip alternate).
 const withUtm = (url: string, content: string) => {
     const target = new URL(url);
     target.searchParams.set('utm_source', 'prosamik.com');
@@ -18,18 +18,18 @@ const withUtm = (url: string, content: string) => {
 
 const slides = [
     {
+        id: 'mobile',
+        src: portfolioAsset('home/hero-mobile-20261217.webp'),
+        href: 'https://apps.apple.com/in/app/viral-captions-by-subclip/id6784246348',
+        label: 'Viral Captions by Subclip on the App Store',
+        alt: 'Three iPhone apps: Viral Captions, AI Video Editor and Mirror Howl',
+    },
+    {
         id: 'saas',
         src: portfolioAsset('home/hero-saas-20261217.webp'),
         href: withUtm('https://www.rankizz.com', 'saas'),
         label: 'Rankizz.com, SEO and AI visibility dashboard',
         alt: 'Rankizz.com web app: the keyword research dashboard with a backlink growth chart',
-    },
-    {
-        id: 'desktop',
-        src: portfolioAsset('home/hero-desktop-20261217.webp'),
-        href: withUtm('https://www.subclip.app', 'desktop'),
-        label: 'Subclip desktop app, AI video editor',
-        alt: 'Subclip desktop app, an AI video editor, with a timeline open on a MacBook',
     },
     {
         id: 'extension',
@@ -39,11 +39,11 @@ const slides = [
         alt: 'Rankizz SEO Chrome extension: page checks and a social share preview for subclip.app',
     },
     {
-        id: 'mobile',
-        src: portfolioAsset('home/hero-mobile-20261217.webp'),
-        href: 'https://apps.apple.com/in/app/viral-captions-by-subclip/id6784246348',
-        label: 'Viral Captions by Subclip on the App Store',
-        alt: 'Three iPhone apps: Viral Captions, AI Video Editor and Mirror Howl',
+        id: 'desktop',
+        src: portfolioAsset('home/hero-desktop-20261217.webp'),
+        href: withUtm('https://www.subclip.app', 'desktop'),
+        label: 'Subclip desktop app, AI video editor',
+        alt: 'Subclip desktop app, an AI video editor, with a timeline open on a MacBook',
     },
     {
         id: 'mcp',
