@@ -26,7 +26,7 @@ export const site: SiteStrings = {
         flip: { saas: 'SaaS', desktop: 'Apps de PC', extensions: 'Extensiones', mobile: 'Apps móviles', mcp: 'Servidores MCP' },
         joinCommunity: 'Únete a Zero to One', communityCaption: 'Comunidad para principiantes en',
         workHeading: ['Algunas cosas', 'que he hecho.'], allProjects: 'Ver todos los proyectos',
-        featured: { rankizz: 'Tu búsqueda, más clara.', subclip: 'Vídeo para creadores.', captions: 'Subtítulos en un toque.' }, captionsTitle: 'Subclip Captions',
+        featured: { rankizz: 'Tu búsqueda, más clara.', subclip: 'Vídeo para creadores.', captions: 'Subtítulos en un toque.', videoEditor: 'Edita vídeos con solo pedirlo.', mirrorHowl: 'Tu iPhone, en tu Mac.', pandaStream: 'Un estudio de streaming en el iPad.' }, captionsTitle: 'Subclip Captions',
         readStory: 'Leer la historia', dragHint: 'Arrastra o desliza para ver más', selectedProjects: 'Proyectos destacados', prevProject: 'Proyecto anterior', nextProject: 'Proyecto siguiente',
         journeyHeading: ['Sigo', 'averiguándolo.'], journeyLede: ['Lo que probé. Lo que funcionó.', 'Y lo que no.'], started: 'Empecé la carrera', independent: 'Me lancé por mi cuenta', now: 'Hoy', next: 'Preparando lo próximo', readJourney: 'Ver mi trayectoria',
         communityHeading: ['Empieza con', 'una idea.'], communityLede: ['Zero to One. Una comunidad', 'para quienes empiezan de cero.'], on: 'En', communityAlt: 'Un cero y un uno blancos con una hoja de preguntas de principiante entre ellos',
