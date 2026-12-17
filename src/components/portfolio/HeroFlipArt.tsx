@@ -47,10 +47,10 @@ const slides = [
     },
     {
         id: 'mcp',
-        src: portfolioAsset('hero/mcp-20261118g.webp'),
+        src: portfolioAsset('home/hero-mcp-20261217.webp'),
         href: withUtm('https://www.rankizz.com/docs/mcp', 'mcp'),
         label: 'Rankizz MCP server, use SEO and AI-search data from your AI agent',
-        alt: 'An AI agent chat using the Rankizz MCP server to find the next SEO wins',
+        alt: 'An AI agent in a terminal calling Rankizz MCP tools for App Store keywords, with the Rankizz dashboard behind',
     },
 ];
 
