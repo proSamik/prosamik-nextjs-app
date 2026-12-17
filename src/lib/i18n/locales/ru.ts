@@ -36,7 +36,7 @@ export const site: SiteStrings = {
         flip: { saas: 'SaaS', desktop: 'Десктоп', extensions: 'Расширения', mobile: 'Мобилки', mcp: 'MCP-серверы' },
         joinCommunity: 'Вступай в Zero to One', communityCaption: 'Сообщество для новичков на',
         workHeading: ['Кое-что', 'из сделанного.'], allProjects: 'Все проекты',
-        featured: { rankizz: 'Поиск без тумана.', subclip: 'Инструменты для видеоавторов.', captions: 'Субтитры в одно касание.' }, captionsTitle: 'Subclip Captions',
+        featured: { rankizz: 'Поиск без тумана.', subclip: 'Инструменты для видеоавторов.', captions: 'Субтитры в одно касание.', videoEditor: 'Монтируй видео словами.', mirrorHowl: 'Твой iPhone на экране Mac.', pandaStream: 'Стриминговая студия на iPad.' }, captionsTitle: 'Subclip Captions',
         readStory: 'Читать историю', dragHint: 'Тяни или листай', selectedProjects: 'Избранные проекты', prevProject: 'Предыдущий проект', nextProject: 'Следующий проект',
         journeyHeading: ['Всё ещё', 'разбираюсь.'], journeyLede: ['Что пробовал. Что сработало.', 'А что нет.'], started: 'Поступил на инженера', independent: 'Ушёл в свободное плавание', now: 'Сейчас', next: 'Делаю следующее', readJourney: 'Весь мой путь',
         communityHeading: ['Начни', 'с одной идеи.'], communityLede: ['Zero to One — сообщество', 'для тех, кто только начинает.'], on: 'На', communityAlt: 'Белые ноль и единица, между ними листок с вопросами новичка',
