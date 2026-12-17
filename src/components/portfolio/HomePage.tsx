@@ -32,10 +32,10 @@ export default function HomePage({ locale = 'en' }: { locale?: Locale }) {
     return <>
         <DeviceStory intro={<>
             <h1 className={`hero-title ${handFontClass(locale)}`}>{t.hero[0]}<br />{t.hero[1]}<br /><span className="sr-only">{t.heroSr} </span><span className="hero-flip" aria-hidden="true">
-                <span className="flip-saas" style={flipFit(t.flip.saas, locale)}><Cloud /><span className="hero-flip-text">{t.flip.saas}</span></span>
-                <span className="flip-desktop" style={flipFit(t.flip.desktop, locale)}><Monitor /><span className="hero-flip-text">{t.flip.desktop}</span></span>
-                <span className="flip-extension" style={flipFit(t.flip.extensions, locale)}><Puzzle /><span className="hero-flip-text">{t.flip.extensions}</span></span>
                 <span className="flip-mobile" style={flipFit(t.flip.mobile, locale)}><Smartphone /><span className="hero-flip-text">{t.flip.mobile}</span></span>
+                <span className="flip-saas" style={flipFit(t.flip.saas, locale)}><Cloud /><span className="hero-flip-text">{t.flip.saas}</span></span>
+                <span className="flip-extension" style={flipFit(t.flip.extensions, locale)}><Puzzle /><span className="hero-flip-text">{t.flip.extensions}</span></span>
+                <span className="flip-desktop" style={flipFit(t.flip.desktop, locale)}><Monitor /><span className="hero-flip-text">{t.flip.desktop}</span></span>
                 <span className="flip-mcp" style={flipFit(t.flip.mcp, locale)}><SiModelcontextprotocol /><span className="hero-flip-text">{t.flip.mcp}</span></span>
             </span></h1><HeroFit />
             <div className="hero-actions"><BookCall className="button button-primary">{cta} <ArrowUpRight size={18} /></BookCall><div><a className="button button-secondary" href={portfolioLinks.community} target="_blank" rel="noopener noreferrer">{t.joinCommunity} <ArrowUpRight size={18} /></a><span className="button-caption">{t.communityCaption} <SkoolText /></span></div></div>
