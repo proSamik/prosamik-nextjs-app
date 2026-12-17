@@ -1,7 +1,7 @@
 // Soft colour wash that follows the flipping hero word. One layer per word, each fading in and out
 // on the same 15s cycle as the word (see hero-art.css). Opacity-only animation, so it is cheap to paint.
-// Order must match HomePage: SaaS, Desktop Apps, Extensions, Mobile Apps, MCP Servers.
-const words = ['saas', 'desktop', 'extension', 'mobile', 'mcp'] as const;
+// Order must match HomePage: Mobile Apps, SaaS, Extensions, Desktop Apps, MCP Servers.
+const words = ['mobile', 'saas', 'extension', 'desktop', 'mcp'] as const;
 
 export default function HeroGlow({ className }: { className: string }) {
     return (
